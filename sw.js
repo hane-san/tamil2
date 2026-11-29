@@ -1,4 +1,4 @@
-const CACHE_NAME = "tamil2-launcher-20261129-01";
+const CACHE_NAME = "tamil2-launcher-20261129-02";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -56,7 +56,7 @@ const APP_FILES = [
   "./manifest-v50.webmanifest",
   "./nepali/",
   "./nepali/index.html",
-  "./nepali/cards.json?v=20261129-01"
+  "./nepali/cards.json?v=20261129-02"
 ];
 
 self.addEventListener("install", event => {

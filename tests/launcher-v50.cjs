@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, "..");
 const failures = [];
 let assertions = 0;
 const VERSION = "20261129-01";
+const NE_VERSION = "20261129-02";
 function assert(condition, message) { assertions += 1; if (!condition) failures.push(message); }
 const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
 
@@ -25,9 +26,21 @@ assert(read("songs/index.html").includes(`../manifest-v50.webmanifest?v=${VERSIO
 assert(read("songs/index.html").includes(`href="../?v=${VERSION}"`), "song library must link back to the launcher");
 assert(read("textbook.html").includes("manifest-v50.webmanifest"), "textbook must use manifest v50");
 const sw = read("sw.js");
-assert(sw.includes(`tamil2-launcher-${VERSION}`), "service worker cache name must change for this release");
-for (const f of ["./manifest-v50.webmanifest", "./nepali/", "./nepali/index.html", `./nepali/cards.json?v=${VERSION}`]) {
+assert(sw.includes(`tamil2-launcher-${NE_VERSION}`), "service worker cache name must change for this release");
+for (const f of ["./manifest-v50.webmanifest", "./nepali/", "./nepali/index.html", `./nepali/cards.json?v=${NE_VERSION}`]) {
   assert(sw.includes(`"${f}"`), `service worker must precache ${f}`);
+}
+
+// 2b. Generated files must match their sources (never hand-edit nepali/).
+{
+  const os = require("node:os");
+  const { spawnSync } = require("node:child_process");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nepali-build-"));
+  const run = spawnSync("python3", [path.join(root, "tools/nepali/build.py"), "--out", tmp], { encoding: "utf8" });
+  assert(run.status === 0, `tools/nepali/build.py must run: ${run.stderr || run.error}`);
+  if (run.status === 0) for (const f of ["index.html", "cards.json"]) {
+    assert(fs.readFileSync(path.join(tmp, f), "utf8") === read(`nepali/${f}`), `nepali/${f} must equal the output of tools/nepali/build.py (edit the sources, then rebuild)`);
+  }
 }
 
 // 3. Nepali data layer.
@@ -62,38 +75,58 @@ for (const c of cards) {
 
 // 4. Nepali page boots, renders a lesson and refuses to speak with a non-Nepali voice.
 const html = read("nepali/index.html");
-assert(html.includes(`fetch('cards.json?v=${VERSION}')`), "Nepali page must fetch the versioned data file");
+assert(html.includes(`const DATA_VERSION = '${NE_VERSION}';`) && html.includes("fetch('cards.json?v=' + DATA_VERSION)"), "Nepali page must fetch the versioned data file");
 assert(html.includes(`href="../?v=${VERSION}"`), "Nepali page must link back to the launcher");
 assert(!/はねさん/u.test(html + JSON.stringify(cards)), "public files must not contain personal nicknames");
-const errors = [];
-const vc = new VirtualConsole();
-vc.on("jsdomError", e => errors.push(e.message));
-const dom = new JSDOM(html, { url: "https://tamil2.local/nepali/#l4", runScripts: "dangerously", virtualConsole: vc, beforeParse(w) {
-  w.HTMLElement.prototype.scrollIntoView = function () {};
-  w.scrollTo = () => {};
-  w.matchMedia = () => ({ matches: false });
-  w.fetch = async () => ({ ok: true, json: async () => cards });
-  const spoken = [];
-  w.__spoken = spoken;
-  w.speechSynthesis = { getVoices: () => [{ lang: "hi-IN", name: "Hindi" }], speak: u => spoken.push(u), cancel() {}, addEventListener() {} };
-  w.SpeechSynthesisUtterance = function (t) { this.text = t; };
-} });
+function boot(storage) {
+  const errors = [];
+  const vc = new VirtualConsole();
+  vc.on("jsdomError", e => errors.push(e.message));
+  const dom = new JSDOM(html, { url: "https://tamil2.local/nepali/#l4", runScripts: "dangerously", virtualConsole: vc, beforeParse(w) {
+    for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, JSON.stringify(v));
+    w.HTMLElement.prototype.scrollIntoView = function () {};
+    w.scrollTo = () => {};
+    w.matchMedia = () => ({ matches: false });
+    w.fetch = async () => ({ ok: true, json: async () => cards });
+    w.__spoken = [];
+    w.speechSynthesis = { getVoices: () => [{ lang: "hi-IN", name: "Hindi" }], speak: u => w.__spoken.push(u), cancel() {}, speaking: false, pending: false, addEventListener() {} };
+    w.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  } });
+  return { dom, errors };
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
-  const w = dom.window, d = w.document;
-  await new Promise(r => setTimeout(r, 50));
+  // Default: cards first in split view, explanation text small, Hindi voice only as a labelled stand-in.
+  const a = boot({});
+  let w = a.dom.window, d = w.document;
+  await wait(50);
   assert(d.querySelectorAll(".lesson").length === 15, "Nepali page must have 15 lessons");
   const l4 = d.getElementById("l4");
   assert(l4 && !l4.hidden, "#l4 must open lesson 4");
   const shown = l4.querySelectorAll(".cd2").length;
   assert(shown === cards.filter(c => c.L === 4).length && shown > 0, `lesson 4 must render its sentences; got ${shown}`);
-  l4.querySelector(".cd2").click();
-  await new Promise(r => setTimeout(r, 20));
-  assert(w.__spoken.length === 0, "a Hindi voice must never read Nepali");
-  assert(d.getElementById("status").textContent.includes("ネパール語の音声が見つかりません"), "missing Nepali voice must be reported");
+  assert(d.body.dataset.mode === "split", "default view must place explanation and cards together");
+  assert(d.body.dataset.fs === "s", "explanation text must default to the smallest size");
+  assert(/body\[data-mode=split\] \.prc\{order:-1\}/.test(html), "cards must come before the explanation in the split view");
+  const first = l4.querySelector(".cd2");
+  first.click();
+  await wait(20);
+  assert(w.__spoken.length === 1, "tapping a card must speak once when a stand-in voice is allowed");
+  assert(w.__spoken[0] && w.__spoken[0].text === first.dataset.t, "only the Devanagari line may be passed to TTS");
+  assert(d.getElementById("status").textContent.includes("ヒンディー語の声"), "a Hindi stand-in voice must be labelled as such");
   w.location.hash = "toc";
-  await new Promise(r => setTimeout(r, 20));
+  await wait(20);
   assert(!d.getElementById("toc").hidden, "#toc must show the table of contents");
-  assert(errors.length === 0, `Nepali page must boot without errors: ${errors.join(" | ")}`);
+  assert(a.errors.length === 0, `Nepali page must boot without errors: ${a.errors.join(" | ")}`);
+  // Stand-in switched off: never read Nepali with another language's voice.
+  const b = boot({ "ne600:hiFallback": false });
+  w = b.dom.window; d = w.document;
+  await wait(50);
+  d.getElementById("l4").querySelector(".cd2").click();
+  await wait(20);
+  assert(w.__spoken.length === 0, "with the stand-in off, a Hindi voice must never read Nepali");
+  assert(d.getElementById("status").textContent.includes("ネパール語の音声が見つかりません"), "missing Nepali voice must be reported");
+  assert(b.errors.length === 0, `Nepali page must boot without errors: ${b.errors.join(" | ")}`);
   if (failures.length) { console.error(failures.slice(0, 30).join("\n")); console.error(`launcher validation failed: ${failures.length} of ${assertions}`); process.exit(1); }
   console.log(`launcher and Nepali course validation passed: ${assertions} assertions`);
 })();
