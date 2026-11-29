@@ -7,7 +7,7 @@ const failures = [];
 let assertions = 0;
 const VERSION = "20261129-01";
 const NE_VERSION = "20261129-02"; // Nepali cards.json data version
-const CACHE_VERSION = "20261129-03"; // bump with every runtime change, even when no data changes
+const CACHE_VERSION = "20261129-04"; // bump with every runtime change, even when no data changes
 function assert(condition, message) { assertions += 1; if (!condition) failures.push(message); }
 const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
 
@@ -18,6 +18,34 @@ assert(launcher.includes(`href="nepali/?v=${VERSION}"`), "launcher must link to 
 assert(!/http-equiv="refresh"/i.test(launcher), "launcher must not auto-redirect with meta refresh");
 assert(!/location\.replace/.test(launcher), "launcher must not auto-redirect with location.replace");
 assert(launcher.includes(`manifest-v50.webmanifest?v=${VERSION}`), "launcher must use manifest v50");
+
+// 1b. "Continue" button: shown only after a choice, one tap to the last place, never opens by itself.
+{
+  const bootLauncher = storage => {
+    const dom = new JSDOM(launcher, { url: "https://tamil2.local/", runScripts: "dangerously", beforeParse(w) {
+      for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
+    } });
+    return dom.window;
+  };
+  let w = bootLauncher({});
+  assert(w.document.getElementById("cont").hidden, "continue button must stay hidden before any choice");
+  w = bootLauncher({ "tamil2-launcher-last-v1": "ne", "ne600:last": "3" });
+  let cont = w.document.getElementById("cont");
+  assert(!cont.hidden && cont.getAttribute("href") === `nepali/?v=${VERSION}#l3` && cont.textContent.includes("ネパール語") && cont.textContent.includes("第3課"), "continue button must open the last Nepali lesson");
+  assert(w.location.href === "https://tamil2.local/", "launcher must not navigate by itself");
+  w = bootLauncher({ "tamil2-launcher-last-v1": "ne" });
+  cont = w.document.getElementById("cont");
+  assert(!cont.hidden && cont.getAttribute("href") === `nepali/?v=${VERSION}`, "continue button without a stored lesson must open the course");
+  w = bootLauncher({ "tamil2-launcher-last-v1": "ta" });
+  assert(w.document.getElementById("cont").getAttribute("href") === "songs/?v=20261017-01", "continue button must open the Tamil songs");
+  w = bootLauncher({ "tamil2-launcher-last-v1": "tb" });
+  cont = w.document.getElementById("cont");
+  assert(cont.getAttribute("href") === "textbook.html" && cont.textContent.includes("文法教科書"), "continue button must open the Tamil textbook");
+  const ne = w.document.querySelector('.lang[data-lang="ne"]');
+  ne.addEventListener("click", e => e.preventDefault());
+  ne.click();
+  assert(w.localStorage.getItem("tamil2-launcher-last-v1") === "ne", "choosing a language must remember it");
+}
 
 // 2. Manifest and wiring.
 const manifest = JSON.parse(read("manifest-v50.webmanifest"));
