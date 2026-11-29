@@ -33,14 +33,14 @@
 
 | 場所 | 中身 |
 |---|---|
-| `index.html` | 言語の選択画面（前回の選択に印、自動では開かない） |
+| `index.html` | 言語の選択画面（前回の選択に印、「続きから」でワンタップ再開。自動では開かない） |
 | `songs/` | 歌で学ぶタミル語（全10曲）。`songs/README.md` |
-| `textbook.html` ほか版付き `*-vNN.js` | タミル語の文法教科書（本課・補講・実践パック） |
-| `tools/course-engine/` | 文法コースの生成エンジン（`build.py`・`app.js`・`base.css`・`layout.css`・`make_lex.py`） |
+| `textbook.html` ほか版付き `*-vNN.js` | タミル語の文法教科書（本課・補講・実践パック）。使っている版は `sw.js` の `APP_FILES` が正。古い `sw-v24〜28.js` は端末に登録が残りうるので消さない |
+| `tools/course-engine/` | 文法コースの生成エンジン（`build.py`・`app.js`・`base.css`・`layout.css`・`make_lex.py`・共通部 `common.py`・既定値 `defaults.json`） |
 | `tools/<course>/` | コースの原稿（`course.json`・`content.py`・`items.json`・`lex.json`・`theme.css`） |
 | `nepali/` | 生成物（`index.html`・`cards.json`）。手で直さない |
 | `tools/lang-check/` | 層と一語形一読みの機械検査 `layers_check.py`（多言語対応の登録簿 `langs.py`） |
-| `tests/` | すべての検査。`courses-v51.cjs` は全コースを自動で検査する |
+| `tests/` | すべての検査。`courses-v51.cjs` は全コースと検査用の架空コース（`tests/fixtures/`）を自動で検査する |
 | `.claude/` | このリポジトリ用のスキル・コマンド・フック・権限 |
 
 ## 文法コースの作り方（要点。詳しくは `.claude/skills/language-course/SKILL.md`）
