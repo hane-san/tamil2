@@ -12,7 +12,7 @@ sentences.txt の書き方:
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from ruphon import sentence_roman, sentence_kana, stress_problem, WORD
+from ruphon import sentence_roman, sentence_kana, stress_problem, WORD, roman, kana
 
 src = os.path.join(HERE, "sentences.txt")
 items, bad = [], []
@@ -62,6 +62,16 @@ for n, line in enumerate(open(src, encoding="utf-8"), 1):
     if set_no is None:
         bad.append(f"{n}: セットの見出しより前に文がある")
     items.append(item)
+# 規格書（docs/languages/kana-ru.md）§8 の実例検証セットと実装が一致するか。
+spec = os.path.join(HERE, "..", "..", "docs", "languages", "kana-ru.md")
+spec_text = open(spec, encoding="utf-8").read()
+section = spec_text[spec_text.index("## 8."):spec_text.index("## 9.")]
+rows = re.findall(r"^\| ([\u0400-\u04FF][^|]*?) \| ([^|]+?) \| ([^|]+?) \| [^|]+ \|$", section, re.M)
+if len(rows) < 20:
+    bad.append(f"規格書の検証セットが読めない（{len(rows)}行）")
+for w, r, k in rows:
+    if roman(w) != r or kana(w) != k:
+        bad.append(f"規格書§8と実装が違う: {w} 規格 {r}／{k}・実装 {roman(w)}／{kana(w)}")
 seen = {}
 for it in items:
     if it["target"] in seen:
