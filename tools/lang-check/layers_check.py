@@ -26,7 +26,7 @@
   id                                               （任意）
 
 使い方
-  python3 layers_check.py items.json --lang ta --lexicon ../references/lexicons/ta-audited-forms.tsv
+  python3 tools/lang-check/layers_check.py items.json --lang ta --lexicon <audited-forms.tsv>
   python3 layers_check.py items.tsv --lang ne
   python3 layers_check.py --lang ta --transliterate "வீட்டுக்கு போறேன்."
   python3 layers_check.py --selftest
@@ -394,7 +394,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="語学教材の層の機械検査（多言語）")
     parser.add_argument("file", nargs="?", help="TSV / CSV / JSON")
     parser.add_argument("--lang", help="言語コード（ta, te, ne, kk, ky, uz, fa, tg, ru, th, km, my, lo, vi, id, ms, fil, en）")
-    parser.add_argument("--lexicon", help="監査済み語形 TSV（例：references/lexicons/ta-audited-forms.tsv）")
+    parser.add_argument("--lexicon", help="監査済み語形 TSV（例：ta-audited-forms.tsv）")
     parser.add_argument("--transliterate", metavar="TEXT", help="固定表で厳密転写して表示する（タミル語のみ）")
     parser.add_argument("--selftest", action="store_true")
     args = parser.parse_args()

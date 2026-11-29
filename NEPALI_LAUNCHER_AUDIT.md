@@ -87,3 +87,12 @@
 - **現地文字のフォント**：エンジンの CSS に直接書いていた Noto Sans Devanagari を、`course.json` の `googleFont` から作る CSS 変数 `--sf` に置き換えた（ネパール語は同じフォント）。
 - **生成物**：`nepali/cards.json` は前版と同一。`nepali/index.html` の差分は CSS（フォント変数、チップと表の規則）と JavaScript（チップ・見出しの描画）だけ。
 - **検査**：検査用の架空コースにチップ・`swap`・`paradigm` を入れ、表示（灰／紅、位置、見出し1回、表の語尾とローマ字）、「変化」の切り替えと保存、語幹＋語尾が語に一致しないときに生成が止まることを確かめる。全コースで、チップがあれば語に一致し例文に現れること、なければ「変化」を出さないことを確かめる。390px の Chromium で架空コースを表示して確認した。キャッシュ名 `tamil2-launcher-20261129-05`。
+
+## v5.3.1-preview 追記：片付け（未参照の旧版ファイルの削除、文書の参照先）
+
+- **削除した 59 ファイル**：リポジトリ内のどのページ・スクリプト・Service Worker・検査からも参照されていない旧版（監査記録・README・docs の言及は除いて検索）。動的に名前を組み立てる読み込みがないことも確かめた。
+  - 一覧：`app-v25.js`、`app-v26.js`、`curriculum-v25.js`、`curriculum-v30.js`、`curriculum-v31.js`、`curriculum-v32.js`、`curriculum-v33.js`、`curriculum-v34.js`、`curriculum-v35.js`、`curriculum-v36.js`、`curriculum-v37.js`、`curriculum-v38.js`、`curriculum-v39.js`、`curriculum-v40.js`、`grammar-v26.js`、`index-v24.html`、`lesson-revision.js`、`lesson-ui-revision.js`、`lesson01.js`、`lesson02.js`、`lesson03.js`、`lesson04.js`、`lesson05.js`、`lesson06.js`、`lesson07.js`、`lesson08.js`、`lesson09.js`、`lesson10.js`、`lesson11.js`、`lesson12.js`、`lesson13.js`、`lesson14.js`、`lesson15.js`、`lesson16.js`、`lesson17.js`、`lesson18.js`、`lesson19.js`、`lesson20.js`、`manifest-v25.webmanifest`、`manifest-v26.webmanifest`、`manifest-v30.webmanifest`、`manifest-v31.webmanifest`、`manifest-v32.webmanifest`、`manifest-v33.webmanifest`、`manifest-v34.webmanifest`、`manifest-v35.webmanifest`、`manifest-v36.webmanifest`、`manifest-v37.webmanifest`、`manifest-v38.webmanifest`、`manifest-v39.webmanifest`、`manifest-v40.webmanifest`、`manifest-v41.webmanifest`、`manifest.webmanifest`、`revision.css`、`styles-v25.css`、`styles-v26.css`、`styles.css`、`supplement-preview-loader-v46.js`、`travel-v25.js`
+- **残したもの**：`sw.js` の `APP_FILES` にある現行の版すべてと、旧 Service Worker `sw-v24〜28.js`。旧 Service Worker は利用者の端末に登録が残っている可能性があり、スクリプトが404になると更新の確認が失敗して古い版が残るため。`manifest-v24`・`v27`・`v28` は旧 Service Worker や旧ページが参照しているので残る。
+- **ホーム画面のアプリへの影響**：削除した manifest の `start_url` はすべて `./index.html` か `./songs/?v=20261017-01` で、どちらも存在する。以前の版でホーム画面に追加したアプリも起動できる。
+- **文書の参照先**：`docs/languages/` と `tools/lang-check/` の説明にあった存在しない場所（`scripts/langs.py`、`profiles/*.md`、`references/...`）を、実際の場所（`tools/lang-check/`、`docs/languages/profile-ne.md`、タミル語の規則文書）に直した。読み上げの代用の声（`voice.fallback`）の扱いも書き足した。
+- **検査**：`npm test` 全通過。Chromium（390px）で選択画面・文法教科書・歌・ネパール語コースを開き、ローカルのファイルの404・コンソールエラー・横スクロールがないことを確かめた。ランタイムファイルは変えていないので、キャッシュ名は変えていない。

@@ -1,6 +1,6 @@
 """言語の登録簿。layers_check.py と build_materials.py が共有する。
 
-新しい言語を足すときは、ここに1項目を足し、references/languages.md の表にも1行足す。
+新しい言語を足すときは、ここに1項目を足し、docs/languages/languages.md の表にも1行足す。
 ここに書くのは機械的な事実（文字の範囲、BCP-47、語の区切り、書字方向、フォント）だけ。
 カナやローマ字の規則は、規格があるものだけ layers_check.py の言語別検査に入れる（規則を発明しない）。
 """
@@ -86,4 +86,4 @@ def get(code: str) -> Lang:
         return LANGS[code]
     except KeyError as error:
         known = ", ".join(sorted(LANGS))
-        raise SystemExit(f"未登録の言語コード：{code}（登録済み：{known}）。scripts/langs.py に足す") from error
+        raise SystemExit(f"未登録の言語コード：{code}（登録済み：{known}）。tools/lang-check/langs.py に足す") from error
