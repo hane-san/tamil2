@@ -26,10 +26,11 @@ description: tamil2 の文法コース（解説＋例文カード、全15課前�
 3. **課を設計する**：ひな形の順は 語順 → 格・後置詞 → コピュラ → 動詞の組み立て → 格の決まり方 → 名詞と形容詞 → モーダル → 敬語・二人称 → 疑問詞 → 受け身 → 修飾節 → 副詞節 → 補助動詞 → 推量 → 総まとめ。言語に合わせて入れ替え、**前提の順番**を点検する（後の課の形を前の課の例文に使わない）。
 4. **例文を作る**：検証済みの形を優先し、発明しない。分解訳を付ける。既習事項をしつこく混ぜ、最後の課は総合ミックス。同じ文を重複させない。
 5. **ローマ字表と生成**：`make_lex.py` → `build.py`。`MISSING` が出たら `MAN` に足す。
-6. **機械検査**：`python3 tools/lang-check/layers_check.py tools/<course>/items.json --lang <code>`（ERROR 0）と `npm run test:courses`。
-7. **配線**：選択画面 `index.html` にボタンを足す（`.lang` の型をまねる、`data-lang` を付ける）。`sw.js` の `APP_FILES` に `./<outDir>/`・`./<outDir>/index.html`・`./<outDir>/cards.json?v=<dataVersion>` を足し、`CACHE_NAME` を変える。README と監査記録（`<LANG>_COURSE_AUDIT.md`）を書く。
-8. **見た目の確認**：390px と 1280px で、目次・1課の並べる表示・カードを見る。
-9. **PR**：変更ごとの番号節、変えていないもの、検査、ネイティブ確認待ち（確信度が一段低い形の一覧）。CI がすべて成功したらマージする。
+6. **ネイティブ確認の一覧**：確信度が一段低い形を `tools/<course>/review.json` に書き、`python3 tools/course-engine/review_list.py --course <course>` で `docs/languages/review-<course>.md` を作る（検査が最新かを確かめる）。
+7. **機械検査**：`python3 tools/lang-check/layers_check.py tools/<course>/items.json --lang <code>`（ERROR 0）と `npm run test:courses`。
+8. **配線**：選択画面 `index.html` にボタンを足す（`.lang` の型をまねる、`data-lang` を付ける）。`sw.js` の `APP_FILES` に `./<outDir>/`・`./<outDir>/index.html`・`./<outDir>/cards.json?v=<dataVersion>` を足し、`CACHE_NAME` を変える。README と監査記録（`<LANG>_COURSE_AUDIT.md`）を書く。
+9. **見た目の確認**：390px と 1280px で、目次・1課の並べる表示・カードを見る。
+10. **PR**：変更ごとの番号節、変えていないもの、検査、ネイティブ確認待ち（確信度が一段低い形の一覧）。CI がすべて成功したらマージする。
 
 ## 活用の激しい言語（ロシア語・カザフ語・ペルシャ語など）
 

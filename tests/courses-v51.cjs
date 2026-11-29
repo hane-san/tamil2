@@ -64,6 +64,12 @@ function boot(html, cards, storage, voices) {
     const lex = spawnSync("python3", [path.join(root, "tools/course-engine/make_lex.py"), "--course", name, "--check"], { encoding: "utf8" });
     assert(lex.status === 0, `${tag} tools/${name}/lex.json must equal make_lex.py output: ${lex.stdout}${lex.stderr}`);
 
+    // The native-review list (if the course has one) is up to date with the sentences.
+    if (fs.existsSync(path.join(root, "tools", name, "review.json"))) {
+      const rv = spawnSync("python3", [path.join(root, "tools/course-engine/review_list.py"), "--course", name, "--check"], { encoding: "utf8" });
+      assert(rv.status === 0, `${tag} docs/languages/review-${name}.md must equal review_list.py output: ${rv.stdout}${rv.stderr}`);
+    }
+
     // Wiring: launcher button, service worker, data version.
     assert(launcher.includes(`href="${out}/?v=`), `${tag} launcher must link to ${out}/`);
     assert(sw.includes(`"./${out}/index.html"`) && sw.includes(`"./${out}/cards.json?v=${cfg.dataVersion}"`), `${tag} service worker must precache ${out}/ with the current data version`);
