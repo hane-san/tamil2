@@ -124,6 +124,18 @@ function boot(html, cards, storage, voices) {
       first.click();
       await wait(20);
       assert(w.__spoken.length === 1 && w.__spoken[0].text === first.dataset.t.replace(/́/g, ""), `${tag} tapping a card must speak only the script line, once`);
+      // Recall mode: off by default; when on, cards start closed and the first tap opens and reads.
+      const rv = d.getElementById("optRv");
+      assert(rv && !rv.checked && !d.body.classList.contains("recall"), `${tag} recall mode must be off by default`);
+      rv.checked = true; rv.dispatchEvent(new w.Event("change"));
+      assert(d.body.classList.contains("recall") && w.localStorage.getItem(`${cfg.storagePrefix}optRv`) === "true", `${tag} recall mode must switch on and be remembered`);
+      const second = sec.querySelectorAll(".cd2")[1];
+      assert(second && !second.classList.contains("open"), `${tag} in recall mode a card must start closed`);
+      second.click();
+      await wait(20);
+      assert(second.classList.contains("open") && w.__spoken.length === 2 && w.__spoken[1].text === second.dataset.t.replace(/́/g, ""), `${tag} in recall mode the first tap must open the card and read only the script line`);
+      rv.checked = false; rv.dispatchEvent(new w.Event("change"));
+      assert(!d.body.classList.contains("recall") && !sec.querySelector(".cd2.open"), `${tag} switching recall mode off must close opened cards`);
       assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
     }
     // Resume: without a lesson in the address, open the last lesson and its scroll positions.

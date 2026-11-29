@@ -200,6 +200,7 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{CFG['scriptName']}にはすべて下にローマ字、例文は ①文字 ②ローマ字 ③カナ ④訳 ⑤分解。カードはどこをタップしても{CFG['label']}だけを読み上げますの。課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>
 <div class="note opts"><b>例文の表示</b>：
 <label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label><label><input type="checkbox" id="optRo" checked>ローマ字</label>{'<label><input type="checkbox" id="optMc" checked>変化</label>' if any("m" in c for c in cards) else ''}
+<label class="rv"><input type="checkbox" id="optRv">訳から思い出す（カードは訳だけを見せ、タップで{CFG['label']}を出して読み上げる）</label>
 {FALLBACK_HTML}
 <span class="st" id="status" aria-live="polite"></span></div>
 </div></section>
