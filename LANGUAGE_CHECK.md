@@ -576,3 +576,11 @@ DOM validation passed: 217 assertions
 - all 100 quiz answers are displayed in a balanced 25 / 25 / 25 / 25 distribution
 - PART 0 + 20 lessons, beginner anchors, terminology guides, contrast boards, short readings, and 216-character table render
 ```
+
+
+## v5.0-preview：言語の選択画面とネパール語コース
+
+- タミル語の言語データ（本課・補講・実践パック・歌教材の本文）は一文字も変えていない。
+- ネパール語 `nepali/cards.json`：600文。層は デーヴァナーガリー／ローマ字（長音・鼻音記号つき、語末のシュワーは発音どおり）／カナ（カトマンズ口語基準のカナ転写規格どおり。च・छ はチャ行）／訳／分解訳。
+- 検査：`tests/launcher-v50.cjs`。文字層はデーヴァナーガリーのみ、ローマ字層にデーヴァナーガリーなし、カナ層はカタカナ、語数の層間一致、**一語形一読み（ローマ字・カナ）**、文と番号の重複なし、ヒンディー語など他言語の音声で読み上げないこと。
+- 状態：機械検査済み・ネイティブ音声／文体監査待ち。

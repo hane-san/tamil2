@@ -25,8 +25,8 @@ const rootIndex = read("index.html");
 assert(rootIndex.includes("songs/"), "root index must send the user to songs/");
 assert(rootIndex.includes("20261017-01"), "root index must cache-bust the song-first entry");
 
-const manifest = JSON.parse(read("manifest-v41.webmanifest"));
-assert(manifest.start_url === "./songs/?v=20261017-01", `manifest start_url must be ./songs/?v=20261017-01; got ${manifest.start_url}`);
+const manifest = JSON.parse(read("manifest-v50.webmanifest"));
+assert(manifest.start_url === "./?v=20261129-01", `manifest start_url must open the language launcher ./?v=20261129-01; got ${manifest.start_url}`);
 assert(manifest.scope === "./", `manifest scope must remain ./; got ${manifest.scope}`);
 
 const library = read("songs/index.html");
