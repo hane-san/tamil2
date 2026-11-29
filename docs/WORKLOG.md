@@ -4,6 +4,14 @@
 
 ## 記録
 
+### 2026-11-29 エンジンの汎用化（PR #38、マージ待ち）
+- 共通エンジンからネパール語前提の箇所を外した：句読点の表（`defaults.json`＋`course.json` の `punct`）、`scriptRegex` による語の判定（強勢記号などの結合記号を語に含める）、課の数をデータから、原稿固有の置き換えを原稿へ、任意の `dir`（rtl）。
+- 廃止済みの連続再生・速さの JS/CSS を削除。その `.pl` の CSS が第14課の解説の枠に当たり、白文字で読みにくかったのが直った（390px で前後を撮影して確認）。
+- `tools/nepali/lex.json` が古かった（411→587語。生成物は不変）。`make_lex.py --check` を検査に追加。検査用の架空コース `tests/fixtures/course-cyrl/` を追加し、旧エンジンでは落ちることを確認。
+- 検査：`npm test` 全通過、`check:layers` ERROR 0。`nepali/cards.json` はバイト単位で同一。
+- ロシア語の決めごとを採用（ROADMAP に記載）。ロシア語のデータはまだ作っていない。
+- 未確認：iPhone の実機、1280px での目視。
+
 ### 2026-11-29 共通エンジン化と Claude Code の作業環境
 - ネパール語の生成スクリプトを、言語に依存しないエンジン `tools/course-engine/` と原稿 `tools/nepali/`（`course.json`・`content.py`・`items.json`・`lex.json`・`theme.css`）に分けた。出力のカードデータは前版と同一。
 - 全コースを自動で検査する `tests/courses-v51.cjs` を追加（生成物＝原稿の出力、層、一語形一読み、配線、起動と読み上げ）。
