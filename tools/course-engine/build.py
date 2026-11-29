@@ -100,6 +100,28 @@ def decide(q, branches):
     bs = "".join(f'<div class="db {c}"><div class="dq">{a}</div><div class="dr">{r}</div></div>' for c, a, r in branches)
     return f'<div class="dc"><div class="dh">{q}</div><div class="dg">{bs}</div></div>'
 
+def paradigm(head, rows, hot=()):
+    """語尾の表。セルは「語幹|語尾」（例 "книг|у"）。hot は (行, 列) の組で、その課で習う欄（薄紅・語尾は紅）。
+    列 0 は行の見出し。語尾は hot の欄だけ紅、ほかは灰（カードの変化チップと同じ約束）。"""
+    hot = set(hot)
+    h = "".join(f"<th>{c}</th>" for c in head)
+    body = []
+    for r, row in enumerate(rows):
+        tds = [f'<th scope="row">{row[0]}</th>']
+        for c, cell in enumerate(row[1:], 1):
+            if not cell:
+                tds.append("<td></td>"); continue
+            on = (r, c) in hot
+            words = []
+            for w in cell.split(" / "):
+                stem, sep, end = w.partition("|")
+                assert sep, f"paradigm cell needs stem|ending: {w}"
+                words.append(f'<span class="dv"><span class="db0" lang="{LANG}"{DIR}>{E(stem)}<b class="end">{E(end)}</b></span><span class="rt" lang="{LANG}-Latn">{E(rom(stem + end))}</span></span>')
+            tds.append(f'<td class="{"hot" if on else ""}">{" ".join(words)}</td>')
+        body.append("<tr>" + "".join(tds) + "</tr>")
+    PROT.append(f'<div class="scroll"><table class="pdg"><thead><tr>{h}</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
+    return f"§P{len(PROT)-1}§"
+
 def core(t): return f'<div class="core"><span class="cl">芯</span><span class="ct">{t}</span></div>'
 
 S = []
@@ -117,6 +139,18 @@ for it in items:
     by_set.setdefault(it["set"], []).append(it)
 assert sorted(s for _, ss in ORDER for s in ss) == sorted(by_set), "every example set must be assigned to exactly one lesson"
 
+def check_chip(it, c):
+    """変化チップ：w は例文の語、stem＋end＝w。lemma・tag は必須、new（その課で新しく習う）・alt（語幹が変わる）は任意。"""
+    where = it["target"]
+    for k in ("w", "lemma", "stem", "end", "tag"):
+        assert isinstance(c.get(k), str) and (c[k] or k == "end"), f"chip needs {k}: {where}"
+    assert c["stem"] + c["end"] == c["w"], f"chip stem+end must equal the word ({c['stem']}+{c['end']} != {c['w']}): {where}"
+    assert c["w"] in [t.strip(STRIP) for t in where.split()], f"chip word must appear in the sentence ({c['w']}): {where}"
+    out = {k: c[k] for k in ("w", "lemma", "stem", "end", "tag")}
+    if c.get("new"): out["new"] = 1
+    if c.get("alt"): out["alt"] = 1
+    return out
+
 lessons, cards = [], []
 for L, (sid, sets) in enumerate(ORDER):
     sh, t, b = SEC[sid]
@@ -127,7 +161,12 @@ for L, (sid, sets) in enumerate(ORDER):
         parts.append({"p": P, "title": by_set[st][0]["setTitle"], "count": len(by_set[st])})
         for it in by_set[st]:
             n += 1
-            cards.append({"id": f"{L}-{n:02d}", "L": L, "p": P, "t": it["target"], "r": it["roman"], "k": it["katakana"], "j": it["ja"], "g": it["gloss"]})
+            card = {"id": f"{L}-{n:02d}", "L": L, "p": P, "t": it["target"], "r": it["roman"], "k": it["katakana"], "j": it["ja"], "g": it["gloss"]}
+            if it.get("m"):
+                card["m"] = [check_chip(it, c) for c in it["m"]]
+            if it.get("swap"):
+                card["s"] = it["swap"]
+            cards.append(card)
     lessons.append({"L": L, "sid": sid, "short": sh, "title": title, "parts": parts, "count": n})
 json.dump(cards, open(os.path.join(OUT, "cards.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
@@ -160,13 +199,14 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <h2>全{len(lessons)}課</h2><div class="tl">{toc}</div>
 <div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{CFG['scriptName']}にはすべて下にローマ字、例文は ①文字 ②ローマ字 ③カナ ④訳 ⑤分解。カードはどこをタップしても{CFG['label']}だけを読み上げますの。課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>
 <div class="note opts"><b>例文の表示</b>：
-<label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label><label><input type="checkbox" id="optRo" checked>ローマ字</label>
+<label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label><label><input type="checkbox" id="optRo" checked>ローマ字</label>{'<label><input type="checkbox" id="optMc" checked>変化</label>' if any("m" in c for c in cards) else ''}
 {FALLBACK_HTML}
 <span class="st" id="status" aria-live="polite"></span></div>
 </div></section>
 <main id="main">{''.join(lesson_html)}</main>""")
 
-CSS = "".join(open(f, encoding="utf-8").read() for f in (os.path.join(HERE, "base.css"), os.path.join(HERE, "layout.css"), os.path.join(COURSE, "theme.css")))
+FONT = CFG["googleFont"].replace("+", " ")
+CSS = f':root{{--sf:"{FONT}"}}\n' + "".join(open(f, encoding="utf-8").read() for f in (os.path.join(HERE, "base.css"), os.path.join(HERE, "layout.css"), os.path.join(COURSE, "theme.css")))
 JS = open(os.path.join(HERE, "app.js"), encoding="utf-8").read().replace("__DATA_VERSION__", CFG["dataVersion"])
 meta = {"lessons": lessons, "cfg": {k: CFG.get(k) for k in ("code", "label", "storagePrefix", "voice", "dir")}}
 page = f"""<!DOCTYPE html>

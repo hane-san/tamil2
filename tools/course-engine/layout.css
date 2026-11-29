@@ -10,7 +10,7 @@ nav.lessons a .rt{display:none}
 .tw{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 60px}
 .tw .hero{padding:0;margin:0 0 16px}
 .next a{display:grid;gap:2px;text-decoration:none;color:light-dark(#fff,#2a0b12);background:var(--red);border-radius:16px;padding:14px 16px;margin:0 0 18px}
-.next .nk{font-size:13px;opacity:.9}.next .nt{font:500 19px/1.5 "Zen Maru Gothic","Noto Sans JP","Noto Sans Devanagari",sans-serif}.next .nm{font-size:13px;opacity:.9}
+.next .nk{font-size:13px;opacity:.9}.next .nt{font:500 19px/1.5 "Zen Maru Gothic","Noto Sans JP",var(--sf),sans-serif}.next .nm{font-size:13px;opacity:.9}
 .toc .tl{grid-template-columns:1fr}
 .ti{display:grid!important;grid-template-columns:32px minmax(0,1fr) 22px;align-items:center}
 .ti .tn{width:30px;height:30px;border-radius:9px;background:var(--navyb);color:var(--navy);display:grid;place-items:center;font-weight:500;font-size:14px}
@@ -54,17 +54,27 @@ body[data-mode=cards] .pbar{position:sticky;top:0;z-index:2;padding-top:8px}
 .parts button.on{border-color:var(--red);color:var(--red);font-weight:500;background:var(--redb)}
 .ptitle{font-size:12.5px;color:var(--mu);line-height:1.6}.ptitle.warn{color:var(--red)}
 .list{display:grid;gap:10px}
-.phd{font:500 14px/1.6 "Zen Maru Gothic","Noto Sans JP","Noto Sans Devanagari",sans-serif;color:var(--navy);margin:8px 0 0;padding-left:8px;border-left:4px solid var(--red);border-radius:0}
+.phd{font:500 14px/1.6 "Zen Maru Gothic","Noto Sans JP",var(--sf),sans-serif;color:var(--navy);margin:8px 0 0;padding-left:8px;border-left:4px solid var(--red);border-radius:0}
 .cd2{position:relative;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--bg);cursor:pointer;transition:background .2s}
 .cd2:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .cd2.on{background:var(--mark);border-color:var(--red)}
 .cd2 .no{position:absolute;top:10px;right:12px;font-size:11px;color:var(--mu)}
-.cd2 .tx{font-family:"Noto Sans Devanagari",sans-serif;font-size:22px;font-weight:500;line-height:1.5;padding-right:40px}
+.cd2 .tx{font-family:var(--sf),sans-serif;font-size:22px;font-weight:500;line-height:1.5;padding-right:40px}
 .cd2 .ro{font-size:15px;color:var(--navy);font-weight:500}
 .cd2 .ka{font-size:13px;color:var(--mu)}
 .cd2 .ja{font-size:15px;margin-top:4px}
 .cd2 .gl{font-size:12.5px;line-height:1.65;color:var(--mu);border-left:3px solid var(--navyb);border-radius:0;padding-left:8px;margin-top:6px}
-body.hja .cd2 .ja,body.hgl .cd2 .gl,body.hka .cd2 .ka,body.hro .cd2 .ro{display:none}
+body.hja .cd2 .ja,body.hgl .cd2 .gl,body.hka .cd2 .ka,body.hro .cd2 .ro,body.hmc .cd2 .mc{display:none}
+.mc{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
+.chip{display:inline-flex;align-items:baseline;gap:3px;font-size:12.5px;line-height:1.5;border:1px solid var(--ln);border-radius:999px;padding:1px 9px;color:var(--mu)}
+.chip .lm,.chip .fm{font-family:var(--sf),sans-serif}
+.chip .fm{color:var(--ink);font-weight:500}
+.chip .end{color:var(--mu);font-weight:600}
+.chip.new{border-color:var(--red)}
+.chip.new .end{color:var(--red)}
+.chip.alt .fm{text-decoration:underline dotted;text-underline-offset:3px}
+.chip .tg{font-size:11.5px;margin-left:2px}
+.swh{font-size:12px;color:var(--mu);margin:2px 0 -4px;padding-left:10px}
 .done-wrap{text-align:center;margin:24px 0 8px}
 .done{appearance:none;border:1.5px solid var(--red);background:var(--bg);color:var(--red);border-radius:999px;padding:10px 22px;min-height:46px;font:500 15px "Zen Maru Gothic","Noto Sans JP",sans-serif;cursor:pointer}
 .done.on{background:var(--red);color:light-dark(#fff,#2a0b12)}

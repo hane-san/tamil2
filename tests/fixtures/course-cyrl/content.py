@@ -1,5 +1,6 @@
 # Test-only fixture (see course.json). Exercises: stress marks inside words in the explanation,
-# punctuation after a word, a hyphenated ending from MAN, and two lessons instead of fifteen.
+# punctuation after a word, a hyphenated ending from MAN, two lessons instead of fifteen,
+# inflection chips (m), a swap run (swap) and a paradigm table.
 
 MAN = {"-а": "-a"}
 
@@ -10,6 +11,7 @@ HERO = [("日本語", [("k2", "本", ""), ("k3", "です", "")]),
 
 sec("s0", "一", "0　検査の課", f"""
 {core("強勢記号の付いた語 кни́га にも、文末の Где кни́га? にも、ローマ字が付く。")}
+{paradigm(["", "単"], [("主格", "кни́г|а / ма́м|а")], hot=[(0, 1)])}
 <p>語尾 -а と、例 {ex("Э́то кни́га.", "Éto kníga.", "エータ クニーガ。", "これは本です。")}</p>
 """)
 

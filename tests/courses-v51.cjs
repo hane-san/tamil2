@@ -99,6 +99,10 @@ function boot(html, cards, storage, voices) {
     assert(ids.size === cards.length, `${tag} sentence ids must be unique`);
     assert(texts.size === cards.length, `${tag} sentences must not repeat`);
 
+    // Courses without chips keep their options unchanged.
+    if (!cards.some(c => c.m)) assert(!html.includes('id="optMc"'), `${tag} a course without chips must not show the chip toggle`);
+    for (const c of cards) if (c.m) for (const m of c.m) assert(m.stem + m.end === m.w && strip(c.t).includes(m.w), `${tag} ${c.id}: chip ${m.w} must split its word and appear in the sentence`);
+
     // Boot: default split view with cards first, small explanation text, safe speech.
     const own = [{ lang: cfg.voice.codes[0], name: "own" }];
     const fb = cfg.voice.fallback;
@@ -156,6 +160,18 @@ function boot(html, cards, storage, voices) {
     }
   }
 
+  // A chip whose stem+ending is not the word must stop the build.
+  {
+    const src = path.join(root, "tests/fixtures/course-cyrl");
+    const bad = fs.mkdtempSync(path.join(os.tmpdir(), "fixture-bad-src-"));
+    for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(bad, f));
+    const items = JSON.parse(fs.readFileSync(path.join(bad, "items.json"), "utf8"));
+    items[0].m[0].end = "у";
+    fs.writeFileSync(path.join(bad, "items.json"), JSON.stringify(items));
+    const run = spawnSync("python3", [path.join(root, "tools/course-engine/build.py"), "--course", bad, "--out", fs.mkdtempSync(path.join(os.tmpdir(), "fixture-bad-out-"))], { encoding: "utf8" });
+    assert(run.status !== 0 && /stem\+end must equal the word/.test(run.stderr), "[fixture course-cyrl] a chip with stem+ending != word must fail the build");
+  }
+
   // Engine generality: a test-only course in another script, with stress marks and two lessons.
   {
     const tag = "[fixture course-cyrl]";
@@ -192,6 +208,21 @@ function boot(html, cards, storage, voices) {
       card.click();
       await wait(20);
       assert(w.__spoken.length === 1 && w.__spoken[0].text === "Где книга?", `${tag} speech must drop stress marks and read only the script line`);
+      // Inflection chips, swap headers and the paradigm table.
+      const chip = card.querySelector(".mc .chip");
+      assert(chip && !chip.classList.contains("new") && chip.querySelector(".end").textContent === "а" && chip.querySelector(".fm").textContent === "кни́га" && chip.textContent.includes("主格・単・女"), `${tag} a known ending must render as a grey chip (lemma → stem+ending, tag)`);
+      assert(card.querySelector(".mc").nextElementSibling.classList.contains("gl"), `${tag} chips must sit just above the gloss`);
+      w.location.hash = "#l0";
+      await wait(30);
+      const l0 = doc.getElementById("l0");
+      assert(l0.querySelectorAll(".chip.new").length === 2, `${tag} endings learnt in the lesson must be marked new`);
+      assert(l0.querySelectorAll(".swh").length === 1 && l0.querySelector(".swh").textContent === "入れ替え｜名詞", `${tag} a swap run must get one header naming the slot`);
+      const hot = l0.querySelector(".pdg td.hot");
+      assert(hot && hot.querySelectorAll("b.end").length === 2 && hot.textContent.includes("kníga"), `${tag} paradigm cells must mark endings and carry romanisation`);
+      const optMc = doc.getElementById("optMc");
+      assert(optMc && optMc.checked, `${tag} a course with chips must offer the chip toggle`);
+      optMc.checked = false; optMc.dispatchEvent(new w.Event("change"));
+      assert(doc.body.classList.contains("hmc") && w.localStorage.getItem("fixture:optMc") === "false", `${tag} the chip toggle must hide chips and be remembered`);
       assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
     }
   }

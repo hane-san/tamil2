@@ -77,24 +77,51 @@ function add(el, cls, text, lang, dir){
   if(dir) div.dir = dir;
   el.appendChild(div);
 }
+// Inflection chips: "lemma → stem+ending (tag)". Endings learnt in this lesson are red, known ones grey.
+function chips(m){
+  const box = document.createElement('div'); box.className = 'mc';
+  for(const c of m){
+    const s = document.createElement('span');
+    s.className = 'chip' + (c.new ? ' new' : '') + (c.alt ? ' alt' : '');
+    const lemma = document.createElement('span'); lemma.className = 'lm'; lemma.lang = C.code; lemma.textContent = c.lemma;
+    const form = document.createElement('span'); form.className = 'fm'; form.lang = C.code;
+    if(C.dir) form.dir = C.dir;
+    form.append(c.stem);
+    const end = document.createElement('b'); end.className = 'end'; end.textContent = c.end;
+    form.appendChild(end);
+    const tag = document.createElement('span'); tag.className = 'tg'; tag.textContent = c.tag + (c.alt ? '・語幹変化' : '');
+    s.append(lemma, ' → ', form, tag);
+    box.appendChild(s);
+  }
+  return box;
+}
 function renderCards(L){
   const sec = $('l' + L); if(!sec || !DATA.length) return;
   const les = M.lessons[L];
   const t = sec.querySelector('.ptitle'); t.hidden = true; t.classList.remove('warn');
   const list = sec.querySelector('.list'); list.replaceChildren();
-  let lastP = 0;
+  let lastP = 0, lastS = '';
   for(const d of DATA.filter(x => x.L === L)){
     if(d.p !== lastP){
       lastP = d.p;
       const h = document.createElement('div'); h.className = 'phd';
       h.textContent = '練習' + d.p + '｜' + les.parts[d.p - 1].title;
       list.appendChild(h);
+      lastS = '';
     }
+    if(d.s && d.s !== lastS){
+      const h = document.createElement('div'); h.className = 'swh';
+      h.textContent = '入れ替え｜' + d.s;
+      list.appendChild(h);
+    }
+    lastS = d.s || '';
     const el = document.createElement('article');
     el.className = 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
     el.dataset.t = d.t; el.setAttribute('aria-label', d.id + 'を読み上げる');
     add(el, 'no', d.id);
-    add(el, 'tx', d.t, C.code, C.dir); add(el, 'ro', d.r, C.code + '-Latn'); add(el, 'ka', d.k); add(el, 'ja', d.j); add(el, 'gl', d.g);
+    add(el, 'tx', d.t, C.code, C.dir); add(el, 'ro', d.r, C.code + '-Latn'); add(el, 'ka', d.k); add(el, 'ja', d.j);
+    if(d.m) el.appendChild(chips(d.m));
+    add(el, 'gl', d.g);
     el.addEventListener('click', () => one(el));
     el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el); } });
     list.appendChild(el);
@@ -180,8 +207,9 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
   if(done[L]) delete done[L]; else done[L] = 1;
   store.set('done', done); refreshToc();
 }));
-[['optJa', 'hja'], ['optGl', 'hgl'], ['optKa', 'hka'], ['optRo', 'hro']].forEach(([id, cls]) => {
-  const box = $(id); box.checked = store.get(id, true);
+[['optJa', 'hja'], ['optGl', 'hgl'], ['optKa', 'hka'], ['optRo', 'hro'], ['optMc', 'hmc']].forEach(([id, cls]) => {
+  const box = $(id); if(!box) return;
+  box.checked = store.get(id, true);
   document.body.classList.toggle(cls, !box.checked);
   box.addEventListener('change', () => { document.body.classList.toggle(cls, !box.checked); store.set(id, box.checked); });
 });
