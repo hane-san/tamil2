@@ -6,6 +6,9 @@
   "outDir": "nepali",
   "scriptName": "デーヴァナーガリー",
   "scriptRegex": "[\\u0900-\\u097F]",
+  "punct": {
+    "।": "."
+  },
   "googleFont": "Noto+Sans+Devanagari",
   "themeColor": "#003893",
   "storagePrefix": "ne600:",

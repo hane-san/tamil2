@@ -6,7 +6,8 @@ const root = path.resolve(__dirname, "..");
 const failures = [];
 let assertions = 0;
 const VERSION = "20261129-01";
-const NE_VERSION = "20261129-02";
+const NE_VERSION = "20261129-02"; // Nepali cards.json data version
+const CACHE_VERSION = "20261129-03"; // bump with every runtime change, even when no data changes
 function assert(condition, message) { assertions += 1; if (!condition) failures.push(message); }
 const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
 
@@ -26,7 +27,7 @@ assert(read("songs/index.html").includes(`../manifest-v50.webmanifest?v=${VERSIO
 assert(read("songs/index.html").includes(`href="../?v=${VERSION}"`), "song library must link back to the launcher");
 assert(read("textbook.html").includes("manifest-v50.webmanifest"), "textbook must use manifest v50");
 const sw = read("sw.js");
-assert(sw.includes(`tamil2-launcher-${NE_VERSION}`), "service worker cache name must change for this release");
+assert(sw.includes(`tamil2-launcher-${CACHE_VERSION}`), "service worker cache name must change for this release");
 for (const f of ["./manifest-v50.webmanifest", "./nepali/", "./nepali/index.html", `./nepali/cards.json?v=${NE_VERSION}`]) {
   assert(sw.includes(`"${f}"`), `service worker must precache ${f}`);
 }

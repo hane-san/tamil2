@@ -1,0 +1,5 @@
+[
+ {"set": 1, "setTitle": "検査1", "target": "Э́то кни́га.", "roman": "Éto kníga.", "katakana": "エータ クニーガ。", "ja": "これは本です。", "gloss": "éto これ｜kníga 本〈主格・単・女〉"},
+ {"set": 1, "setTitle": "検査1", "target": "Э́то ма́ма.", "roman": "Éto máma.", "katakana": "エータ マーマ。", "ja": "これはお母さんです。", "gloss": "éto これ｜máma お母さん〈主格・単・女〉"},
+ {"set": 2, "setTitle": "検査2", "target": "Где кни́га?", "roman": "Gde kníga?", "katakana": "グジェー クニーガ？", "ja": "本はどこですか。", "gloss": "gde どこ｜kníga 本"}
+]

@@ -11,10 +11,10 @@ description: tamil2 の文法コース（解説＋例文カード、全15課前�
 
 | ファイル | 役割 |
 |---|---|
-| `course.json` | `code`（BCP-47 の言語部分）、`label`、`subtitle`、`title`、`outDir`、`scriptName`、`scriptRegex`（現地文字の範囲。例 `[Ѐ-ӿ]`）、`googleFont`、`themeColor`、`storagePrefix`（例 `ru600:`。他コースと重ねない）、`dataVersion`、`launcherVersion`、`manifest`、`voice`（`codes`・`prefix`・`nameRe`、任意で `fallback`） |
+| `course.json` | `code`（BCP-47 の言語部分）、`label`、`subtitle`、`title`、`outDir`、`scriptName`、`scriptRegex`（現地文字の範囲。例 `[Ѐ-ӿ]`）、`googleFont`、`themeColor`、`storagePrefix`（例 `ru600:`。他コースと重ねない）、`dataVersion`、`launcherVersion`、`manifest`、`voice`（`codes`・`prefix`・`nameRe`、任意で `fallback`）。任意：`punct`（現地の句読点 → ローマ字側。既定は `tools/course-engine/defaults.json`）、`dir`（`"rtl"`） |
 | `items.json` | 例文。1件 = `set`・`setTitle`・`target`・`roman`・`katakana`・`ja`・`gloss`。20文で1セット、1セット1文法事項 |
 | `content.py` | `MAN`（解説だけに出る語のローマ字）、`ORDER`（課の順と各課のセット）、`HERO`（目次の語順図）、`sec(...)`（各課の解説） |
-| `lex.json` | 語→ローマ字。`python3 tools/course-engine/make_lex.py --course <course>` で例文から作る |
+| `lex.json` | 語→ローマ字。`python3 tools/course-engine/make_lex.py --course <course>` で例文から作る（検査は `--check` で最新かを確かめる） |
 | `theme.css` | `:root` の色変数の上書きと、見出しの小さな意匠だけ。レイアウトは触らない |
 
 解説で使える部品（`content.py` の中で使える）：`sec(id, 短い名, "番号　題", 本文)`、`core("芯の一文")`、`ex(文字, ローマ字, カナ, 訳, 注)`、`tbl(見出し, 行)`、`D("現地文字")`（ローマ字付きの語）、`align(行)`（語順の対応図。`k1`修飾・`k2`中心・`k3`述語）、`flow(段)`（縦の判定フロー）、`decide(問い, 枝)`（二択）。本文中の現地文字は自動でローマ字付きになる。

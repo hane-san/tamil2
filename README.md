@@ -11,7 +11,7 @@
 
 ## 現在の状態
 
-- 言語の選択画面とネパール語コース：`v5.1.0-preview`（manifest v50、起動先は選択画面）。文法コースは共通エンジン `tools/course-engine/` と言語ごとの原稿 `tools/<course>/` から生成（`npm run build:nepali`）。作業の決まりは `CLAUDE.md`、次にやることは `docs/ROADMAP.md`
+- 言語の選択画面とネパール語コース：`v5.1.1-preview`（manifest v50、起動先は選択画面）。文法コースは共通エンジン `tools/course-engine/` と言語ごとの原稿 `tools/<course>/` から生成（`npm run build:nepali`）。作業の決まりは `CLAUDE.md`、次にやることは `docs/ROADMAP.md`
 - 公開・監査済みの本課：`v4.1-rc.1`
 - 本課の範囲：PART 0＋第1〜20課
 - アプリ内の補講プレビュー：`v4.7-preview`

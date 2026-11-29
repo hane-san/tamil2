@@ -1,0 +1,12 @@
+{
+  "_comment": "Defaults shared by build.py, make_lex.py and tests/courses-v51.cjs. A course may add entries with course.json \"punct\" (native mark -> mark used in the romanisation).",
+  "punct": {
+    "?": "?",
+    "!": "!",
+    ",": ",",
+    ".": ".",
+    "？": "?",
+    "、": ",",
+    "。": "."
+  }
+}

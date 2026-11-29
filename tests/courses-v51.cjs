@@ -19,6 +19,9 @@ const courses = fs.readdirSync(path.join(root, "tools"))
   .map(d => ({ name: d, cfg: JSON.parse(read(`tools/${d}/course.json`)) }));
 assert(courses.length >= 1, "at least one course must exist under tools/<course>/course.json");
 
+const defaults = JSON.parse(read("tools/course-engine/defaults.json"));
+const punctOf = cfg => Object.keys({ ...defaults.punct, ...(cfg.punct || {}) });
+const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\\-]/g, "\\$&");
 const launcher = read("index.html");
 const sw = read("sw.js");
 
@@ -57,6 +60,10 @@ function boot(html, cards, storage, voices) {
       assert(fs.readFileSync(path.join(tmp, f), "utf8") === read(`${out}/${f}`), `${tag} ${out}/${f} must equal the engine output (edit tools/${name}/, then rebuild)`);
     }
 
+    // The romanisation table is up to date with the sentences.
+    const lex = spawnSync("python3", [path.join(root, "tools/course-engine/make_lex.py"), "--course", name, "--check"], { encoding: "utf8" });
+    assert(lex.status === 0, `${tag} tools/${name}/lex.json must equal make_lex.py output: ${lex.stdout}${lex.stderr}`);
+
     // Wiring: launcher button, service worker, data version.
     assert(launcher.includes(`href="${out}/?v=`), `${tag} launcher must link to ${out}/`);
     assert(sw.includes(`"./${out}/index.html"`) && sw.includes(`"./${out}/cards.json?v=${cfg.dataVersion}"`), `${tag} service worker must precache ${out}/ with the current data version`);
@@ -69,7 +76,8 @@ function boot(html, cards, storage, voices) {
     const cards = JSON.parse(read(`${out}/cards.json`));
     const ids = new Set(), texts = new Set();
     const romanOf = new Map(), kanaOf = new Map();
-    const strip = s => s.replace(/[।?,.!？、。]/gu, "").split(/\s+/u).filter(Boolean);
+    const punctRe = new RegExp(`[${punctOf(cfg).map(escapeRe).join("")}]`, "gu");
+    const strip = s => s.replace(punctRe, "").split(/\s+/u).filter(Boolean);
     for (const c of cards) {
       ids.add(c.id); texts.add(c.t);
       for (const k of ["id", "L", "p", "t", "r", "j", "g"]) assert(c[k] !== undefined && c[k] !== "", `${tag} ${c.id}: field ${k} must be present`);
@@ -115,6 +123,46 @@ function boot(html, cards, storage, voices) {
       d.getElementById("l1").querySelector(".cd2").click();
       await wait(20);
       assert(w.__spoken.length === 0, `${tag} with the stand-in off, another language's voice must never read the course`);
+      assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
+    }
+  }
+
+  // Engine generality: a test-only course in another script, with stress marks and two lessons.
+  {
+    const tag = "[fixture course-cyrl]";
+    const src = path.join(root, "tests/fixtures/course-cyrl");
+    const lex = spawnSync("python3", [path.join(root, "tools/course-engine/make_lex.py"), "--course", src, "--check"], { encoding: "utf8" });
+    assert(lex.status === 0, `${tag} fixture lex.json must equal make_lex.py output: ${lex.stdout}${lex.stderr}`);
+    for (const dir of ["", "rtl"]) {
+      let course = src;
+      if (dir) {
+        course = fs.mkdtempSync(path.join(os.tmpdir(), "fixture-rtl-src-"));
+        for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(course, f));
+        const cfg = JSON.parse(fs.readFileSync(path.join(course, "course.json"), "utf8"));
+        fs.writeFileSync(path.join(course, "course.json"), JSON.stringify({ ...cfg, dir }));
+      }
+      const out = fs.mkdtempSync(path.join(os.tmpdir(), "fixture-out-"));
+      const run = spawnSync("python3", [path.join(root, "tools/course-engine/build.py"), "--course", course, "--out", out], { encoding: "utf8" });
+      assert(run.status === 0, `${tag} fixture must build: ${run.stderr}`);
+      if (run.status !== 0) continue;
+      assert(!/MISSING/.test(run.stdout), `${tag} words with stress marks must be found in lex.json: ${run.stdout}`);
+      const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+      const cards = JSON.parse(fs.readFileSync(path.join(out, "cards.json"), "utf8"));
+      const d0 = dir ? ` dir="${dir}"` : "";
+      assert(html.includes(`<span class="db0" lang="ru"${d0}>кни́га</span><span class="rt" lang="ru-Latn">kníga</span>`), `${tag} a word with a stress mark must stay one word with its romanisation (dir=${dir || "none"})`);
+      assert(html.includes(`<div class="ed" lang="ru"${d0}>`), `${tag} explanation examples must carry the script direction (dir=${dir || "none"})`);
+      assert(html.includes("<h2>全2課</h2>") && !html.includes("全15課"), `${tag} the lesson count must come from the data`);
+      assert(cards.length === 3 && cards.every(c => c.id.startsWith(`${c.L}-`)), `${tag} cards must be numbered by lesson`);
+      const { dom, errors } = boot(html, cards, { "fixture:done": { 0: 1, 1: 1 } }, [{ lang: "ru-RU", name: "own" }]);
+      const w = dom.window, doc = w.document;
+      await wait(50);
+      const next = doc.querySelector("#nextBox a");
+      assert(next && next.getAttribute("href") === "#l1" && next.textContent.includes("全2課"), `${tag} finishing every lesson must point to the last lesson and the real count`);
+      const card = doc.getElementById("l1").querySelector(".cd2");
+      assert(card && (card.querySelector(".tx").getAttribute("dir") || "") === dir, `${tag} card script line must carry the script direction (dir=${dir || "none"})`);
+      card.click();
+      await wait(20);
+      assert(w.__spoken.length === 1 && w.__spoken[0].text === "Где книга?", `${tag} speech must drop stress marks and read only the script line`);
       assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
     }
   }

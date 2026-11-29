@@ -7,12 +7,11 @@ const store = {
   get(k, d){ try{ const v = localStorage.getItem(C.storagePrefix + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(C.storagePrefix + k, JSON.stringify(v)); }catch(e){} }
 };
-let DATA = [], cur = null, rate = 1, token = 0, playing = false, voice = null;
+let DATA = [], cur = null, token = 0, voice = null;
 let mode = store.get('mode', 'split');
 let fs = store.get('fs2', 's');
 let hiFallback = store.get('hiFallback', !!(FB && FB.defaultOn));
 let done = store.get('done', {});
-const partSel = {};
 
 function pickVoice(){
   if(!('speechSynthesis' in window)) return null;
@@ -44,7 +43,7 @@ function speak(text){
     try{
       if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text.replace(/\u0301/g, ''));
-      u.voice = voice; u.lang = voice.lang; u.rate = rate;
+      u.voice = voice; u.lang = voice.lang;
       u.onend = () => res(true); u.onerror = () => res(false);
       speechSynthesis.speak(u);
     }catch(e){ res(false); }
@@ -59,7 +58,7 @@ function flashWarn(){
 }
 function unmark(){ document.querySelectorAll('.cd2.on').forEach(e => e.classList.remove('on')); }
 function stop(){
-  token++; playing = false;
+  token++;
   try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
   unmark();
 }
@@ -69,36 +68,21 @@ async function one(el){
   await speak(el.dataset.t);
   if(t === token) el.classList.remove('on');
 }
-async function playAll(sec){
-  if(playing){ stop(); return; }
-  stop(); playing = true; const t = token;
-  const btn = sec.querySelector('.pl');
-  btn.textContent = '■ 停止'; btn.classList.add('on');
-  for(const el of [...sec.querySelectorAll('.list .cd2')]){
-    if(t !== token) return;
-    unmark(); el.classList.add('on');
-    el.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    const ok = await speak(el.dataset.t);
-    if(!ok || t !== token){ if(t === token) stop(); return; }
-    await new Promise(r => setTimeout(r, 700));
-  }
-  if(t === token) stop();
-}
-function add(el, cls, text, lang){
+function add(el, cls, text, lang, dir){
   const div = document.createElement('div');
   div.className = cls; div.textContent = text;
   if(lang) div.lang = lang;
+  if(dir) div.dir = dir;
   el.appendChild(div);
 }
 function renderCards(L){
   const sec = $('l' + L); if(!sec || !DATA.length) return;
   const les = M.lessons[L];
-  const p = partSel[L] || 0;
   const t = sec.querySelector('.ptitle'); t.hidden = true; t.classList.remove('warn');
   const list = sec.querySelector('.list'); list.replaceChildren();
   let lastP = 0;
-  for(const d of DATA.filter(x => x.L === L && (!p || x.p === p))){
-    if(!p && d.p !== lastP){
+  for(const d of DATA.filter(x => x.L === L)){
+    if(d.p !== lastP){
       lastP = d.p;
       const h = document.createElement('div'); h.className = 'phd';
       h.textContent = '練習' + d.p + '｜' + les.parts[d.p - 1].title;
@@ -108,7 +92,7 @@ function renderCards(L){
     el.className = 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
     el.dataset.t = d.t; el.setAttribute('aria-label', d.id + 'を読み上げる');
     add(el, 'no', d.id);
-    add(el, 'tx', d.t, C.code); add(el, 'ro', d.r, C.code + '-Latn'); add(el, 'ka', d.k); add(el, 'ja', d.j); add(el, 'gl', d.g);
+    add(el, 'tx', d.t, C.code, C.dir); add(el, 'ro', d.r, C.code + '-Latn'); add(el, 'ka', d.k); add(el, 'ja', d.j); add(el, 'gl', d.g);
     el.addEventListener('click', () => one(el));
     el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el); } });
     list.appendChild(el);
@@ -141,7 +125,7 @@ function refreshToc(){
     n.textContent = '例文' + next.count + '文　→';
     a.appendChild(n);
   }else{
-    a.href = '#l14'; a.textContent = '全15課を終えましたわ。おめでとうございます！ 好きな課から復習いたしましょう。';
+    a.href = '#l' + M.lessons[M.lessons.length - 1].L; a.textContent = '全' + M.lessons.length + '課を終えましたわ。おめでとうございます！ 好きな課から復習いたしましょう。';
   }
   box.appendChild(a);
 }
@@ -165,12 +149,8 @@ function route(){
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('.lesson').forEach(sec => {
-  const L = Number(sec.dataset.l);
   sec.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; store.set('mode', mode); applyMode(); }));
   sec.querySelectorAll('.fs button').forEach(b => b.addEventListener('click', () => { fs = b.dataset.fs; store.set('fs2', fs); applyMode(); }));
-  sec.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-    rate = Number(b.dataset.rate); store.set('rate', rate);
-      }));
 });
 document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () => {
   const L = b.dataset.l;

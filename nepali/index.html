@@ -145,11 +145,6 @@ body[data-mode=cards] .pbar{position:sticky;top:0;z-index:2;padding-top:8px}
 .pcore .cl{width:26px;height:26px;font-size:13px}
 .pcore .ct{font-size:13.5px;line-height:1.8}
 .prow{display:flex;gap:8px;flex-wrap:wrap}
-.pl{appearance:none;flex:1 1 130px;border:0;border-radius:10px;background:var(--navy);color:light-dark(#fff,#0d1530);font:500 15px "Noto Sans JP",sans-serif;min-height:44px;cursor:pointer}
-.pl.on{background:var(--red);color:light-dark(#fff,#2a0b12)}
-.seg{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
-.seg button{appearance:none;border:0;background:var(--bg);color:var(--mu);font:14px "Noto Sans JP",sans-serif;padding:0 12px;min-height:44px;cursor:pointer}
-.seg button.on{background:var(--navyb);color:var(--navy);font-weight:500}
 .parts{display:flex;gap:6px;overflow-x:auto}
 .parts button{flex:none;appearance:none;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 14px;min-height:36px;font:13px "Noto Sans JP",sans-serif;cursor:pointer}
 .parts button.on{border-color:var(--red);color:var(--red);font-weight:500;background:var(--redb)}
@@ -200,8 +195,6 @@ body[data-fs=s]{--k:.88}body[data-fs=l]{--k:1.14}body[data-fs=xl]{--k:1.3}
 @media(max-width:979px){
  body[data-mode=split] .pbar{gap:6px;padding-bottom:6px;margin-bottom:8px}
  body[data-mode=split] .ptitle{display:none}
- body[data-mode=split] .pl{min-height:38px;font-size:14px;flex:1 1 110px}
- body[data-mode=split] .seg button{min-height:38px;padding:0 10px;font-size:13px}
  body[data-mode=split] .parts button{min-height:32px;padding:2px 12px}
  body[data-mode=split] .cd2{padding:10px 12px}
 }
@@ -496,7 +489,7 @@ header{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 <p class="lead">この四本の柱で、例文の600文はすべて説明がつきますの。ここまでの理屈が通っていれば、もう「暗記」ではなく「組み立て」でネパール語が読めますわよ。えへへ、わたくしも誇らしいですわ♪</p><div class="done-wrap"><button type="button" class="done" data-l="14">この課を終えましたわ</button></div></div>
 <div class="pane prc" aria-label="例文"><div class="ptitle" hidden></div><div class="list"></div></div>
 </div></section></main>
-<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "全体像", "title": "全体像：ネパール語は「日本語型」ですの", "parts": [{"p": 1, "title": "現在・習慣 -छु／否定 -दिनँ", "count": 20}], "count": 20}, {"L": 1, "sid": "s1", "short": "後置詞", "title": "後置詞：名詞の後ろに付く「助詞」", "parts": [{"p": 1, "title": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा", "count": 20}], "count": 20}, {"L": 2, "sid": "s2", "short": "हो と छ", "title": "「〜です」は二本立て：हो と छ", "parts": [{"p": 1, "title": "同定 हुँ／होइनँ（A＝B）", "count": 20}, {"p": 2, "title": "所在・状態 छु／छैनँ ＋ -मा", "count": 20}], "count": 40}, {"L": 3, "sid": "s3", "short": "動詞", "title": "動詞の解剖：語幹＋時制＋人称", "parts": [{"p": 1, "title": "進行・完了・過去・未来（छु が助動詞に）", "count": 20}], "count": 20}, {"L": 4, "sid": "s4", "short": "主語の格", "title": "主語の格は動詞が決めますの", "parts": [{"p": 1, "title": "過去 -एँ／-इनँ と能格 मैले", "count": 20}, {"p": 2, "title": "所有と与格構文（मसँग・मेरो・मलाई）", "count": 20}], "count": 40}, {"L": 5, "sid": "s5", "short": "名詞・形容詞", "title": "名詞と形容詞：複数・一致・数え方", "parts": [{"p": 1, "title": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致", "count": 20}, {"p": 2, "title": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र", "count": 20}], "count": 40}, {"L": 6, "sid": "s6", "short": "モーダル", "title": "モーダル：-न＋助動詞", "parts": [{"p": 1, "title": "モーダル（-न＋助動詞、-नुपर्छ）", "count": 20}], "count": 20}, {"L": 7, "sid": "s8", "short": "敬語", "title": "敬語の二人称：「-नु＋हुनु」で組み立てますの", "parts": [{"p": 1, "title": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी", "count": 20}, {"p": 2, "title": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）", "count": 20}, {"p": 3, "title": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ", "count": 20}, {"p": 4, "title": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्", "count": 20}], "count": 80}, {"L": 8, "sid": "s7", "short": "疑問詞", "title": "疑問詞：答えが入る場所にそのまま置きますの", "parts": [{"p": 1, "title": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ", "count": 20}, {"p": 2, "title": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो", "count": 20}, {"p": 3, "title": "モーダルの総復習（敬語・1人称）", "count": 20}], "count": 60}, {"L": 9, "sid": "s9", "short": "受動態", "title": "受動態：語幹＋इ で「される」", "parts": [{"p": 1, "title": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）", "count": 20}, {"p": 2, "title": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）", "count": 20}], "count": 40}, {"L": 10, "sid": "s10", "short": "修飾節", "title": "修飾節：分詞で閉じて、名詞の前に置きますの", "parts": [{"p": 1, "title": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो", "count": 20}, {"p": 2, "title": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）", "count": 20}], "count": 40}, {"L": 11, "sid": "s11", "short": "副詞節", "title": "副詞節：語尾を差し替えて、主節の前に置きますの", "parts": [{"p": 1, "title": "時の節 -दा／-एपछि／-नुअघि／同時の -दै", "count": 20}, {"p": 2, "title": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने", "count": 20}], "count": 40}, {"L": 12, "sid": "s12", "short": "補助動詞", "title": "補助動詞：動詞を重ねて意味を足しますの", "parts": [{"p": 1, "title": "補助動詞 -इसक्नु（もう〜した）", "count": 20}, {"p": 2, "title": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）", "count": 20}, {"p": 3, "title": "自動詞と他動詞・使役のペア", "count": 20}], "count": 60}, {"L": 13, "sid": "s13", "short": "推量", "title": "推量と意志：-ला で「たぶん」", "parts": [{"p": 1, "title": "推量 -ला／होला・意志 -उँला・誘い -औँ", "count": 20}], "count": 20}, {"L": 14, "sid": "s14", "short": "まとめ", "title": "総まとめ：四本の柱", "parts": [{"p": 1, "title": "会話ペア：敬語で聞く → 1人称で答える", "count": 20}, {"p": 2, "title": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）", "count": 20}, {"p": 3, "title": "総合ミックス（格の判定・複文・補助動詞）", "count": 20}], "count": 60}], "cfg": {"code": "ne", "label": "ネパール語", "storagePrefix": "ne600:", "voice": {"codes": ["ne-np"], "prefix": "ne", "nameRe": "nepali|नेपाली", "fallback": {"codes": ["hi-in"], "prefix": "hi", "label": "ヒンディー語", "defaultOn": true}}}};</script>
+<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "全体像", "title": "全体像：ネパール語は「日本語型」ですの", "parts": [{"p": 1, "title": "現在・習慣 -छु／否定 -दिनँ", "count": 20}], "count": 20}, {"L": 1, "sid": "s1", "short": "後置詞", "title": "後置詞：名詞の後ろに付く「助詞」", "parts": [{"p": 1, "title": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा", "count": 20}], "count": 20}, {"L": 2, "sid": "s2", "short": "हो と छ", "title": "「〜です」は二本立て：हो と छ", "parts": [{"p": 1, "title": "同定 हुँ／होइनँ（A＝B）", "count": 20}, {"p": 2, "title": "所在・状態 छु／छैनँ ＋ -मा", "count": 20}], "count": 40}, {"L": 3, "sid": "s3", "short": "動詞", "title": "動詞の解剖：語幹＋時制＋人称", "parts": [{"p": 1, "title": "進行・完了・過去・未来（छु が助動詞に）", "count": 20}], "count": 20}, {"L": 4, "sid": "s4", "short": "主語の格", "title": "主語の格は動詞が決めますの", "parts": [{"p": 1, "title": "過去 -एँ／-इनँ と能格 मैले", "count": 20}, {"p": 2, "title": "所有と与格構文（मसँग・मेरो・मलाई）", "count": 20}], "count": 40}, {"L": 5, "sid": "s5", "short": "名詞・形容詞", "title": "名詞と形容詞：複数・一致・数え方", "parts": [{"p": 1, "title": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致", "count": 20}, {"p": 2, "title": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र", "count": 20}], "count": 40}, {"L": 6, "sid": "s6", "short": "モーダル", "title": "モーダル：-न＋助動詞", "parts": [{"p": 1, "title": "モーダル（-न＋助動詞、-नुपर्छ）", "count": 20}], "count": 20}, {"L": 7, "sid": "s8", "short": "敬語", "title": "敬語の二人称：「-नु＋हुनु」で組み立てますの", "parts": [{"p": 1, "title": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी", "count": 20}, {"p": 2, "title": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）", "count": 20}, {"p": 3, "title": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ", "count": 20}, {"p": 4, "title": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्", "count": 20}], "count": 80}, {"L": 8, "sid": "s7", "short": "疑問詞", "title": "疑問詞：答えが入る場所にそのまま置きますの", "parts": [{"p": 1, "title": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ", "count": 20}, {"p": 2, "title": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो", "count": 20}, {"p": 3, "title": "モーダルの総復習（敬語・1人称）", "count": 20}], "count": 60}, {"L": 9, "sid": "s9", "short": "受動態", "title": "受動態：語幹＋इ で「される」", "parts": [{"p": 1, "title": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）", "count": 20}, {"p": 2, "title": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）", "count": 20}], "count": 40}, {"L": 10, "sid": "s10", "short": "修飾節", "title": "修飾節：分詞で閉じて、名詞の前に置きますの", "parts": [{"p": 1, "title": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो", "count": 20}, {"p": 2, "title": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）", "count": 20}], "count": 40}, {"L": 11, "sid": "s11", "short": "副詞節", "title": "副詞節：語尾を差し替えて、主節の前に置きますの", "parts": [{"p": 1, "title": "時の節 -दा／-एपछि／-नुअघि／同時の -दै", "count": 20}, {"p": 2, "title": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने", "count": 20}], "count": 40}, {"L": 12, "sid": "s12", "short": "補助動詞", "title": "補助動詞：動詞を重ねて意味を足しますの", "parts": [{"p": 1, "title": "補助動詞 -इसक्नु（もう〜した）", "count": 20}, {"p": 2, "title": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）", "count": 20}, {"p": 3, "title": "自動詞と他動詞・使役のペア", "count": 20}], "count": 60}, {"L": 13, "sid": "s13", "short": "推量", "title": "推量と意志：-ला で「たぶん」", "parts": [{"p": 1, "title": "推量 -ला／होला・意志 -उँला・誘い -औँ", "count": 20}], "count": 20}, {"L": 14, "sid": "s14", "short": "まとめ", "title": "総まとめ：四本の柱", "parts": [{"p": 1, "title": "会話ペア：敬語で聞く → 1人称で答える", "count": 20}, {"p": 2, "title": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）", "count": 20}, {"p": 3, "title": "総合ミックス（格の判定・複文・補助動詞）", "count": 20}], "count": 60}], "cfg": {"code": "ne", "label": "ネパール語", "storagePrefix": "ne600:", "voice": {"codes": ["ne-np"], "prefix": "ne", "nameRe": "nepali|नेपाली", "fallback": {"codes": ["hi-in"], "prefix": "hi", "label": "ヒンディー語", "defaultOn": true}}, "dir": null}};</script>
 <script>{
 const M = window.META;
 const DATA_VERSION = '20261129-02';
@@ -506,12 +499,11 @@ const store = {
   get(k, d){ try{ const v = localStorage.getItem(C.storagePrefix + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(C.storagePrefix + k, JSON.stringify(v)); }catch(e){} }
 };
-let DATA = [], cur = null, rate = 1, token = 0, playing = false, voice = null;
+let DATA = [], cur = null, token = 0, voice = null;
 let mode = store.get('mode', 'split');
 let fs = store.get('fs2', 's');
 let hiFallback = store.get('hiFallback', !!(FB && FB.defaultOn));
 let done = store.get('done', {});
-const partSel = {};
 
 function pickVoice(){
   if(!('speechSynthesis' in window)) return null;
@@ -543,7 +535,7 @@ function speak(text){
     try{
       if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text.replace(/\u0301/g, ''));
-      u.voice = voice; u.lang = voice.lang; u.rate = rate;
+      u.voice = voice; u.lang = voice.lang;
       u.onend = () => res(true); u.onerror = () => res(false);
       speechSynthesis.speak(u);
     }catch(e){ res(false); }
@@ -558,7 +550,7 @@ function flashWarn(){
 }
 function unmark(){ document.querySelectorAll('.cd2.on').forEach(e => e.classList.remove('on')); }
 function stop(){
-  token++; playing = false;
+  token++;
   try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
   unmark();
 }
@@ -568,36 +560,21 @@ async function one(el){
   await speak(el.dataset.t);
   if(t === token) el.classList.remove('on');
 }
-async function playAll(sec){
-  if(playing){ stop(); return; }
-  stop(); playing = true; const t = token;
-  const btn = sec.querySelector('.pl');
-  btn.textContent = '■ 停止'; btn.classList.add('on');
-  for(const el of [...sec.querySelectorAll('.list .cd2')]){
-    if(t !== token) return;
-    unmark(); el.classList.add('on');
-    el.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    const ok = await speak(el.dataset.t);
-    if(!ok || t !== token){ if(t === token) stop(); return; }
-    await new Promise(r => setTimeout(r, 700));
-  }
-  if(t === token) stop();
-}
-function add(el, cls, text, lang){
+function add(el, cls, text, lang, dir){
   const div = document.createElement('div');
   div.className = cls; div.textContent = text;
   if(lang) div.lang = lang;
+  if(dir) div.dir = dir;
   el.appendChild(div);
 }
 function renderCards(L){
   const sec = $('l' + L); if(!sec || !DATA.length) return;
   const les = M.lessons[L];
-  const p = partSel[L] || 0;
   const t = sec.querySelector('.ptitle'); t.hidden = true; t.classList.remove('warn');
   const list = sec.querySelector('.list'); list.replaceChildren();
   let lastP = 0;
-  for(const d of DATA.filter(x => x.L === L && (!p || x.p === p))){
-    if(!p && d.p !== lastP){
+  for(const d of DATA.filter(x => x.L === L)){
+    if(d.p !== lastP){
       lastP = d.p;
       const h = document.createElement('div'); h.className = 'phd';
       h.textContent = '練習' + d.p + '｜' + les.parts[d.p - 1].title;
@@ -607,7 +584,7 @@ function renderCards(L){
     el.className = 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
     el.dataset.t = d.t; el.setAttribute('aria-label', d.id + 'を読み上げる');
     add(el, 'no', d.id);
-    add(el, 'tx', d.t, C.code); add(el, 'ro', d.r, C.code + '-Latn'); add(el, 'ka', d.k); add(el, 'ja', d.j); add(el, 'gl', d.g);
+    add(el, 'tx', d.t, C.code, C.dir); add(el, 'ro', d.r, C.code + '-Latn'); add(el, 'ka', d.k); add(el, 'ja', d.j); add(el, 'gl', d.g);
     el.addEventListener('click', () => one(el));
     el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el); } });
     list.appendChild(el);
@@ -640,7 +617,7 @@ function refreshToc(){
     n.textContent = '例文' + next.count + '文　→';
     a.appendChild(n);
   }else{
-    a.href = '#l14'; a.textContent = '全15課を終えましたわ。おめでとうございます！ 好きな課から復習いたしましょう。';
+    a.href = '#l' + M.lessons[M.lessons.length - 1].L; a.textContent = '全' + M.lessons.length + '課を終えましたわ。おめでとうございます！ 好きな課から復習いたしましょう。';
   }
   box.appendChild(a);
 }
@@ -664,12 +641,8 @@ function route(){
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('.lesson').forEach(sec => {
-  const L = Number(sec.dataset.l);
   sec.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; store.set('mode', mode); applyMode(); }));
   sec.querySelectorAll('.fs button').forEach(b => b.addEventListener('click', () => { fs = b.dataset.fs; store.set('fs2', fs); applyMode(); }));
-  sec.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-    rate = Number(b.dataset.rate); store.set('rate', rate);
-      }));
 });
 document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () => {
   const L = b.dataset.l;
