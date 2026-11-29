@@ -1,0 +1,30 @@
+{
+  "code": "ne",
+  "label": "ネパール語",
+  "subtitle": "文法と例文600",
+  "title": "ネパール語 文法と例文600",
+  "outDir": "nepali",
+  "scriptName": "デーヴァナーガリー",
+  "scriptRegex": "[\\u0900-\\u097F]",
+  "googleFont": "Noto+Sans+Devanagari",
+  "themeColor": "#003893",
+  "storagePrefix": "ne600:",
+  "dataVersion": "20261129-02",
+  "launcherVersion": "20261129-01",
+  "manifest": "manifest-v50.webmanifest?v=20261129-01",
+  "voice": {
+    "codes": [
+      "ne-np"
+    ],
+    "prefix": "ne",
+    "nameRe": "nepali|नेपाली",
+    "fallback": {
+      "codes": [
+        "hi-in"
+      ],
+      "prefix": "hi",
+      "label": "ヒンディー語",
+      "defaultOn": true
+    }
+  }
+}

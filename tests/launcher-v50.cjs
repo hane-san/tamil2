@@ -36,10 +36,10 @@ for (const f of ["./manifest-v50.webmanifest", "./nepali/", "./nepali/index.html
   const os = require("node:os");
   const { spawnSync } = require("node:child_process");
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nepali-build-"));
-  const run = spawnSync("python3", [path.join(root, "tools/nepali/build.py"), "--out", tmp], { encoding: "utf8" });
-  assert(run.status === 0, `tools/nepali/build.py must run: ${run.stderr || run.error}`);
+  const run = spawnSync("python3", [path.join(root, "tools/course-engine/build.py"), "--course", "nepali", "--out", tmp], { encoding: "utf8" });
+  assert(run.status === 0, `tools/course-engine/build.py must run: ${run.stderr || run.error}`);
   if (run.status === 0) for (const f of ["index.html", "cards.json"]) {
-    assert(fs.readFileSync(path.join(tmp, f), "utf8") === read(`nepali/${f}`), `nepali/${f} must equal the output of tools/nepali/build.py (edit the sources, then rebuild)`);
+    assert(fs.readFileSync(path.join(tmp, f), "utf8") === read(`nepali/${f}`), `nepali/${f} must equal the output of tools/course-engine/build.py --course nepali (edit the sources, then rebuild)`);
   }
 }
 

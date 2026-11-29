@@ -1,15 +1,16 @@
 {
 const M = window.META;
-const DATA_VERSION = '20261129-02';
+const DATA_VERSION = '__DATA_VERSION__';
+const C = M.cfg, V = C.voice, FB = V.fallback || null;
 const $ = id => document.getElementById(id);
 const store = {
-  get(k, d){ try{ const v = localStorage.getItem('ne600:' + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem('ne600:' + k, JSON.stringify(v)); }catch(e){} }
+  get(k, d){ try{ const v = localStorage.getItem(C.storagePrefix + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(C.storagePrefix + k, JSON.stringify(v)); }catch(e){} }
 };
 let DATA = [], cur = null, rate = 1, token = 0, playing = false, voice = null;
 let mode = store.get('mode', 'split');
 let fs = store.get('fs2', 's');
-let hiFallback = store.get('hiFallback', true);
+let hiFallback = store.get('hiFallback', !!(FB && FB.defaultOn));
 let done = store.get('done', {});
 const partSel = {};
 
@@ -17,18 +18,18 @@ function pickVoice(){
   if(!('speechSynthesis' in window)) return null;
   const vs = speechSynthesis.getVoices();
   const norm = v => (v.lang || '').toLowerCase().replace('_', '-');
-  const ne = vs.find(v => norm(v) === 'ne-np') || vs.find(v => norm(v).startsWith('ne')) || vs.find(v => /nepali|नेपाली/i.test(v.name));
-  if(ne) return ne;
-  if(!hiFallback) return null;
-  return vs.find(v => norm(v) === 'hi-in') || vs.find(v => norm(v).startsWith('hi')) || null;
+  const own = vs.find(v => V.codes.includes(norm(v))) || vs.find(v => norm(v).startsWith(V.prefix)) || vs.find(v => new RegExp(V.nameRe, 'i').test(v.name));
+  if(own) return own;
+  if(!FB || !hiFallback) return null;
+  return vs.find(v => FB.codes.includes(norm(v))) || vs.find(v => norm(v).startsWith(FB.prefix)) || null;
 }
-function isNepali(v){ return !!v && ((v.lang || '').toLowerCase().startsWith('ne') || /nepali|नेपाली/i.test(v.name)); }
+function isOwnVoice(v){ return !!v && ((v.lang || '').toLowerCase().replace('_', '-').startsWith(V.prefix) || new RegExp(V.nameRe, 'i').test(v.name)); }
 function status(){
   const s = $('status');
-  s.textContent = !voice ? 'この端末ではネパール語の音声が見つかりませんでしたの。カードは読めますけれど、読み上げはできませんわ。'
-    : isNepali(voice) ? '音声：' + voice.name
-    : 'ネパール語の声がないので、ヒンディー語の声（' + voice.name + '）で代わりに読んでいますの。文字は同じですけれど、発音は近似ですわ。';
-  s.classList.toggle('warn', !voice || !isNepali(voice));
+  s.textContent = !voice ? 'この端末では' + C.label + 'の音声が見つかりませんでしたの。カードは読めますけれど、読み上げはできませんわ。'
+    : isOwnVoice(voice) ? '音声：' + voice.name
+    : C.label + 'の声がないので、' + (FB ? FB.label : '') + 'の声（' + voice.name + '）で代わりに読んでいますの。文字は同じですけれど、発音は近似ですわ。';
+  s.classList.toggle('warn', !voice || !isOwnVoice(voice));
 }
 function updVoice(){ voice = pickVoice(); status(); }
 if('speechSynthesis' in window){
@@ -42,7 +43,7 @@ function speak(text){
     if(!voice){ flashWarn(); res(false); return; }
     try{
       if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      const u = new SpeechSynthesisUtterance(text.replace(/\u0301/g, ''));
       u.voice = voice; u.lang = voice.lang; u.rate = rate;
       u.onend = () => res(true); u.onerror = () => res(false);
       speechSynthesis.speak(u);
@@ -53,7 +54,7 @@ function flashWarn(){
   const sec = cur === null ? null : $('l' + cur);
   if(!sec) return;
   const t = sec.querySelector('.ptitle');
-  t.textContent = 'この端末ではネパール語の音声が見つかりませんでしたの（目次ページに詳細）。';
+  t.textContent = 'この端末では' + C.label + 'の音声が見つかりませんでしたの（目次ページに詳細）。';
   t.hidden = false; t.classList.add('warn');
 }
 function unmark(){ document.querySelectorAll('.cd2.on').forEach(e => e.classList.remove('on')); }
@@ -107,7 +108,7 @@ function renderCards(L){
     el.className = 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
     el.dataset.t = d.t; el.setAttribute('aria-label', d.id + 'を読み上げる');
     add(el, 'no', d.id);
-    add(el, 'tx', d.t, 'ne'); add(el, 'ro', d.r, 'ne-Latn'); add(el, 'ka', d.k); add(el, 'ja', d.j); add(el, 'gl', d.g);
+    add(el, 'tx', d.t, C.code); add(el, 'ro', d.r, C.code + '-Latn'); add(el, 'ka', d.k); add(el, 'ja', d.j); add(el, 'gl', d.g);
     el.addEventListener('click', () => one(el));
     el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el); } });
     list.appendChild(el);

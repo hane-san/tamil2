@@ -1,0 +1,187 @@
+"""語学コース（文法解説＋例文カード）の生成エンジン。
+
+使い方:
+  python3 tools/course-engine/build.py --course nepali            # nepali/ を作り直す
+  python3 tools/course-engine/build.py --course nepali --out DIR  # 別の場所へ（検査用）
+
+コースの原稿は tools/<course>/ に置く:
+  course.json   言語の設定（文字の範囲・音声・保存キー・版・題名・出力先）
+  content.py    解説本文 sec(...)、課の割り当て ORDER、ローマ字の補助表 MAN、目次の図 HERO
+  items.json    例文（set・setTitle・target・roman・katakana・ja・gloss）
+  lex.json      語→ローマ字の対応（解説中の自動ローマ字に使う）
+  theme.css     その国らしい配色（CSS 変数の上書きだけ）
+生成物（<出力先>/index.html・cards.json）は手で直さない。
+"""
+import html, json, re, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+COURSE_NAME = sys.argv[sys.argv.index("--course") + 1] if "--course" in sys.argv else "nepali"
+COURSE = os.path.join(ROOT, "tools", COURSE_NAME)
+CFG = json.load(open(os.path.join(COURSE, "course.json")))
+LANG = CFG["code"]
+OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(ROOT, CFG["outDir"])
+os.makedirs(OUT, exist_ok=True)
+E = html.escape
+EXAMPLES = []
+LEX = json.load(open(os.path.join(COURSE, "lex.json")))
+MAN = {}
+MISSING = set()
+
+def rom(tok):
+    core = tok.strip("।?,.!")
+    tail = tok[len(core):] if tok.startswith(core) else ""
+    tail = tail.replace("।", ".")
+    if core in MAN: return MAN[core] + tail
+    if core in LEX: return LEX[core] + tail
+    MISSING.add(core); return "??"
+
+def rb(text):
+    out = []
+    for tok in text.split(" "):
+        if not tok: continue
+        if re.search(r"[ऀ-ॿ]", tok) or tok.startswith("-"):
+            core = tok.strip("।?,.!")
+            out.append(f'<span class="dv"><span class="db0" lang="{LANG}">{E(tok)}</span><span class="rt" lang="{LANG}-Latn">{E(rom(tok))}</span></span>')
+        else:
+            out.append(E(tok))
+    return " ".join(out)
+
+TOK = re.compile("-?" + CFG["scriptRegex"] + "+")
+def fix(s):
+    parts = re.split(r"(⟦.+?⟧)", s)
+    for i, p in enumerate(parts):
+        if not p.startswith("⟦"):
+            parts[i] = TOK.sub(lambda m: "⟦" + m.group(0) + "⟧", p)
+    s = "".join(parts)
+    s = re.sub(r"⟦(.+?)⟧", lambda m: rb(m.group(1)), s)
+    return re.sub(r"§P(\d+)§", lambda m: PROT[int(m.group(1))], s)
+
+PROT = []
+def ex(d, r, k, j, note=""):
+    EXAMPLES.append({"target": d, "roman": r, "katakana": k, "ja": j})
+    n = f'<div class="en">{note}</div>' if note else ""
+    PROT.append(f'<div class="ed" lang="{LANG}">{E(d)}</div>')
+    return f'<div class="ex">§P{len(PROT)-1}§<div class="er">{E(r)}</div><div class="ek">{E(k)}</div><div class="ej">{E(j)}</div>{n}</div>'
+def tbl(head, rows, cls=""):
+    h = "".join(f"<th>{c}</th>" for c in head)
+    b = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="scroll"><table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
+
+def D(t): return f"⟦{t}⟧"
+
+def align(rows, legend=True):
+    out = ['<div class="al">']
+    for label, cells in rows:
+        out.append(f'<div class="alr"><div class="all">{label}</div><div class="alc">')
+        for kind, main, sub in cells:
+            s = f'<span class="as">{sub}</span>' if sub else ""
+            out.append(f'<div class="ab {kind}"><span class="am">{main}</span>{s}</div>')
+        out.append("</div></div>")
+    if legend:
+        out.append('<div class="lg"><span><i class="k1"></i>修飾・節</span><span><i class="k2"></i>中心の名詞</span><span><i class="k3"></i>述語</span></div>')
+    out.append("</div>")
+    return "".join(out)
+
+def flow(steps):
+    out = ['<div class="fl">']
+    for i, (cls, title, sub) in enumerate(steps):
+        if i: out.append('<div class="fa" aria-hidden="true">↓</div>')
+        out.append(f'<div class="fb {cls}"><b>{title}</b>' + (f'<span>{sub}</span>' if sub else "") + "</div>")
+    out.append("</div>")
+    return "".join(out)
+
+def decide(q, branches):
+    bs = "".join(f'<div class="db {c}"><div class="dq">{a}</div><div class="dr">{r}</div></div>' for c, a, r in branches)
+    return f'<div class="dc"><div class="dh">{q}</div><div class="dg">{bs}</div></div>'
+
+def core(t): return f'<div class="core"><span class="cl">芯</span><span class="ct">{t}</span></div>'
+
+S = []
+def sec(id_, short, title, body): S.append((id_, short, title, body))
+
+# ---- コースの原稿を読み込む（MAN・ORDER・HERO・sec(...) が定義される） ----
+exec(open(os.path.join(COURSE, "content.py")).read())
+
+# ---- ページを組み立てる ----
+
+SEC = {i: (sh, t, b) for i, sh, t, b in S}
+items = json.load(open(os.path.join(COURSE, "items.json")))
+by_set = {}
+for it in items:
+    by_set.setdefault(it["set"], []).append(it)
+assert sorted(s for _, ss in ORDER for s in ss) == sorted(by_set), "every example set must be assigned to exactly one lesson"
+
+lessons, cards = [], []
+for L, (sid, sets) in enumerate(ORDER):
+    sh, t, b = SEC[sid]
+    title = t.split("　", 1)[1]
+    parts = []
+    n = 0
+    for P, st in enumerate(sets, 1):
+        parts.append({"p": P, "title": by_set[st][0]["setTitle"], "count": len(by_set[st])})
+        for it in by_set[st]:
+            n += 1
+            cards.append({"id": f"{L}-{n:02d}", "L": L, "p": P, "t": it["target"], "r": it["roman"], "k": it["katakana"], "j": it["ja"], "g": it["gloss"]})
+    lessons.append({"L": L, "sid": sid, "short": sh, "title": title, "parts": parts, "count": n})
+json.dump(cards, open(os.path.join(OUT, "cards.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+
+def fix_refs(s):
+    return s.replace("2章の", "第2課の").replace("10章とのつながり", "第10課とのつながり")
+
+core_re = re.compile(r'<div class="core">.*?</div></div>|<div class="core">.*?</span></div>', re.S)
+lesson_html = []
+for les in lessons:
+    sh, t, b = SEC[les["sid"]]
+    L = les["L"]
+    m = re.search(r'<div class="core">(.*?)</div>', b, re.S)
+    core_html = m.group(0) if m else ""
+    lesson_html.append(f'''<section class="lesson" id="l{L}" data-l="{L}" hidden>
+<div class="lhead"><div class="lnum">第{L}課</div><h2>{les["title"]}</h2>
+<div class="lmeta">例文 {les["count"]}文・目安 {"1日" if les["count"] <= 20 else ("1〜2日" if les["count"] <= 60 else "2日")}</div>
+<div class="ctl"><div class="mode" role="group" aria-label="表示"><button type="button" data-mode="split">並べる</button><button type="button" data-mode="read">解説</button><button type="button" data-mode="cards">例文</button></div><div class="fs" role="group" aria-label="解説の文字の大きさ"><button type="button" data-fs="s" aria-label="文字 小">あ</button><button type="button" data-fs="m" aria-label="文字 中">あ</button><button type="button" data-fs="l" aria-label="文字 大">あ</button><button type="button" data-fs="xl" aria-label="文字 特大">あ</button></div></div></div>
+<div class="panes">
+<div class="pane exp" aria-label="解説">{fix_refs(b)}<div class="done-wrap"><button type="button" class="done" data-l="{L}">この課を終えましたわ</button></div></div>
+<div class="pane prc" aria-label="例文"><div class="ptitle" hidden></div><div class="list"></div></div>
+</div></section>''')
+
+toc = "".join(f'<a class="ti" href="#l{les["L"]}" data-l="{les["L"]}"><span class="tn">{les["L"]}</span><span class="tt">{les["title"]}<small>{les["count"]}文</small></span><span class="tc" aria-hidden="true"></span></a>' for les in lessons)
+pills = '<a class="home" href="../?v=' + CFG['launcherVersion'] + '"><b>⇄</b>言語</a><a href="#toc" data-l="toc"><b>目</b>目次</a>' + "".join(f'<a href="#l{les["L"]}" data-l="{les["L"]}"><b>{les["L"]}</b>{les["short"]}</a>' for les in lessons)
+hero = align(HERO)
+
+fb = CFG['voice'].get('fallback')
+FALLBACK_HTML = (f'<label class="hi"><input type="checkbox" id="optHi" checked>{CFG["label"]}の声がない端末では、{fb["label"]}の声で代わりに読む（発音は近似）</label>') if fb else ''
+READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
+<section class="toc" id="toc" hidden><div class="tw">
+<div class="hero">{hero}</div>
+<div class="next" id="nextBox"></div>
+<h2>全15課</h2><div class="tl">{toc}</div>
+<div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{CFG['scriptName']}にはすべて下にローマ字、例文は ①文字 ②ローマ字 ③カナ ④訳 ⑤分解。カードはどこをタップしても{CFG['label']}だけを読み上げますの。課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>
+<div class="note opts"><b>例文の表示</b>：
+<label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label><label><input type="checkbox" id="optRo" checked>ローマ字</label>
+{FALLBACK_HTML}
+<span class="st" id="status" aria-live="polite"></span></div>
+</div></section>
+<main id="main">{''.join(lesson_html)}</main>""")
+
+CSS = open(os.path.join(HERE, "base.css")).read() + open(os.path.join(HERE, "layout.css")).read() + open(os.path.join(COURSE, "theme.css")).read()
+JS = open(os.path.join(HERE, "app.js")).read().replace("__DATA_VERSION__", CFG["dataVersion"])
+meta = {"lessons": lessons, "cfg": {k: CFG[k] for k in ("code", "label", "storagePrefix", "voice")}}
+page = f"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{CFG['title']}｜tamil2</title>
+<meta name="theme-color" content="{CFG['themeColor']}">
+<link rel="icon" type="image/png" href="../app-icon.png">
+<link rel="apple-touch-icon" href="../app-icon.png">
+<link rel="manifest" href="../{CFG['manifest']}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family={CFG['googleFont']}:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body id="top">
+<header><div class="hw"><p class="kick"><a href="../?v={CFG['launcherVersion']}" style="color:inherit">← 言語を選ぶ</a>　歌と文法で学ぶ語学</p><h1>{CFG['label']}<br>{CFG['subtitle']}</h1><p class="sub">全15課。1課ずつ、解説を読みながら同じ画面で例文を聴いて口に出す。わたくしが毎日ご一緒いたしますわ。</p></div></header>
+{READ}
+<script>window.META={json.dumps(meta, ensure_ascii=False)};</script>
+<script>{JS}</script>
+</body></html>"""
+if MISSING:
+    print("MISSING", sorted(MISSING))
+open(os.path.join(OUT, "index.html"), "w").write(page)
+print("built", OUT, len(cards), "sentences", [l["count"] for l in lessons])

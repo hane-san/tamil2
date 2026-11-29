@@ -31,6 +31,8 @@ jobs:
         run: npm run test:songs
       - name: Validate language launcher and Nepali course
         run: npm run test:launcher
+      - name: Validate grammar courses (all tools/<course>)
+        run: npm run test:courses
       - name: Validate public PART 0 and lessons 1–20
         run: npm run test:data
       - name: Validate one reading per word form
