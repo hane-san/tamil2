@@ -164,7 +164,7 @@ EDGE_PUNCT = "\"'“”‘’()（）「」『』,，、.。?？!！…;；:：�
 FINAL = re.compile(r"[.?!。？！।॥។៕။؟]+$")
 KANA_OK = re.compile(r"^[\u30A0-\u30FF\u31F0-\u31FF\s0-9。、？！「」（）…‥〜～.,?!()'\"／/;；:：\-]+$")
 JAPANESE = re.compile(r"[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]")
-SPEC_KANA = {"ta", "ne", "kk"}  # カナ規格がある言語
+SPEC_KANA = {"ta", "ne", "kk", "ru"}  # カナ規格がある言語（ru は語学規格書04、docs/languages/kana-ru.md）
 
 
 def tokens(value: str | None, kana: bool = False) -> list[str]:

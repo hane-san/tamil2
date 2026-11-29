@@ -1,15 +1,15 @@
 {
   "code": "ru",
   "label": "ロシア語",
-  "subtitle": "文法と例文600",
-  "title": "ロシア語 文法と例文600",
+  "subtitle": "文法と例文640",
+  "title": "ロシア語 文法と例文640",
   "outDir": "russian",
   "scriptName": "キリル文字",
   "scriptRegex": "[\\u0400-\\u04FF]",
   "googleFont": "Noto+Sans",
   "themeColor": "#1f4ea0",
   "storagePrefix": "ru600:",
-  "dataVersion": "20261129-01",
+  "dataVersion": "20261129-02",
   "launcherVersion": "20261129-01",
   "manifest": "manifest-v50.webmanifest?v=20261129-01",
   "voice": {
