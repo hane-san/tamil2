@@ -1,0 +1,6002 @@
+[
+ {
+  "no": 1,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "म केन हुँ।",
+  "roman": "ma ken hũ.",
+  "katakana": "マ ケン フン。",
+  "ja": "私はケンです。",
+  "gloss": "ma 私（主格）｜ken ケン（人名）｜hũ ＝である〈हो系・1単〉"
+ },
+ {
+  "no": 2,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "मेरो नाम केन हो।",
+  "roman": "mero nām ken ho.",
+  "katakana": "メロ ナーム ケン ホ。",
+  "ja": "私の名前はケンです。",
+  "gloss": "mero 私の〈म＋को の不規則形〉｜nām 名前｜ken ケン（人名）｜ho ＝である〈3単〉※主語は「名前」なので3人称"
+ },
+ {
+  "no": 3,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "म जापानी हुँ।",
+  "roman": "ma jāpānī hũ.",
+  "katakana": "マ ジャーパーニ フン。",
+  "ja": "私は日本人です。",
+  "gloss": "ma 私｜jāpān＋ī 日本＋の（人）｜hũ ＝である〈1単〉"
+ },
+ {
+  "no": 4,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "म जापानी मान्छे हुँ।",
+  "roman": "ma jāpānī mānche hũ.",
+  "katakana": "マ ジャーパーニ マーンチェ フン。",
+  "ja": "私は日本の人間です。",
+  "gloss": "ma 私｜jāpānī 日本の｜mānche 人｜hũ ＝である〈1単〉"
+ },
+ {
+  "no": 5,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "म नेपाली होइनँ।",
+  "roman": "ma nepālī hoinã.",
+  "katakana": "マ ネパーリ ホイナン。",
+  "ja": "私はネパール人ではありません。",
+  "gloss": "ma 私｜nepālī ネパール人｜hoinã ＝ではない〈हो系の否定・1単〉"
+ },
+ {
+  "no": 6,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "म नेपाली होइनँ, जापानी हुँ।",
+  "roman": "ma nepālī hoinã, jāpānī hũ.",
+  "katakana": "マ ネパーリ ホイナン、 ジャーパーニ フン。",
+  "ja": "私はネパール人ではなく、日本人です。",
+  "gloss": "ma 私｜nepālī ネパール人｜hoinã ＝ではない｜jāpānī 日本人｜hũ ＝である"
+ },
+ {
+  "no": 7,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "म कर्मचारी हुँ।",
+  "roman": "ma karmacārī hũ.",
+  "katakana": "マ カルマチャーリ フン。",
+  "ja": "私は会社員（職員）です。",
+  "gloss": "ma 私｜karmacārī 職員・会社員｜hũ ＝である〈1単〉"
+ },
+ {
+  "no": 8,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "म डाक्टर होइनँ।",
+  "roman": "ma ḍākṭar hoinã.",
+  "katakana": "マ ダークタル ホイナン。",
+  "ja": "私は医者ではありません。",
+  "gloss": "ma 私｜ḍākṭar 医者〈英語 doctor〉｜hoinã ＝ではない〈1単〉"
+ },
+ {
+  "no": 9,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "म तपाईंको साथी हुँ।",
+  "roman": "ma tapāī̃ko sāthī hũ.",
+  "katakana": "マ タパインコ サーティ フン。",
+  "ja": "私はあなたの友達です。",
+  "gloss": "ma 私｜tapāī̃＋ko あなた（敬）＋の｜sāthī 友達｜hũ ＝である"
+ },
+ {
+  "no": 10,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "यो के हो?",
+  "roman": "yo ke ho?",
+  "katakana": "ヨ ケ ホ？",
+  "ja": "これは何ですか？",
+  "gloss": "yo これ｜ke 何｜ho ＝である〈3単〉※疑問詞は動詞の前、語順はそのまま"
+ },
+ {
+  "no": 11,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "यो पसल हो।",
+  "roman": "yo pasal ho.",
+  "katakana": "ヨ パサル ホ。",
+  "ja": "これはお店です。",
+  "gloss": "yo これ｜pasal 店｜ho ＝である〈3単〉"
+ },
+ {
+  "no": 12,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "यो मेरो घर हो।",
+  "roman": "yo mero ghar ho.",
+  "katakana": "ヨ メロ ガル ホ。",
+  "ja": "これは私の家です。",
+  "gloss": "yo これ｜mero 私の｜ghar 家｜ho ＝である"
+ },
+ {
+  "no": 13,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "यो मेरो कोठा हो।",
+  "roman": "yo mero koṭhā ho.",
+  "katakana": "ヨ メロ コター ホ。",
+  "ja": "これは私の部屋です。",
+  "gloss": "yo これ｜mero 私の｜koṭhā 部屋｜ho ＝である"
+ },
+ {
+  "no": 14,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "यो मेरो किताब हो।",
+  "roman": "yo mero kitāb ho.",
+  "katakana": "ヨ メロ キターブ ホ。",
+  "ja": "これは私の本です。",
+  "gloss": "yo これ｜mero 私の｜kitāb 本｜ho ＝である"
+ },
+ {
+  "no": 15,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "यो मेरो फोन होइन।",
+  "roman": "yo mero phon hoina.",
+  "katakana": "ヨ メロ フォン ホイナ。",
+  "ja": "これは私の電話ではありません。",
+  "gloss": "yo これ｜mero 私の｜phon 電話｜hoina ＝ではない〈3単〉※1単の hoinã と語尾を比べる"
+ },
+ {
+  "no": 16,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "यो मेरो होइन।",
+  "roman": "yo mero hoina.",
+  "katakana": "ヨ メロ ホイナ。",
+  "ja": "これは私のものではありません。",
+  "gloss": "yo これ｜mero 私の（もの）｜hoina ＝ではない〈3単〉"
+ },
+ {
+  "no": 17,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "यो मेरो साथी हो।",
+  "roman": "yo mero sāthī ho.",
+  "katakana": "ヨ メロ サーティ ホ。",
+  "ja": "この人は私の友達です。",
+  "gloss": "yo この人・これ｜mero 私の｜sāthī 友達｜ho ＝である"
+ },
+ {
+  "no": 18,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "यो मेरो दाइ हो।",
+  "roman": "yo mero dāi ho.",
+  "katakana": "ヨ メロ ダーイ ホ。",
+  "ja": "この人は私の兄です。",
+  "gloss": "yo この人｜mero 私の｜dāi 兄｜ho ＝である"
+ },
+ {
+  "no": 19,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "मेरो घर जापानमा छ।",
+  "roman": "mero ghar jāpānmā cha.",
+  "katakana": "メロ ガル ジャーパーンマー チャ。",
+  "ja": "私の家は日本にあります。",
+  "gloss": "mero 私の｜ghar 家｜jāpān＋mā 日本＋に｜cha ある〈छ系・3単〉※場所なので हो ではなく छ"
+ },
+ {
+  "no": 20,
+  "set": 1,
+  "setTitle": "同定 हुँ／होइनँ（A＝B）",
+  "target": "यो पसल राम्रो छ।",
+  "roman": "yo pasal rāmro cha.",
+  "katakana": "ヨ パサル ラームロ チャ。",
+  "ja": "このお店はいいです。",
+  "gloss": "yo この｜pasal 店｜rāmro よい｜cha （状態）だ〈छ系・3単〉※性質・状態の描写は छ"
+ },
+ {
+  "no": 21,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म घरमा छु।",
+  "roman": "ma gharmā chu.",
+  "katakana": "マ ガルマー チュ。",
+  "ja": "私は家にいます。",
+  "gloss": "ma 私｜ghar＋mā 家＋に｜chu いる〈छ系・1単〉"
+ },
+ {
+  "no": 22,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म अफिसमा छु।",
+  "roman": "ma aphismā chu.",
+  "katakana": "マ アフィスマー チュ。",
+  "ja": "私はオフィスにいます。",
+  "gloss": "ma 私｜aphis＋mā オフィス＋に｜chu いる"
+ },
+ {
+  "no": 23,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म यहाँ छु।",
+  "roman": "ma yahā̃ chu.",
+  "katakana": "マ ヤハーン チュ。",
+  "ja": "私はここにいます。",
+  "gloss": "ma 私｜yahā̃ ここ（に）｜chu いる"
+ },
+ {
+  "no": 24,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म अहिले घरमा छैनँ।",
+  "roman": "ma ahile gharmā chainã.",
+  "katakana": "マ アヒレ ガルマー チャイナン。",
+  "ja": "私は今、家にいません。",
+  "gloss": "ma 私｜ahile 今｜ghar＋mā 家＋に｜chainã いない〈छ系の否定・1単〉"
+ },
+ {
+  "no": 25,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म काठमाडौँमा छु।",
+  "roman": "ma kāṭhmāḍaũmā chu.",
+  "katakana": "マ カトマンズマー チュ。",
+  "ja": "私はカトマンズにいます。",
+  "gloss": "ma 私｜kāṭhmāḍaũ＋mā カトマンズ＋に｜chu いる ※カナは定着形（規格書02 裁定8）"
+ },
+ {
+  "no": 26,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म जापानमा छु।",
+  "roman": "ma jāpānmā chu.",
+  "katakana": "マ ジャーパーンマー チュ。",
+  "ja": "私は日本にいます。",
+  "gloss": "ma 私｜jāpān＋mā 日本＋に｜chu いる"
+ },
+ {
+  "no": 27,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म होटलमा छु।",
+  "roman": "ma hoṭalmā chu.",
+  "katakana": "マ ホタルマー チュ。",
+  "ja": "私はホテルにいます。",
+  "gloss": "ma 私｜hoṭal＋mā ホテル＋に｜chu いる"
+ },
+ {
+  "no": 28,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म कोठामा छु।",
+  "roman": "ma koṭhāmā chu.",
+  "katakana": "マ コターマー チュ。",
+  "ja": "私は部屋にいます。",
+  "gloss": "ma 私｜koṭhā＋mā 部屋＋に｜chu いる"
+ },
+ {
+  "no": 29,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म पसलमा छु।",
+  "roman": "ma pasalmā chu.",
+  "katakana": "マ パサルマー チュ。",
+  "ja": "私はお店にいます。",
+  "gloss": "ma 私｜pasal＋mā 店＋に｜chu いる"
+ },
+ {
+  "no": 30,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म बसमा छु।",
+  "roman": "ma basmā chu.",
+  "katakana": "マ バスマー チュ。",
+  "ja": "私はバスに乗っています（バスの中です）。",
+  "gloss": "ma 私｜bas＋mā バス＋に｜chu いる"
+ },
+ {
+  "no": 31,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म साथीको घरमा छु।",
+  "roman": "ma sāthīko gharmā chu.",
+  "katakana": "マ サーティコ ガルマー チュ。",
+  "ja": "私は友達の家にいます。",
+  "gloss": "ma 私｜sāthī＋ko 友達＋の｜ghar＋mā 家＋に｜chu いる"
+ },
+ {
+  "no": 32,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म अझै अफिसमा छु।",
+  "roman": "ma ajhai aphismā chu.",
+  "katakana": "マ アジャイ アフィスマー チュ。",
+  "ja": "私はまだオフィスにいます。",
+  "gloss": "ma 私｜ajhai まだ｜aphis＋mā オフィス＋に｜chu いる"
+ },
+ {
+  "no": 33,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म ठीक छु।",
+  "roman": "ma ṭhīk chu.",
+  "katakana": "マ ティク チュ。",
+  "ja": "私は元気です。",
+  "gloss": "ma 私｜ṭhīk 大丈夫・よい｜chu （状態）だ〈1単〉"
+ },
+ {
+  "no": 34,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म ठीक छैनँ।",
+  "roman": "ma ṭhīk chainã.",
+  "katakana": "マ ティク チャイナン。",
+  "ja": "私は調子がよくありません。",
+  "gloss": "ma 私｜ṭhīk よい｜chainã （状態）ではない〈1単〉"
+ },
+ {
+  "no": 35,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म खुसी छु।",
+  "roman": "ma khusī chu.",
+  "katakana": "マ クシ チュ。",
+  "ja": "私はうれしいです。",
+  "gloss": "ma 私｜khusī うれしい｜chu （状態）だ"
+ },
+ {
+  "no": 36,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म बिरामी छु।",
+  "roman": "ma birāmī chu.",
+  "katakana": "マ ビラーミ チュ。",
+  "ja": "私は病気です。",
+  "gloss": "ma 私｜birāmī 病気の｜chu （状態）だ"
+ },
+ {
+  "no": 37,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म तयार छु।",
+  "roman": "ma tayār chu.",
+  "katakana": "マ タヤール チュ。",
+  "ja": "私は準備ができています。",
+  "gloss": "ma 私｜tayār 準備のできた｜chu （状態）だ"
+ },
+ {
+  "no": 38,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म तयार छैनँ।",
+  "roman": "ma tayār chainã.",
+  "katakana": "マ タヤール チャイナン。",
+  "ja": "私はまだ準備ができていません。",
+  "gloss": "ma 私｜tayār 準備のできた｜chainã ではない〈1単〉"
+ },
+ {
+  "no": 39,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म एक्लै छु।",
+  "roman": "ma eklai chu.",
+  "katakana": "マ エクライ チュ。",
+  "ja": "私はひとりです。",
+  "gloss": "ma 私｜eklai ひとりで｜chu いる"
+ },
+ {
+  "no": 40,
+  "set": 2,
+  "setTitle": "所在・状態 छु／छैनँ ＋ -मा",
+  "target": "म भोलि यहाँ छैनँ।",
+  "roman": "ma bholi yahā̃ chainã.",
+  "katakana": "マ ボリ ヤハーン チャイナン。",
+  "ja": "私は明日ここにいません。",
+  "gloss": "ma 私｜bholi 明日｜yahā̃ ここ｜chainã いない〈1単〉"
+ },
+ {
+  "no": 41,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "यो पसलको चिया मीठो छ।",
+  "roman": "yo pasalko ciyā mīṭho cha.",
+  "katakana": "ヨ パサルコ チヤー ミト チャ。",
+  "ja": "このお店のお茶はおいしいです。",
+  "gloss": "yo この｜pasal＋ko 店＋の｜ciyā お茶｜mīṭho おいしい｜cha だ〈3単〉"
+ },
+ {
+  "no": 42,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "यो मेरो साथीको घर हो।",
+  "roman": "yo mero sāthīko ghar ho.",
+  "katakana": "ヨ メロ サーティコ ガル ホ。",
+  "ja": "これは私の友達の家です。",
+  "gloss": "yo これ｜mero 私の｜sāthī＋ko 友達＋の｜ghar 家｜ho ＝である"
+ },
+ {
+  "no": 43,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म जापानको हुँ।",
+  "roman": "ma jāpānko hũ.",
+  "katakana": "マ ジャーパーンコ フン。",
+  "ja": "私は日本の出身です。",
+  "gloss": "ma 私｜jāpān＋ko 日本＋の（者）｜hũ ＝である〈1単〉"
+ },
+ {
+  "no": 44,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म साथीलाई फोन गर्छु।",
+  "roman": "ma sāthīlāī phon garchu.",
+  "katakana": "マ サーティライ フォン ガルチュ。",
+  "ja": "私は友達に電話します。",
+  "gloss": "ma 私｜sāthī＋lāī 友達＋に｜phon 電話｜garchu する〈1単現〉"
+ },
+ {
+  "no": 45,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म बहिनीलाई किताब दिन्छु।",
+  "roman": "ma bahinīlāī kitāb dinchu.",
+  "katakana": "マ バヒニライ キターブ ディンチュ。",
+  "ja": "私は妹に本をあげます。",
+  "gloss": "ma 私｜bahinī＋lāī 妹＋に｜kitāb 本（を）｜dinchu あげる〈1単現〉※物の「を」は無標"
+ },
+ {
+  "no": 46,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म तपाईंलाई चिन्छु।",
+  "roman": "ma tapāī̃lāī cinchu.",
+  "katakana": "マ タパインライ チンチュ。",
+  "ja": "私はあなたを知っています（面識があります）。",
+  "gloss": "ma 私｜tapāī̃＋lāī あなた＋を〈人の目的語は लाई〉｜cinchu 見知っている〈1単現〉"
+ },
+ {
+  "no": 47,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म साथीलाई चिठी लेख्छु।",
+  "roman": "ma sāthīlāī ciṭhī lekhchu.",
+  "katakana": "マ サーティライ チティ レクチュ。",
+  "ja": "私は友達に手紙を書きます。",
+  "gloss": "ma 私｜sāthī＋lāī 友達＋に｜ciṭhī 手紙｜lekhchu 書く〈1単現〉"
+ },
+ {
+  "no": 48,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म साथीसँग बजार जान्छु।",
+  "roman": "ma sāthīsãga bajār jānchu.",
+  "katakana": "マ サーティサンガ バジャール ジャーンチュ。",
+  "ja": "私は友達と市場に行きます。",
+  "gloss": "ma 私｜sāthī＋sãga 友達＋と｜bajār 市場（へ）｜jānchu 行く〈1単現〉※行き先は無標でよい"
+ },
+ {
+  "no": 49,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म आमासँग बस्छु।",
+  "roman": "ma āmāsãga baschu.",
+  "katakana": "マ アーマーサンガ バスチュ。",
+  "ja": "私は母と住んでいます。",
+  "gloss": "ma 私｜āmā＋sãga 母＋と｜baschu 住む・座る〈1単現〉"
+ },
+ {
+  "no": 50,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म तपाईंसँग नेपाली बोल्छु।",
+  "roman": "ma tapāī̃sãga nepālī bolchu.",
+  "katakana": "マ タパインサンガ ネパーリ ボルチュ。",
+  "ja": "私はあなたとネパール語で話します。",
+  "gloss": "ma 私｜tapāī̃＋sãga あなた＋と｜nepālī ネパール語｜bolchu 話す〈1単現〉"
+ },
+ {
+  "no": 51,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म अफिसबाट घर जान्छु।",
+  "roman": "ma aphisbāṭa ghar jānchu.",
+  "katakana": "マ アフィスバータ ガル ジャーンチュ。",
+  "ja": "私はオフィスから家に帰ります。",
+  "gloss": "ma 私｜aphis＋bāṭa オフィス＋から｜ghar 家（へ）｜jānchu 行く"
+ },
+ {
+  "no": 52,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म बसमा अफिस जान्छु।",
+  "roman": "ma basmā aphis jānchu.",
+  "katakana": "マ バスマー アフィス ジャーンチュ。",
+  "ja": "私はバスでオフィスに行きます。",
+  "gloss": "ma 私｜bas＋mā バス＋に（乗って）｜aphis オフィス（へ）｜jānchu 行く"
+ },
+ {
+  "no": 53,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म हातले खाना खान्छु।",
+  "roman": "ma hātle khānā khānchu.",
+  "katakana": "マ ハートレ カーナー カーンチュ。",
+  "ja": "私は手でごはんを食べます。",
+  "gloss": "ma 私｜hāt＋le 手＋で〈道具の ले〉｜khānā ごはん｜khānchu 食べる〈1単現〉"
+ },
+ {
+  "no": 54,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म कलमले लेख्छु।",
+  "roman": "ma kalamle lekhchu.",
+  "katakana": "マ カラムレ レクチュ。",
+  "ja": "私はペンで書きます。",
+  "gloss": "ma 私｜kalam＋le ペン＋で〈道具〉｜lekhchu 書く"
+ },
+ {
+  "no": 55,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "यो उपहार आमाको लागि हो।",
+  "roman": "yo upahār āmāko lāgi ho.",
+  "katakana": "ヨ ウパハール アーマーコ ラーギ ホ。",
+  "ja": "このプレゼントは母のためのものです。",
+  "gloss": "yo この｜upahār 贈り物｜āmā＋ko lāgi 母＋のために〈को＋लागि の複合後置詞〉｜ho ＝である"
+ },
+ {
+  "no": 56,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म तपाईंको लागि चिया बनाउँछु।",
+  "roman": "ma tapāī̃ko lāgi ciyā banāũchu.",
+  "katakana": "マ タパインコ ラーギ チヤー バナーウンチュ。",
+  "ja": "私はあなたのためにお茶をいれます。",
+  "gloss": "ma 私｜tapāī̃＋ko lāgi あなた＋のために｜ciyā お茶｜banāũchu 作る〈1単現〉"
+ },
+ {
+  "no": 57,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म घरको अगाडि छु।",
+  "roman": "ma gharko agāḍi chu.",
+  "katakana": "マ ガルコ アガーディ チュ。",
+  "ja": "私は家の前にいます。",
+  "gloss": "ma 私｜ghar＋ko agāḍi 家＋の前（に）〈को＋位置名詞〉｜chu いる"
+ },
+ {
+  "no": 58,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म दाइभन्दा अग्लो छु।",
+  "roman": "ma dāibhandā aglo chu.",
+  "katakana": "マ ダーイバンダー アグロ チュ。",
+  "ja": "私は兄より背が高いです。",
+  "gloss": "ma 私｜dāi＋bhandā 兄＋より〈比較〉｜aglo 背が高い｜chu だ〈1単〉"
+ },
+ {
+  "no": 59,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म पसलमा चिया किन्छु।",
+  "roman": "ma pasalmā ciyā kinchu.",
+  "katakana": "マ パサルマー チヤー キンチュ。",
+  "ja": "私はお店でお茶を買います。",
+  "gloss": "ma 私｜pasal＋mā 店＋で｜ciyā お茶｜kinchu 買う〈1単現〉"
+ },
+ {
+  "no": 60,
+  "set": 3,
+  "setTitle": "後置詞 -को・-लाई・-सँग・-बाट・-ले・-भन्दा",
+  "target": "म साथीबाट नेपाली सिक्छु।",
+  "roman": "ma sāthībāṭa nepālī sikchu.",
+  "katakana": "マ サーティバータ ネパーリ シクチュ。",
+  "ja": "私は友達からネパール語を習います。",
+  "gloss": "ma 私｜sāthī＋bāṭa 友達＋から｜nepālī ネパール語｜sikchu 学ぶ〈1単現〉"
+ },
+ {
+  "no": 61,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मसँग पैसा छ।",
+  "roman": "masãga paisā cha.",
+  "katakana": "マサンガ パイサー チャ。",
+  "ja": "私はお金を持っています。",
+  "gloss": "ma＋sãga 私＋のところに｜paisā お金（が）｜cha ある〈3単〉※主語はお金"
+ },
+ {
+  "no": 62,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मसँग पैसा छैन।",
+  "roman": "masãga paisā chaina.",
+  "katakana": "マサンガ パイサー チャイナ。",
+  "ja": "私はお金を持っていません。",
+  "gloss": "ma＋sãga 私＋のところに｜paisā お金｜chaina ない〈3単〉※1単の chainã ではない"
+ },
+ {
+  "no": 63,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मसँग समय छैन।",
+  "roman": "masãga samaya chaina.",
+  "katakana": "マサンガ サマヤ チャイナ。",
+  "ja": "私には時間がありません。",
+  "gloss": "ma＋sãga 私＋のところに｜samaya 時間｜chaina ない〈3単〉"
+ },
+ {
+  "no": 64,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मसँग फोन छ।",
+  "roman": "masãga phon cha.",
+  "katakana": "マサンガ フォン チャ。",
+  "ja": "私は電話を持っています。",
+  "gloss": "ma＋sãga 私＋のところに｜phon 電話｜cha ある"
+ },
+ {
+  "no": 65,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मसँग एउटा किताब छ।",
+  "roman": "masãga euṭā kitāb cha.",
+  "katakana": "マサンガ エウター キターブ チャ。",
+  "ja": "私は本を一冊持っています。",
+  "gloss": "ma＋sãga 私＋のところに｜euṭā 一つの｜kitāb 本｜cha ある"
+ },
+ {
+  "no": 66,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मसँग गाडी छैन।",
+  "roman": "masãga gāḍī chaina.",
+  "katakana": "マサンガ ガーディ チャイナ。",
+  "ja": "私は車を持っていません。",
+  "gloss": "ma＋sãga 私＋のところに｜gāḍī 車｜chaina ない"
+ },
+ {
+  "no": 67,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मेरो एउटा दाइ छ।",
+  "roman": "mero euṭā dāi cha.",
+  "katakana": "メロ エウター ダーイ チャ。",
+  "ja": "私には兄が一人います。",
+  "gloss": "mero 私の｜euṭā 一人の｜dāi 兄｜cha いる〈3単〉※家族は属格で言う"
+ },
+ {
+  "no": 68,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मेरा दुई भाइ छन्।",
+  "roman": "merā dui bhāi chan.",
+  "katakana": "メラー ドゥイ バーイ チャン。",
+  "ja": "私には弟が二人います。",
+  "gloss": "merā 私の〈को→का 系の複数形〉｜dui 二｜bhāi 弟｜chan いる〈3複〉"
+ },
+ {
+  "no": 69,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मेरो घर सानो छ।",
+  "roman": "mero ghar sāno cha.",
+  "katakana": "メロ ガル サーノ チャ。",
+  "ja": "私の家は小さいです。",
+  "gloss": "mero 私の｜ghar 家｜sāno 小さい｜cha だ〈3単〉"
+ },
+ {
+  "no": 70,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मेरो कोठा ठूलो छैन।",
+  "roman": "mero koṭhā ṭhūlo chaina.",
+  "katakana": "メロ コター トゥロ チャイナ。",
+  "ja": "私の部屋は大きくありません。",
+  "gloss": "mero 私の｜koṭhā 部屋｜ṭhūlo 大きい｜chaina ではない〈3単〉"
+ },
+ {
+  "no": 71,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मलाई थाहा छ।",
+  "roman": "malāī thāhā cha.",
+  "katakana": "マライ ターハー チャ。",
+  "ja": "私は知っています。",
+  "gloss": "ma＋lāī 私＋に｜thāhā 知識｜cha ある〈3単〉＝「私に知識がある」"
+ },
+ {
+  "no": 72,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मलाई थाहा छैन।",
+  "roman": "malāī thāhā chaina.",
+  "katakana": "マライ ターハー チャイナ。",
+  "ja": "私は知りません。",
+  "gloss": "ma＋lāī 私＋に｜thāhā 知識｜chaina ない〈3単〉"
+ },
+ {
+  "no": 73,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मलाई भोक लाग्यो।",
+  "roman": "malāī bhok lāgyo.",
+  "katakana": "マライ ボク ラーギョ。",
+  "ja": "私はお腹がすきました。",
+  "gloss": "ma＋lāī 私＋に｜bhok 空腹｜lāgyo 生じた〈लाग्नु・過去3単〉"
+ },
+ {
+  "no": 74,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मलाई तिर्खा लाग्यो।",
+  "roman": "malāī tirkhā lāgyo.",
+  "katakana": "マライ ティルカー ラーギョ。",
+  "ja": "私はのどが渇きました。",
+  "gloss": "ma＋lāī 私＋に｜tirkhā のどの渇き｜lāgyo 生じた〈過去3単〉"
+ },
+ {
+  "no": 75,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मलाई निद्रा लाग्यो।",
+  "roman": "malāī nidrā lāgyo.",
+  "katakana": "マライ ニドラー ラーギョ。",
+  "ja": "私は眠くなりました。",
+  "gloss": "ma＋lāī 私＋に｜nidrā 眠気｜lāgyo 生じた"
+ },
+ {
+  "no": 76,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मलाई जाडो भयो।",
+  "roman": "malāī jāḍo bhayo.",
+  "katakana": "マライ ジャード バヨ。",
+  "ja": "私は寒いです（寒くなりました）。",
+  "gloss": "ma＋lāī 私＋に｜jāḍo 寒さ｜bhayo なった〈हुनु・過去3単〉"
+ },
+ {
+  "no": 77,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मलाई सन्चो छैन।",
+  "roman": "malāī sanco chaina.",
+  "katakana": "マライ サンチョ チャイナ。",
+  "ja": "私は体調がよくありません。",
+  "gloss": "ma＋lāī 私＋に｜sanco 健康・快調｜chaina ない〈3単〉"
+ },
+ {
+  "no": 78,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मलाई चिया मन पर्छ।",
+  "roman": "malāī ciyā man parcha.",
+  "katakana": "マライ チヤー マン パルチャ。",
+  "ja": "私はお茶が好きです。",
+  "gloss": "ma＋lāī 私＋に｜ciyā お茶（が）｜man parcha 気に入る〈मन＋पर्नु・3単〉"
+ },
+ {
+  "no": 79,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मलाई यो पसल मन पर्छ।",
+  "roman": "malāī yo pasal man parcha.",
+  "katakana": "マライ ヨ パサル マン パルチャ。",
+  "ja": "私はこのお店が好きです。",
+  "gloss": "ma＋lāī 私＋に｜yo この｜pasal 店｜man parcha 気に入る〈3単〉"
+ },
+ {
+  "no": 80,
+  "set": 4,
+  "setTitle": "所有と与格構文（मसँग・मेरो・मलाई）",
+  "target": "मलाई नेपाली आउँदैन।",
+  "roman": "malāī nepālī āũdaina.",
+  "katakana": "マライ ネパーリ アーウンダイナ。",
+  "ja": "私はネパール語ができません。",
+  "gloss": "ma＋lāī 私＋に｜nepālī ネパール語｜āũdaina 来ない〈आउनु・否定3単〉＝「身についていない」"
+ },
+ {
+  "no": 81,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म हरेक दिन चिया पिउँछु।",
+  "roman": "ma harek din ciyā piũchu.",
+  "katakana": "マ ハレク ディン チヤー ピウンチュ。",
+  "ja": "私は毎日お茶を飲みます。",
+  "gloss": "ma 私｜harek 毎｜din 日｜ciyā お茶｜piũ＋chu 飲む＋〈現在・1単〉"
+ },
+ {
+  "no": 82,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म भात खान्छु।",
+  "roman": "ma bhāt khānchu.",
+  "katakana": "マ バート カーンチュ。",
+  "ja": "私はごはんを食べます。",
+  "gloss": "ma 私｜bhāt ごはん（炊いた米）｜khān＋chu 食べる＋〈1単現〉"
+ },
+ {
+  "no": 83,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म हरेक दिन अफिस जान्छु।",
+  "roman": "ma harek din aphis jānchu.",
+  "katakana": "マ ハレク ディン アフィス ジャーンチュ。",
+  "ja": "私は毎日オフィスに行きます。",
+  "gloss": "ma 私｜harek din 毎日｜aphis オフィス（へ）｜jān＋chu 行く＋〈1単現〉"
+ },
+ {
+  "no": 84,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म छिट्टै आउँछु।",
+  "roman": "ma chiṭṭai āũchu.",
+  "katakana": "マ チッタイ アーウンチュ。",
+  "ja": "私はすぐ来ます（戻ります）。",
+  "gloss": "ma 私｜chiṭṭai すぐに｜āũ＋chu 来る＋〈1単現〉※現在形で近い未来"
+ },
+ {
+  "no": 85,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म घरमा किताब पढ्छु।",
+  "roman": "ma gharmā kitāb paḍhchu.",
+  "katakana": "マ ガルマー キターブ パドチュ。",
+  "ja": "私は家で本を読みます。",
+  "gloss": "ma 私｜ghar＋mā 家＋で｜kitāb 本｜paḍh＋chu 読む＋〈1単現〉"
+ },
+ {
+  "no": 86,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म नेपालीमा लेख्छु।",
+  "roman": "ma nepālīmā lekhchu.",
+  "katakana": "マ ネパーリマー レクチュ。",
+  "ja": "私はネパール語で書きます。",
+  "gloss": "ma 私｜nepālī＋mā ネパール語＋で｜lekh＋chu 書く＋〈1単現〉"
+ },
+ {
+  "no": 87,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म फिल्म हेर्छु।",
+  "roman": "ma philm herchu.",
+  "katakana": "マ フィルム ヘルチュ。",
+  "ja": "私は映画を観ます。",
+  "gloss": "ma 私｜philm 映画｜her＋chu 見る＋〈1単現〉"
+ },
+ {
+  "no": 88,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म काम गर्छु।",
+  "roman": "ma kām garchu.",
+  "katakana": "マ カーム ガルチュ。",
+  "ja": "私は仕事をします（働いています）。",
+  "gloss": "ma 私｜kām 仕事｜gar＋chu する＋〈1単現〉"
+ },
+ {
+  "no": 89,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म जापानमा बस्छु।",
+  "roman": "ma jāpānmā baschu.",
+  "katakana": "マ ジャーパーンマー バスチュ。",
+  "ja": "私は日本に住んでいます。",
+  "gloss": "ma 私｜jāpān＋mā 日本＋に｜bas＋chu 住む＋〈1単現〉"
+ },
+ {
+  "no": 90,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म अलिअलि नेपाली बोल्छु।",
+  "roman": "ma aliali nepālī bolchu.",
+  "katakana": "マ アリアリ ネパーリ ボルチュ。",
+  "ja": "私はネパール語を少し話します。",
+  "gloss": "ma 私｜aliali 少し｜nepālī ネパール語｜bol＋chu 話す＋〈1単現〉"
+ },
+ {
+  "no": 91,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म बुझ्छु।",
+  "roman": "ma bujhchu.",
+  "katakana": "マ ブジュチュ。",
+  "ja": "わかります。",
+  "gloss": "ma 私｜bujh＋chu 理解する＋〈1単現〉"
+ },
+ {
+  "no": 92,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म भोलि काठमाडौँ जान्छु।",
+  "roman": "ma bholi kāṭhmāḍaũ jānchu.",
+  "katakana": "マ ボリ カトマンズ ジャーンチュ。",
+  "ja": "私は明日カトマンズに行きます。",
+  "gloss": "ma 私｜bholi 明日｜kāṭhmāḍaũ カトマンズ（へ）｜jānchu 行く〈現在形で予定〉"
+ },
+ {
+  "no": 93,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म मासु खाँदिनँ।",
+  "roman": "ma māsu khā̃dinã.",
+  "katakana": "マ マース カーンディナン。",
+  "ja": "私は肉を食べません。",
+  "gloss": "ma 私｜māsu 肉｜khā̃＋dinã 食べ＋ない〈現在否定・1単〉"
+ },
+ {
+  "no": 94,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म रक्सी पिउँदिनँ।",
+  "roman": "ma raksī piũdinã.",
+  "katakana": "マ ラクシ ピウンディナン。",
+  "ja": "私はお酒を飲みません。",
+  "gloss": "ma 私｜raksī 酒〈蒸留酒〉｜piũ＋dinã 飲ま＋ない〈1単〉"
+ },
+ {
+  "no": 95,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म आज अफिस जाँदिनँ।",
+  "roman": "ma āja aphis jā̃dinã.",
+  "katakana": "マ アージャ アフィス ジャーンディナン。",
+  "ja": "私は今日オフィスに行きません。",
+  "gloss": "ma 私｜āja 今日｜aphis オフィス｜jā̃＋dinã 行か＋ない〈1単〉"
+ },
+ {
+  "no": 96,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म हिन्दी बोल्दिनँ।",
+  "roman": "ma hindī boldinã.",
+  "katakana": "マ ヒンディ ボルディナン。",
+  "ja": "私はヒンディー語を話しません。",
+  "gloss": "ma 私｜hindī ヒンディー語｜bol＋dinã 話さ＋ない〈1単〉"
+ },
+ {
+  "no": 97,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म धेरै टिभी हेर्दिनँ।",
+  "roman": "ma dherai ṭibhī herdinã.",
+  "katakana": "マ デライ ティビ ヘルディナン。",
+  "ja": "私はあまりテレビを見ません。",
+  "gloss": "ma 私｜dherai たくさん｜ṭibhī テレビ｜her＋dinã 見＋ない〈1単〉"
+ },
+ {
+  "no": 98,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म बुझ्दिनँ।",
+  "roman": "ma bujhdinã.",
+  "katakana": "マ ブジュディナン。",
+  "ja": "わかりません（理解できません）。",
+  "gloss": "ma 私｜bujh＋dinã 理解し＋ない〈1単〉"
+ },
+ {
+  "no": 99,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म सधैँ घरमा खाना खान्छु।",
+  "roman": "ma sadhaĩ gharmā khānā khānchu.",
+  "katakana": "マ サダイン ガルマー カーナー カーンチュ。",
+  "ja": "私はいつも家でごはんを食べます。",
+  "gloss": "ma 私｜sadhaĩ いつも｜ghar＋mā 家＋で｜khānā 食事｜khānchu 食べる"
+ },
+ {
+  "no": 100,
+  "set": 5,
+  "setTitle": "現在・習慣 -छु／否定 -दिनँ",
+  "target": "म आज काम गर्दिनँ।",
+  "roman": "ma āja kām gardinã.",
+  "katakana": "マ アージャ カーム ガルディナン。",
+  "ja": "私は今日は仕事をしません。",
+  "gloss": "ma 私｜āja 今日｜kām 仕事｜gar＋dinã し＋ない〈1単〉"
+ },
+ {
+  "no": 101,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले भात खाएँ।",
+  "roman": "maile bhāt khāẽ.",
+  "katakana": "マイレ バート カーエン。",
+  "ja": "私はごはんを食べました。",
+  "gloss": "ma＋le 私＋が〈能格〉｜bhāt ごはん｜khā＋ẽ 食べ＋た〈過去・1単〉※他動詞の過去→ले 必須"
+ },
+ {
+  "no": 102,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले चिया पिएँ।",
+  "roman": "maile ciyā piẽ.",
+  "katakana": "マイレ チヤー ピエン。",
+  "ja": "私はお茶を飲みました。",
+  "gloss": "maile 私が〈能格〉｜ciyā お茶｜pi＋ẽ 飲ん＋だ〈1単〉"
+ },
+ {
+  "no": 103,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले किताब पढेँ।",
+  "roman": "maile kitāb paḍhẽ.",
+  "katakana": "マイレ キターブ パデン。",
+  "ja": "私は本を読みました。",
+  "gloss": "maile 私が〈能格〉｜kitāb 本｜paḍh＋ẽ 読ん＋だ〈1単〉"
+ },
+ {
+  "no": 104,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले चिठी लेखेँ।",
+  "roman": "maile ciṭhī lekhẽ.",
+  "katakana": "マイレ チティ レケン。",
+  "ja": "私は手紙を書きました。",
+  "gloss": "maile 私が｜ciṭhī 手紙｜lekh＋ẽ 書い＋た"
+ },
+ {
+  "no": 105,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले फिल्म हेरेँ।",
+  "roman": "maile philm herẽ.",
+  "katakana": "マイレ フィルム ヘレン。",
+  "ja": "私は映画を観ました。",
+  "gloss": "maile 私が｜philm 映画｜her＋ẽ 見＋た"
+ },
+ {
+  "no": 106,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले नयाँ फोन किनेँ।",
+  "roman": "maile nayā̃ phon kinẽ.",
+  "katakana": "マイレ ナヤーン フォン キネン。",
+  "ja": "私は新しい電話を買いました。",
+  "gloss": "maile 私が｜nayā̃ 新しい｜phon 電話｜kin＋ẽ 買っ＋た"
+ },
+ {
+  "no": 107,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले साथीलाई फोन गरेँ।",
+  "roman": "maile sāthīlāī phon garẽ.",
+  "katakana": "マイレ サーティライ フォン ガレン。",
+  "ja": "私は友達に電話しました。",
+  "gloss": "maile 私が｜sāthī＋lāī 友達＋に｜phon 電話｜gar＋ẽ し＋た"
+ },
+ {
+  "no": 108,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले साथीलाई भेटेँ।",
+  "roman": "maile sāthīlāī bheṭẽ.",
+  "katakana": "マイレ サーティライ ベテン。",
+  "ja": "私は友達に会いました。",
+  "gloss": "maile 私が｜sāthī＋lāī 友達＋に〈人は लाई〉｜bheṭ＋ẽ 会っ＋た"
+ },
+ {
+  "no": 109,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले आमालाई उपहार दिएँ।",
+  "roman": "maile āmālāī upahār diẽ.",
+  "katakana": "マイレ アーマーライ ウパハール ディエン。",
+  "ja": "私は母にプレゼントをあげました。",
+  "gloss": "maile 私が｜āmā＋lāī 母＋に｜upahār 贈り物｜di＋ẽ あげ＋た"
+ },
+ {
+  "no": 110,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले काम गरेँ।",
+  "roman": "maile kām garẽ.",
+  "katakana": "マイレ カーム ガレン。",
+  "ja": "私は仕事をしました。",
+  "gloss": "maile 私が｜kām 仕事｜gar＋ẽ し＋た"
+ },
+ {
+  "no": 111,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले बुझिनँ।",
+  "roman": "maile bujhinã.",
+  "katakana": "マイレ ブジナン。",
+  "ja": "（私は）わかりませんでした。",
+  "gloss": "maile 私が｜bujh＋inã 理解し＋なかった〈過去否定・1単〉※否定でも ले は残る"
+ },
+ {
+  "no": 112,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले खाना खाइनँ।",
+  "roman": "maile khānā khāinã.",
+  "katakana": "マイレ カーナー カーイナン。",
+  "ja": "私はごはんを食べませんでした。",
+  "gloss": "maile 私が｜khānā 食事｜khā＋inã 食べ＋なかった〈1単〉"
+ },
+ {
+  "no": 113,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "मैले केही किनिनँ।",
+  "roman": "maile kehī kininã.",
+  "katakana": "マイレ ケヒ キニナン。",
+  "ja": "私は何も買いませんでした。",
+  "gloss": "maile 私が｜kehī 何も〈否定と呼応〉｜kin＋inã 買わ＋なかった"
+ },
+ {
+  "no": 114,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "म हिजो बजार गएँ।",
+  "roman": "ma hijo bajār gaẽ.",
+  "katakana": "マ ヒジョ バジャール ガエン。",
+  "ja": "私は昨日市場に行きました。",
+  "gloss": "ma 私〈自動詞なので ले なし〉｜hijo 昨日｜bajār 市場（へ）｜gaẽ 行った〈जानु の過去は ga- 語幹・1単〉"
+ },
+ {
+  "no": 115,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "म जापानबाट आएँ।",
+  "roman": "ma jāpānbāṭa āẽ.",
+  "katakana": "マ ジャーパーンバータ アーエン。",
+  "ja": "私は日本から来ました。",
+  "gloss": "ma 私〈自動詞〉｜jāpān＋bāṭa 日本＋から｜ā＋ẽ 来＋た〈1単〉"
+ },
+ {
+  "no": 116,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "म हिजो चाँडै सुतेँ।",
+  "roman": "ma hijo cā̃ḍai sutẽ.",
+  "katakana": "マ ヒジョ チャーンダイ ステン。",
+  "ja": "私は昨日早く寝ました。",
+  "gloss": "ma 私〈自動詞〉｜hijo 昨日｜cā̃ḍai 早く｜sut＋ẽ 寝＋た"
+ },
+ {
+  "no": 117,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "म आज चाँडै उठेँ।",
+  "roman": "ma āja cā̃ḍai uṭhẽ.",
+  "katakana": "マ アージャ チャーンダイ ウテン。",
+  "ja": "私は今日早く起きました。",
+  "gloss": "ma 私〈自動詞〉｜āja 今日｜cā̃ḍai 早く｜uṭh＋ẽ 起き＋た"
+ },
+ {
+  "no": 118,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "म हिजो घरमा बसेँ।",
+  "roman": "ma hijo gharmā basẽ.",
+  "katakana": "マ ヒジョ ガルマー バセン。",
+  "ja": "私は昨日家にいました（家で過ごしました）。",
+  "gloss": "ma 私〈自動詞〉｜hijo 昨日｜ghar＋mā 家＋に｜bas＋ẽ とどまっ＋た"
+ },
+ {
+  "no": 119,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "म थाकेँ।",
+  "roman": "ma thākẽ.",
+  "katakana": "マ ターケン。",
+  "ja": "私は疲れました。",
+  "gloss": "ma 私〈自動詞〉｜thāk＋ẽ 疲れ＋た〈1単〉"
+ },
+ {
+  "no": 120,
+  "set": 6,
+  "setTitle": "過去 -एँ／-इनँ と能格 मैले",
+  "target": "म हिजो अफिस गइनँ।",
+  "roman": "ma hijo aphis gainã.",
+  "katakana": "マ ヒジョ アフィス ガイナン。",
+  "ja": "私は昨日オフィスに行きませんでした。",
+  "gloss": "ma 私〈自動詞〉｜hijo 昨日｜aphis オフィス｜ga＋inã 行か＋なかった〈1単〉"
+ },
+ {
+  "no": 121,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म किताब पढ्दै छु।",
+  "roman": "ma kitāb paḍhdai chu.",
+  "katakana": "マ キターブ パドダイ チュ。",
+  "ja": "私は本を読んでいるところです。",
+  "gloss": "ma 私｜kitāb 本｜paḍh＋dai 読み＋つつ｜chu ある〈1単〉＝進行"
+ },
+ {
+  "no": 122,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म खाना खाँदै छु।",
+  "roman": "ma khānā khā̃dai chu.",
+  "katakana": "マ カーナー カーンダイ チュ。",
+  "ja": "私はごはんを食べているところです。",
+  "gloss": "ma 私｜khānā 食事｜khā̃＋dai 食べ＋つつ｜chu ある"
+ },
+ {
+  "no": 123,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म नेपाली सिक्दै छु।",
+  "roman": "ma nepālī sikdai chu.",
+  "katakana": "マ ネパーリ シクダイ チュ。",
+  "ja": "私はネパール語を勉強中です。",
+  "gloss": "ma 私｜nepālī ネパール語｜sik＋dai 学び＋つつ｜chu ある"
+ },
+ {
+  "no": 124,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म घर जाँदै छु।",
+  "roman": "ma ghar jā̃dai chu.",
+  "katakana": "マ ガル ジャーンダイ チュ。",
+  "ja": "私は家に帰るところです。",
+  "gloss": "ma 私｜ghar 家（へ）｜jā̃＋dai 行き＋つつ｜chu ある"
+ },
+ {
+  "no": 125,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म आउँदै छु।",
+  "roman": "ma āũdai chu.",
+  "katakana": "マ アーウンダイ チュ。",
+  "ja": "今向かっています。",
+  "gloss": "ma 私｜āũ＋dai 来＋つつ｜chu ある"
+ },
+ {
+  "no": 126,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म काम गर्दै छु।",
+  "roman": "ma kām gardai chu.",
+  "katakana": "マ カーム ガルダイ チュ。",
+  "ja": "私は仕事中です。",
+  "gloss": "ma 私｜kām 仕事｜gar＋dai し＋つつ｜chu ある"
+ },
+ {
+  "no": 127,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म टिभी हेर्दै छु।",
+  "roman": "ma ṭibhī herdai chu.",
+  "katakana": "マ ティビ ヘルダイ チュ。",
+  "ja": "私はテレビを見ているところです。",
+  "gloss": "ma 私｜ṭibhī テレビ｜her＋dai 見＋つつ｜chu ある"
+ },
+ {
+  "no": 128,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म थाकेको छु।",
+  "roman": "ma thākeko chu.",
+  "katakana": "マ ターケコ チュ。",
+  "ja": "私は疲れています。",
+  "gloss": "ma 私｜thāk＋eko 疲れ＋た（分詞）｜chu 状態にある〈1単〉＝完了で状態"
+ },
+ {
+  "no": 129,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "मैले यो किताब पढेको छु।",
+  "roman": "maile yo kitāb paḍheko chu.",
+  "katakana": "マイレ ヨ キターブ パデコ チュ。",
+  "ja": "私はこの本を読んだことがあります。",
+  "gloss": "maile 私が〈完了も ले〉｜yo この｜kitāb 本｜paḍh＋eko 読ん＋だ（分詞）｜chu ある〈1単〉"
+ },
+ {
+  "no": 130,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "मैले नेपाली खाना खाएको छु।",
+  "roman": "maile nepālī khānā khāeko chu.",
+  "katakana": "マイレ ネパーリ カーナー カーエコ チュ。",
+  "ja": "私はネパール料理を食べたことがあります。",
+  "gloss": "maile 私が｜nepālī ネパールの｜khānā 料理｜khā＋eko 食べ＋た（分詞）｜chu ある"
+ },
+ {
+  "no": 131,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म नेपाल गएको छु।",
+  "roman": "ma nepāl gaeko chu.",
+  "katakana": "マ ネパール ガエコ チュ。",
+  "ja": "私はネパールに行ったことがあります。",
+  "gloss": "ma 私〈自動詞〉｜nepāl ネパール（へ）｜ga＋eko 行っ＋た（分詞）｜chu ある"
+ },
+ {
+  "no": 132,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म हिजो घरमा थिएँ।",
+  "roman": "ma hijo gharmā thiẽ.",
+  "katakana": "マ ヒジョ ガルマー ティエン。",
+  "ja": "私は昨日家にいました。",
+  "gloss": "ma 私｜hijo 昨日｜ghar＋mā 家＋に｜thiẽ いた〈छ・हो 共通の過去・1単〉"
+ },
+ {
+  "no": 133,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म पहिले कर्मचारी थिएँ।",
+  "roman": "ma pahile karmacārī thiẽ.",
+  "katakana": "マ パヒレ カルマチャーリ ティエン。",
+  "ja": "私は以前、会社員でした。",
+  "gloss": "ma 私｜pahile 以前｜karmacārī 職員｜thiẽ ＝だった〈1単〉"
+ },
+ {
+  "no": 134,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म हिजो बिरामी थिएँ।",
+  "roman": "ma hijo birāmī thiẽ.",
+  "katakana": "マ ヒジョ ビラーミ ティエン。",
+  "ja": "私は昨日、具合が悪かったです。",
+  "gloss": "ma 私｜hijo 昨日｜birāmī 病気の｜thiẽ だった〈1単〉"
+ },
+ {
+  "no": 135,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म पहिले चिया पिउँथेँ।",
+  "roman": "ma pahile ciyā piũthẽ.",
+  "katakana": "マ パヒレ チヤー ピウンテン。",
+  "ja": "私は以前はお茶を飲んでいました。",
+  "gloss": "ma 私〈習慣なので ले なし〉｜pahile 以前｜ciyā お茶｜piũ＋thẽ 飲ん＋でいた〈過去習慣・1単〉"
+ },
+ {
+  "no": 136,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म पहिले नेपालमा बस्थेँ।",
+  "roman": "ma pahile nepālmā basthẽ.",
+  "katakana": "マ パヒレ ネパールマー バステン。",
+  "ja": "私は以前ネパールに住んでいました。",
+  "gloss": "ma 私｜pahile 以前｜nepāl＋mā ネパール＋に｜bas＋thẽ 住ん＋でいた〈1単〉"
+ },
+ {
+  "no": 137,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म पहिले धेरै किताब पढ्थेँ।",
+  "roman": "ma pahile dherai kitāb paḍhthẽ.",
+  "katakana": "マ パヒレ デライ キターブ パドテン。",
+  "ja": "私は以前、本をたくさん読んでいました。",
+  "gloss": "ma 私｜pahile 以前｜dherai たくさん｜kitāb 本｜paḍh＋thẽ 読ん＋でいた"
+ },
+ {
+  "no": 138,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म सधैँ घरमा हुन्छु।",
+  "roman": "ma sadhaĩ gharmā hunchu.",
+  "katakana": "マ サダイン ガルマー フンチュ。",
+  "ja": "私はいつも家にいます。",
+  "gloss": "ma 私｜sadhaĩ いつも｜ghar＋mā 家＋に｜hun＋chu いる＋〈習慣・1単〉※習慣的な所在は हुन्छु"
+ },
+ {
+  "no": 139,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म भोलि जानेछु।",
+  "roman": "ma bholi jānechu.",
+  "katakana": "マ ボリ ジャーネチュ。",
+  "ja": "私は明日行きます。",
+  "gloss": "ma 私｜bholi 明日｜jā＋nechu 行く＋〈未来・1単〉※書き言葉寄り。口語は जान्छु"
+ },
+ {
+  "no": 140,
+  "set": 7,
+  "setTitle": "進行・完了・過去・未来（छु が助動詞に）",
+  "target": "म यो काम गर्नेछु।",
+  "roman": "ma yo kām garnechu.",
+  "katakana": "マ ヨ カーム ガルネチュ。",
+  "ja": "私はこの仕事をやります。",
+  "gloss": "ma 私｜yo この｜kām 仕事｜gar＋nechu する＋〈未来・1単〉※改まった響き"
+ },
+ {
+  "no": 141,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "म नेपाली बोल्न सक्छु।",
+  "roman": "ma nepālī bolna sakchu.",
+  "katakana": "マ ネパーリ ボルナ サクチュ。",
+  "ja": "私はネパール語を話せます。",
+  "gloss": "ma 私〈主格〉｜nepālī ネパール語｜bol＋na 話す＋こと〈不定詞〉｜sak＋chu できる＋〈1単現〉"
+ },
+ {
+  "no": 142,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "म अलिअलि नेपाली बोल्न सक्छु।",
+  "roman": "ma aliali nepālī bolna sakchu.",
+  "katakana": "マ アリアリ ネパーリ ボルナ サクチュ。",
+  "ja": "私はネパール語を少し話せます。",
+  "gloss": "ma 私｜aliali 少し｜nepālī ネパール語｜bolna 話すこと｜sakchu できる"
+ },
+ {
+  "no": 143,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "म यो किताब पढ्न सक्छु।",
+  "roman": "ma yo kitāb paḍhna sakchu.",
+  "katakana": "マ ヨ キターブ パドナ サクチュ。",
+  "ja": "私はこの本を読めます。",
+  "gloss": "ma 私｜yo この｜kitāb 本｜paḍh＋na 読む＋こと｜sakchu できる"
+ },
+ {
+  "no": 144,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "म भोलि आउन सक्छु।",
+  "roman": "ma bholi āuna sakchu.",
+  "katakana": "マ ボリ アーウナ サクチュ。",
+  "ja": "私は明日来られます。",
+  "gloss": "ma 私｜bholi 明日｜āu＋na 来る＋こと｜sakchu できる"
+ },
+ {
+  "no": 145,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "म अहिले आउन सक्दिनँ।",
+  "roman": "ma ahile āuna sakdinã.",
+  "katakana": "マ アヒレ アーウナ サクディナン。",
+  "ja": "私は今は行けません。",
+  "gloss": "ma 私｜ahile 今｜āuna 来ること｜sak＋dinã でき＋ない〈1単〉"
+ },
+ {
+  "no": 146,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "म नेपाल जान चाहन्छु।",
+  "roman": "ma nepāl jāna cāhanchu.",
+  "katakana": "マ ネパール ジャーナ チャーハンチュ。",
+  "ja": "私はネパールに行きたいです。",
+  "gloss": "ma 私〈主格〉｜nepāl ネパール（へ）｜jā＋na 行く＋こと｜cāhan＋chu 望む＋〈1単現〉"
+ },
+ {
+  "no": 147,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "म नेपाली सिक्न चाहन्छु।",
+  "roman": "ma nepālī sikna cāhanchu.",
+  "katakana": "マ ネパーリ シクナ チャーハンチュ。",
+  "ja": "私はネパール語を学びたいです。",
+  "gloss": "ma 私｜nepālī ネパール語｜sik＋na 学ぶ＋こと｜cāhanchu 望む"
+ },
+ {
+  "no": 148,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "म तपाईंलाई भेट्न चाहन्छु।",
+  "roman": "ma tapāī̃lāī bheṭna cāhanchu.",
+  "katakana": "マ タパインライ ベトナ チャーハンチュ。",
+  "ja": "私はあなたに会いたいです。",
+  "gloss": "ma 私｜tapāī̃＋lāī あなた＋に｜bheṭ＋na 会う＋こと｜cāhanchu 望む"
+ },
+ {
+  "no": 149,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "मलाई चिया पिउन मन लाग्छ।",
+  "roman": "malāī ciyā piuna man lāgcha.",
+  "katakana": "マライ チヤー ピウナ マン ラーグチャ。",
+  "ja": "私はお茶が飲みたい気分です。",
+  "gloss": "ma＋lāī 私＋に〈与格〉｜ciyā お茶｜piu＋na 飲む＋こと｜man lāgcha 気持ちが生じる〈3単〉"
+ },
+ {
+  "no": 150,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "मलाई घर जान मन लाग्छ।",
+  "roman": "malāī ghar jāna man lāgcha.",
+  "katakana": "マライ ガル ジャーナ マン ラーグチャ。",
+  "ja": "私は家に帰りたい気分です。",
+  "gloss": "ma＋lāī 私＋に｜ghar 家（へ）｜jāna 行くこと｜man lāgcha 気持ちが生じる"
+ },
+ {
+  "no": 151,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "मलाई नेपाली खाना मन पर्छ।",
+  "roman": "malāī nepālī khānā man parcha.",
+  "katakana": "マライ ネパーリ カーナー マン パルチャ。",
+  "ja": "私はネパール料理が好きです。",
+  "gloss": "ma＋lāī 私＋に｜nepālī ネパールの｜khānā 料理｜man parcha 気に入る〈3単〉"
+ },
+ {
+  "no": 152,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "मलाई नेपाली अलिअलि आउँछ।",
+  "roman": "malāī nepālī aliali āũcha.",
+  "katakana": "マライ ネパーリ アリアリ アーウンチャ。",
+  "ja": "私はネパール語が少しできます。",
+  "gloss": "ma＋lāī 私＋に｜nepālī ネパール語｜aliali 少し｜āũ＋cha 来る＋〈3単〉＝「身についている」"
+ },
+ {
+  "no": 153,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "मैले जानुपर्छ।",
+  "roman": "maile jānuparcha.",
+  "katakana": "マイレ ジャーヌパルチャ。",
+  "ja": "私は行かなければなりません。",
+  "gloss": "ma＋le 私＋が〈能格〉｜jā＋nu＋parcha 行く＋こと＋が降りかかる〈पर्नु・3単固定〉"
+ },
+ {
+  "no": 154,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "मैले काम गर्नुपर्छ।",
+  "roman": "maile kām garnuparcha.",
+  "katakana": "マイレ カーム ガルヌパルチャ。",
+  "ja": "私は仕事をしなければなりません。",
+  "gloss": "maile 私が｜kām 仕事｜gar＋nuparcha し＋なければならない〈3単固定〉"
+ },
+ {
+  "no": 155,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "मैले भोलि चाँडै उठ्नुपर्छ।",
+  "roman": "maile bholi cā̃ḍai uṭhnuparcha.",
+  "katakana": "マイレ ボリ チャーンダイ ウトヌパルチャ。",
+  "ja": "私は明日早く起きなければなりません。",
+  "gloss": "maile 私が｜bholi 明日｜cā̃ḍai 早く｜uṭh＋nuparcha 起き＋なければならない ※自動詞でも ले"
+ },
+ {
+  "no": 156,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "मैले नेपाली सिक्नुपर्छ।",
+  "roman": "maile nepālī siknuparcha.",
+  "katakana": "マイレ ネパーリ シクヌパルチャ。",
+  "ja": "私はネパール語を学ばなければなりません。",
+  "gloss": "maile 私が｜nepālī ネパール語｜sik＋nuparcha 学ば＋なければならない"
+ },
+ {
+  "no": 157,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "मैले आज जानुपर्दैन।",
+  "roman": "maile āja jānupardaina.",
+  "katakana": "マイレ アージャ ジャーヌパルダイナ。",
+  "ja": "私は今日は行かなくていいです。",
+  "gloss": "maile 私が｜āja 今日｜jā＋nu＋pardaina 行く＋こと＋が降りかからない〈否定3単〉＝不要"
+ },
+ {
+  "no": 158,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "भित्र आउन हुन्छ?",
+  "roman": "bhitra āuna huncha?",
+  "katakana": "ビトラ アーウナ フンチャ？",
+  "ja": "入ってもいいですか？",
+  "gloss": "bhitra 中へ｜āu＋na 来る＋こと｜huncha （それで）よい〈हुनु・3単現〉※主語なしの許可表現"
+ },
+ {
+  "no": 159,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "म यहाँ बस्न हुन्छ?",
+  "roman": "ma yahā̃ basna huncha?",
+  "katakana": "マ ヤハーン バスナ フンチャ？",
+  "ja": "ここに座ってもいいですか？",
+  "gloss": "ma 私｜yahā̃ ここ（に）｜bas＋na 座る＋こと｜huncha よい〈3単〉"
+ },
+ {
+  "no": 160,
+  "set": 8,
+  "setTitle": "モーダル（-न＋助動詞、-नुपर्छ）",
+  "target": "मैले के गर्नुपर्छ?",
+  "roman": "maile ke garnuparcha?",
+  "katakana": "マイレ ケ ガルヌパルチャ？",
+  "ja": "私は何をしなければなりませんか？",
+  "gloss": "maile 私が｜ke 何｜gar＋nuparcha し＋なければならない？"
+ },
+ {
+  "no": 161,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं को हुनुहुन्छ?",
+  "roman": "tapāī̃ ko hunuhuncha?",
+  "katakana": "タパイン コ フヌフンチャ？",
+  "ja": "あなたはどなたですか？",
+  "gloss": "tapāī̃ あなた〈敬〉｜ko 誰〈属格の -को と同じ綴りの別の語〉｜hunuhuncha ＝でいらっしゃる〈हुनु の敬語形〉※हो と छ の区別が敬語では一本になる"
+ },
+ {
+  "no": 162,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं नेपाली हुनुहुन्छ?",
+  "roman": "tapāī̃ nepālī hunuhuncha?",
+  "katakana": "タパイン ネパーリ フヌフンチャ？",
+  "ja": "あなたはネパールの方ですか？",
+  "gloss": "tapāī̃ あなた｜nepālī ネパール人｜hunuhuncha ＝でいらっしゃる〈同定〉※疑問は文末を上げるだけ"
+ },
+ {
+  "no": 163,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं जापानी हुनुहुन्न?",
+  "roman": "tapāī̃ jāpānī hunuhunna?",
+  "katakana": "タパイン ジャーパーニ フヌフンナ？",
+  "ja": "あなたは日本の方ではないのですか？",
+  "gloss": "tapāī̃ あなた｜jāpānī 日本人｜hunuhunna ＝ではいらっしゃらない〈敬語の否定〉"
+ },
+ {
+  "no": 164,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं डाक्टर हुनुहुन्छ?",
+  "roman": "tapāī̃ ḍākṭar hunuhuncha?",
+  "katakana": "タパイン ダークタル フヌフンチャ？",
+  "ja": "あなたはお医者さんですか？",
+  "gloss": "tapāī̃ あなた｜ḍākṭar 医者｜hunuhuncha ＝でいらっしゃる"
+ },
+ {
+  "no": 165,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं कहाँ हुनुहुन्छ?",
+  "roman": "tapāī̃ kahā̃ hunuhuncha?",
+  "katakana": "タパイン カハーン フヌフンチャ？",
+  "ja": "あなたは今どこにいらっしゃいますか？",
+  "gloss": "tapāī̃ あなた｜kahā̃ どこ（に）｜hunuhuncha いらっしゃる〈所在も同じ形〉"
+ },
+ {
+  "no": 166,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं घरमा हुनुहुन्छ?",
+  "roman": "tapāī̃ gharmā hunuhuncha?",
+  "katakana": "タパイン ガルマー フヌフンチャ？",
+  "ja": "あなたはご自宅にいらっしゃいますか？",
+  "gloss": "tapāī̃ あなた｜ghar＋mā 家＋に｜hunuhuncha いらっしゃる"
+ },
+ {
+  "no": 167,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं अहिले अफिसमा हुनुहुन्छ?",
+  "roman": "tapāī̃ ahile aphismā hunuhuncha?",
+  "katakana": "タパイン アヒレ アフィスマー フヌフンチャ？",
+  "ja": "あなたは今オフィスにいらっしゃいますか？",
+  "gloss": "tapāī̃ あなた｜ahile 今｜aphis＋mā オフィス＋に｜hunuhuncha いらっしゃる"
+ },
+ {
+  "no": 168,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं ठीक हुनुहुन्छ?",
+  "roman": "tapāī̃ ṭhīk hunuhuncha?",
+  "katakana": "タパイン ティク フヌフンチャ？",
+  "ja": "大丈夫ですか？",
+  "gloss": "tapāī̃ あなた｜ṭhīk 大丈夫｜hunuhuncha でいらっしゃる〈状態〉"
+ },
+ {
+  "no": 169,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं कस्तो हुनुहुन्छ?",
+  "roman": "tapāī̃ kasto hunuhuncha?",
+  "katakana": "タパイン カスト フヌフンチャ？",
+  "ja": "お元気ですか？",
+  "gloss": "tapāī̃ あなた｜kasto どんな（状態）｜hunuhuncha でいらっしゃる"
+ },
+ {
+  "no": 170,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं तयार हुनुहुन्छ?",
+  "roman": "tapāī̃ tayār hunuhuncha?",
+  "katakana": "タパイン タヤール フヌフンチャ？",
+  "ja": "ご準備はできていますか？",
+  "gloss": "tapāī̃ あなた｜tayār 準備のできた｜hunuhuncha でいらっしゃる"
+ },
+ {
+  "no": 171,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं खुसी हुनुहुन्छ?",
+  "roman": "tapāī̃ khusī hunuhuncha?",
+  "katakana": "タパイン クシ フヌフンチャ？",
+  "ja": "あなたは幸せですか？",
+  "gloss": "tapāī̃ あなた｜khusī うれしい・幸せな｜hunuhuncha でいらっしゃる"
+ },
+ {
+  "no": 172,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं कहाँबाट हुनुहुन्छ?",
+  "roman": "tapāī̃ kahā̃bāṭa hunuhuncha?",
+  "katakana": "タパイン カハーンバータ フヌフンチャ？",
+  "ja": "どちらのご出身ですか？",
+  "gloss": "tapāī̃ あなた｜kahā̃＋bāṭa どこ＋から｜hunuhuncha でいらっしゃる"
+ },
+ {
+  "no": 173,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं कुन देशको हुनुहुन्छ?",
+  "roman": "tapāī̃ kun deśko hunuhuncha?",
+  "katakana": "タパイン クン デスコ フヌフンチャ？",
+  "ja": "どちらの国の方ですか？",
+  "gloss": "tapāī̃ あなた｜kun どの｜deś＋ko 国＋の（者）｜hunuhuncha でいらっしゃる"
+ },
+ {
+  "no": 174,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईंको नाम के हो?",
+  "roman": "tapāī̃ko nām ke ho?",
+  "katakana": "タパインコ ナーム ケ ホ？",
+  "ja": "お名前は何ですか？",
+  "gloss": "tapāī̃＋ko あなた＋の｜nām 名前｜ke 何｜ho ＝である〈3単〉※主語が「名前」なので敬語形にしない"
+ },
+ {
+  "no": 175,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईंको घर कहाँ हो?",
+  "roman": "tapāī̃ko ghar kahā̃ ho?",
+  "katakana": "タパインコ ガル カハーン ホ？",
+  "ja": "ご出身（地元）はどちらですか？",
+  "gloss": "tapāī̃＋ko あなた＋の｜ghar 家・郷里｜kahā̃ どこ｜ho ＝である〈出身を問う定型〉"
+ },
+ {
+  "no": 176,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईंको घर कहाँ छ?",
+  "roman": "tapāī̃ko ghar kahā̃ cha?",
+  "katakana": "タパインコ ガル カハーン チャ？",
+  "ja": "あなたの家はどこにありますか？",
+  "gloss": "tapāī̃＋ko あなた＋の｜ghar 家｜kahā̃ どこ（に）｜cha ある〈所在〉※前の文の हो と比べる"
+ },
+ {
+  "no": 177,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "यो कसको किताब हो?",
+  "roman": "yo kasko kitāb ho?",
+  "katakana": "ヨ カスコ キターブ ホ？",
+  "ja": "これは誰の本ですか？",
+  "gloss": "yo これ｜kas＋ko 誰＋の｜kitāb 本｜ho ＝である"
+ },
+ {
+  "no": 178,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "यो तपाईंको फोन हो?",
+  "roman": "yo tapāī̃ko phon ho?",
+  "katakana": "ヨ タパインコ フォン ホ？",
+  "ja": "これはあなたの電話ですか？",
+  "gloss": "yo これ｜tapāī̃＋ko あなた＋の｜phon 電話｜ho ＝である"
+ },
+ {
+  "no": 179,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं एक्लै हुनुहुन्छ?",
+  "roman": "tapāī̃ eklai hunuhuncha?",
+  "katakana": "タパイン エクライ フヌフンチャ？",
+  "ja": "おひとりですか？",
+  "gloss": "tapāī̃ あなた｜eklai ひとりで｜hunuhuncha いらっしゃる"
+ },
+ {
+  "no": 180,
+  "set": 9,
+  "setTitle": "敬語の तपाईं ＋ हुनुहुन्छ（同定も所在も一本）＋ के・को・कहाँ",
+  "target": "तपाईं भोलि यहाँ हुनुहुन्छ?",
+  "roman": "tapāī̃ bholi yahā̃ hunuhuncha?",
+  "katakana": "タパイン ボリ ヤハーン フヌフンチャ？",
+  "ja": "明日ここにいらっしゃいますか？",
+  "gloss": "tapāī̃ あなた｜bholi 明日｜yahā̃ ここ｜hunuhuncha いらっしゃる"
+ },
+ {
+  "no": 181,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंसँग पैसा छ?",
+  "roman": "tapāī̃sãga paisā cha?",
+  "katakana": "タパインサンガ パイサー チャ？",
+  "ja": "お金をお持ちですか？",
+  "gloss": "tapāī̃＋sãga あなた＋のところに｜paisā お金｜cha ある〈3単〉※主語は「お金」なので敬語形にならない"
+ },
+ {
+  "no": 182,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंसँग समय छ?",
+  "roman": "tapāī̃sãga samaya cha?",
+  "katakana": "タパインサンガ サマヤ チャ？",
+  "ja": "お時間はありますか？",
+  "gloss": "tapāī̃＋sãga あなた＋のところに｜samaya 時間｜cha ある"
+ },
+ {
+  "no": 183,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंसँग गाडी छ?",
+  "roman": "tapāī̃sãga gāḍī cha?",
+  "katakana": "タパインサンガ ガーディ チャ？",
+  "ja": "車をお持ちですか？",
+  "gloss": "tapāī̃＋sãga あなた＋のところに｜gāḍī 車｜cha ある"
+ },
+ {
+  "no": 184,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंको परिवारमा कति जना छन्?",
+  "roman": "tapāī̃ko parivārmā kati janā chan?",
+  "katakana": "タパインコ パリワールマー カティ ジャナー チャン？",
+  "ja": "ご家族は何人ですか？",
+  "gloss": "tapāī̃＋ko あなた＋の｜parivār＋mā 家族＋に｜kati 何｜janā 人〈人を数える語〉｜chan いる〈3複〉"
+ },
+ {
+  "no": 185,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंको उमेर कति हो?",
+  "roman": "tapāī̃ko umer kati ho?",
+  "katakana": "タパインコ ウメル カティ ホ？",
+  "ja": "おいくつですか？",
+  "gloss": "tapāī̃＋ko あなた＋の｜umer 年齢｜kati いくつ｜ho ＝である"
+ },
+ {
+  "no": 186,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंको फोन नम्बर के हो?",
+  "roman": "tapāī̃ko phon nambar ke ho?",
+  "katakana": "タパインコ フォン ナンバル ケ ホ？",
+  "ja": "お電話番号は何番ですか？",
+  "gloss": "tapāī̃＋ko あなた＋の｜phon nambar 電話番号｜ke 何｜ho ＝である"
+ },
+ {
+  "no": 187,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंको ठेगाना के हो?",
+  "roman": "tapāī̃ko ṭhegānā ke ho?",
+  "katakana": "タパインコ テガーナー ケ ホ？",
+  "ja": "ご住所はどちらですか？",
+  "gloss": "tapāī̃＋ko あなた＋の｜ṭhegānā 住所｜ke 何｜ho ＝である"
+ },
+ {
+  "no": 188,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंको कोठा कुन हो?",
+  "roman": "tapāī̃ko koṭhā kun ho?",
+  "katakana": "タパインコ コター クン ホ？",
+  "ja": "あなたのお部屋はどれですか？",
+  "gloss": "tapāī̃＋ko あなた＋の｜koṭhā 部屋｜kun どれ｜ho ＝である"
+ },
+ {
+  "no": 189,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंलाई थाहा छ?",
+  "roman": "tapāī̃lāī thāhā cha?",
+  "katakana": "タパインライ ターハー チャ？",
+  "ja": "ご存じですか？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜thāhā 知識｜cha ある〈3単〉※与格構文は敬語でも動詞が変わらない"
+ },
+ {
+  "no": 190,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंलाई थाहा छैन?",
+  "roman": "tapāī̃lāī thāhā chaina?",
+  "katakana": "タパインライ ターハー チャイナ？",
+  "ja": "ご存じないのですか？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜thāhā 知識｜chaina ない〈3単〉"
+ },
+ {
+  "no": 191,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंलाई भोक लाग्यो?",
+  "roman": "tapāī̃lāī bhok lāgyo?",
+  "katakana": "タパインライ ボク ラーギョ？",
+  "ja": "お腹がすきましたか？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜bhok 空腹｜lāgyo 生じた〈3単〉"
+ },
+ {
+  "no": 192,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंलाई तिर्खा लाग्यो?",
+  "roman": "tapāī̃lāī tirkhā lāgyo?",
+  "katakana": "タパインライ ティルカー ラーギョ？",
+  "ja": "のどが渇きましたか？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜tirkhā のどの渇き｜lāgyo 生じた"
+ },
+ {
+  "no": 193,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंलाई जाडो भयो?",
+  "roman": "tapāī̃lāī jāḍo bhayo?",
+  "katakana": "タパインライ ジャード バヨ？",
+  "ja": "寒いですか？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜jāḍo 寒さ｜bhayo なった〈3単〉"
+ },
+ {
+  "no": 194,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंलाई सन्चो छ?",
+  "roman": "tapāī̃lāī sanco cha?",
+  "katakana": "タパインライ サンチョ チャ？",
+  "ja": "お加減はいかがですか（お元気ですか）？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜sanco 快調｜cha ある〈3単〉"
+ },
+ {
+  "no": 195,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंलाई चिया मन पर्छ?",
+  "roman": "tapāī̃lāī ciyā man parcha?",
+  "katakana": "タパインライ チヤー マン パルチャ？",
+  "ja": "お茶はお好きですか？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜ciyā お茶｜man parcha 気に入る〈3単〉"
+ },
+ {
+  "no": 196,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंलाई कुन खाना मन पर्छ?",
+  "roman": "tapāī̃lāī kun khānā man parcha?",
+  "katakana": "タパインライ クン カーナー マン パルチャ？",
+  "ja": "どの料理がお好きですか？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜kun どの｜khānā 料理｜man parcha 気に入る"
+ },
+ {
+  "no": 197,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंलाई नेपाली आउँछ?",
+  "roman": "tapāī̃lāī nepālī āũcha?",
+  "katakana": "タパインライ ネパーリ アーウンチャ？",
+  "ja": "ネパール語はおできになりますか？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜nepālī ネパール語｜āũcha 来る〈3単〉＝身についている"
+ },
+ {
+  "no": 198,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंलाई कस्तो लाग्यो?",
+  "roman": "tapāī̃lāī kasto lāgyo?",
+  "katakana": "タパインライ カスト ラーギョ？",
+  "ja": "いかがでしたか（どう感じましたか）？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜kasto どのように｜lāgyo 感じられた〈3単〉"
+ },
+ {
+  "no": 199,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "तपाईंलाई के चाहियो?",
+  "roman": "tapāī̃lāī ke cāhiyo?",
+  "katakana": "タパインライ ケ チャーヒヨ？",
+  "ja": "何がご入用ですか？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜ke 何｜cāhiyo 必要だ〈चाहिनु・3単〉※「必要」も与格構文"
+ },
+ {
+  "no": 200,
+  "set": 10,
+  "setTitle": "所有・与格は敬語でも形が変わらない ＋ कति・कुन・कस्तो",
+  "target": "मलाई पानी चाहियो।",
+  "roman": "malāī pānī cāhiyo.",
+  "katakana": "マライ パーニ チャーヒヨ。",
+  "ja": "私は水が欲しいです（水が要ります）。",
+  "gloss": "ma＋lāī 私＋に｜pānī 水｜cāhiyo 必要だ〈3単〉"
+ },
+ {
+  "no": 201,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं के गर्नुहुन्छ?",
+  "roman": "tapāī̃ ke garnuhuncha?",
+  "katakana": "タパイン ケ ガルヌフンチャ？",
+  "ja": "お仕事は何をなさっていますか？",
+  "gloss": "tapāī̃ あなた｜ke 何｜gar＋nuhuncha なさる〈語幹＋नुहुन्छ＝敬語・現在〉"
+ },
+ {
+  "no": 202,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं कहाँ काम गर्नुहुन्छ?",
+  "roman": "tapāī̃ kahā̃ kām garnuhuncha?",
+  "katakana": "タパイン カハーン カーム ガルヌフンチャ？",
+  "ja": "どちらでお勤めですか？",
+  "gloss": "tapāī̃ あなた｜kahā̃ どこ（で）｜kām 仕事｜garnuhuncha なさる"
+ },
+ {
+  "no": 203,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं कहाँ बस्नुहुन्छ?",
+  "roman": "tapāī̃ kahā̃ basnuhuncha?",
+  "katakana": "タパイン カハーン バスヌフンチャ？",
+  "ja": "どちらにお住まいですか？",
+  "gloss": "tapāī̃ あなた｜kahā̃ どこ（に）｜bas＋nuhuncha 住んでいらっしゃる"
+ },
+ {
+  "no": 204,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं कहिले जानुहुन्छ?",
+  "roman": "tapāī̃ kahile jānuhuncha?",
+  "katakana": "タパイン カヒレ ジャーヌフンチャ？",
+  "ja": "いつ行かれますか？",
+  "gloss": "tapāī̃ あなた｜kahile いつ｜jā＋nuhuncha 行かれる"
+ },
+ {
+  "no": 205,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं कहिले आउनुहुन्छ?",
+  "roman": "tapāī̃ kahile āunuhuncha?",
+  "katakana": "タパイン カヒレ アーウヌフンチャ？",
+  "ja": "いついらっしゃいますか？",
+  "gloss": "tapāī̃ あなた｜kahile いつ｜āu＋nuhuncha 来られる"
+ },
+ {
+  "no": 206,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं किन जानुहुन्छ?",
+  "roman": "tapāī̃ kina jānuhuncha?",
+  "katakana": "タパイン キナ ジャーヌフンチャ？",
+  "ja": "なぜ行かれるのですか？",
+  "gloss": "tapāī̃ あなた｜kina なぜ｜jānuhuncha 行かれる"
+ },
+ {
+  "no": 207,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं कसरी अफिस जानुहुन्छ?",
+  "roman": "tapāī̃ kasarī aphis jānuhuncha?",
+  "katakana": "タパイン カサリ アフィス ジャーヌフンチャ？",
+  "ja": "オフィスへはどうやって行かれますか？",
+  "gloss": "tapāī̃ あなた｜kasarī どうやって｜aphis オフィス（へ）｜jānuhuncha 行かれる"
+ },
+ {
+  "no": 208,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं बसमा जानुहुन्छ?",
+  "roman": "tapāī̃ basmā jānuhuncha?",
+  "katakana": "タパイン バスマー ジャーヌフンチャ？",
+  "ja": "バスで行かれますか？",
+  "gloss": "tapāī̃ あなた｜bas＋mā バス＋に（乗って）｜jānuhuncha 行かれる"
+ },
+ {
+  "no": 209,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं चिया पिउनुहुन्छ?",
+  "roman": "tapāī̃ ciyā piunuhuncha?",
+  "katakana": "タパイン チヤー ピウヌフンチャ？",
+  "ja": "お茶を召し上がりますか？",
+  "gloss": "tapāī̃ あなた｜ciyā お茶｜piu＋nuhuncha 飲まれる"
+ },
+ {
+  "no": 210,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं चियामा चिनी हाल्नुहुन्छ?",
+  "roman": "tapāī̃ ciyāmā cinī hālnuhuncha?",
+  "katakana": "タパイン チヤーマー チニ ハールヌフンチャ？",
+  "ja": "お茶に砂糖を入れますか？",
+  "gloss": "tapāī̃ あなた｜ciyā＋mā お茶＋に｜cinī 砂糖｜hāl＋nuhuncha 入れられる"
+ },
+ {
+  "no": 211,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं मासु खानुहुन्छ?",
+  "roman": "tapāī̃ māsu khānuhuncha?",
+  "katakana": "タパイン マース カーヌフンチャ？",
+  "ja": "お肉は召し上がりますか？",
+  "gloss": "tapāī̃ あなた｜māsu 肉｜khā＋nuhuncha 食べられる"
+ },
+ {
+  "no": 212,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं रक्सी पिउनुहुन्न?",
+  "roman": "tapāī̃ raksī piunuhunna?",
+  "katakana": "タパイン ラクシ ピウヌフンナ？",
+  "ja": "お酒は召し上がらないのですか？",
+  "gloss": "tapāī̃ あなた｜raksī 酒｜piu＋nuhunna 飲まれない〈敬語・現在否定〉"
+ },
+ {
+  "no": 213,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं अंग्रेजी बोल्नुहुन्छ?",
+  "roman": "tapāī̃ aṅgrejī bolnuhuncha?",
+  "katakana": "タパイン アングレジ ボルヌフンチャ？",
+  "ja": "英語を話されますか？",
+  "gloss": "tapāī̃ あなた｜aṅgrejī 英語｜bol＋nuhuncha 話される"
+ },
+ {
+  "no": 214,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं कुन भाषा बोल्नुहुन्छ?",
+  "roman": "tapāī̃ kun bhāṣā bolnuhuncha?",
+  "katakana": "タパイン クン バーサー ボルヌフンチャ？",
+  "ja": "何語を話されますか？",
+  "gloss": "tapāī̃ あなた｜kun どの｜bhāṣā 言語｜bolnuhuncha 話される"
+ },
+ {
+  "no": 215,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं मलाई चिन्नुहुन्छ?",
+  "roman": "tapāī̃ malāī cinnuhuncha?",
+  "katakana": "タパイン マライ チンヌフンチャ？",
+  "ja": "私のことをご存じですか？",
+  "gloss": "tapāī̃ あなた｜ma＋lāī 私＋を〈人の目的語〉｜cin＋nuhuncha 見知っていらっしゃる"
+ },
+ {
+  "no": 216,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं मेरो कुरा बुझ्नुहुन्छ?",
+  "roman": "tapāī̃ mero kurā bujhnuhuncha?",
+  "katakana": "タパイン メロ クラー ブジュヌフンチャ？",
+  "ja": "私の言うことがわかりますか？",
+  "gloss": "tapāī̃ あなた｜mero 私の｜kurā 話・言うこと｜bujh＋nuhuncha 理解される"
+ },
+ {
+  "no": 217,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं हरेक दिन किताब पढ्नुहुन्छ?",
+  "roman": "tapāī̃ harek din kitāb paḍhnuhuncha?",
+  "katakana": "タパイン ハレク ディン キターブ パドヌフンチャ？",
+  "ja": "毎日本を読まれますか？",
+  "gloss": "tapāī̃ あなた｜harek din 毎日｜kitāb 本｜paḍh＋nuhuncha 読まれる"
+ },
+ {
+  "no": 218,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं कति बजे उठ्नुहुन्छ?",
+  "roman": "tapāī̃ kati baje uṭhnuhuncha?",
+  "katakana": "タパイン カティ バジェ ウトヌフンチャ？",
+  "ja": "何時に起きられますか？",
+  "gloss": "tapāī̃ あなた｜kati baje 何時に〈कति＋बजे〉｜uṭh＋nuhuncha 起きられる"
+ },
+ {
+  "no": 219,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं कहिले सुत्नुहुन्छ?",
+  "roman": "tapāī̃ kahile sutnuhuncha?",
+  "katakana": "タパイン カヒレ ストヌフンチャ？",
+  "ja": "いつお休みになりますか？",
+  "gloss": "tapāī̃ あなた｜kahile いつ｜sut＋nuhuncha 寝られる"
+ },
+ {
+  "no": 220,
+  "set": 11,
+  "setTitle": "現在・習慣 -नुहुन्छ／-नुहुन्न ＋ कहिले・किन・कसरी",
+  "target": "तपाईं आज अफिस जानुहुन्न?",
+  "roman": "tapāī̃ āja aphis jānuhunna?",
+  "katakana": "タパイン アージャ アフィス ジャーヌフンナ？",
+  "ja": "今日はオフィスに行かれないのですか？",
+  "gloss": "tapāī̃ あなた｜āja 今日｜aphis オフィス｜jā＋nuhunna 行かれない"
+ },
+ {
+  "no": 221,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईंले खाना खानुभयो?",
+  "roman": "tapāī̃le khānā khānubhayo?",
+  "katakana": "タパインレ カーナー カーヌバヨ？",
+  "ja": "お食事は済みましたか？",
+  "gloss": "tapāī̃＋le あなた＋が〈能格〉｜khānā 食事｜khā＋nubhayo 食べられた〈語幹＋नुभयो＝敬語・過去〉※あいさつ代わりの定番"
+ },
+ {
+  "no": 222,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईंले चिया पिउनुभयो?",
+  "roman": "tapāī̃le ciyā piunubhayo?",
+  "katakana": "タパインレ チヤー ピウヌバヨ？",
+  "ja": "お茶は飲まれましたか？",
+  "gloss": "tapāī̃le あなたが〈能格〉｜ciyā お茶｜piu＋nubhayo 飲まれた"
+ },
+ {
+  "no": 223,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईंले के किन्नुभयो?",
+  "roman": "tapāī̃le ke kinnubhayo?",
+  "katakana": "タパインレ ケ キンヌバヨ？",
+  "ja": "何を買われましたか？",
+  "gloss": "tapāī̃le あなたが｜ke 何｜kin＋nubhayo 買われた"
+ },
+ {
+  "no": 224,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईंले मेरो चिठी पढ्नुभयो?",
+  "roman": "tapāī̃le mero ciṭhī paḍhnubhayo?",
+  "katakana": "タパインレ メロ チティ パドヌバヨ？",
+  "ja": "私の手紙を読まれましたか？",
+  "gloss": "tapāī̃le あなたが｜mero 私の｜ciṭhī 手紙｜paḍh＋nubhayo 読まれた"
+ },
+ {
+  "no": 225,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईंले यो फिल्म हेर्नुभयो?",
+  "roman": "tapāī̃le yo philm hernubhayo?",
+  "katakana": "タパインレ ヨ フィルム ヘルヌバヨ？",
+  "ja": "この映画をご覧になりましたか？",
+  "gloss": "tapāī̃le あなたが｜yo この｜philm 映画｜her＋nubhayo 見られた"
+ },
+ {
+  "no": 226,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईंले कसलाई फोन गर्नुभयो?",
+  "roman": "tapāī̃le kaslāī phon garnubhayo?",
+  "katakana": "タパインレ カスライ フォン ガルヌバヨ？",
+  "ja": "誰に電話されましたか？",
+  "gloss": "tapāī̃le あなたが｜kas＋lāī 誰＋に｜phon 電話｜gar＋nubhayo なさった"
+ },
+ {
+  "no": 227,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईंले कसलाई भेट्नुभयो?",
+  "roman": "tapāī̃le kaslāī bheṭnubhayo?",
+  "katakana": "タパインレ カスライ ベトヌバヨ？",
+  "ja": "誰に会われましたか？",
+  "gloss": "tapāī̃le あなたが｜kas＋lāī 誰＋に｜bheṭ＋nubhayo 会われた"
+ },
+ {
+  "no": 228,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईंले बुझ्नुभयो?",
+  "roman": "tapāī̃le bujhnubhayo?",
+  "katakana": "タパインレ ブジュヌバヨ？",
+  "ja": "おわかりになりましたか？",
+  "gloss": "tapāī̃le あなたが｜bujh＋nubhayo 理解された"
+ },
+ {
+  "no": 229,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईंले किन खाना खानुभएन?",
+  "roman": "tapāī̃le kina khānā khānubhaena?",
+  "katakana": "タパインレ キナ カーナー カーヌバエナ？",
+  "ja": "なぜお食事をされなかったのですか？",
+  "gloss": "tapāī̃le あなたが｜kina なぜ｜khānā 食事｜khā＋nubhaena 食べられなかった〈敬語・過去否定〉"
+ },
+ {
+  "no": 230,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईंले केही किन्नुभएन?",
+  "roman": "tapāī̃le kehī kinnubhaena?",
+  "katakana": "タパインレ ケヒ キンヌバエナ？",
+  "ja": "何も買われなかったのですか？",
+  "gloss": "tapāī̃le あなたが｜kehī 何も｜kin＋nubhaena 買われなかった"
+ },
+ {
+  "no": 231,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईं कहिले आउनुभयो?",
+  "roman": "tapāī̃ kahile āunubhayo?",
+  "katakana": "タパイン カヒレ アーウヌバヨ？",
+  "ja": "いついらっしゃった（着かれた）のですか？",
+  "gloss": "tapāī̃ あなた〈自動詞なので ले なし〉｜kahile いつ｜āu＋nubhayo 来られた"
+ },
+ {
+  "no": 232,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईं कहाँ जानुभयो?",
+  "roman": "tapāī̃ kahā̃ jānubhayo?",
+  "katakana": "タパイン カハーン ジャーヌバヨ？",
+  "ja": "どこへ行かれましたか？",
+  "gloss": "tapāī̃ あなた〈自動詞〉｜kahā̃ どこ（へ）｜jā＋nubhayo 行かれた ※敬語過去は jā- 語幹のまま"
+ },
+ {
+  "no": 233,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईं कहाँबाट आउनुभयो?",
+  "roman": "tapāī̃ kahā̃bāṭa āunubhayo?",
+  "katakana": "タパイン カハーンバータ アーウヌバヨ？",
+  "ja": "どちらからいらっしゃいましたか？",
+  "gloss": "tapāī̃ あなた｜kahā̃＋bāṭa どこ＋から｜āunubhayo 来られた"
+ },
+ {
+  "no": 234,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईं कोसँग जानुभयो?",
+  "roman": "tapāī̃ kosãga jānubhayo?",
+  "katakana": "タパイン コサンガ ジャーヌバヨ？",
+  "ja": "誰と行かれましたか？",
+  "gloss": "tapāī̃ あなた｜ko＋sãga 誰＋と｜jānubhayo 行かれた"
+ },
+ {
+  "no": 235,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईं हिजो किन आउनुभएन?",
+  "roman": "tapāī̃ hijo kina āunubhaena?",
+  "katakana": "タパイン ヒジョ キナ アーウヌバエナ？",
+  "ja": "昨日はなぜいらっしゃらなかったのですか？",
+  "gloss": "tapāī̃ あなた｜hijo 昨日｜kina なぜ｜āu＋nubhaena 来られなかった"
+ },
+ {
+  "no": 236,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईं हिजो कति बजे सुत्नुभयो?",
+  "roman": "tapāī̃ hijo kati baje sutnubhayo?",
+  "katakana": "タパイン ヒジョ カティ バジェ ストヌバヨ？",
+  "ja": "昨日は何時に寝られましたか？",
+  "gloss": "tapāī̃ あなた｜hijo 昨日｜kati baje 何時に｜sut＋nubhayo 寝られた"
+ },
+ {
+  "no": 237,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईं आज कति बजे उठ्नुभयो?",
+  "roman": "tapāī̃ āja kati baje uṭhnubhayo?",
+  "katakana": "タパイン アージャ カティ バジェ ウトヌバヨ？",
+  "ja": "今日は何時に起きられましたか？",
+  "gloss": "tapāī̃ あなた｜āja 今日｜kati baje 何時に｜uṭh＋nubhayo 起きられた"
+ },
+ {
+  "no": 238,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईं थाक्नुभयो?",
+  "roman": "tapāī̃ thāknubhayo?",
+  "katakana": "タパイン タークヌバヨ？",
+  "ja": "お疲れになりましたか？",
+  "gloss": "tapāī̃ あなた〈自動詞〉｜thāk＋nubhayo 疲れられた"
+ },
+ {
+  "no": 239,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईं कसरी आउनुभयो?",
+  "roman": "tapāī̃ kasarī āunubhayo?",
+  "katakana": "タパイン カサリ アーウヌバヨ？",
+  "ja": "どうやっていらっしゃいましたか？",
+  "gloss": "tapāī̃ あなた｜kasarī どうやって｜āunubhayo 来られた"
+ },
+ {
+  "no": 240,
+  "set": 12,
+  "setTitle": "過去 -नुभयो／-नुभएन と तपाईंले（能格は敬語でも同じ）",
+  "target": "तपाईं नेपाल कहिले जानुभयो?",
+  "roman": "tapāī̃ nepāl kahile jānubhayo?",
+  "katakana": "タパイン ネパール カヒレ ジャーヌバヨ？",
+  "ja": "いつネパールに行かれたのですか？",
+  "gloss": "tapāī̃ あなた｜nepāl ネパール（へ）｜kahile いつ｜jānubhayo 行かれた"
+ },
+ {
+  "no": 241,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईं के गर्दै हुनुहुन्छ?",
+  "roman": "tapāī̃ ke gardai hunuhuncha?",
+  "katakana": "タパイン ケ ガルダイ フヌフンチャ？",
+  "ja": "今何をなさっていますか？",
+  "gloss": "tapāī̃ あなた｜ke 何｜gar＋dai し＋つつ｜hunuhuncha いらっしゃる〈進行＝-दै＋हुनुहुन्छ〉"
+ },
+ {
+  "no": 242,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईं कहाँ जाँदै हुनुहुन्छ?",
+  "roman": "tapāī̃ kahā̃ jā̃dai hunuhuncha?",
+  "katakana": "タパイン カハーン ジャーンダイ フヌフンチャ？",
+  "ja": "どちらへお出かけですか？",
+  "gloss": "tapāī̃ あなた｜kahā̃ どこ（へ）｜jā̃＋dai 行き＋つつ｜hunuhuncha いらっしゃる"
+ },
+ {
+  "no": 243,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईं नेपाली सिक्दै हुनुहुन्छ?",
+  "roman": "tapāī̃ nepālī sikdai hunuhuncha?",
+  "katakana": "タパイン ネパーリ シクダイ フヌフンチャ？",
+  "ja": "ネパール語を勉強中ですか？",
+  "gloss": "tapāī̃ あなた｜nepālī ネパール語｜sik＋dai 学び＋つつ｜hunuhuncha いらっしゃる"
+ },
+ {
+  "no": 244,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईं के पढ्दै हुनुहुन्छ?",
+  "roman": "tapāī̃ ke paḍhdai hunuhuncha?",
+  "katakana": "タパイン ケ パドダイ フヌフンチャ？",
+  "ja": "何を読んでいらっしゃるのですか？",
+  "gloss": "tapāī̃ あなた｜ke 何｜paḍh＋dai 読み＋つつ｜hunuhuncha いらっしゃる"
+ },
+ {
+  "no": 245,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईं के खाँदै हुनुहुन्छ?",
+  "roman": "tapāī̃ ke khā̃dai hunuhuncha?",
+  "katakana": "タパイン ケ カーンダイ フヌフンチャ？",
+  "ja": "何を召し上がっているのですか？",
+  "gloss": "tapāī̃ あなた｜ke 何｜khā̃＋dai 食べ＋つつ｜hunuhuncha いらっしゃる"
+ },
+ {
+  "no": 246,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईं काम गर्दै हुनुहुन्छ?",
+  "roman": "tapāī̃ kām gardai hunuhuncha?",
+  "katakana": "タパイン カーム ガルダイ フヌフンチャ？",
+  "ja": "お仕事中ですか？",
+  "gloss": "tapāī̃ あなた｜kām 仕事｜gar＋dai し＋つつ｜hunuhuncha いらっしゃる"
+ },
+ {
+  "no": 247,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईं आउँदै हुनुहुन्छ?",
+  "roman": "tapāī̃ āũdai hunuhuncha?",
+  "katakana": "タパイン アーウンダイ フヌフンチャ？",
+  "ja": "こちらに向かっていらっしゃいますか？",
+  "gloss": "tapāī̃ あなた｜āũ＋dai 来＋つつ｜hunuhuncha いらっしゃる"
+ },
+ {
+  "no": 248,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईं के हेर्दै हुनुहुन्छ?",
+  "roman": "tapāī̃ ke herdai hunuhuncha?",
+  "katakana": "タパイン ケ ヘルダイ フヌフンチャ？",
+  "ja": "何をご覧になっているのですか？",
+  "gloss": "tapāī̃ あなた｜ke 何｜her＋dai 見＋つつ｜hunuhuncha いらっしゃる"
+ },
+ {
+  "no": 249,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईं नेपाल जानुभएको छ?",
+  "roman": "tapāī̃ nepāl jānubhaeko cha?",
+  "katakana": "タパイン ネパール ジャーヌバエコ チャ？",
+  "ja": "ネパールに行かれたことはありますか？",
+  "gloss": "tapāī̃ あなた｜nepāl ネパール（へ）｜jā＋nubhaeko 行かれた〈敬語の完了分詞〉｜cha ある〈3単のまま〉"
+ },
+ {
+  "no": 250,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईं जापान आउनुभएको छ?",
+  "roman": "tapāī̃ jāpān āunubhaeko cha?",
+  "katakana": "タパイン ジャーパーン アーウヌバエコ チャ？",
+  "ja": "日本にいらっしゃったことはありますか？",
+  "gloss": "tapāī̃ あなた｜jāpān 日本（へ）｜āu＋nubhaeko 来られた（分詞）｜cha ある"
+ },
+ {
+  "no": 251,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईं पहिले नेपाल आउनुभएको छ?",
+  "roman": "tapāī̃ pahile nepāl āunubhaeko cha?",
+  "katakana": "タパイン パヒレ ネパール アーウヌバエコ チャ？",
+  "ja": "以前ネパールにいらっしゃったことはありますか？",
+  "gloss": "tapāī̃ あなた｜pahile 以前｜nepāl ネパール（へ）｜āunubhaeko 来られた（分詞）｜cha ある"
+ },
+ {
+  "no": 252,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईंले मोमो खानुभएको छ?",
+  "roman": "tapāī̃le momo khānubhaeko cha?",
+  "katakana": "タパインレ モモ カーヌバエコ チャ？",
+  "ja": "モモを召し上がったことはありますか？",
+  "gloss": "tapāī̃＋le あなた＋が〈完了の他動詞も ले〉｜momo モモ〈蒸し餃子〉｜khā＋nubhaeko 食べられた（分詞）｜cha ある"
+ },
+ {
+  "no": 253,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईंले यो किताब पढ्नुभएको छ?",
+  "roman": "tapāī̃le yo kitāb paḍhnubhaeko cha?",
+  "katakana": "タパインレ ヨ キターブ パドヌバエコ チャ？",
+  "ja": "この本を読まれたことはありますか？",
+  "gloss": "tapāī̃le あなたが｜yo この｜kitāb 本｜paḍh＋nubhaeko 読まれた（分詞）｜cha ある"
+ },
+ {
+  "no": 254,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईंले दाल भात खानुभएको छ?",
+  "roman": "tapāī̃le dāl bhāt khānubhaeko cha?",
+  "katakana": "タパインレ ダール バート カーヌバエコ チャ？",
+  "ja": "ダルバートを召し上がったことはありますか？",
+  "gloss": "tapāī̃le あなたが｜dāl 豆スープ｜bhāt ごはん｜khānubhaeko 食べられた（分詞）｜cha ある"
+ },
+ {
+  "no": 255,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईंले यो गीत सुन्नुभएको छ?",
+  "roman": "tapāī̃le yo gīt sunnubhaeko cha?",
+  "katakana": "タパインレ ヨ ギト スンヌバエコ チャ？",
+  "ja": "この歌を聞かれたことはありますか？",
+  "gloss": "tapāī̃le あなたが｜yo この｜gīt 歌｜sun＋nubhaeko 聞かれた（分詞）｜cha ある"
+ },
+ {
+  "no": 256,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईंले खाना खानुभएको छैन?",
+  "roman": "tapāī̃le khānā khānubhaeko chaina?",
+  "katakana": "タパインレ カーナー カーヌバエコ チャイナ？",
+  "ja": "まだお食事をされていないのですか？",
+  "gloss": "tapāī̃le あなたが｜khānā 食事｜khānubhaeko 食べられた（分詞）｜chaina ない〈3単〉＝まだ〜していない"
+ },
+ {
+  "no": 257,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईं कति दिन नेपालमा बस्नुभयो?",
+  "roman": "tapāī̃ kati din nepālmā basnubhayo?",
+  "katakana": "タパイン カティ ディン ネパールマー バスヌバヨ？",
+  "ja": "ネパールに何日滞在されましたか？",
+  "gloss": "tapāī̃ あなた｜kati din 何日｜nepāl＋mā ネパール＋に｜bas＋nubhayo 滞在された"
+ },
+ {
+  "no": 258,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईंले नेपाली कहाँ सिक्नुभयो?",
+  "roman": "tapāī̃le nepālī kahā̃ siknubhayo?",
+  "katakana": "タパインレ ネパーリ カハーン シクヌバヨ？",
+  "ja": "ネパール語はどこで習われましたか？",
+  "gloss": "tapāī̃le あなたが｜nepālī ネパール語｜kahā̃ どこ（で）｜sik＋nubhayo 学ばれた"
+ },
+ {
+  "no": 259,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईंले मेरो फोन देख्नुभयो?",
+  "roman": "tapāī̃le mero phon dekhnubhayo?",
+  "katakana": "タパインレ メロ フォン デクヌバヨ？",
+  "ja": "私の電話を見かけませんでしたか？",
+  "gloss": "tapāī̃le あなたが｜mero 私の｜phon 電話｜dekh＋nubhayo 見かけられた〈देख्नु＝目に入る〉"
+ },
+ {
+  "no": 260,
+  "set": 13,
+  "setTitle": "進行 -दै हुनुहुन्छ・完了 -नुभएको छ",
+  "target": "तपाईंले मेरो किताब कहाँ राख्नुभयो?",
+  "roman": "tapāī̃le mero kitāb kahā̃ rākhnubhayo?",
+  "katakana": "タパインレ メロ キターブ カハーン ラークヌバヨ？",
+  "ja": "私の本をどこに置かれましたか？",
+  "gloss": "tapāī̃le あなたが｜mero 私の｜kitāb 本｜kahā̃ どこ（に）｜rākh＋nubhayo 置かれた"
+ },
+ {
+  "no": 261,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईं नेपाली बोल्न सक्नुहुन्छ?",
+  "roman": "tapāī̃ nepālī bolna saknuhuncha?",
+  "katakana": "タパイン ネパーリ ボルナ サクヌフンチャ？",
+  "ja": "ネパール語を話せますか？",
+  "gloss": "tapāī̃ あなた〈主格〉｜nepālī ネパール語｜bol＋na 話す＋こと｜sak＋nuhuncha おできになる〈敬語〉"
+ },
+ {
+  "no": 262,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईं खाना पकाउन सक्नुहुन्छ?",
+  "roman": "tapāī̃ khānā pakāuna saknuhuncha?",
+  "katakana": "タパイン カーナー パカーウナ サクヌフンチャ？",
+  "ja": "お料理はおできになりますか？",
+  "gloss": "tapāī̃ あなた｜khānā 料理｜pakāu＋na 作る（煮炊きする）＋こと｜saknuhuncha おできになる"
+ },
+ {
+  "no": 263,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईं यो पढ्न सक्नुहुन्छ?",
+  "roman": "tapāī̃ yo paḍhna saknuhuncha?",
+  "katakana": "タパイン ヨ パドナ サクヌフンチャ？",
+  "ja": "これを読めますか？",
+  "gloss": "tapāī̃ あなた｜yo これ｜paḍh＋na 読む＋こと｜saknuhuncha おできになる"
+ },
+ {
+  "no": 264,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईं मलाई मद्दत गर्न सक्नुहुन्छ?",
+  "roman": "tapāī̃ malāī maddat garna saknuhuncha?",
+  "katakana": "タパイン マライ マッダト ガルナ サクヌフンチャ？",
+  "ja": "手伝っていただけますか？",
+  "gloss": "tapāī̃ あなた｜ma＋lāī 私＋に｜maddat 手助け｜gar＋na する＋こと｜saknuhuncha おできになる"
+ },
+ {
+  "no": 265,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईं के खान चाहनुहुन्छ?",
+  "roman": "tapāī̃ ke khāna cāhanuhuncha?",
+  "katakana": "タパイン ケ カーナ チャーハヌフンチャ？",
+  "ja": "何を召し上がりたいですか？",
+  "gloss": "tapāī̃ あなた〈主格〉｜ke 何｜khā＋na 食べる＋こと｜cāha＋nuhuncha 望まれる〈敬語〉"
+ },
+ {
+  "no": 266,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईं कहाँ जान चाहनुहुन्छ?",
+  "roman": "tapāī̃ kahā̃ jāna cāhanuhuncha?",
+  "katakana": "タパイン カハーン ジャーナ チャーハヌフンチャ？",
+  "ja": "どこへ行きたいですか？",
+  "gloss": "tapāī̃ あなた｜kahā̃ どこ（へ）｜jāna 行くこと｜cāhanuhuncha 望まれる"
+ },
+ {
+  "no": 267,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईं के पिउन चाहनुहुन्छ?",
+  "roman": "tapāī̃ ke piuna cāhanuhuncha?",
+  "katakana": "タパイン ケ ピウナ チャーハヌフンチャ？",
+  "ja": "何をお飲みになりたいですか？",
+  "gloss": "tapāī̃ あなた｜ke 何｜piuna 飲むこと｜cāhanuhuncha 望まれる"
+ },
+ {
+  "no": 268,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईंलाई के खान मन लाग्छ?",
+  "roman": "tapāī̃lāī ke khāna man lāgcha?",
+  "katakana": "タパインライ ケ カーナ マン ラーグチャ？",
+  "ja": "何が食べたい気分ですか？",
+  "gloss": "tapāī̃＋lāī あなた＋に〈与格〉｜ke 何｜khāna 食べること｜man lāgcha 気持ちが生じる〈3単のまま〉"
+ },
+ {
+  "no": 269,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईंलाई कहाँ जान मन लाग्छ?",
+  "roman": "tapāī̃lāī kahā̃ jāna man lāgcha?",
+  "katakana": "タパインライ カハーン ジャーナ マン ラーグチャ？",
+  "ja": "どこへ行きたい気分ですか？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜kahā̃ どこ（へ）｜jāna 行くこと｜man lāgcha 気持ちが生じる"
+ },
+ {
+  "no": 270,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईंले कहिले जानुपर्छ?",
+  "roman": "tapāī̃le kahile jānuparcha?",
+  "katakana": "タパインレ カヒレ ジャーヌパルチャ？",
+  "ja": "いつ行かなければなりませんか？",
+  "gloss": "tapāī̃＋le あなた＋が〈能格〉｜kahile いつ｜jā＋nuparcha 行か＋なければならない〈3単固定・敬語でも同じ〉"
+ },
+ {
+  "no": 271,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईंले भोलि काम गर्नुपर्छ?",
+  "roman": "tapāī̃le bholi kām garnuparcha?",
+  "katakana": "タパインレ ボリ カーム ガルヌパルチャ？",
+  "ja": "明日はお仕事をしなければなりませんか？",
+  "gloss": "tapāī̃le あなたが｜bholi 明日｜kām 仕事｜gar＋nuparcha し＋なければならない"
+ },
+ {
+  "no": 272,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईंले किन जानुपर्छ?",
+  "roman": "tapāī̃le kina jānuparcha?",
+  "katakana": "タパインレ キナ ジャーヌパルチャ？",
+  "ja": "なぜ行かなければならないのですか？",
+  "gloss": "tapāī̃le あなたが｜kina なぜ｜jānuparcha 行かなければならない"
+ },
+ {
+  "no": 273,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "तपाईंले आज जानुपर्दैन?",
+  "roman": "tapāī̃le āja jānupardaina?",
+  "katakana": "タパインレ アージャ ジャーヌパルダイナ？",
+  "ja": "今日は行かなくていいのですか？",
+  "gloss": "tapāī̃le あなたが｜āja 今日｜jā＋nupardaina 行く＋必要がない〈否定〉"
+ },
+ {
+  "no": 274,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "मैले कहाँ जानुपर्छ?",
+  "roman": "maile kahā̃ jānuparcha?",
+  "katakana": "マイレ カハーン ジャーヌパルチャ？",
+  "ja": "私はどこへ行けばいいですか？",
+  "gloss": "maile 私が｜kahā̃ どこ（へ）｜jānuparcha 行かなければならない"
+ },
+ {
+  "no": 275,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "मैले कति तिर्नुपर्छ?",
+  "roman": "maile kati tirnuparcha?",
+  "katakana": "マイレ カティ ティルヌパルチャ？",
+  "ja": "私はいくら払えばいいですか？",
+  "gloss": "maile 私が｜kati いくら｜tir＋nuparcha 払わ＋なければならない"
+ },
+ {
+  "no": 276,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "यहाँ फोटो खिच्न हुन्छ?",
+  "roman": "yahā̃ phoṭo khicna huncha?",
+  "katakana": "ヤハーン フォト キチュナ フンチャ？",
+  "ja": "ここで写真を撮ってもいいですか？",
+  "gloss": "yahā̃ ここ（で）｜phoṭo 写真｜khic＋na 撮る＋こと｜huncha よい〈許可〉"
+ },
+ {
+  "no": 277,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "म भोलि आउन हुन्छ?",
+  "roman": "ma bholi āuna huncha?",
+  "katakana": "マ ボリ アーウナ フンチャ？",
+  "ja": "明日来てもいいですか？",
+  "gloss": "ma 私｜bholi 明日｜āuna 来ること｜huncha よい〈3単〉"
+ },
+ {
+  "no": 278,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "म तपाईंलाई फोन गर्न सक्छु?",
+  "roman": "ma tapāī̃lāī phon garna sakchu?",
+  "katakana": "マ タパインライ フォン ガルナ サクチュ？",
+  "ja": "あなたに電話してもいいですか（できますか）？",
+  "gloss": "ma 私｜tapāī̃＋lāī あなた＋に｜phon 電話｜garna すること｜sakchu できる〈1単〉"
+ },
+ {
+  "no": 279,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "म यहाँ बस्न सक्छु?",
+  "roman": "ma yahā̃ basna sakchu?",
+  "katakana": "マ ヤハーン バスナ サクチュ？",
+  "ja": "ここに座ってもいいですか（座れますか）？",
+  "gloss": "ma 私｜yahā̃ ここ（に）｜basna 座ること｜sakchu できる〈1単〉"
+ },
+ {
+  "no": 280,
+  "set": 14,
+  "setTitle": "モーダルの総復習（敬語・1人称）",
+  "target": "म तपाईंसँग नेपाली बोल्न चाहन्छु।",
+  "roman": "ma tapāī̃sãga nepālī bolna cāhanchu.",
+  "katakana": "マ タパインサンガ ネパーリ ボルナ チャーハンチュ。",
+  "ja": "私はあなたとネパール語で話したいです。",
+  "gloss": "ma 私｜tapāī̃＋sãga あなた＋と｜nepālī ネパール語｜bolna 話すこと｜cāhanchu 望む〈1単〉"
+ },
+ {
+  "no": 281,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "बस्नुहोस्।",
+  "roman": "basnuhos.",
+  "katakana": "バスヌホス。",
+  "ja": "どうぞお座りください。",
+  "gloss": "bas＋nuhos 座る＋てください〈語幹＋नुहोस्＝丁寧な依頼・勧め〉"
+ },
+ {
+  "no": 282,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "भित्र आउनुहोस्।",
+  "roman": "bhitra āunuhos.",
+  "katakana": "ビトラ アーウヌホス。",
+  "ja": "どうぞお入りください。",
+  "gloss": "bhitra 中へ｜āu＋nuhos 来＋てください"
+ },
+ {
+  "no": 283,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "चिया खानुहोस्।",
+  "roman": "ciyā khānuhos.",
+  "katakana": "チヤー カーヌホス。",
+  "ja": "お茶をどうぞ。",
+  "gloss": "ciyā お茶｜khā＋nuhos 食べ＋てください ※お茶は खानु（食べる）で言う"
+ },
+ {
+  "no": 284,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "खाना खानुहोस्।",
+  "roman": "khānā khānuhos.",
+  "katakana": "カーナー カーヌホス。",
+  "ja": "どうぞ召し上がってください。",
+  "gloss": "khānā 食事｜khā＋nuhos 食べ＋てください"
+ },
+ {
+  "no": 285,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "मलाई पानी दिनुहोस्।",
+  "roman": "malāī pānī dinuhos.",
+  "katakana": "マライ パーニ ディヌホス。",
+  "ja": "水をください。",
+  "gloss": "ma＋lāī 私＋に｜pānī 水｜di＋nuhos くれ＋てください"
+ },
+ {
+  "no": 286,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "मलाई एउटा चिया दिनुहोस्।",
+  "roman": "malāī euṭā ciyā dinuhos.",
+  "katakana": "マライ エウター チヤー ディヌホス。",
+  "ja": "お茶をひとつください。",
+  "gloss": "ma＋lāī 私＋に｜euṭā 一つの｜ciyā お茶｜dinuhos ください"
+ },
+ {
+  "no": 287,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "बिस्तारै बोल्नुहोस्।",
+  "roman": "bistārai bolnuhos.",
+  "katakana": "ビスターライ ボルヌホス。",
+  "ja": "ゆっくり話してください。",
+  "gloss": "bistārai ゆっくり｜bol＋nuhos 話し＋てください"
+ },
+ {
+  "no": 288,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "फेरि भन्नुहोस्।",
+  "roman": "pheri bhannuhos.",
+  "katakana": "ペリ バンヌホス。",
+  "ja": "もう一度言ってください。",
+  "gloss": "pheri もう一度｜bhan＋nuhos 言っ＋てください"
+ },
+ {
+  "no": 289,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "एकछिन पर्खनुहोस्।",
+  "roman": "ekchin parkhanuhos.",
+  "katakana": "エクチン パルカヌホス。",
+  "ja": "少々お待ちください。",
+  "gloss": "ekchin 少しの間｜parkha＋nuhos 待っ＋てください"
+ },
+ {
+  "no": 290,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "यहाँ लेख्नुहोस्।",
+  "roman": "yahā̃ lekhnuhos.",
+  "katakana": "ヤハーン レクヌホス。",
+  "ja": "ここに書いてください。",
+  "gloss": "yahā̃ ここ（に）｜lekh＋nuhos 書い＋てください"
+ },
+ {
+  "no": 291,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "मलाई फोन गर्नुहोस्।",
+  "roman": "malāī phon garnuhos.",
+  "katakana": "マライ フォン ガルヌホス。",
+  "ja": "私に電話してください。",
+  "gloss": "ma＋lāī 私＋に｜phon 電話｜gar＋nuhos し＋てください"
+ },
+ {
+  "no": 292,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "कृपया ढोका खोल्नुहोस्।",
+  "roman": "kṛpayā ḍhokā kholnuhos.",
+  "katakana": "クリパヤー ドカー コルヌホス。",
+  "ja": "どうかドアを開けてください。",
+  "gloss": "kṛpayā どうか〈改まった「プリーズ」〉｜ḍhokā ドア｜khol＋nuhos 開け＋てください"
+ },
+ {
+  "no": 293,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "यो हेर्नुहोस्।",
+  "roman": "yo hernuhos.",
+  "katakana": "ヨ ヘルヌホス。",
+  "ja": "これを見てください。",
+  "gloss": "yo これ｜her＋nuhos 見＋てください"
+ },
+ {
+  "no": 294,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "मसँग आउनुहोस्।",
+  "roman": "masãga āunuhos.",
+  "katakana": "マサンガ アーウヌホス。",
+  "ja": "私と一緒に来てください。",
+  "gloss": "ma＋sãga 私＋と｜āu＋nuhos 来＋てください"
+ },
+ {
+  "no": 295,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "चिन्ता नगर्नुहोस्।",
+  "roman": "cintā nagarnuhos.",
+  "katakana": "チンター ナガルヌホス。",
+  "ja": "ご心配なく。",
+  "gloss": "cintā 心配｜na＋gar＋nuhos し＋ないでください〈न- を頭に付けて禁止〉"
+ },
+ {
+  "no": 296,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "यहाँ नबस्नुहोस्।",
+  "roman": "yahā̃ nabasnuhos.",
+  "katakana": "ヤハーン ナバスヌホス。",
+  "ja": "ここには座らないでください。",
+  "gloss": "yahā̃ ここ（に）｜na＋bas＋nuhos 座ら＋ないでください"
+ },
+ {
+  "no": 297,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "धेरै नपिउनुहोस्।",
+  "roman": "dherai napiunuhos.",
+  "katakana": "デライ ナピウヌホス。",
+  "ja": "飲みすぎないでください。",
+  "gloss": "dherai たくさん｜na＋piu＋nuhos 飲ま＋ないでください"
+ },
+ {
+  "no": 298,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "मलाई पसलसम्म लैजानुहोस्।",
+  "roman": "malāī pasalsamma laijānuhos.",
+  "katakana": "マライ パサルサンマ ライジャーヌホス。",
+  "ja": "私をお店まで連れて行ってください。",
+  "gloss": "ma＋lāī 私＋を｜pasal＋samma 店＋まで〈新しい後置詞〉｜laijā＋nuhos 連れて行っ＋てください"
+ },
+ {
+  "no": 299,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "भोलि फेरि आउनुहोस्।",
+  "roman": "bholi pheri āunuhos.",
+  "katakana": "ボリ ペリ アーウヌホス。",
+  "ja": "明日またいらしてください。",
+  "gloss": "bholi 明日｜pheri また｜āu＋nuhos 来＋てください"
+ },
+ {
+  "no": 300,
+  "set": 15,
+  "setTitle": "お願い・勧め -नुहोस्／禁止 न-…-नुहोस्",
+  "target": "कृपया यो मलाई दिनुहोस्।",
+  "roman": "kṛpayā yo malāī dinuhos.",
+  "katakana": "クリパヤー ヨ マライ ディヌホス。",
+  "ja": "どうかこれを私にください。",
+  "gloss": "kṛpayā どうか｜yo これ｜ma＋lāī 私＋に｜dinuhos ください"
+ },
+ {
+  "no": 301,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "तपाईं कति बजे अफिस जानुहुन्छ?",
+  "roman": "tapāī̃ kati baje aphis jānuhuncha?",
+  "katakana": "タパイン カティ バジェ アフィス ジャーヌフンチャ？",
+  "ja": "何時にオフィスへ行かれますか？",
+  "gloss": "tapāī̃ あなた｜kati baje 何時に｜aphis オフィス（へ）｜jānuhuncha 行かれる〈敬語・現在〉"
+ },
+ {
+  "no": 302,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "म नौ बजे अफिस जान्छु।",
+  "roman": "ma nau baje aphis jānchu.",
+  "katakana": "マ ナウ バジェ アフィス ジャーンチュ。",
+  "ja": "私は9時にオフィスへ行きます。",
+  "gloss": "ma 私｜nau baje 9時に｜aphis オフィス（へ）｜jānchu 行く〈1単〉※-नुहुन्छ → -छु に戻す"
+ },
+ {
+  "no": 303,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "तपाईंले बिहानको खाना खानुभयो?",
+  "roman": "tapāī̃le bihānko khānā khānubhayo?",
+  "katakana": "タパインレ ビハーンコ カーナー カーヌバヨ？",
+  "ja": "朝ごはんは召し上がりましたか？",
+  "gloss": "tapāī̃le あなたが｜bihān＋ko 朝＋の｜khānā 食事｜khānubhayo 食べられた"
+ },
+ {
+  "no": 304,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "हजुर, मैले खाएँ।",
+  "roman": "hajur, maile khāẽ.",
+  "katakana": "ハジュル、 マイレ カーエン。",
+  "ja": "はい、食べました。",
+  "gloss": "hajur はい〈丁寧な返事〉｜maile 私が〈能格は残る〉｜khāẽ 食べた〈1単〉"
+ },
+ {
+  "no": 305,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "तपाईं कुन होटलमा हुनुहुन्छ?",
+  "roman": "tapāī̃ kun hoṭalmā hunuhuncha?",
+  "katakana": "タパイン クン ホタルマー フヌフンチャ？",
+  "ja": "どのホテルにお泊まりですか？",
+  "gloss": "tapāī̃ あなた｜kun どの｜hoṭal＋mā ホテル＋に｜hunuhuncha いらっしゃる"
+ },
+ {
+  "no": 306,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "म यो होटलमा छु।",
+  "roman": "ma yo hoṭalmā chu.",
+  "katakana": "マ ヨ ホタルマー チュ。",
+  "ja": "私はこのホテルにいます。",
+  "gloss": "ma 私｜yo この｜hoṭal＋mā ホテル＋に｜chu いる〈1単〉※हुनुहुन्छ → छु"
+ },
+ {
+  "no": 307,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "तपाईं नेपाल किन आउनुभयो?",
+  "roman": "tapāī̃ nepāl kina āunubhayo?",
+  "katakana": "タパイン ネパール キナ アーウヌバヨ？",
+  "ja": "なぜネパールにいらっしゃったのですか？",
+  "gloss": "tapāī̃ あなた｜nepāl ネパール（へ）｜kina なぜ｜āunubhayo 来られた"
+ },
+ {
+  "no": 308,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "म नेपाली सिक्न आएँ।",
+  "roman": "ma nepālī sikna āẽ.",
+  "katakana": "マ ネパーリ シクナ アーエン。",
+  "ja": "ネパール語を学びに来ました。",
+  "gloss": "ma 私｜nepālī ネパール語｜sik＋na 学ぶ＋ために〈移動動詞の前の -न＝目的〉｜āẽ 来た〈1単〉"
+ },
+ {
+  "no": 309,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "तपाईं कति दिन बस्नुहुन्छ?",
+  "roman": "tapāī̃ kati din basnuhuncha?",
+  "katakana": "タパイン カティ ディン バスヌフンチャ？",
+  "ja": "何日滞在されますか？",
+  "gloss": "tapāī̃ あなた｜kati din 何日｜basnuhuncha 滞在される"
+ },
+ {
+  "no": 310,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "म दस दिन बस्छु।",
+  "roman": "ma das din baschu.",
+  "katakana": "マ ダス ディン バスチュ。",
+  "ja": "10日間滞在します。",
+  "gloss": "ma 私｜das 10｜din 日｜baschu 滞在する〈1単〉"
+ },
+ {
+  "no": 311,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "तपाईंलाई नेपाली खाना कस्तो लाग्यो?",
+  "roman": "tapāī̃lāī nepālī khānā kasto lāgyo?",
+  "katakana": "タパインライ ネパーリ カーナー カスト ラーギョ？",
+  "ja": "ネパール料理はいかがでしたか？",
+  "gloss": "tapāī̃＋lāī あなた＋に｜nepālī khānā ネパール料理｜kasto どのように｜lāgyo 感じられた"
+ },
+ {
+  "no": 312,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "मलाई धेरै मीठो लाग्यो।",
+  "roman": "malāī dherai mīṭho lāgyo.",
+  "katakana": "マライ デライ ミト ラーギョ。",
+  "ja": "とてもおいしかったです。",
+  "gloss": "ma＋lāī 私＋に｜dherai とても｜mīṭho おいしい｜lāgyo 感じられた〈3単〉※与格構文は答えも同じ形"
+ },
+ {
+  "no": 313,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "तपाईंसँग फोन छ?",
+  "roman": "tapāī̃sãga phon cha?",
+  "katakana": "タパインサンガ フォン チャ？",
+  "ja": "電話をお持ちですか？",
+  "gloss": "tapāī̃＋sãga あなた＋のところに｜phon 電話｜cha ある"
+ },
+ {
+  "no": 314,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "हजुर, मसँग फोन छ।",
+  "roman": "hajur, masãga phon cha.",
+  "katakana": "ハジュル、 マサンガ フォン チャ。",
+  "ja": "はい、持っています。",
+  "gloss": "hajur はい｜ma＋sãga 私＋のところに｜phon 電話｜cha ある〈3単〉"
+ },
+ {
+  "no": 315,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "तपाईं भोलि आउन सक्नुहुन्छ?",
+  "roman": "tapāī̃ bholi āuna saknuhuncha?",
+  "katakana": "タパイン ボリ アーウナ サクヌフンチャ？",
+  "ja": "明日来られますか？",
+  "gloss": "tapāī̃ あなた｜bholi 明日｜āuna 来ること｜saknuhuncha おできになる"
+ },
+ {
+  "no": 316,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "म भोलि आउन सक्दिनँ, पर्सि आउँछु।",
+  "roman": "ma bholi āuna sakdinã, parsi āũchu.",
+  "katakana": "マ ボリ アーウナ サクディナン、 パルシ アーウンチュ。",
+  "ja": "明日は行けませんが、明後日行きます。",
+  "gloss": "ma 私｜bholi 明日｜āuna 来ること｜sakdinã できない〈1単〉｜parsi 明後日｜āũchu 来る〈1単〉"
+ },
+ {
+  "no": 317,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "यो कति हो?",
+  "roman": "yo kati ho?",
+  "katakana": "ヨ カティ ホ？",
+  "ja": "これはいくらですか？",
+  "gloss": "yo これ｜kati いくら｜ho ＝である"
+ },
+ {
+  "no": 318,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "यो सय रुपैयाँ हो।",
+  "roman": "yo saya rupaiyā̃ ho.",
+  "katakana": "ヨ サヤ ルパイヤーン ホ。",
+  "ja": "これは100ルピーです。",
+  "gloss": "yo これ｜saya 100｜rupaiyā̃ ルピー｜ho ＝である"
+ },
+ {
+  "no": 319,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "तपाईंले मेरो कुरा बुझ्नुभयो?",
+  "roman": "tapāī̃le mero kurā bujhnubhayo?",
+  "katakana": "タパインレ メロ クラー ブジュヌバヨ？",
+  "ja": "私の言ったことはおわかりになりましたか？",
+  "gloss": "tapāī̃le あなたが｜mero 私の｜kurā 話｜bujhnubhayo 理解された"
+ },
+ {
+  "no": 320,
+  "set": 16,
+  "setTitle": "会話ペア：敬語で聞く → 1人称で答える",
+  "target": "हजुर, मैले बुझेँ।",
+  "roman": "hajur, maile bujhẽ.",
+  "katakana": "ハジュル、 マイレ ブジェン。",
+  "ja": "はい、わかりました。",
+  "gloss": "hajur はい｜maile 私が｜bujh＋ẽ 理解し＋た〈1単〉"
+ },
+ {
+  "no": 321,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "म नेपाली बोल्ने मान्छे खोज्दै छु।",
+  "roman": "ma nepālī bolne mānche khojdai chu.",
+  "katakana": "マ ネパーリ ボルネ マーンチェ コジュダイ チュ。",
+  "ja": "私はネパール語を話す人を探しています。",
+  "gloss": "ma 私｜〔nepālī ネパール語｜bol＋ne 話す〈-ने 分詞〉〕→ mānche 人｜khoj＋dai chu 探している ※修飾節は名詞の前（日本語と同じ順）"
+ },
+ {
+  "no": 322,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "यहाँ काम गर्ने मान्छे मेरो साथी हो।",
+  "roman": "yahā̃ kām garne mānche mero sāthī ho.",
+  "katakana": "ヤハーン カーム ガルネ マーンチェ メロ サーティ ホ。",
+  "ja": "ここで働いている人は私の友達です。",
+  "gloss": "〔yahā̃ ここで｜kām 仕事｜gar＋ne する〕→ mānche 人（が）｜mero 私の｜sāthī 友達｜ho ＝である"
+ },
+ {
+  "no": 323,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "यो मोमो बेच्ने पसल हो।",
+  "roman": "yo momo becne pasal ho.",
+  "katakana": "ヨ モモ ベチュネ パサル ホ。",
+  "ja": "ここはモモを売っているお店です。",
+  "gloss": "yo これ｜〔momo モモ｜bec＋ne 売る〕→ pasal 店｜ho ＝である"
+ },
+ {
+  "no": 324,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "मोमो बेच्ने पसल कहाँ छ?",
+  "roman": "momo becne pasal kahā̃ cha?",
+  "katakana": "モモ ベチュネ パサル カハーン チャ？",
+  "ja": "モモを売っているお店はどこにありますか？",
+  "gloss": "〔momo モモ｜becne 売る〕→ pasal 店（は）｜kahā̃ どこに｜cha ある"
+ },
+ {
+  "no": 325,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "राम्रो खाना पकाउने पसल यहाँ छ।",
+  "roman": "rāmro khānā pakāune pasal yahā̃ cha.",
+  "katakana": "ラームロ カーナー パカーウネ パサル ヤハーン チャ。",
+  "ja": "おいしい料理を作るお店がここにあります。",
+  "gloss": "〔rāmro よい｜khānā 料理｜pakāu＋ne 作る〕→ pasal 店（が）｜yahā̃ ここに｜cha ある"
+ },
+ {
+  "no": 326,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "अंग्रेजी जान्ने कोही छ?",
+  "roman": "aṅgrejī jānne kohī cha?",
+  "katakana": "アングレジ ジャーンネ コヒ チャ？",
+  "ja": "英語のわかる方はいますか？",
+  "gloss": "〔aṅgrejī 英語｜jān＋ne 知っている〕→ kohī 誰か｜cha いる〈3単〉"
+ },
+ {
+  "no": 327,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "बजार जाने बस कहाँ छ?",
+  "roman": "bajār jāne bas kahā̃ cha?",
+  "katakana": "バジャール ジャーネ バス カハーン チャ？",
+  "ja": "市場へ行くバスはどこですか？",
+  "gloss": "〔bajār 市場（へ）｜jā＋ne 行く〕→ bas バス｜kahā̃ どこに｜cha ある"
+ },
+ {
+  "no": 328,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "म बस्ने होटल यहाँबाट नजिक छ।",
+  "roman": "ma basne hoṭal yahā̃bāṭa najik cha.",
+  "katakana": "マ バスネ ホタル ヤハーンバータ ナジク チャ。",
+  "ja": "私が泊まっているホテルはここから近いです。",
+  "gloss": "〔ma 私（が）｜bas＋ne 泊まる〕→ hoṭal ホテル｜yahā̃＋bāṭa ここ＋から｜najik 近い｜cha だ〈3単〉※主節の主語はホテルなので3単"
+ },
+ {
+  "no": 329,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "म बस्ने कोठा सानो छ।",
+  "roman": "ma basne koṭhā sāno cha.",
+  "katakana": "マ バスネ コター サーノ チャ。",
+  "ja": "私が住んでいる部屋は小さいです。",
+  "gloss": "〔ma 私（が）｜basne 住む〕→ koṭhā 部屋｜sāno 小さい｜cha だ"
+ },
+ {
+  "no": 330,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "म भोलि जाने ठाउँ धेरै राम्रो छ।",
+  "roman": "ma bholi jāne ṭhāũ dherai rāmro cha.",
+  "katakana": "マ ボリ ジャーネ ターウン デライ ラームロ チャ。",
+  "ja": "私が明日行く場所はとてもいいところです。",
+  "gloss": "〔ma 私｜bholi 明日｜jāne 行く〕→ ṭhāũ 場所｜dherai とても｜rāmro よい｜cha だ ※-ने は未来の予定も表す"
+ },
+ {
+  "no": 331,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "यो चिया पिउने ठाउँ हो।",
+  "roman": "yo ciyā piune ṭhāũ ho.",
+  "katakana": "ヨ チヤー ピウネ ターウン ホ。",
+  "ja": "ここはお茶を飲むところです。",
+  "gloss": "yo これ｜〔ciyā お茶｜piu＋ne 飲む〕→ ṭhāũ 場所｜ho ＝である"
+ },
+ {
+  "no": 332,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "मलाई पिउने पानी चाहियो।",
+  "roman": "malāī piune pānī cāhiyo.",
+  "katakana": "マライ ピウネ パーニ チャーヒヨ。",
+  "ja": "飲み水が欲しいです。",
+  "gloss": "ma＋lāī 私＋に｜〔piune 飲む（ための）〕→ pānī 水｜cāhiyo 必要だ ※-ने は「〜するための」にもなる"
+ },
+ {
+  "no": 333,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "यहाँ खाने कुरा के छ?",
+  "roman": "yahā̃ khāne kurā ke cha?",
+  "katakana": "ヤハーン カーネ クラー ケ チャ？",
+  "ja": "ここには何か食べるものがありますか？",
+  "gloss": "yahā̃ ここに｜〔khāne 食べる（ための）〕→ kurā もの｜ke 何｜cha ある"
+ },
+ {
+  "no": 334,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "म मासु नखाने मान्छे हुँ।",
+  "roman": "ma māsu nakhāne mānche hũ.",
+  "katakana": "マ マース ナカーネ マーンチェ フン。",
+  "ja": "私は肉を食べない人間です。",
+  "gloss": "ma 私｜〔māsu 肉｜na＋khā＋ne 食べ＋ない〈否定は न- を頭に〉〕→ mānche 人｜hũ ＝である〈1単〉"
+ },
+ {
+  "no": 335,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "सधैँ हाँस्ने मान्छे मलाई मन पर्छ।",
+  "roman": "sadhaĩ hā̃sne mānche malāī man parcha.",
+  "katakana": "サダイン ハーンスネ マーンチェ マライ マン パルチャ。",
+  "ja": "いつも笑っている人が好きです。",
+  "gloss": "〔sadhaĩ いつも｜hā̃s＋ne 笑う〕→ mānche 人（が）｜ma＋lāī 私＋に｜man parcha 気に入る"
+ },
+ {
+  "no": 336,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "धेरै काम गर्ने मान्छे थाक्छ।",
+  "roman": "dherai kām garne mānche thākcha.",
+  "katakana": "デライ カーム ガルネ マーンチェ タークチャ。",
+  "ja": "たくさん働く人は疲れます。",
+  "gloss": "〔dherai たくさん｜kām 仕事｜garne する〕→ mānche 人（は）｜thāk＋cha 疲れる〈3単現〉"
+ },
+ {
+  "no": 337,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "मसँग नेपाली सिक्ने किताब छ।",
+  "roman": "masãga nepālī sikne kitāb cha.",
+  "katakana": "マサンガ ネパーリ シクネ キターブ チャ。",
+  "ja": "私はネパール語を学ぶための本を持っています。",
+  "gloss": "ma＋sãga 私＋のところに｜〔nepālī ネパール語｜sik＋ne 学ぶ（ための）〕→ kitāb 本｜cha ある"
+ },
+ {
+  "no": 338,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "म भोलि नेपाल जाने हो।",
+  "roman": "ma bholi nepāl jāne ho.",
+  "katakana": "マ ボリ ネパール ジャーネ ホ。",
+  "ja": "私は明日ネパールに行く予定です。",
+  "gloss": "ma 私｜bholi 明日｜nepāl ネパール（へ）｜jāne 行く〈分詞〉｜ho ＝である＝「行く者だ」→ 予定〈口語〉"
+ },
+ {
+  "no": 339,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "तपाईं कहिले जाने हो?",
+  "roman": "tapāī̃ kahile jāne ho?",
+  "katakana": "タパイン カヒレ ジャーネ ホ？",
+  "ja": "いつ行かれる予定ですか？",
+  "gloss": "tapāī̃ あなた｜kahile いつ｜jāne 行く〈分詞〉｜ho ＝である〈予定。分詞＋हो は人称で変わらない〉"
+ },
+ {
+  "no": 340,
+  "set": 17,
+  "setTitle": "-ने 分詞で名詞を修飾（〜する〇〇・〜する人）／予定の -ने हो",
+  "target": "तपाईं कहाँ बस्ने हो?",
+  "roman": "tapāī̃ kahā̃ basne ho?",
+  "katakana": "タパイン カハーン バスネ ホ？",
+  "ja": "どこに泊まる予定ですか？",
+  "gloss": "tapāī̃ あなた｜kahā̃ どこに｜basne 泊まる〈分詞〉｜ho ＝である〈予定〉"
+ },
+ {
+  "no": 341,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "यो पसलमा बनाएको तरकारी मीठो छ।",
+  "roman": "yo pasalmā banāeko tarkārī mīṭho cha.",
+  "katakana": "ヨ パサルマー バナーエコ タルカーリ ミト チャ。",
+  "ja": "このお店で作っているカレーはおいしいです。",
+  "gloss": "〔yo この｜pasal＋mā 店＋で｜banā＋eko 作った〈-एको 分詞・動作主なし＝「作られた」〉〕→ tarkārī カレー（野菜のおかず）｜mīṭho おいしい｜cha だ"
+ },
+ {
+  "no": 342,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "मैले किनेको किताब यो हो।",
+  "roman": "maile kineko kitāb yo ho.",
+  "katakana": "マイレ キネコ キターブ ヨ ホ。",
+  "ja": "私が買った本はこれです。",
+  "gloss": "〔maile 私が〈他動詞の完了なので節の中でも ले〉｜kin＋eko 買った〕→ kitāb 本｜yo これ｜ho ＝である"
+ },
+ {
+  "no": 343,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "मैले हिजो किनेको फोन राम्रो छ।",
+  "roman": "maile hijo kineko phon rāmro cha.",
+  "katakana": "マイレ ヒジョ キネコ フォン ラームロ チャ。",
+  "ja": "私が昨日買った電話はいいです。",
+  "gloss": "〔maile 私が｜hijo 昨日｜kineko 買った〕→ phon 電話｜rāmro よい｜cha だ"
+ },
+ {
+  "no": 344,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "तपाईंले दिनुभएको उपहार मलाई मन पर्छ।",
+  "roman": "tapāī̃le dinubhaeko upahār malāī man parcha.",
+  "katakana": "タパインレ ディヌバエコ ウパハール マライ マン パルチャ。",
+  "ja": "いただいたプレゼント、気に入っています。",
+  "gloss": "〔tapāī̃le あなたが｜di＋nubhaeko くださった〈敬語の分詞〉〕→ upahār 贈り物｜ma＋lāī 私＋に｜man parcha 気に入る"
+ },
+ {
+  "no": 345,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "आमाले पकाएको खाना सबैभन्दा मीठो छ।",
+  "roman": "āmāle pakāeko khānā sabaibhandā mīṭho cha.",
+  "katakana": "アーマーレ パカーエコ カーナー サバイバンダー ミト チャ。",
+  "ja": "母の作った料理がいちばんおいしいです。",
+  "gloss": "〔āmā＋le 母＋が〈能格〉｜pakā＋eko 作った〕→ khānā 料理｜sabai＋bhandā すべて＋より＝いちばん〈最上級〉｜mīṭho おいしい｜cha だ"
+ },
+ {
+  "no": 346,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "हिजो आएको मान्छे मेरो दाइ हो।",
+  "roman": "hijo āeko mānche mero dāi ho.",
+  "katakana": "ヒジョ アーエコ マーンチェ メロ ダーイ ホ。",
+  "ja": "昨日来た人は私の兄です。",
+  "gloss": "〔hijo 昨日｜ā＋eko 来た〕→ mānche 人｜mero 私の｜dāi 兄｜ho ＝である"
+ },
+ {
+  "no": 347,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "जापानबाट आएको साथी अहिले होटलमा छ।",
+  "roman": "jāpānbāṭa āeko sāthī ahile hoṭalmā cha.",
+  "katakana": "ジャーパーンバータ アーエコ サーティ アヒレ ホタルマー チャ。",
+  "ja": "日本から来た友達は今ホテルにいます。",
+  "gloss": "〔jāpān＋bāṭa 日本＋から｜āeko 来た〕→ sāthī 友達｜ahile 今｜hoṭal＋mā ホテル＋に｜cha いる"
+ },
+ {
+  "no": 348,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "मैले हेरेको फिल्म रमाइलो थियो।",
+  "roman": "maile hereko philm ramāilo thiyo.",
+  "katakana": "マイレ ヘレコ フィルム ラマーイロ ティヨ。",
+  "ja": "私が観た映画は面白かったです。",
+  "gloss": "〔maile 私が｜her＋eko 見た〕→ philm 映画｜ramāilo 楽しい｜thiyo だった〈3単過去〉"
+ },
+ {
+  "no": 349,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "मैले लेखेको चिठी तपाईंले पढ्नुभयो?",
+  "roman": "maile lekheko ciṭhī tapāī̃le paḍhnubhayo?",
+  "katakana": "マイレ レケコ チティ タパインレ パドヌバヨ？",
+  "ja": "私が書いた手紙を読まれましたか？",
+  "gloss": "〔maile 私が｜lekh＋eko 書いた〕→ ciṭhī 手紙（を）｜tapāī̃le あなたが｜paḍhnubhayo 読まれた ※節の中と外で能格が二つ"
+ },
+ {
+  "no": 350,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "यो म पहिले बसेको होटल हो।",
+  "roman": "yo ma pahile baseko hoṭal ho.",
+  "katakana": "ヨ マ パヒレ バセコ ホタル ホ。",
+  "ja": "これは私が以前泊まったホテルです。",
+  "gloss": "yo これ｜〔ma 私〈自動詞なので ले なし〉｜pahile 以前｜bas＋eko 泊まった〕→ hoṭal ホテル｜ho ＝である"
+ },
+ {
+  "no": 351,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "नेपालमा खाएको दाल भात मीठो थियो।",
+  "roman": "nepālmā khāeko dāl bhāt mīṭho thiyo.",
+  "katakana": "ネパールマー カーエコ ダール バート ミト ティヨ。",
+  "ja": "ネパールで食べたダルバートはおいしかったです。",
+  "gloss": "〔nepāl＋mā ネパール＋で｜khā＋eko 食べた〕→ dāl bhāt ダルバート｜mīṭho おいしい｜thiyo だった"
+ },
+ {
+  "no": 352,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "तपाईंले भन्नुभएको कुरा मैले बुझेँ।",
+  "roman": "tapāī̃le bhannubhaeko kurā maile bujhẽ.",
+  "katakana": "タパインレ バンヌバエコ クラー マイレ ブジェン。",
+  "ja": "おっしゃったことはわかりました。",
+  "gloss": "〔tapāī̃le あなたが｜bhan＋nubhaeko おっしゃった〈敬語分詞〉〕→ kurā こと（を）｜maile 私が｜bujhẽ 理解した"
+ },
+ {
+  "no": 353,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "तपाईंले भन्नुभएको कुरा मैले बुझिनँ।",
+  "roman": "tapāī̃le bhannubhaeko kurā maile bujhinã.",
+  "katakana": "タパインレ バンヌバエコ クラー マイレ ブジナン。",
+  "ja": "おっしゃったことがわかりませんでした。",
+  "gloss": "〔tapāī̃le あなたが｜bhannubhaeko おっしゃった〕→ kurā こと｜maile 私が｜bujhinã 理解しなかった"
+ },
+ {
+  "no": 354,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "मैले खोजेको किताब यहाँ छैन।",
+  "roman": "maile khojeko kitāb yahā̃ chaina.",
+  "katakana": "マイレ コジェコ キターブ ヤハーン チャイナ。",
+  "ja": "私が探していた本はここにはありません。",
+  "gloss": "〔maile 私が｜khoj＋eko 探した〕→ kitāb 本｜yahā̃ ここに｜chaina ない"
+ },
+ {
+  "no": 355,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "बिहान पकाएको भात अझै छ।",
+  "roman": "bihān pakāeko bhāt ajhai cha.",
+  "katakana": "ビハーン パカーエコ バート アジャイ チャ。",
+  "ja": "朝炊いたごはんがまだあります。",
+  "gloss": "〔bihān 朝｜pakāeko 炊いた〕→ bhāt ごはん｜ajhai まだ｜cha ある"
+ },
+ {
+  "no": 356,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "मलाई नेपालमा सिकेको नेपाली अलिअलि याद छ।",
+  "roman": "malāī nepālmā sikeko nepālī aliali yād cha.",
+  "katakana": "マライ ネパールマー シケコ ネパーリ アリアリ ヤード チャ。",
+  "ja": "ネパールで習ったネパール語を少し覚えています。",
+  "gloss": "ma＋lāī 私＋に｜〔nepāl＋mā ネパール＋で｜sik＋eko 学んだ〕→ nepālī ネパール語｜aliali 少し｜yād 記憶｜cha ある ※「覚えている」も与格構文"
+ },
+ {
+  "no": 357,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "मैले नखाएको खाना धेरै छ।",
+  "roman": "maile nakhāeko khānā dherai cha.",
+  "katakana": "マイレ ナカーエコ カーナー デライ チャ。",
+  "ja": "私が食べたことのない料理はたくさんあります。",
+  "gloss": "〔maile 私が｜na＋khā＋eko 食べ＋なかった〈否定分詞〉〕→ khānā 料理｜dherai たくさん｜cha ある"
+ },
+ {
+  "no": 358,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "मैले पहिले काम गरेको अफिस यही हो।",
+  "roman": "maile pahile kām gareko aphis yahī ho.",
+  "katakana": "マイレ パヒレ カーム ガレコ アフィス ヤヒ ホ。",
+  "ja": "私が以前働いていたオフィスはここです。",
+  "gloss": "〔maile 私が｜pahile 以前｜kām 仕事｜gar＋eko した〕→ aphis オフィス｜yahī まさにこれ｜ho ＝である"
+ },
+ {
+  "no": 359,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "पकाएको खाना चिसो भयो।",
+  "roman": "pakāeko khānā ciso bhayo.",
+  "katakana": "パカーエコ カーナー チソ バヨ。",
+  "ja": "作った料理が冷めてしまいました。",
+  "gloss": "〔pakāeko 作った〕→ khānā 料理（が）｜ciso 冷たい｜bhayo なった〈3単過去〉"
+ },
+ {
+  "no": 360,
+  "set": 18,
+  "setTitle": "-एको 分詞で名詞を修飾（〜した〇〇・〜された〇〇）",
+  "target": "यो पसलमा बनाएको मोमो प्रसिद्ध छ।",
+  "roman": "yo pasalmā banāeko momo prasiddha cha.",
+  "katakana": "ヨ パサルマー バナーエコ モモ プラシッダ チャ。",
+  "ja": "このお店で作っているモモは有名です。",
+  "gloss": "〔yo この｜pasal＋mā 店＋で｜banāeko 作った〕→ momo モモ｜prasiddha 有名な｜cha だ"
+ },
+ {
+  "no": 361,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "म नेपाल जाँदा मोमो खान्छु।",
+  "roman": "ma nepāl jā̃dā momo khānchu.",
+  "katakana": "マ ネパール ジャーンダー モモ カーンチュ。",
+  "ja": "私はネパールに行くと（行くとき）モモを食べます。",
+  "gloss": "〔ma 私｜nepāl ネパール（へ）｜jā̃＋dā 行く＋とき〈-दा＝〜するとき〉〕｜momo モモ｜khānchu 食べる〈1単〉"
+ },
+ {
+  "no": 362,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "घर आउँदा मैले पसलमा चिया किनेँ।",
+  "roman": "ghar āũdā maile pasalmā ciyā kinẽ.",
+  "katakana": "ガル アーウンダー マイレ パサルマー チヤー キネン。",
+  "ja": "家に帰るとき、私はお店でお茶を買いました。",
+  "gloss": "〔ghar 家（へ）｜āũ＋dā 来る＋とき〕｜maile 私が｜pasal＋mā 店＋で｜ciyā お茶｜kinẽ 買った ※-दा 節には人称語尾が付かない"
+ },
+ {
+  "no": 363,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "म सानो छँदा नेपालमा बस्थेँ।",
+  "roman": "ma sāno chãdā nepālmā basthẽ.",
+  "katakana": "マ サーノ チャンダー ネパールマー バステン。",
+  "ja": "私は小さいころネパールに住んでいました。",
+  "gloss": "〔ma 私｜sāno 小さい｜chã＋dā である＋とき〈छ の -दा 形〉〕｜nepāl＋mā ネパール＋に｜basthẽ 住んでいた"
+ },
+ {
+  "no": 364,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "म जापानमा हुँदा हरेक दिन काम गर्छु।",
+  "roman": "ma jāpānmā hũdā harek din kām garchu.",
+  "katakana": "マ ジャーパーンマー フンダー ハレク ディン カーム ガルチュ。",
+  "ja": "日本にいるときは毎日仕事をします。",
+  "gloss": "〔ma 私｜jāpān＋mā 日本＋に｜hũ＋dā いる＋とき〈हुनु の -दा 形〉〕｜harek din 毎日｜kām garchu 仕事をする"
+ },
+ {
+  "no": 365,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "खाना खाँदा फोन नहेर्नुहोस्।",
+  "roman": "khānā khā̃dā phon nahernuhos.",
+  "katakana": "カーナー カーンダー フォン ナヘルヌホス。",
+  "ja": "食事中は電話を見ないでください。",
+  "gloss": "〔khānā 食事｜khā̃＋dā 食べる＋とき〕｜phon 電話｜na＋her＋nuhos 見＋ないでください"
+ },
+ {
+  "no": 366,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "खाना खाएपछि म चिया पिउँछु।",
+  "roman": "khānā khāepachi ma ciyā piũchu.",
+  "katakana": "カーナー カーエパチ マ チヤー ピウンチュ。",
+  "ja": "食事の後、私はお茶を飲みます。",
+  "gloss": "〔khānā 食事｜khā＋e＋pachi 食べ＋た＋後で〈-एपछि〉〕｜ma 私｜ciyā お茶｜piũchu 飲む"
+ },
+ {
+  "no": 367,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "काम सकिएपछि म घर जान्छु।",
+  "roman": "kām sakiepachi ma ghar jānchu.",
+  "katakana": "カーム サキエパチ マ ガル ジャーンチュ。",
+  "ja": "仕事が終わったら家に帰ります。",
+  "gloss": "〔kām 仕事（が）｜saki＋e＋pachi 終わっ＋た＋後で〕｜ma 私｜ghar 家（へ）｜jānchu 行く"
+ },
+ {
+  "no": 368,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "घर पुगेपछि म तपाईंलाई फोन गर्छु।",
+  "roman": "ghar pugepachi ma tapāī̃lāī phon garchu.",
+  "katakana": "ガル プゲパチ マ タパインライ フォン ガルチュ。",
+  "ja": "家に着いたらあなたに電話します。",
+  "gloss": "〔ghar 家（に）｜pug＋e＋pachi 着い＋た＋後で〕｜ma 私｜tapāī̃＋lāī あなた＋に｜phon garchu 電話する"
+ },
+ {
+  "no": 369,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "नेपाल आएपछि मैले धेरै नेपाली सिकेँ।",
+  "roman": "nepāl āepachi maile dherai nepālī sikẽ.",
+  "katakana": "ネパール アーエパチ マイレ デライ ネパーリ シケン。",
+  "ja": "ネパールに来てから、私はネパール語をたくさん覚えました。",
+  "gloss": "〔nepāl ネパール（へ）｜ā＋e＋pachi 来＋た＋後で〕｜maile 私が｜dherai たくさん｜nepālī ネパール語｜sik＋ẽ 学ん＋だ"
+ },
+ {
+  "no": 370,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "तपाईं आइपुगेपछि मलाई फोन गर्नुहोस्।",
+  "roman": "tapāī̃ āipugepachi malāī phon garnuhos.",
+  "katakana": "タパイン アーイプゲパチ マライ フォン ガルヌホス。",
+  "ja": "着いたら私に電話してください。",
+  "gloss": "〔tapāī̃ あなた（が）｜āipug＋e＋pachi 到着し＋た＋後で〕｜ma＋lāī 私＋に｜phon garnuhos 電話してください"
+ },
+ {
+  "no": 371,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "सुत्नुअघि म किताब पढ्छु।",
+  "roman": "sutnuaghi ma kitāb paḍhchu.",
+  "katakana": "ストヌアギ マ キターブ パドチュ。",
+  "ja": "寝る前に私は本を読みます。",
+  "gloss": "〔sut＋nu＋aghi 寝る＋こと＋の前に〈-नुअघि〉〕｜ma 私｜kitāb 本｜paḍhchu 読む"
+ },
+ {
+  "no": 372,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "खाना खानुअघि हात धुनुहोस्।",
+  "roman": "khānā khānuaghi hāt dhunuhos.",
+  "katakana": "カーナー カーヌアギ ハート ドゥヌホス。",
+  "ja": "食事の前に手を洗ってください。",
+  "gloss": "〔khānā 食事｜khā＋nu＋aghi 食べる＋前に〕｜hāt 手｜dhu＋nuhos 洗っ＋てください"
+ },
+ {
+  "no": 373,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "नेपाल जानुअघि म नेपाली सिक्दै छु।",
+  "roman": "nepāl jānuaghi ma nepālī sikdai chu.",
+  "katakana": "ネパール ジャーヌアギ マ ネパーリ シクダイ チュ。",
+  "ja": "ネパールに行く前に、ネパール語を勉強しています。",
+  "gloss": "〔nepāl ネパール（へ）｜jā＋nu＋aghi 行く＋前に〕｜ma 私｜nepālī ネパール語｜sikdai chu 学んでいる"
+ },
+ {
+  "no": 374,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "म चिया पिउँदै किताब पढ्छु।",
+  "roman": "ma ciyā piũdai kitāb paḍhchu.",
+  "katakana": "マ チヤー ピウンダイ キターブ パドチュ。",
+  "ja": "私はお茶を飲みながら本を読みます。",
+  "gloss": "ma 私｜〔ciyā お茶｜piũ＋dai 飲み＋ながら〈-दै 単独＝同時〉〕｜kitāb 本｜paḍhchu 読む"
+ },
+ {
+  "no": 375,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "म गीत सुन्दै काम गर्छु।",
+  "roman": "ma gīt sundai kām garchu.",
+  "katakana": "マ ギト スンダイ カーム ガルチュ。",
+  "ja": "私は歌を聞きながら仕事をします。",
+  "gloss": "ma 私｜〔gīt 歌｜sun＋dai 聞き＋ながら〕｜kām garchu 仕事をする"
+ },
+ {
+  "no": 376,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "म हिँड्दै अफिस जान्छु।",
+  "roman": "ma hĩḍdai aphis jānchu.",
+  "katakana": "マ ヒンドダイ アフィス ジャーンチュ。",
+  "ja": "私は歩いてオフィスへ行きます。",
+  "gloss": "ma 私｜hĩḍ＋dai 歩き＋ながら（歩いて）｜aphis オフィス（へ）｜jānchu 行く"
+ },
+ {
+  "no": 377,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "तपाईं नेपाल आउँदा मलाई भन्नुहोस्।",
+  "roman": "tapāī̃ nepāl āũdā malāī bhannuhos.",
+  "katakana": "タパイン ネパール アーウンダー マライ バンヌホス。",
+  "ja": "ネパールにいらっしゃるときは私に言ってください。",
+  "gloss": "〔tapāī̃ あなた｜nepāl ネパール（へ）｜āũ＋dā 来る＋とき〈敬語でも -दा は変わらない〉〕｜ma＋lāī 私＋に｜bhannuhos 言ってください"
+ },
+ {
+  "no": 378,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "म थाकेको बेला चिया पिउँछु।",
+  "roman": "ma thākeko belā ciyā piũchu.",
+  "katakana": "マ ターケコ ベラー チヤー ピウンチュ。",
+  "ja": "私は疲れたときにお茶を飲みます。",
+  "gloss": "〔ma 私｜thākeko 疲れた〕→ belā とき〈名詞。-एको＋बेला＝〜したとき〉｜ciyā お茶｜piũchu 飲む"
+ },
+ {
+  "no": 379,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "बिहान उठेपछि म पानी पिउँछु।",
+  "roman": "bihān uṭhepachi ma pānī piũchu.",
+  "katakana": "ビハーン ウテパチ マ パーニ ピウンチュ。",
+  "ja": "朝起きたら私は水を飲みます。",
+  "gloss": "〔bihān 朝｜uṭh＋e＋pachi 起き＋た＋後で〕｜ma 私｜pānī 水｜piũchu 飲む"
+ },
+ {
+  "no": 380,
+  "set": 19,
+  "setTitle": "時の節 -दा／-एपछि／-नुअघि／同時の -दै",
+  "target": "अफिस जाँदा म बसमा किताब पढ्छु।",
+  "roman": "aphis jā̃dā ma basmā kitāb paḍhchu.",
+  "katakana": "アフィス ジャーンダー マ バスマー キターブ パドチュ。",
+  "ja": "オフィスへ行くとき、私はバスで本を読みます。",
+  "gloss": "〔aphis オフィス（へ）｜jā̃dā 行くとき〕｜ma 私｜bas＋mā バス＋で｜kitāb 本｜paḍhchu 読む"
+ },
+ {
+  "no": 381,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "म बिरामी भएकोले अफिस गइनँ।",
+  "roman": "ma birāmī bhaekole aphis gainã.",
+  "katakana": "マ ビラーミ バエコレ アフィス ガイナン。",
+  "ja": "病気だったので、オフィスに行きませんでした。",
+  "gloss": "〔ma 私｜birāmī 病気｜bhaeko＋le なった＋ので〈-एको＋ले＝理由〉〕｜aphis オフィス｜gainã 行かなかった"
+ },
+ {
+  "no": 382,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "मसँग पैसा नभएकोले मैले केही किनिनँ।",
+  "roman": "masãga paisā nabhaekole maile kehī kininã.",
+  "katakana": "マサンガ パイサー ナバエコレ マイレ ケヒ キニナン。",
+  "ja": "お金がなかったので、何も買いませんでした。",
+  "gloss": "〔ma＋sãga 私＋のところに｜paisā お金｜na＋bhaeko＋le なかった＋ので〕｜maile 私が｜kehī 何も｜kininã 買わなかった"
+ },
+ {
+  "no": 383,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "धेरै काम भएकोले म थाकेँ।",
+  "roman": "dherai kām bhaekole ma thākẽ.",
+  "katakana": "デライ カーム バエコレ マ ターケン。",
+  "ja": "仕事が多かったので疲れました。",
+  "gloss": "〔dherai たくさんの｜kām 仕事｜bhaekole あったので〕｜ma 私｜thākẽ 疲れた"
+ },
+ {
+  "no": 384,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "म आज अफिस जाँदिनँ, किनभने म बिरामी छु।",
+  "roman": "ma āja aphis jā̃dinã, kinabhane ma birāmī chu.",
+  "katakana": "マ アージャ アフィス ジャーンディナン、 キナバネ マ ビラーミ チュ。",
+  "ja": "今日はオフィスに行きません。病気だからです。",
+  "gloss": "ma 私｜āja 今日｜aphis オフィス｜jā̃dinã 行かない｜kinabhane なぜなら〈理由を後ろに足す接続詞〉｜ma 私｜birāmī 病気｜chu だ"
+ },
+ {
+  "no": 385,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "म नेपाली सिक्दै छु, किनभने म नेपाल जान चाहन्छु।",
+  "roman": "ma nepālī sikdai chu, kinabhane ma nepāl jāna cāhanchu.",
+  "katakana": "マ ネパーリ シクダイ チュ、 キナバネ マ ネパール ジャーナ チャーハンチュ。",
+  "ja": "ネパール語を勉強しています。ネパールに行きたいからです。",
+  "gloss": "ma 私｜nepālī ネパール語｜sikdai chu 学んでいる｜kinabhane なぜなら｜ma 私｜nepāl ネパール（へ）｜jāna 行くこと｜cāhanchu 望む"
+ },
+ {
+  "no": 386,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "समय भयो भने म आउँछु।",
+  "roman": "samaya bhayo bhane ma āũchu.",
+  "katakana": "サマヤ バヨ バネ マ アーウンチュ。",
+  "ja": "時間があれば行きます。",
+  "gloss": "〔samaya 時間｜bhayo bhane あったら〈過去形＋भने＝もし〜なら〉〕｜ma 私｜āũchu 来る"
+ },
+ {
+  "no": 387,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "पैसा भयो भने म नेपाल जान्छु।",
+  "roman": "paisā bhayo bhane ma nepāl jānchu.",
+  "katakana": "パイサー バヨ バネ マ ネパール ジャーンチュ。",
+  "ja": "お金があればネパールに行きます。",
+  "gloss": "〔paisā お金｜bhayo bhane あったら〕｜ma 私｜nepāl ネパール（へ）｜jānchu 行く"
+ },
+ {
+  "no": 388,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "तपाईं आउनुभयो भने म खुसी हुन्छु।",
+  "roman": "tapāī̃ āunubhayo bhane ma khusī hunchu.",
+  "katakana": "タパイン アーウヌバヨ バネ マ クシ フンチュ。",
+  "ja": "来ていただけたらうれしいです。",
+  "gloss": "〔tapāī̃ あなた｜āunubhayo bhane 来られたら〈敬語過去＋भने〉〕｜ma 私｜khusī うれしい｜hunchu なる〈हुनु・1単〉"
+ },
+ {
+  "no": 389,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "मौसम राम्रो भयो भने म हिमाल हेर्न जान्छु।",
+  "roman": "mausam rāmro bhayo bhane ma himāl herna jānchu.",
+  "katakana": "マウサム ラームロ バヨ バネ マ ヒマール ヘルナ ジャーンチュ。",
+  "ja": "天気がよければ、ヒマラヤを見に行きます。",
+  "gloss": "〔mausam 天気｜rāmro よい｜bhayo bhane なったら〕｜ma 私｜himāl 雪山｜her＋na 見に〈目的の -न〉｜jānchu 行く"
+ },
+ {
+  "no": 390,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "तपाईंलाई थाहा छैन भने मलाई सोध्नुहोस्।",
+  "roman": "tapāī̃lāī thāhā chaina bhane malāī sodhnuhos.",
+  "katakana": "タパインライ ターハー チャイナ バネ マライ ソドヌホス。",
+  "ja": "わからなければ私に聞いてください。",
+  "gloss": "〔tapāī̃＋lāī あなた＋に｜thāhā 知識｜chaina bhane ないなら〈現在形＋भने〉〕｜ma＋lāī 私＋に｜sodh＋nuhos 聞いてください"
+ },
+ {
+  "no": 391,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "सस्तो छ भने म किन्छु।",
+  "roman": "sasto cha bhane ma kinchu.",
+  "katakana": "サスト チャ バネ マ キンチュ。",
+  "ja": "安いなら買います。",
+  "gloss": "〔sasto 安い｜cha bhane なら〕｜ma 私｜kinchu 買う"
+ },
+ {
+  "no": 392,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "महँगो भए पनि म किन्छु।",
+  "roman": "mahãgo bhae pani ma kinchu.",
+  "katakana": "マハンゴ バエ パニ マ キンチュ。",
+  "ja": "高くても買います。",
+  "gloss": "〔mahãgo 高い｜bhae pani であっても〈-ए पनि＝〜しても〉〕｜ma 私｜kinchu 買う"
+ },
+ {
+  "no": 393,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "म थाके पनि काम गर्छु।",
+  "roman": "ma thāke pani kām garchu.",
+  "katakana": "マ ターケ パニ カーム ガルチュ。",
+  "ja": "疲れていても仕事をします。",
+  "gloss": "〔ma 私｜thāk＋e pani 疲れ＋ても〕｜kām garchu 仕事をする"
+ },
+ {
+  "no": 394,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "पानी परे पनि म जान्छु।",
+  "roman": "pānī pare pani ma jānchu.",
+  "katakana": "パーニ パレ パニ マ ジャーンチュ。",
+  "ja": "雨が降っても行きます。",
+  "gloss": "〔pānī 雨（水）｜par＋e pani 降っ＋ても〈पानी पर्नु＝雨が降る〉〕｜ma 私｜jānchu 行く"
+ },
+ {
+  "no": 395,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "नेपाली सिक्नु रमाइलो छ।",
+  "roman": "nepālī siknu ramāilo cha.",
+  "katakana": "ネパーリ シクヌ ラマーイロ チャ。",
+  "ja": "ネパール語を学ぶのは楽しいです。",
+  "gloss": "〔nepālī ネパール語｜sik＋nu 学ぶ＋こと〈-नु＝名詞節〉〕｜ramāilo 楽しい｜cha だ"
+ },
+ {
+  "no": 396,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "यहाँ फोटो खिच्नु मना छ।",
+  "roman": "yahā̃ phoṭo khicnu manā cha.",
+  "katakana": "ヤハーン フォト キチュヌ マナー チャ。",
+  "ja": "ここで写真を撮ることは禁止です。",
+  "gloss": "〔yahā̃ ここで｜phoṭo 写真｜khic＋nu 撮る＋こと〕｜manā 禁止｜cha だ"
+ },
+ {
+  "no": 397,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "तपाईं जापानी हुनुहुन्छ भन्ने मलाई थाहा थिएन।",
+  "roman": "tapāī̃ jāpānī hunuhuncha bhanne malāī thāhā thiena.",
+  "katakana": "タパイン ジャーパーニ フヌフンチャ バンネ マライ ターハー ティエナ。",
+  "ja": "あなたが日本の方だとは知りませんでした。",
+  "gloss": "〔tapāī̃ jāpānī hunuhuncha あなたは日本人だ〈文をそのまま入れる〉｜bhanne という〈引用の分詞〉〕｜ma＋lāī 私＋に｜thāhā 知識｜thiena なかった〈3単過去否定〉"
+ },
+ {
+  "no": 398,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "मैले साथीलाई भोलि आउँछु भनेँ।",
+  "roman": "maile sāthīlāī bholi āũchu bhanẽ.",
+  "katakana": "マイレ サーティライ ボリ アーウンチュ バネン。",
+  "ja": "私は友達に、明日行くと言いました。",
+  "gloss": "maile 私が｜sāthī＋lāī 友達＋に｜〔bholi āũchu 明日来る〈引用文〉〕｜bhan＋ẽ 言っ＋た〈1単〉"
+ },
+ {
+  "no": 399,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "यो पसलको खाना मीठो छ भन्ने मैले सुनेँ।",
+  "roman": "yo pasalko khānā mīṭho cha bhanne maile sunẽ.",
+  "katakana": "ヨ パサルコ カーナー ミト チャ バンネ マイレ スネン。",
+  "ja": "このお店の料理はおいしいと聞きました。",
+  "gloss": "〔yo pasalko khānā mīṭho cha この店の料理はおいしい｜bhanne という〕｜maile 私が｜sun＋ẽ 聞い＋た"
+ },
+ {
+  "no": 400,
+  "set": 20,
+  "setTitle": "理由 -एकोले・किनभने／条件 भने／譲歩 -ए पनि／名詞節 -नु・भन्ने",
+  "target": "तपाईंले भन्नुभएको पसल यही हो?",
+  "roman": "tapāī̃le bhannubhaeko pasal yahī ho?",
+  "katakana": "タパインレ バンヌバエコ パサル ヤヒ ホ？",
+  "ja": "おっしゃっていたお店はここですか？",
+  "gloss": "〔tapāī̃le あなたが｜bhannubhaeko おっしゃった〕→ pasal 店｜yahī まさにこれ｜ho ＝である"
+ },
+ {
+  "no": 401,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "मसँग दुईवटा किताब छन्।",
+  "roman": "masãga duiwaṭā kitāb chan.",
+  "katakana": "マサンガ ドゥイワター キターブ チャン。",
+  "ja": "私は本を2冊持っています。",
+  "gloss": "ma＋sãga 私＋のところに｜dui＋waṭā 二＋つ〈もの〉｜kitāb 本｜chan ある〈3複〉※数があるので -हरू は不要"
+ },
+ {
+  "no": 402,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "मसँग तीनवटा कलम छन्।",
+  "roman": "masãga tīnwaṭā kalam chan.",
+  "katakana": "マサンガ ティンワター カラム チャン。",
+  "ja": "私はペンを3本持っています。",
+  "gloss": "ma＋sãga 私＋のところに｜tīn＋waṭā 三＋つ｜kalam ペン｜chan ある〈3複〉"
+ },
+ {
+  "no": 403,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "मेरो परिवारमा चार जना छन्।",
+  "roman": "mero parivārmā cār janā chan.",
+  "katakana": "メロ パリワールマー チャール ジャナー チャン。",
+  "ja": "私の家族は4人です。",
+  "gloss": "mero 私の｜parivār＋mā 家族＋に｜cār 四｜janā 人〈人を数える〉｜chan いる〈3複〉"
+ },
+ {
+  "no": 404,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "यहाँ कति जना छन्?",
+  "roman": "yahā̃ kati janā chan?",
+  "katakana": "ヤハーン カティ ジャナー チャン？",
+  "ja": "ここには何人いますか？",
+  "gloss": "yahā̃ ここに｜kati 何｜janā 人｜chan いる〈3複〉"
+ },
+ {
+  "no": 405,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "मलाई एउटा चिया र दुईवटा समोसा दिनुहोस्।",
+  "roman": "malāī euṭā ciyā ra duiwaṭā samosā dinuhos.",
+  "katakana": "マライ エウター チヤー ラ ドゥイワター サモサー ディヌホス。",
+  "ja": "お茶を1つとサモサを2つください。",
+  "gloss": "ma＋lāī 私＋に｜euṭā 一つの｜ciyā お茶｜ra と｜duiwaṭā 二つの｜samosā サモサ｜dinuhos ください"
+ },
+ {
+  "no": 406,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "किताबहरू टेबलमा छन्।",
+  "roman": "kitābharū ṭebalmā chan.",
+  "katakana": "キターブハル テバルマー チャン。",
+  "ja": "本（複数）は机の上にあります。",
+  "gloss": "kitāb＋harū 本＋たち〈複数〉｜ṭebal＋mā 机＋に｜chan ある〈3複〉"
+ },
+ {
+  "no": 407,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "मेरा साथीहरू नेपाली हुन्।",
+  "roman": "merā sāthīharū nepālī hun.",
+  "katakana": "メラー サーティハル ネパーリ フン。",
+  "ja": "私の友達はネパール人です。",
+  "gloss": "merā 私の〈複数形〉｜sāthī＋harū 友達＋たち｜nepālī ネパール人｜hun ＝である〈हो の3複〉"
+ },
+ {
+  "no": 408,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "यी मेरा किताबहरू हुन्।",
+  "roman": "yī merā kitābharū hun.",
+  "katakana": "イ メラー キターブハル フン。",
+  "ja": "これらは私の本です。",
+  "gloss": "yī これら〈यो の複数〉｜merā 私の｜kitābharū 本たち｜hun ＝である〈3複〉"
+ },
+ {
+  "no": 409,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "यी राम्रा घरहरू हुन्।",
+  "roman": "yī rāmrā gharharū hun.",
+  "katakana": "イ ラームラー ガルハル フン。",
+  "ja": "これらはいい家です。",
+  "gloss": "yī これら｜rāmrā よい〈राम्रो の複数形〉｜gharharū 家々｜hun ＝である"
+ },
+ {
+  "no": 410,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "मेरी बहिनी अग्ली छ।",
+  "roman": "merī bahinī aglī cha.",
+  "katakana": "メリ バヒニ アグリ チャ。",
+  "ja": "私の妹は背が高いです。",
+  "gloss": "merī 私の〈女性形〉｜bahinī 妹｜aglī 背が高い〈अग्लो の女性形〉｜cha だ"
+ },
+ {
+  "no": 411,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "यी कोठाहरू ठूला छन्।",
+  "roman": "yī koṭhāharū ṭhūlā chan.",
+  "katakana": "イ コターハル トゥラー チャン。",
+  "ja": "これらの部屋は大きいです。",
+  "gloss": "yī これらの｜koṭhāharū 部屋たち｜ṭhūlā 大きい〈複数形〉｜chan だ〈3複〉"
+ },
+ {
+  "no": 412,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "यी मोमोहरू मीठा छन्।",
+  "roman": "yī momoharū mīṭhā chan.",
+  "katakana": "イ モモハル ミター チャン。",
+  "ja": "これらのモモはおいしいです。",
+  "gloss": "yī これらの｜momoharū モモたち｜mīṭhā おいしい〈複数形〉｜chan だ"
+ },
+ {
+  "no": 413,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "हामी तीन जना जापानी हौँ।",
+  "roman": "hāmī tīn janā jāpānī haũ.",
+  "katakana": "ハーミ ティン ジャナー ジャーパーニ ハウン。",
+  "ja": "私たちは日本人3人です。",
+  "gloss": "hāmī 私たち｜tīn janā 三人｜jāpānī 日本人｜haũ ＝である〈हो の1複〉"
+ },
+ {
+  "no": 414,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "पसलमा धेरै मान्छे छन्।",
+  "roman": "pasalmā dherai mānche chan.",
+  "katakana": "パサルマー デライ マーンチェ チャン。",
+  "ja": "お店に人がたくさんいます。",
+  "gloss": "pasal＋mā 店＋に｜dherai たくさんの｜mānche 人｜chan いる〈3複〉※「たくさん」があれば -हरू 不要"
+ },
+ {
+  "no": 415,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "मसँग अलिकति पैसा छ।",
+  "roman": "masãga alikati paisā cha.",
+  "katakana": "マサンガ アリカティ パイサー チャ。",
+  "ja": "私は少しお金を持っています。",
+  "gloss": "ma＋sãga 私＋のところに｜alikati 少しの｜paisā お金｜cha ある"
+ },
+ {
+  "no": 416,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "मलाई दुई कप चिया दिनुहोस्।",
+  "roman": "malāī dui kap ciyā dinuhos.",
+  "katakana": "マライ ドゥイ カプ チヤー ディヌホス。",
+  "ja": "お茶を2杯ください。",
+  "gloss": "ma＋lāī 私＋に｜dui 二｜kap 杯〈英語 cup〉｜ciyā お茶｜dinuhos ください"
+ },
+ {
+  "no": 417,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "कतिवटा चाहियो?",
+  "roman": "katiwaṭā cāhiyo?",
+  "katakana": "カティワター チャーヒヨ？",
+  "ja": "いくつ要りますか？",
+  "gloss": "kati＋waṭā いくつ〈もの〉｜cāhiyo 必要だ"
+ },
+ {
+  "no": 418,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "मेरा दुई जना साथी काठमाडौँमा बस्छन्।",
+  "roman": "merā dui janā sāthī kāṭhmāḍaũmā baschan.",
+  "katakana": "メラー ドゥイ ジャナー サーティ カトマンズマー バスチャン。",
+  "ja": "私の友達2人はカトマンズに住んでいます。",
+  "gloss": "merā 私の｜dui janā 二人の｜sāthī 友達｜kāṭhmāḍaũ＋mā カトマンズ＋に｜bas＋chan 住む＋〈3複現〉"
+ },
+ {
+  "no": 419,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "सबै किताबहरू मेरा हुन्।",
+  "roman": "sabai kitābharū merā hun.",
+  "katakana": "サバイ キターブハル メラー フン。",
+  "ja": "本は全部私のものです。",
+  "gloss": "sabai すべての｜kitābharū 本たち｜merā 私のもの〈複数〉｜hun ＝である"
+ },
+ {
+  "no": 420,
+  "set": 21,
+  "setTitle": "名詞：複数 -हरू・数え方 -वटा／-जना・形容詞の一致",
+  "target": "यो राम्रो घर हो।",
+  "roman": "yo rāmro ghar ho.",
+  "katakana": "ヨ ラームロ ガル ホ。",
+  "ja": "これはいい家です。",
+  "gloss": "yo これ｜rāmro よい〈基本形〉｜ghar 家｜ho ＝である ※9番の複数形と比べる"
+ },
+ {
+  "no": 421,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "आज हिजोभन्दा जाडो छ।",
+  "roman": "āja hijobhandā jāḍo cha.",
+  "katakana": "アージャ ヒジョバンダー ジャード チャ。",
+  "ja": "今日は昨日より寒いです。",
+  "gloss": "āja 今日｜hijo＋bhandā 昨日＋より｜jāḍo 寒い｜cha だ"
+ },
+ {
+  "no": 422,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "नेपाली जापानीभन्दा सजिलो छ?",
+  "roman": "nepālī jāpānībhandā sajilo cha?",
+  "katakana": "ネパーリ ジャーパーニバンダー サジロ チャ？",
+  "ja": "ネパール語は日本語より簡単ですか？",
+  "gloss": "nepālī ネパール語｜jāpānī＋bhandā 日本語＋より｜sajilo 簡単な｜cha だ"
+ },
+ {
+  "no": 423,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "मेरो कोठा तपाईंको कोठाभन्दा सानो छ।",
+  "roman": "mero koṭhā tapāī̃ko koṭhābhandā sāno cha.",
+  "katakana": "メロ コター タパインコ コターバンダー サーノ チャ。",
+  "ja": "私の部屋はあなたの部屋より小さいです。",
+  "gloss": "mero 私の｜koṭhā 部屋｜tapāī̃ko あなたの｜koṭhā＋bhandā 部屋＋より｜sāno 小さい｜cha だ"
+ },
+ {
+  "no": 424,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "यो होटल अर्को होटलभन्दा सस्तो छ।",
+  "roman": "yo hoṭal arko hoṭalbhandā sasto cha.",
+  "katakana": "ヨ ホタル アルコ ホタルバンダー サスト チャ。",
+  "ja": "このホテルは別のホテルより安いです。",
+  "gloss": "yo この｜hoṭal ホテル｜arko 別の｜hoṭal＋bhandā ホテル＋より｜sasto 安い｜cha だ"
+ },
+ {
+  "no": 425,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "मलाई चियाभन्दा कफी मन पर्छ।",
+  "roman": "malāī ciyābhandā kaphī man parcha.",
+  "katakana": "マライ チヤーバンダー カフィ マン パルチャ。",
+  "ja": "私はお茶よりコーヒーが好きです。",
+  "gloss": "ma＋lāī 私＋に｜ciyā＋bhandā お茶＋より｜kaphī コーヒー｜man parcha 気に入る"
+ },
+ {
+  "no": 426,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "यो सबैभन्दा राम्रो पसल हो।",
+  "roman": "yo sabaibhandā rāmro pasal ho.",
+  "katakana": "ヨ サバイバンダー ラームロ パサル ホ。",
+  "ja": "ここがいちばんいいお店です。",
+  "gloss": "yo これ｜sabai＋bhandā すべて＋より＝いちばん｜rāmro よい｜pasal 店｜ho ＝である"
+ },
+ {
+  "no": 427,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "नेपालमा सबैभन्दा अग्लो हिमाल कुन हो?",
+  "roman": "nepālmā sabaibhandā aglo himāl kun ho?",
+  "katakana": "ネパールマー サバイバンダー アグロ ヒマール クン ホ？",
+  "ja": "ネパールでいちばん高い山はどれですか？",
+  "gloss": "nepāl＋mā ネパール＋で｜sabaibhandā いちばん｜aglo 高い｜himāl 雪山｜kun どれ｜ho ＝である"
+ },
+ {
+  "no": 428,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "मलाई मोमो सबैभन्दा मन पर्छ।",
+  "roman": "malāī momo sabaibhandā man parcha.",
+  "katakana": "マライ モモ サバイバンダー マン パルチャ。",
+  "ja": "私はモモがいちばん好きです。",
+  "gloss": "ma＋lāī 私＋に｜momo モモ｜sabaibhandā いちばん｜man parcha 気に入る"
+ },
+ {
+  "no": 429,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "म पनि जापानी हुँ।",
+  "roman": "ma pani jāpānī hũ.",
+  "katakana": "マ パニ ジャーパーニ フン。",
+  "ja": "私も日本人です。",
+  "gloss": "ma 私｜pani も〈直前の語に付く〉｜jāpānī 日本人｜hũ ＝である"
+ },
+ {
+  "no": 430,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "म पनि जान्छु।",
+  "roman": "ma pani jānchu.",
+  "katakana": "マ パニ ジャーンチュ。",
+  "ja": "私も行きます。",
+  "gloss": "ma 私｜pani も｜jānchu 行く"
+ },
+ {
+  "no": 431,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "मलाई पनि चिया दिनुहोस्।",
+  "roman": "malāī pani ciyā dinuhos.",
+  "katakana": "マライ パニ チヤー ディヌホス。",
+  "ja": "私にもお茶をください。",
+  "gloss": "ma＋lāī 私＋に｜pani も｜ciyā お茶｜dinuhos ください"
+ },
+ {
+  "no": 432,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "आज पनि म अफिस जान्छु।",
+  "roman": "āja pani ma aphis jānchu.",
+  "katakana": "アージャ パニ マ アフィス ジャーンチュ。",
+  "ja": "今日も私はオフィスに行きます。",
+  "gloss": "āja 今日｜pani も｜ma 私｜aphis オフィス｜jānchu 行く"
+ },
+ {
+  "no": 433,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "तपाईं पनि आउनुहुन्छ?",
+  "roman": "tapāī̃ pani āunuhuncha?",
+  "katakana": "タパイン パニ アーウヌフンチャ？",
+  "ja": "あなたもいらっしゃいますか？",
+  "gloss": "tapāī̃ あなた｜pani も｜āunuhuncha 来られる"
+ },
+ {
+  "no": 434,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "चिया मात्र दिनुहोस्।",
+  "roman": "ciyā mātra dinuhos.",
+  "katakana": "チヤー マートラ ディヌホス。",
+  "ja": "お茶だけください。",
+  "gloss": "ciyā お茶｜mātra だけ〈直前の語に付く〉｜dinuhos ください"
+ },
+ {
+  "no": 435,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "म अलिअलि मात्र नेपाली बोल्छु।",
+  "roman": "ma aliali mātra nepālī bolchu.",
+  "katakana": "マ アリアリ マートラ ネパーリ ボルチュ。",
+  "ja": "私はネパール語を少しだけ話します。",
+  "gloss": "ma 私｜aliali 少し｜mātra だけ｜nepālī ネパール語｜bolchu 話す"
+ },
+ {
+  "no": 436,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "मसँग सय रुपैयाँ मात्र छ।",
+  "roman": "masãga saya rupaiyā̃ mātra cha.",
+  "katakana": "マサンガ サヤ ルパイヤーン マートラ チャ。",
+  "ja": "私は100ルピーしか持っていません。",
+  "gloss": "ma＋sãga 私＋のところに｜saya rupaiyā̃ 100ルピー｜mātra だけ｜cha ある"
+ },
+ {
+  "no": 437,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "एउटा मात्र चाहियो।",
+  "roman": "euṭā mātra cāhiyo.",
+  "katakana": "エウター マートラ チャーヒヨ。",
+  "ja": "1つだけ要ります。",
+  "gloss": "euṭā 一つ｜mātra だけ｜cāhiyo 必要だ"
+ },
+ {
+  "no": 438,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "म मासु खाँदिनँ, तरकारी मात्र खान्छु।",
+  "roman": "ma māsu khā̃dinã, tarkārī mātra khānchu.",
+  "katakana": "マ マース カーンディナン、 タルカーリ マートラ カーンチュ。",
+  "ja": "私は肉を食べません。野菜だけ食べます。",
+  "gloss": "ma 私｜māsu 肉｜khā̃dinã 食べない｜tarkārī 野菜（のおかず）｜mātra だけ｜khānchu 食べる"
+ },
+ {
+  "no": 439,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "यो धेरै महँगो छ।",
+  "roman": "yo dherai mahãgo cha.",
+  "katakana": "ヨ デライ マハンゴ チャ。",
+  "ja": "これはとても高いです。",
+  "gloss": "yo これ｜dherai とても｜mahãgo 高い｜cha だ"
+ },
+ {
+  "no": 440,
+  "set": 22,
+  "setTitle": "比較 -भन्दा・最上級 सबैभन्दा・「も」पनि・「だけ」मात्र",
+  "target": "यो अलि महँगो छ।",
+  "roman": "yo ali mahãgo cha.",
+  "katakana": "ヨ アリ マハンゴ チャ。",
+  "ja": "これは少し高いです。",
+  "gloss": "yo これ｜ali 少し〈形容詞の前〉｜mahãgo 高い｜cha だ"
+ },
+ {
+  "no": 441,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "यहाँ अंग्रेजी पनि बोलिन्छ।",
+  "roman": "yahā̃ aṅgrejī pani bolincha.",
+  "katakana": "ヤハーン アングレジ パニ ボリンチャ。",
+  "ja": "ここでは英語も話されています。",
+  "gloss": "yahā̃ ここで｜aṅgrejī 英語｜pani も｜bol＋i＋ncha 話さ＋れ＋る〈受動・現在〉"
+ },
+ {
+  "no": 442,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "यहाँ नेपाली बोलिन्छ।",
+  "roman": "yahā̃ nepālī bolincha.",
+  "katakana": "ヤハーン ネパーリ ボリンチャ。",
+  "ja": "ここではネパール語が話されています。",
+  "gloss": "yahā̃ ここで｜nepālī ネパール語（が）｜bol＋i＋ncha 話さ＋れる〈受動〉"
+ },
+ {
+  "no": 443,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "यहाँ चिया पाइन्छ?",
+  "roman": "yahā̃ ciyā pāincha?",
+  "katakana": "ヤハーン チヤー パーインチャ？",
+  "ja": "ここでお茶は手に入りますか？",
+  "gloss": "yahā̃ ここで｜ciyā お茶｜pā＋i＋ncha 得ら＋れる＝手に入る〈पाउनु の受動〉"
+ },
+ {
+  "no": 444,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "यहाँ मोमो पाइन्छ।",
+  "roman": "yahā̃ momo pāincha.",
+  "katakana": "ヤハーン モモ パーインチャ。",
+  "ja": "ここではモモが食べられます（売っています）。",
+  "gloss": "yahā̃ ここで｜momo モモ｜pāincha 手に入る"
+ },
+ {
+  "no": 445,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "यो पसलमा नेपाली किताब पाइन्छ?",
+  "roman": "yo pasalmā nepālī kitāb pāincha?",
+  "katakana": "ヨ パサルマー ネパーリ キターブ パーインチャ？",
+  "ja": "このお店でネパール語の本は買えますか？",
+  "gloss": "yo この｜pasal＋mā 店＋で｜nepālī ネパール語の｜kitāb 本｜pāincha 手に入る"
+ },
+ {
+  "no": 446,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "नेपालीमा यसलाई के भनिन्छ?",
+  "roman": "nepālīmā yaslāī ke bhanincha?",
+  "katakana": "ネパーリマー ヤスライ ケ バニンチャ？",
+  "ja": "これはネパール語で何と言いますか？",
+  "gloss": "nepālī＋mā ネパール語＋で｜yas＋lāī これ＋を〈यो の後置詞形〉｜ke 何｜bhan＋i＋ncha 言わ＋れる"
+ },
+ {
+  "no": 447,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "नेपालमा यसलाई मोमो भनिन्छ।",
+  "roman": "nepālmā yaslāī momo bhanincha.",
+  "katakana": "ネパールマー ヤスライ モモ バニンチャ。",
+  "ja": "ネパールではこれをモモと言います。",
+  "gloss": "nepāl＋mā ネパール＋で｜yaslāī これを｜momo モモ（と）｜bhanincha 言われる"
+ },
+ {
+  "no": 448,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "नेपालमा भात हातले खाइन्छ।",
+  "roman": "nepālmā bhāt hātle khāincha.",
+  "katakana": "ネパールマー バート ハートレ カーインチャ。",
+  "ja": "ネパールではごはんを手で食べます。",
+  "gloss": "nepāl＋mā ネパール＋で｜bhāt ごはん（が）｜hāt＋le 手＋で｜khā＋i＋ncha 食べ＋られる〈一般論の受動〉"
+ },
+ {
+  "no": 449,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "यो खाना कसरी बनाइन्छ?",
+  "roman": "yo khānā kasarī banāincha?",
+  "katakana": "ヨ カーナー カサリ バナーインチャ？",
+  "ja": "この料理はどうやって作るのですか？",
+  "gloss": "yo この｜khānā 料理｜kasarī どうやって｜banā＋i＋ncha 作ら＋れる"
+ },
+ {
+  "no": 450,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "यो शब्द कसरी लेखिन्छ?",
+  "roman": "yo śabda kasarī lekhincha?",
+  "katakana": "ヨ サブダ カサリ レキンチャ？",
+  "ja": "この単語はどう書きますか？",
+  "gloss": "yo この｜śabda 単語｜kasarī どうやって｜lekh＋i＋ncha 書か＋れる"
+ },
+ {
+  "no": 451,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "यो मन्दिर धेरै पहिले बनाइयो।",
+  "roman": "yo mandir dherai pahile banāiyo.",
+  "katakana": "ヨ マンディル デライ パヒレ バナーイヨ。",
+  "ja": "この寺院はずっと昔に建てられました。",
+  "gloss": "yo この｜mandir 寺院｜dherai pahile ずっと前に｜banā＋i＋yo 作ら＋れた〈受動・過去3単〉"
+ },
+ {
+  "no": 452,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "मेरो फोन भेटियो।",
+  "roman": "mero phon bheṭiyo.",
+  "katakana": "メロ フォン ベティヨ。",
+  "ja": "私の電話が見つかりました。",
+  "gloss": "mero 私の｜phon 電話（が）｜bheṭ＋i＋yo 見つけら＋れた"
+ },
+ {
+  "no": 453,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "पसल बिहान दस बजे खोलिन्छ।",
+  "roman": "pasal bihān das baje kholincha.",
+  "katakana": "パサル ビハーン ダス バジェ コリンチャ。",
+  "ja": "お店は朝10時に開けられます。",
+  "gloss": "pasal 店（は）｜bihān 朝｜das baje 10時に｜khol＋i＋ncha 開け＋られる"
+ },
+ {
+  "no": 454,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "नेपालमा दसैँ मनाइन्छ।",
+  "roman": "nepālmā dasaĩ manāincha.",
+  "katakana": "ネパールマー ダサイン マナーインチャ。",
+  "ja": "ネパールではダサインが祝われます。",
+  "gloss": "nepāl＋mā ネパール＋で｜dasaĩ ダサイン〈秋の大祭〉｜manā＋i＋ncha 祝わ＋れる"
+ },
+ {
+  "no": 455,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "यो गीत धेरै सुनिन्छ।",
+  "roman": "yo gīt dherai sunincha.",
+  "katakana": "ヨ ギト デライ スニンチャ。",
+  "ja": "この歌はよく聞かれています。",
+  "gloss": "yo この｜gīt 歌｜dherai たくさん｜sun＋i＋ncha 聞か＋れる"
+ },
+ {
+  "no": 456,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "यो किताब धेरै पढिन्छ।",
+  "roman": "yo kitāb dherai paḍhincha.",
+  "katakana": "ヨ キターブ デライ パディンチャ。",
+  "ja": "この本はよく読まれています。",
+  "gloss": "yo この｜kitāb 本｜dherai たくさん｜paḍh＋i＋ncha 読ま＋れる"
+ },
+ {
+  "no": 457,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "नेपालमा चिया दिनमा धेरै पटक पिइन्छ।",
+  "roman": "nepālmā ciyā dinmā dherai paṭak piincha.",
+  "katakana": "ネパールマー チヤー ディンマー デライ パタク ピインチャ。",
+  "ja": "ネパールではお茶を1日に何度も飲みます。",
+  "gloss": "nepāl＋mā ネパール＋で｜ciyā お茶｜din＋mā 日＋に｜dherai paṭak 何度も｜pi＋i＋ncha 飲ま＋れる"
+ },
+ {
+  "no": 458,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "यहाँ टिकट किनिन्छ?",
+  "roman": "yahā̃ ṭikaṭ kinincha?",
+  "katakana": "ヤハーン ティカト キニンチャ？",
+  "ja": "ここで切符は買えますか？",
+  "gloss": "yahā̃ ここで｜ṭikaṭ 切符｜kin＋i＋ncha 買わ＋れる"
+ },
+ {
+  "no": 459,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "पसल बेलुका आठ बजे बन्द हुन्छ।",
+  "roman": "pasal belukā āṭh baje band huncha.",
+  "katakana": "パサル ベルカー アート バジェ バンド フンチャ。",
+  "ja": "お店は夜8時に閉まります。",
+  "gloss": "pasal 店｜belukā 夕方｜āṭh baje 8時に｜band huncha 閉まる〈बन्द＋हुनु＝閉まる。受動ではない〉"
+ },
+ {
+  "no": 460,
+  "set": 23,
+  "setTitle": "受動態 -इन्छ／-इयो（一般論・पाइन्छ・भनिन्छ）",
+  "target": "यो पानी पिउन हुन्छ?",
+  "roman": "yo pānī piuna huncha?",
+  "katakana": "ヨ パーニ ピウナ フンチャ？",
+  "ja": "この水は飲んでも大丈夫ですか？",
+  "gloss": "yo この｜pānī 水｜piuna 飲むこと｜huncha よい〈許可〉※受動の文と並べて違いを見る"
+ },
+ {
+  "no": 461,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "यो पसलमा बनाइने मोमो मीठो छ।",
+  "roman": "yo pasalmā banāine momo mīṭho cha.",
+  "katakana": "ヨ パサルマー バナーイネ モモ ミト チャ。",
+  "ja": "このお店で作られているモモはおいしいです。",
+  "gloss": "〔yo pasal＋mā この店で｜banā＋i＋ne 作ら＋れる〈受動の未完了分詞〉〕→ momo モモ｜mīṭho おいしい｜cha だ"
+ },
+ {
+  "no": 462,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "यो नेपालमा बनाइएको चिया हो।",
+  "roman": "yo nepālmā banāieko ciyā ho.",
+  "katakana": "ヨ ネパールマー バナーイエコ チヤー ホ。",
+  "ja": "これはネパールで作られたお茶です。",
+  "gloss": "yo これ｜〔nepāl＋mā ネパール＋で｜banā＋i＋eko 作ら＋れた〈受動の完了分詞〉〕→ ciyā お茶｜ho ＝である"
+ },
+ {
+  "no": 463,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "नेपालमा बोलिने भाषा नेपाली हो।",
+  "roman": "nepālmā boline bhāṣā nepālī ho.",
+  "katakana": "ネパールマー ボリネ バーサー ネパーリ ホ。",
+  "ja": "ネパールで話されている言語はネパール語です。",
+  "gloss": "〔nepāl＋mā ネパールで｜bol＋i＋ne 話さ＋れる〕→ bhāṣā 言語｜nepālī ネパール語｜ho ＝である"
+ },
+ {
+  "no": 464,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "जापानमा बनाइएको फोन महँगो छ।",
+  "roman": "jāpānmā banāieko phon mahãgo cha.",
+  "katakana": "ジャーパーンマー バナーイエコ フォン マハンゴ チャ。",
+  "ja": "日本で作られた電話は高いです。",
+  "gloss": "〔jāpān＋mā 日本で｜banāieko 作られた〕→ phon 電話｜mahãgo 高い｜cha だ"
+ },
+ {
+  "no": 465,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "हातले लेखिएको चिठी मलाई मन पर्छ।",
+  "roman": "hātle lekhieko ciṭhī malāī man parcha.",
+  "katakana": "ハートレ レキエコ チティ マライ マン パルチャ。",
+  "ja": "手書きの手紙が好きです。",
+  "gloss": "〔hāt＋le 手で｜lekh＋i＋eko 書か＋れた〕→ ciṭhī 手紙｜ma＋lāī 私に｜man parcha 気に入る"
+ },
+ {
+  "no": 466,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "यो धेरै पढिएको किताब हो।",
+  "roman": "yo dherai paḍhieko kitāb ho.",
+  "katakana": "ヨ デライ パディエコ キターブ ホ。",
+  "ja": "これはよく読まれている本です。",
+  "gloss": "yo これ｜〔dherai たくさん｜paḍh＋i＋eko 読ま＋れた〕→ kitāb 本｜ho ＝である"
+ },
+ {
+  "no": 467,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "नेपालमा खाइने खाना कस्तो हुन्छ?",
+  "roman": "nepālmā khāine khānā kasto huncha?",
+  "katakana": "ネパールマー カーイネ カーナー カスト フンチャ？",
+  "ja": "ネパールで食べられている料理はどんな感じですか？",
+  "gloss": "〔nepāl＋mā ネパールで｜khā＋i＋ne 食べ＋られる〕→ khānā 料理｜kasto どんな｜huncha である〈一般的に〉"
+ },
+ {
+  "no": 468,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "यहाँ पाइने चिया राम्रो छ।",
+  "roman": "yahā̃ pāine ciyā rāmro cha.",
+  "katakana": "ヤハーン パーイネ チヤー ラームロ チャ。",
+  "ja": "ここで手に入るお茶はいいです。",
+  "gloss": "〔yahā̃ ここで｜pā＋i＋ne 手に入る〕→ ciyā お茶｜rāmro よい｜cha だ"
+ },
+ {
+  "no": 469,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "मैले बनाएको मोमो मीठो छ?",
+  "roman": "maile banāeko momo mīṭho cha?",
+  "katakana": "マイレ バナーエコ モモ ミト チャ？",
+  "ja": "私が作ったモモはおいしいですか？",
+  "gloss": "〔maile 私が｜banā＋eko 作った〈能動の完了分詞。動作主あり〉〕→ momo モモ｜mīṭho おいしい｜cha だ"
+ },
+ {
+  "no": 470,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "पसलमा बनाइएको मोमो पनि मीठो छ।",
+  "roman": "pasalmā banāieko momo pani mīṭho cha.",
+  "katakana": "パサルマー バナーイエコ モモ パニ ミト チャ。",
+  "ja": "お店で作られたモモもおいしいです。",
+  "gloss": "〔pasal＋mā 店で｜banāieko 作られた〈受動。動作主なし〉〕→ momo モモ｜pani も｜mīṭho おいしい｜cha だ ※前の文と対比"
+ },
+ {
+  "no": 471,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "आमाले लेखेको चिठी मेरो कोठामा छ।",
+  "roman": "āmāle lekheko ciṭhī mero koṭhāmā cha.",
+  "katakana": "アーマーレ レケコ チティ メロ コターマー チャ。",
+  "ja": "母が書いた手紙は私の部屋にあります。",
+  "gloss": "〔āmā＋le 母が｜lekh＋eko 書いた〕→ ciṭhī 手紙｜mero 私の｜koṭhā＋mā 部屋＋に｜cha ある"
+ },
+ {
+  "no": 472,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "यो सबैभन्दा धेरै सुनिने गीत हो।",
+  "roman": "yo sabaibhandā dherai sunine gīt ho.",
+  "katakana": "ヨ サバイバンダー デライ スニネ ギト ホ。",
+  "ja": "これはいちばんよく聞かれている歌です。",
+  "gloss": "yo これ｜〔sabaibhandā dherai いちばん多く｜sun＋i＋ne 聞か＋れる〕→ gīt 歌｜ho ＝である"
+ },
+ {
+  "no": 473,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "जापानबाट पठाइएको सामान आयो।",
+  "roman": "jāpānbāṭa paṭhāieko sāmān āyo.",
+  "katakana": "ジャーパーンバータ パターイエコ サーマーン アーヨ。",
+  "ja": "日本から送られた荷物が届きました。",
+  "gloss": "〔jāpān＋bāṭa 日本から｜paṭhā＋i＋eko 送ら＋れた〕→ sāmān 荷物｜āyo 来た〈3単過去〉"
+ },
+ {
+  "no": 474,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "मलाई दिइएको काम सकियो।",
+  "roman": "malāī diieko kām sakiyo.",
+  "katakana": "マライ ディイエコ カーム サキヨ。",
+  "ja": "私に与えられた仕事は終わりました。",
+  "gloss": "〔ma＋lāī 私に｜di＋i＋eko 与え＋られた〕→ kām 仕事｜sakiyo 終わった〈3単過去〉"
+ },
+ {
+  "no": 475,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "ढोका खोलिएको छ।",
+  "roman": "ḍhokā kholieko cha.",
+  "katakana": "ドカー コリエコ チャ。",
+  "ja": "ドアは開けられています。",
+  "gloss": "ḍhokā ドア｜khol＋i＋eko 開け＋られた（分詞）｜cha ある〈受動の完了＝状態〉"
+ },
+ {
+  "no": 476,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "पसल बन्द गरिएको छ।",
+  "roman": "pasal band garieko cha.",
+  "katakana": "パサル バンド ガリエコ チャ。",
+  "ja": "お店は閉められています。",
+  "gloss": "pasal 店｜band 閉じた状態｜gar＋i＋eko さ＋れた｜cha ある"
+ },
+ {
+  "no": 477,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "यो काम सकिएको छ।",
+  "roman": "yo kām sakieko cha.",
+  "katakana": "ヨ カーム サキエコ チャ。",
+  "ja": "この仕事は終わっています。",
+  "gloss": "yo この｜kām 仕事｜saki＋eko 終わっ＋た（分詞）｜cha ある"
+ },
+ {
+  "no": 478,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "खाना तयार गरिएको छ।",
+  "roman": "khānā tayār garieko cha.",
+  "katakana": "カーナー タヤール ガリエコ チャ。",
+  "ja": "食事の用意ができています。",
+  "gloss": "khānā 食事｜tayār 準備のできた｜garieko された｜cha ある"
+ },
+ {
+  "no": 479,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "यो पसलमा बनाएको तरकारी पनि पाइन्छ।",
+  "roman": "yo pasalmā banāeko tarkārī pani pāincha.",
+  "katakana": "ヨ パサルマー バナーエコ タルカーリ パニ パーインチャ。",
+  "ja": "このお店で作ったカレーも買えます。",
+  "gloss": "〔yo pasal＋mā この店で｜banāeko 作った〕→ tarkārī カレー｜pani も｜pāincha 手に入る"
+ },
+ {
+  "no": 480,
+  "set": 24,
+  "setTitle": "受動の分詞と能動の分詞（बनाइएको・बनाइने・बनाएको）",
+  "target": "नेपालमा मनाइने चाड धेरै छन्।",
+  "roman": "nepālmā manāine cāḍ dherai chan.",
+  "katakana": "ネパールマー マナーイネ チャード デライ チャン。",
+  "ja": "ネパールで祝われるお祭りはたくさんあります。",
+  "gloss": "〔nepāl＋mā ネパールで｜manā＋i＋ne 祝わ＋れる〕→ cāḍ 祭り｜dherai たくさん｜chan ある〈3複〉"
+ },
+ {
+  "no": 481,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "मैले चिया पिइसकेँ।",
+  "roman": "maile ciyā piisakẽ.",
+  "katakana": "マイレ チヤー ピイサケン。",
+  "ja": "もうお茶は飲みました。",
+  "gloss": "maile 私が｜ciyā お茶｜pi＋i＋sakẽ 飲ん＋で＋しまった〈-इसक्नु＝済み〉"
+ },
+ {
+  "no": 482,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "मैले खाना खाइसकेँ।",
+  "roman": "maile khānā khāisakẽ.",
+  "katakana": "マイレ カーナー カーイサケン。",
+  "ja": "もう食事は済ませました。",
+  "gloss": "maile 私が｜khānā 食事｜khā＋i＋sakẽ 食べ＋終えた ※「食べた？」への定番の答え"
+ },
+ {
+  "no": 483,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "मैले यो किताब पढिसकेँ।",
+  "roman": "maile yo kitāb paḍhisakẽ.",
+  "katakana": "マイレ ヨ キターブ パディサケン。",
+  "ja": "この本はもう読み終えました。",
+  "gloss": "maile 私が｜yo この｜kitāb 本｜paḍh＋i＋sakẽ 読み＋終えた"
+ },
+ {
+  "no": 484,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "मैले काम गरिसकेँ।",
+  "roman": "maile kām garisakẽ.",
+  "katakana": "マイレ カーム ガリサケン。",
+  "ja": "仕事はもう済ませました。",
+  "gloss": "maile 私が｜kām 仕事｜gar＋i＋sakẽ し＋終えた"
+ },
+ {
+  "no": 485,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "म घर पुगिसकेँ।",
+  "roman": "ma ghar pugisakẽ.",
+  "katakana": "マ ガル プギサケン。",
+  "ja": "もう家に着きました。",
+  "gloss": "ma 私〈自動詞なので ले なし〉｜ghar 家（に）｜pug＋i＋sakẽ 着い＋てしまった"
+ },
+ {
+  "no": 486,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "बस गइसक्यो।",
+  "roman": "bas gaisakyo.",
+  "katakana": "バス ガイサキョ。",
+  "ja": "バスはもう行ってしまいました。",
+  "gloss": "bas バス｜ga＋i＋sakyo 行っ＋てしまった〈3単過去〉"
+ },
+ {
+  "no": 487,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "तपाईंले खाना खाइसक्नुभयो?",
+  "roman": "tapāī̃le khānā khāisaknubhayo?",
+  "katakana": "タパインレ カーナー カーイサクヌバヨ？",
+  "ja": "もうお食事はお済みですか？",
+  "gloss": "tapāī̃le あなたが｜khānā 食事｜khāi＋saknubhayo 食べ＋終えられた〈敬語〉"
+ },
+ {
+  "no": 488,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "तपाईं होटल पुगिसक्नुभयो?",
+  "roman": "tapāī̃ hoṭal pugisaknubhayo?",
+  "katakana": "タパイン ホタル プギサクヌバヨ？",
+  "ja": "もうホテルに着かれましたか？",
+  "gloss": "tapāī̃ あなた〈自動詞〉｜hoṭal ホテル（に）｜pugi＋saknubhayo 着い＋てしまわれた"
+ },
+ {
+  "no": 489,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "मैले टिकट किनिसकेँ।",
+  "roman": "maile ṭikaṭ kinisakẽ.",
+  "katakana": "マイレ ティカト キニサケン。",
+  "ja": "切符はもう買いました。",
+  "gloss": "maile 私が｜ṭikaṭ 切符｜kin＋i＋sakẽ 買い＋終えた"
+ },
+ {
+  "no": 490,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "मैले उहाँलाई फोन गरिसकेँ।",
+  "roman": "maile uhā̃lāī phon garisakẽ.",
+  "katakana": "マイレ ウハーンライ フォン ガリサケン。",
+  "ja": "あの方にはもう電話しました。",
+  "gloss": "maile 私が｜uhā̃＋lāī あの方＋に｜phon 電話｜garisakẽ し終えた"
+ },
+ {
+  "no": 491,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "मैले अझै खाना खाएको छैन।",
+  "roman": "maile ajhai khānā khāeko chaina.",
+  "katakana": "マイレ アジャイ カーナー カーエコ チャイナ。",
+  "ja": "まだ食事をしていません。",
+  "gloss": "maile 私が｜ajhai まだ｜khānā 食事｜khāeko 食べた（分詞）｜chaina ない ※「まだ」は完了形の否定で言う"
+ },
+ {
+  "no": 492,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "पसल बन्द भइसक्यो।",
+  "roman": "pasal band bhaisakyo.",
+  "katakana": "パサル バンド バイサキョ。",
+  "ja": "お店はもう閉まってしまいました。",
+  "gloss": "pasal 店｜band 閉じた｜bha＋i＋sakyo なっ＋てしまった"
+ },
+ {
+  "no": 493,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "मैले चिठी लेखिसकेँ।",
+  "roman": "maile ciṭhī lekhisakẽ.",
+  "katakana": "マイレ チティ レキサケン。",
+  "ja": "手紙はもう書き終えました。",
+  "gloss": "maile 私が｜ciṭhī 手紙｜lekh＋i＋sakẽ 書き＋終えた"
+ },
+ {
+  "no": 494,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "मैले यो शब्द सिकिसकेँ।",
+  "roman": "maile yo śabda sikisakẽ.",
+  "katakana": "マイレ ヨ サブダ シキサケン。",
+  "ja": "この単語はもう覚えました。",
+  "gloss": "maile 私が｜yo この｜śabda 単語｜sik＋i＋sakẽ 学び＋終えた"
+ },
+ {
+  "no": 495,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "मैले फिल्म हेरिसकेँ।",
+  "roman": "maile philm herisakẽ.",
+  "katakana": "マイレ フィルム ヘリサケン。",
+  "ja": "その映画はもう観ました。",
+  "gloss": "maile 私が｜philm 映画｜her＋i＋sakẽ 見＋終えた"
+ },
+ {
+  "no": 496,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "आज मैले धेरै काम गरिसकेँ।",
+  "roman": "āja maile dherai kām garisakẽ.",
+  "katakana": "アージャ マイレ デライ カーム ガリサケン。",
+  "ja": "今日はもうたくさん仕事を片づけました。",
+  "gloss": "āja 今日｜maile 私が｜dherai たくさん｜kām 仕事｜garisakẽ し終えた"
+ },
+ {
+  "no": 497,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "तपाईंले यो फिल्म हेरिसक्नुभयो?",
+  "roman": "tapāī̃le yo philm herisaknubhayo?",
+  "katakana": "タパインレ ヨ フィルム ヘリサクヌバヨ？",
+  "ja": "この映画はもうご覧になりましたか？",
+  "gloss": "tapāī̃le あなたが｜yo この｜philm 映画｜heri＋saknubhayo 見＋終えられた"
+ },
+ {
+  "no": 498,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "म नेपाल जानुअघि यो किताब पढिसक्छु।",
+  "roman": "ma nepāl jānuaghi yo kitāb paḍhisakchu.",
+  "katakana": "マ ネパール ジャーヌアギ ヨ キターブ パディサクチュ。",
+  "ja": "ネパールに行く前にこの本を読み終えます。",
+  "gloss": "〔ma 私｜nepāl jānuaghi ネパールに行く前に〕｜yo kitāb この本｜paḍhi＋sakchu 読み＋終える〈現在・1単。主格〉"
+ },
+ {
+  "no": 499,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "म तयार भइसकेँ।",
+  "roman": "ma tayār bhaisakẽ.",
+  "katakana": "マ タヤール バイサケン。",
+  "ja": "もう準備ができました。",
+  "gloss": "ma 私｜tayār 準備のできた｜bha＋i＋sakẽ なっ＋てしまった"
+ },
+ {
+  "no": 500,
+  "set": 25,
+  "setTitle": "補助動詞 -इसक्नु（もう〜した）",
+  "target": "उहाँ आइसक्नुभयो।",
+  "roman": "uhā̃ āisaknubhayo.",
+  "katakana": "ウハーン アーイサクヌバヨ。",
+  "ja": "あの方はもういらっしゃいました。",
+  "gloss": "uhā̃ あの方〈三人称の敬語〉｜āi＋saknubhayo 来＋てしまわれた"
+ },
+ {
+  "no": 501,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "म नेपाली सिकिरहेको छु।",
+  "roman": "ma nepālī sikiraheko chu.",
+  "katakana": "マ ネパーリ シキラヘコ チュ。",
+  "ja": "私はネパール語をずっと勉強しています。",
+  "gloss": "ma 私｜nepālī ネパール語｜sik＋i＋raheko 学び＋続けた（分詞）｜chu ある〈継続〉"
+ },
+ {
+  "no": 502,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "म तपाईंलाई पर्खिरहेको छु।",
+  "roman": "ma tapāī̃lāī parkhiraheko chu.",
+  "katakana": "マ タパインライ パルキラヘコ チュ。",
+  "ja": "私はあなたをずっと待っています。",
+  "gloss": "ma 私｜tapāī̃＋lāī あなた＋を｜parkh＋i＋raheko 待ち＋続けて｜chu いる"
+ },
+ {
+  "no": 503,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "म काम गरिरहेको छु।",
+  "roman": "ma kām gariraheko chu.",
+  "katakana": "マ カーム ガリラヘコ チュ。",
+  "ja": "私はずっと仕事をしています。",
+  "gloss": "ma 私｜kām 仕事｜gar＋i＋raheko し＋続けて｜chu いる"
+ },
+ {
+  "no": 504,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "पानी परिरहेको छ।",
+  "roman": "pānī pariraheko cha.",
+  "katakana": "パーニ パリラヘコ チャ。",
+  "ja": "雨が降り続いています。",
+  "gloss": "pānī 雨｜par＋i＋raheko 降り＋続けて｜cha いる〈3単〉"
+ },
+ {
+  "no": 505,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "म संगीत सुनिरहेको छु।",
+  "roman": "ma saṅgīt suniraheko chu.",
+  "katakana": "マ サンギト スニラヘコ チュ。",
+  "ja": "私は音楽を聞き続けています。",
+  "gloss": "ma 私｜saṅgīt 音楽｜sun＋i＋raheko 聞き＋続けて｜chu いる"
+ },
+ {
+  "no": 506,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "म घर जाँदै थिएँ।",
+  "roman": "ma ghar jā̃dai thiẽ.",
+  "katakana": "マ ガル ジャーンダイ ティエン。",
+  "ja": "私は家に帰るところでした。",
+  "gloss": "ma 私｜ghar 家（へ）｜jā̃dai 行きつつ｜thiẽ あった〈過去の進行〉"
+ },
+ {
+  "no": 507,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "कृपया मलाई मद्दत गरिदिनुहोस्।",
+  "roman": "kṛpayā malāī maddat garidinuhos.",
+  "katakana": "クリパヤー マライ マッダト ガリディヌホス。",
+  "ja": "どうか手伝っていただけますか。",
+  "gloss": "kṛpayā どうか｜ma＋lāī 私＋に｜maddat 手助け｜gar＋i＋dinuhos し＋てあげてください〈-इदिनु＝誰かのために〉"
+ },
+ {
+  "no": 508,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "यो मलाई पढिदिनुहोस्।",
+  "roman": "yo malāī paḍhidinuhos.",
+  "katakana": "ヨ マライ パディディヌホス。",
+  "ja": "これを私に読んでいただけますか。",
+  "gloss": "yo これ｜ma＋lāī 私＋に｜paḍh＋i＋dinuhos 読ん＋でください"
+ },
+ {
+  "no": 509,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "ढोका खोलिदिनुहोस्।",
+  "roman": "ḍhokā kholidinuhos.",
+  "katakana": "ドカー コリディヌホス。",
+  "ja": "ドアを開けていただけますか。",
+  "gloss": "ḍhokā ドア｜khol＋i＋dinuhos 開け＋てください"
+ },
+ {
+  "no": 510,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "फोटो खिचिदिनुहोस्।",
+  "roman": "phoṭo khicidinuhos.",
+  "katakana": "フォト キチディヌホス。",
+  "ja": "写真を撮っていただけますか。",
+  "gloss": "phoṭo 写真｜khic＋i＋dinuhos 撮っ＋てください"
+ },
+ {
+  "no": 511,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "मलाई नक्सामा देखाइदिनुहोस्।",
+  "roman": "malāī naksāmā dekhāidinuhos.",
+  "katakana": "マライ ナクサーマー デカーイディヌホス。",
+  "ja": "地図で示していただけますか。",
+  "gloss": "ma＋lāī 私＋に｜naksā＋mā 地図＋で｜dekhā＋i＋dinuhos 見せ＋てください"
+ },
+ {
+  "no": 512,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "मैले साथीलाई खाना पकाइदिएँ।",
+  "roman": "maile sāthīlāī khānā pakāidiẽ.",
+  "katakana": "マイレ サーティライ カーナー パカーイディエン。",
+  "ja": "友達に料理を作ってあげました。",
+  "gloss": "maile 私が｜sāthī＋lāī 友達＋に｜khānā 料理｜pakā＋i＋diẽ 作っ＋てあげた〈1単過去〉"
+ },
+ {
+  "no": 513,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "मैले आमालाई चिठी पढिदिएँ।",
+  "roman": "maile āmālāī ciṭhī paḍhidiẽ.",
+  "katakana": "マイレ アーマーライ チティ パディディエン。",
+  "ja": "母に手紙を読んであげました。",
+  "gloss": "maile 私が｜āmā＋lāī 母＋に｜ciṭhī 手紙｜paḍh＋i＋diẽ 読ん＋であげた"
+ },
+ {
+  "no": 514,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "म तपाईंलाई फोन गरिदिन्छु।",
+  "roman": "ma tapāī̃lāī phon garidinchu.",
+  "katakana": "マ タパインライ フォン ガリディンチュ。",
+  "ja": "あなたに電話してさしあげます。",
+  "gloss": "ma 私｜tapāī̃＋lāī あなた＋に｜phon 電話｜gar＋i＋dinchu し＋てあげる〈1単現〉"
+ },
+ {
+  "no": 515,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "म तपाईंको लागि टिकट किनिदिन्छु।",
+  "roman": "ma tapāī̃ko lāgi ṭikaṭ kinidinchu.",
+  "katakana": "マ タパインコ ラーギ ティカト キニディンチュ。",
+  "ja": "あなたのために切符を買ってあげます。",
+  "gloss": "ma 私｜tapāī̃ko lāgi あなたのために｜ṭikaṭ 切符｜kin＋i＋dinchu 買っ＋てあげる"
+ },
+ {
+  "no": 516,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "एकछिन पर्खिदिनुहोस्।",
+  "roman": "ekchin parkhidinuhos.",
+  "katakana": "エクチン パルキディヌホス。",
+  "ja": "少々お待ちいただけますか。",
+  "gloss": "ekchin 少しの間｜parkh＋i＋dinuhos 待っ＋てください〈-नुहोस् よりやわらかい〉"
+ },
+ {
+  "no": 517,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "बिस्तारै बोलिदिनुहोस्।",
+  "roman": "bistārai bolidinuhos.",
+  "katakana": "ビスターライ ボリディヌホス。",
+  "ja": "ゆっくり話していただけますか。",
+  "gloss": "bistārai ゆっくり｜bol＋i＋dinuhos 話し＋てください"
+ },
+ {
+  "no": 518,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "फेरि भनिदिनुहोस्।",
+  "roman": "pheri bhanidinuhos.",
+  "katakana": "ペリ バニディヌホス。",
+  "ja": "もう一度言っていただけますか。",
+  "gloss": "pheri もう一度｜bhan＋i＋dinuhos 言っ＋てください"
+ },
+ {
+  "no": 519,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "म यो काम गरिरहन्छु।",
+  "roman": "ma yo kām garirahanchu.",
+  "katakana": "マ ヨ カーム ガリラハンチュ。",
+  "ja": "私はこの仕事を続けます。",
+  "gloss": "ma 私｜yo この｜kām 仕事｜gar＋i＋rahanchu し＋続ける〈現在・1単〉"
+ },
+ {
+  "no": 520,
+  "set": 26,
+  "setTitle": "補助動詞 -इरहेको（し続ける）・-इदिनु（してあげる）",
+  "target": "म हरेक दिन नेपाली सिकिरहन्छु।",
+  "roman": "ma harek din nepālī sikirahanchu.",
+  "katakana": "マ ハレク ディン ネパーリ シキラハンチュ。",
+  "ja": "私は毎日ネパール語を学び続けます。",
+  "gloss": "ma 私｜harek din 毎日｜nepālī ネパール語｜sik＋i＋rahanchu 学び＋続ける"
+ },
+ {
+  "no": 521,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "म साथीलाई जापानी सिकाउँछु।",
+  "roman": "ma sāthīlāī jāpānī sikāũchu.",
+  "katakana": "マ サーティライ ジャーパーニ シカーウンチュ。",
+  "ja": "私は友達に日本語を教えています。",
+  "gloss": "ma 私｜sāthī＋lāī 友達＋に｜jāpānī 日本語｜sikāũ＋chu 教える〈सिक्नु 学ぶ → सिकाउनु 学ばせる〉"
+ },
+ {
+  "no": 522,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "मलाई नेपाली कसले सिकाउनुहुन्छ?",
+  "roman": "malāī nepālī kasle sikāunuhuncha?",
+  "katakana": "マライ ネパーリ カスレ シカーウヌフンチャ？",
+  "ja": "誰が私にネパール語を教えてくださるのですか？",
+  "gloss": "ma＋lāī 私＋に｜nepālī ネパール語｜kas＋le 誰＋が〈能格〉｜sikāunuhuncha 教えてくださる"
+ },
+ {
+  "no": 523,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "भात पाक्यो।",
+  "roman": "bhāt pākyo.",
+  "katakana": "バート パーキョ。",
+  "ja": "ごはんが炊けました。",
+  "gloss": "bhāt ごはん（が）｜pāk＋yo 煮え＋た〈自動詞・3単過去〉"
+ },
+ {
+  "no": 524,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "मैले भात पकाएँ।",
+  "roman": "maile bhāt pakāẽ.",
+  "katakana": "マイレ バート パカーエン。",
+  "ja": "私がごはんを炊きました。",
+  "gloss": "maile 私が｜bhāt ごはん｜pakā＋ẽ 炊い＋た〈他動詞〉"
+ },
+ {
+  "no": 525,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "घर बन्यो।",
+  "roman": "ghar banyo.",
+  "katakana": "ガル バニョ。",
+  "ja": "家ができました。",
+  "gloss": "ghar 家（が）｜ban＋yo でき＋た〈自動詞〉"
+ },
+ {
+  "no": 526,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "मैले यो बनाएँ।",
+  "roman": "maile yo banāẽ.",
+  "katakana": "マイレ ヨ バナーエン。",
+  "ja": "これは私が作りました。",
+  "gloss": "maile 私が｜yo これ｜banā＋ẽ 作っ＋た〈他動詞〉"
+ },
+ {
+  "no": 527,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "ढोका खुल्यो।",
+  "roman": "ḍhokā khulyo.",
+  "katakana": "ドカー クリョ。",
+  "ja": "ドアが開きました。",
+  "gloss": "ḍhokā ドア（が）｜khul＋yo 開い＋た〈自動詞〉"
+ },
+ {
+  "no": 528,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "मैले ढोका खोलेँ।",
+  "roman": "maile ḍhokā kholẽ.",
+  "katakana": "マイレ ドカー コレン。",
+  "ja": "私がドアを開けました。",
+  "gloss": "maile 私が｜ḍhokā ドア｜khol＋ẽ 開け＋た〈他動詞〉"
+ },
+ {
+  "no": 529,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "पसल कति बजे खुल्छ?",
+  "roman": "pasal kati baje khulcha?",
+  "katakana": "パサル カティ バジェ クルチャ？",
+  "ja": "お店は何時に開きますか？",
+  "gloss": "pasal 店（が）｜kati baje 何時に｜khul＋cha 開く〈自動詞・3単現〉"
+ },
+ {
+  "no": 530,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "बत्ती बल्यो।",
+  "roman": "battī balyo.",
+  "katakana": "バッティ バリョ。",
+  "ja": "明かりがつきました。",
+  "gloss": "battī 明かり（が）｜bal＋yo とも＋った〈自動詞〉"
+ },
+ {
+  "no": 531,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "मैले बत्ती बालेँ।",
+  "roman": "maile battī bālẽ.",
+  "katakana": "マイレ バッティ バーレン。",
+  "ja": "私が明かりをつけました。",
+  "gloss": "maile 私が｜battī 明かり｜bāl＋ẽ とも＋した〈他動詞〉"
+ },
+ {
+  "no": 532,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "पानी उम्लियो।",
+  "roman": "pānī umliyo.",
+  "katakana": "パーニ ウムリヨ。",
+  "ja": "お湯が沸きました。",
+  "gloss": "pānī 水（が）｜uml＋iyo 沸い＋た〈自動詞〉"
+ },
+ {
+  "no": 533,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "मैले पानी उमालेँ।",
+  "roman": "maile pānī umālẽ.",
+  "katakana": "マイレ パーニ ウマーレン。",
+  "ja": "私がお湯を沸かしました。",
+  "gloss": "maile 私が｜pānī 水｜umāl＋ẽ 沸かし＋た〈他動詞〉"
+ },
+ {
+  "no": 534,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "आमाले मलाई उठाउनुभयो।",
+  "roman": "āmāle malāī uṭhāunubhayo.",
+  "katakana": "アーマーレ マライ ウターウヌバヨ。",
+  "ja": "母が私を起こしてくれました。",
+  "gloss": "āmā＋le 母＋が｜ma＋lāī 私＋を｜uṭhā＋unubhayo 起こ＋された〈उठ्नु 起きる → उठाउनु 起こす〉"
+ },
+ {
+  "no": 535,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "मैले साथीलाई हँसाएँ।",
+  "roman": "maile sāthīlāī hãsāẽ.",
+  "katakana": "マイレ サーティライ ハンサーエン。",
+  "ja": "私は友達を笑わせました。",
+  "gloss": "maile 私が｜sāthī＋lāī 友達＋を｜hãsā＋ẽ 笑わせ＋た〈हाँस्नु 笑う → हँसाउनु〉"
+ },
+ {
+  "no": 536,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "मैले बच्चालाई खाना खुवाएँ।",
+  "roman": "maile baccālāī khānā khuwāẽ.",
+  "katakana": "マイレ バッチャーライ カーナー クワーエン。",
+  "ja": "私は子どもにごはんを食べさせました。",
+  "gloss": "maile 私が｜baccā＋lāī 子ども＋に｜khānā ごはん｜khuwā＋ẽ 食べさせ＋た〈खानु → खुवाउनु〉"
+ },
+ {
+  "no": 537,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "मैले साथीलाई काम गराएँ।",
+  "roman": "maile sāthīlāī kām garāẽ.",
+  "katakana": "マイレ サーティライ カーム ガラーエン。",
+  "ja": "私は友達に仕事をしてもらいました。",
+  "gloss": "maile 私が｜sāthī＋lāī 友達＋に｜kām 仕事｜garā＋ẽ させ＋た〈गर्नु → गराउनु〉"
+ },
+ {
+  "no": 538,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "मलाई देखाउनुहोस्।",
+  "roman": "malāī dekhāunuhos.",
+  "katakana": "マライ デカーウヌホス。",
+  "ja": "見せてください。",
+  "gloss": "ma＋lāī 私＋に｜dekhā＋unuhos 見せ＋てください〈देख्नु 見える → देखाउनु 見せる〉"
+ },
+ {
+  "no": 539,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "मलाई सुनाउनुहोस्।",
+  "roman": "malāī sunāunuhos.",
+  "katakana": "マライ スナーウヌホス。",
+  "ja": "聞かせてください（話してください）。",
+  "gloss": "ma＋lāī 私＋に｜sunā＋unuhos 聞かせ＋てください〈सुन्नु 聞く → सुनाउनु〉"
+ },
+ {
+  "no": 540,
+  "set": 27,
+  "setTitle": "自動詞と他動詞・使役のペア",
+  "target": "पसल कति बजे बन्द हुन्छ?",
+  "roman": "pasal kati baje band huncha?",
+  "katakana": "パサル カティ バジェ バンド フンチャ？",
+  "ja": "お店は何時に閉まりますか？",
+  "gloss": "pasal 店｜kati baje 何時に｜band huncha 閉まる〈名詞＋हुनु で自動詞的に〉"
+ },
+ {
+  "no": 541,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "उहाँ भोलि आउनुहोला।",
+  "roman": "uhā̃ bholi āunuholā.",
+  "katakana": "ウハーン ボリ アーウヌホラー。",
+  "ja": "あの方は明日いらっしゃるでしょう。",
+  "gloss": "uhā̃ あの方｜bholi 明日｜āu＋nuholā 来られる＋でしょう〈敬語の推量〉"
+ },
+ {
+  "no": 542,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "पानी पर्ला।",
+  "roman": "pānī parlā.",
+  "katakana": "パーニ パルラー。",
+  "ja": "雨が降るかもしれません。",
+  "gloss": "pānī 雨｜par＋lā 降る＋だろう〈3単の推量〉"
+ },
+ {
+  "no": 543,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "यो महँगो होला।",
+  "roman": "yo mahãgo holā.",
+  "katakana": "ヨ マハンゴ ホラー。",
+  "ja": "これは高いでしょうね。",
+  "gloss": "yo これ｜mahãgo 高い｜holā だろう〈हुनु の推量〉"
+ },
+ {
+  "no": 544,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "उहाँ घरमा हुनुहोला।",
+  "roman": "uhā̃ gharmā hunuholā.",
+  "katakana": "ウハーン ガルマー フヌホラー。",
+  "ja": "あの方はご自宅にいらっしゃるでしょう。",
+  "gloss": "uhā̃ あの方｜ghar＋mā 家＋に｜hunuholā いらっしゃるでしょう"
+ },
+ {
+  "no": 545,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "आज जाडो होला।",
+  "roman": "āja jāḍo holā.",
+  "katakana": "アージャ ジャード ホラー。",
+  "ja": "今日は寒いでしょう。",
+  "gloss": "āja 今日｜jāḍo 寒い｜holā だろう"
+ },
+ {
+  "no": 546,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "बस छिट्टै आउला।",
+  "roman": "bas chiṭṭai āulā.",
+  "katakana": "バス チッタイ アーウラー。",
+  "ja": "バスはすぐ来るでしょう。",
+  "gloss": "bas バス｜chiṭṭai すぐ｜āu＋lā 来る＋だろう〈3単〉"
+ },
+ {
+  "no": 547,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "यो ठीक होला।",
+  "roman": "yo ṭhīk holā.",
+  "katakana": "ヨ ティク ホラー。",
+  "ja": "これで大丈夫でしょう。",
+  "gloss": "yo これ｜ṭhīk 大丈夫｜holā だろう"
+ },
+ {
+  "no": 548,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "तपाईं थाक्नुभयो होला।",
+  "roman": "tapāī̃ thāknubhayo holā.",
+  "katakana": "タパイン タークヌバヨ ホラー。",
+  "ja": "お疲れでしょう。",
+  "gloss": "tapāī̃ あなた｜thāknubhayo 疲れられた｜holā でしょう〈過去形＋होला＝〜しただろう〉"
+ },
+ {
+  "no": 549,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "तपाईंलाई भोक लाग्यो होला।",
+  "roman": "tapāī̃lāī bhok lāgyo holā.",
+  "katakana": "タパインライ ボク ラーギョ ホラー。",
+  "ja": "お腹がすいたでしょう。",
+  "gloss": "tapāī̃＋lāī あなた＋に｜bhok 空腹｜lāgyo 生じた｜holā でしょう"
+ },
+ {
+  "no": 550,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "उहाँलाई थाहा होला।",
+  "roman": "uhā̃lāī thāhā holā.",
+  "katakana": "ウハーンライ ターハー ホラー。",
+  "ja": "あの方はご存じでしょう。",
+  "gloss": "uhā̃＋lāī あの方＋に｜thāhā 知識｜holā あるだろう"
+ },
+ {
+  "no": 551,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "भोलि मौसम राम्रो होला।",
+  "roman": "bholi mausam rāmro holā.",
+  "katakana": "ボリ マウサム ラームロ ホラー。",
+  "ja": "明日は天気がいいでしょう。",
+  "gloss": "bholi 明日｜mausam 天気｜rāmro よい｜holā だろう"
+ },
+ {
+  "no": 552,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "यो कुरा सायद सही होला।",
+  "roman": "yo kurā sāyad sahī holā.",
+  "katakana": "ヨ クラー サーヤド サヒ ホラー。",
+  "ja": "その話はたぶん正しいでしょう。",
+  "gloss": "yo この｜kurā 話｜sāyad たぶん｜sahī 正しい｜holā だろう"
+ },
+ {
+  "no": 553,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "म भोलि आउँला।",
+  "roman": "ma bholi āũlā.",
+  "katakana": "マ ボリ アーウンラー。",
+  "ja": "明日来ようと思います。",
+  "gloss": "ma 私｜bholi 明日｜āũ＋lā 来＋よう〈1単の軽い意志〉"
+ },
+ {
+  "no": 554,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "म अलि पछि जाउँला।",
+  "roman": "ma ali pachi jāũlā.",
+  "katakana": "マ アリ パチ ジャーウンラー。",
+  "ja": "少し後で行こうかな。",
+  "gloss": "ma 私｜ali pachi 少し後で｜jāũ＋lā 行こう〈1単〉"
+ },
+ {
+  "no": 555,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "म यो लिउँला।",
+  "roman": "ma yo liũlā.",
+  "katakana": "マ ヨ リウンラー。",
+  "ja": "これにしようかな。",
+  "gloss": "ma 私｜yo これ｜liũ＋lā 取ろう〈लिनु 取る〉"
+ },
+ {
+  "no": 556,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "म चिया पिउँला।",
+  "roman": "ma ciyā piũlā.",
+  "katakana": "マ チヤー ピウンラー。",
+  "ja": "お茶を飲もうかな。",
+  "gloss": "ma 私｜ciyā お茶｜piũ＋lā 飲もう"
+ },
+ {
+  "no": 557,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "अब जाऔँ।",
+  "roman": "ab jāaũ.",
+  "katakana": "アブ ジャーアウン。",
+  "ja": "そろそろ行きましょう。",
+  "gloss": "ab 今・もう｜jā＋aũ 行き＋ましょう〈誘い・1複〉"
+ },
+ {
+  "no": 558,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "खाना खाऔँ।",
+  "roman": "khānā khāaũ.",
+  "katakana": "カーナー カーアウン。",
+  "ja": "ごはんを食べましょう。",
+  "gloss": "khānā 食事｜khā＋aũ 食べ＋ましょう"
+ },
+ {
+  "no": 559,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "सँगै जाऔँ।",
+  "roman": "sãgai jāaũ.",
+  "katakana": "サンガイ ジャーアウン。",
+  "ja": "一緒に行きましょう。",
+  "gloss": "sãgai 一緒に｜jāaũ 行きましょう"
+ },
+ {
+  "no": 560,
+  "set": 28,
+  "setTitle": "推量 -ला／होला・意志 -उँला・誘い -औँ",
+  "target": "एकछिन बसौँ।",
+  "roman": "ekchin basaũ.",
+  "katakana": "エクチン バサウン。",
+  "ja": "少し座りましょう。",
+  "gloss": "ekchin 少しの間｜bas＋aũ 座り＋ましょう"
+ },
+ {
+  "no": 561,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमी कहाँ छौ?",
+  "roman": "timī kahā̃ chau?",
+  "katakana": "ティミ カハーン チャウ？",
+  "ja": "今どこにいるの？",
+  "gloss": "timī きみ〈親しい二人称〉｜kahā̃ どこに｜chau いる〈छ の तिमी 形〉"
+ },
+ {
+  "no": 562,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमी ठीक छौ?",
+  "roman": "timī ṭhīk chau?",
+  "katakana": "ティミ ティク チャウ？",
+  "ja": "大丈夫？",
+  "gloss": "timī きみ｜ṭhīk 大丈夫｜chau である"
+ },
+ {
+  "no": 563,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमी जापानी हौ?",
+  "roman": "timī jāpānī hau?",
+  "katakana": "ティミ ジャーパーニ ハウ？",
+  "ja": "きみは日本人？",
+  "gloss": "timī きみ｜jāpānī 日本人｜hau ＝である〈हो の तिमी 形〉"
+ },
+ {
+  "no": 564,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमी मेरो साथी हौ।",
+  "roman": "timī mero sāthī hau.",
+  "katakana": "ティミ メロ サーティ ハウ。",
+  "ja": "きみは私の友達だよ。",
+  "gloss": "timī きみ｜mero 私の｜sāthī 友達｜hau ＝である"
+ },
+ {
+  "no": 565,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमी के गर्छौ?",
+  "roman": "timī ke garchau?",
+  "katakana": "ティミ ケ ガルチャウ？",
+  "ja": "何をしているの（仕事は何）？",
+  "gloss": "timī きみ｜ke 何｜gar＋chau する〈तिमी・現在〉"
+ },
+ {
+  "no": 566,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमी कहाँ बस्छौ?",
+  "roman": "timī kahā̃ baschau?",
+  "katakana": "ティミ カハーン バスチャウ？",
+  "ja": "どこに住んでいるの？",
+  "gloss": "timī きみ｜kahā̃ どこに｜bas＋chau 住む"
+ },
+ {
+  "no": 567,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमी नेपाली बोल्छौ?",
+  "roman": "timī nepālī bolchau?",
+  "katakana": "ティミ ネパーリ ボルチャウ？",
+  "ja": "ネパール語を話すの？",
+  "gloss": "timī きみ｜nepālī ネパール語｜bol＋chau 話す"
+ },
+ {
+  "no": 568,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमी मासु खान्छौ?",
+  "roman": "timī māsu khānchau?",
+  "katakana": "ティミ マース カーンチャウ？",
+  "ja": "お肉は食べる？",
+  "gloss": "timī きみ｜māsu 肉｜khān＋chau 食べる"
+ },
+ {
+  "no": 569,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमी मासु खाँदैनौ?",
+  "roman": "timī māsu khā̃dainau?",
+  "katakana": "ティミ マース カーンダイナウ？",
+  "ja": "お肉は食べないの？",
+  "gloss": "timī きみ｜māsu 肉｜khā̃＋dainau 食べ＋ない〈तिमी・否定〉"
+ },
+ {
+  "no": 570,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमीले खाना खायौ?",
+  "roman": "timīle khānā khāyau?",
+  "katakana": "ティミレ カーナー カーヤウ？",
+  "ja": "ごはん食べた？",
+  "gloss": "timī＋le きみ＋が〈能格〉｜khānā 食事｜khā＋yau 食べ＋た〈तिमी・過去〉"
+ },
+ {
+  "no": 571,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमी हिजो कहाँ गयौ?",
+  "roman": "timī hijo kahā̃ gayau?",
+  "katakana": "ティミ ヒジョ カハーン ガヤウ？",
+  "ja": "昨日どこに行ったの？",
+  "gloss": "timī きみ〈自動詞〉｜hijo 昨日｜kahā̃ どこへ｜ga＋yau 行っ＋た〈तिमी〉"
+ },
+ {
+  "no": 572,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमी कहिले आयौ?",
+  "roman": "timī kahile āyau?",
+  "katakana": "ティミ カヒレ アーヤウ？",
+  "ja": "いつ来たの？",
+  "gloss": "timī きみ｜kahile いつ｜ā＋yau 来＋た〈तिमी〉"
+ },
+ {
+  "no": 573,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमीले चिया पियौ?",
+  "roman": "timīle ciyā piyau?",
+  "katakana": "ティミレ チヤー ピヤウ？",
+  "ja": "お茶飲んだ？",
+  "gloss": "timīle きみが｜ciyā お茶｜pi＋yau 飲ん＋だ"
+ },
+ {
+  "no": 574,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमीलाई थाहा छ?",
+  "roman": "timīlāī thāhā cha?",
+  "katakana": "ティミライ ターハー チャ？",
+  "ja": "知ってる？",
+  "gloss": "timī＋lāī きみ＋に｜thāhā 知識｜cha ある〈与格構文は तिमी でも変わらない〉"
+ },
+ {
+  "no": 575,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमीलाई चिया मन पर्छ?",
+  "roman": "timīlāī ciyā man parcha?",
+  "katakana": "ティミライ チヤー マン パルチャ？",
+  "ja": "お茶は好き？",
+  "gloss": "timī＋lāī きみ＋に｜ciyā お茶｜man parcha 気に入る"
+ },
+ {
+  "no": 576,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमीसँग समय छ?",
+  "roman": "timīsãga samaya cha?",
+  "katakana": "ティミサンガ サマヤ チャ？",
+  "ja": "時間ある？",
+  "gloss": "timī＋sãga きみ＋のところに｜samaya 時間｜cha ある"
+ },
+ {
+  "no": 577,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "तिमीले जानुपर्छ।",
+  "roman": "timīle jānuparcha.",
+  "katakana": "ティミレ ジャーヌパルチャ。",
+  "ja": "きみは行かなきゃ。",
+  "gloss": "timī＋le きみ＋が｜jānuparcha 行かなければならない〈3単固定〉"
+ },
+ {
+  "no": 578,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "यहाँ आऊ।",
+  "roman": "yahā̃ āū.",
+  "katakana": "ヤハーン アーウ。",
+  "ja": "こっちに来て。",
+  "gloss": "yahā̃ ここへ｜ā＋ū 来＋て〈तिमी の命令〉"
+ },
+ {
+  "no": 579,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "खाना खाऊ।",
+  "roman": "khānā khāū.",
+  "katakana": "カーナー カーウ。",
+  "ja": "ごはん食べて。",
+  "gloss": "khānā 食事｜khā＋ū 食べ＋て〈तिमी の命令〉"
+ },
+ {
+  "no": 580,
+  "set": 29,
+  "setTitle": "親しい二人称 तिमी（-छौ・-यौ・-ऊ）",
+  "target": "चिन्ता नगर।",
+  "roman": "cintā nagara.",
+  "katakana": "チンター ナガラ。",
+  "ja": "心配しないで。",
+  "gloss": "cintā 心配｜na＋gara し＋ないで〈तिमी の禁止〉"
+ },
+ {
+  "no": 581,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "नेपाल गएको बेला मैले धेरै मोमो खाएँ।",
+  "roman": "nepāl gaeko belā maile dherai momo khāẽ.",
+  "katakana": "ネパール ガエコ ベラー マイレ デライ モモ カーエン。",
+  "ja": "ネパールに行ったとき、私はモモをたくさん食べました。",
+  "gloss": "〔nepāl gaeko belā ネパールに行ったとき〕｜maile 私が〈主節は他動詞の過去 → ले〉｜dherai momo たくさんのモモ｜khāẽ 食べた"
+ },
+ {
+  "no": 582,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "मलाई नेपाली मन परेकोले म हरेक दिन सिक्छु।",
+  "roman": "malāī nepālī man parekole ma harek din sikchu.",
+  "katakana": "マライ ネパーリ マン パレコレ マ ハレク ディン シクチュ。",
+  "ja": "ネパール語が好きなので、毎日勉強しています。",
+  "gloss": "〔ma＋lāī 私に〈与格〉｜nepālī man parekole ネパール語が気に入ったので〕｜ma 私〈主格〉｜harek din 毎日｜sikchu 学ぶ ※節ごとに主語の格が変わる"
+ },
+ {
+  "no": 583,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "मैले किनेको चिया तपाईंलाई मन पर्छ?",
+  "roman": "maile kineko ciyā tapāī̃lāī man parcha?",
+  "katakana": "マイレ キネコ チヤー タパインライ マン パルチャ？",
+  "ja": "私が買ったお茶、お気に召しますか？",
+  "gloss": "〔maile 私が｜kineko 買った〕→ ciyā お茶｜tapāī̃＋lāī あなた＋に｜man parcha 気に入る"
+ },
+ {
+  "no": 584,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "म थाकेकोले आज चाँडै सुत्छु।",
+  "roman": "ma thākekole āja cā̃ḍai sutchu.",
+  "katakana": "マ ターケコレ アージャ チャーンダイ スッチュ。",
+  "ja": "疲れたので、今日は早く寝ます。",
+  "gloss": "〔ma 私｜thākekole 疲れたので〕｜āja 今日｜cā̃ḍai 早く｜sut＋chu 寝る〈1単現〉"
+ },
+ {
+  "no": 585,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "पैसा भयो भने म नयाँ फोन किन्छु।",
+  "roman": "paisā bhayo bhane ma nayā̃ phon kinchu.",
+  "katakana": "パイサー バヨ バネ マ ナヤーン フォン キンチュ。",
+  "ja": "お金があれば新しい電話を買います。",
+  "gloss": "〔paisā bhayo bhane お金があれば〕｜ma 私｜nayā̃ 新しい｜phon 電話｜kinchu 買う"
+ },
+ {
+  "no": 586,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "खाना खाइसकेपछि म चिया पिउँछु।",
+  "roman": "khānā khāisakepachi ma ciyā piũchu.",
+  "katakana": "カーナー カーイサケパチ マ チヤー ピウンチュ。",
+  "ja": "食事を済ませたら、お茶を飲みます。",
+  "gloss": "〔khānā 食事｜khāi＋sake＋pachi 食べ＋終え＋た後で〈-इसक्नु＋-एपछि〉〕｜ma 私｜ciyā お茶｜piũchu 飲む"
+ },
+ {
+  "no": 587,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "म घर पुगेपछि तपाईंलाई फोन गरिदिन्छु।",
+  "roman": "ma ghar pugepachi tapāī̃lāī phon garidinchu.",
+  "katakana": "マ ガル プゲパチ タパインライ フォン ガリディンチュ。",
+  "ja": "家に着いたら、あなたに電話してさしあげます。",
+  "gloss": "〔ma ghar pugepachi 私が家に着いた後で〕｜tapāī̃＋lāī あなた＋に｜phon 電話｜garidinchu してあげる"
+ },
+ {
+  "no": 588,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "यहाँ पाइने मोमो सबैभन्दा मीठो छ।",
+  "roman": "yahā̃ pāine momo sabaibhandā mīṭho cha.",
+  "katakana": "ヤハーン パーイネ モモ サバイバンダー ミト チャ。",
+  "ja": "ここで食べられるモモがいちばんおいしいです。",
+  "gloss": "〔yahā̃ ここで｜pāine 手に入る〈受動の分詞〉〕→ momo モモ｜sabaibhandā いちばん｜mīṭho おいしい｜cha だ"
+ },
+ {
+  "no": 589,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "मैले नेपालमा सिकेको शब्द मलाई अझै याद छ।",
+  "roman": "maile nepālmā sikeko śabda malāī ajhai yād cha.",
+  "katakana": "マイレ ネパールマー シケコ サブダ マライ アジャイ ヤード チャ。",
+  "ja": "ネパールで覚えた単語を、今でも覚えています。",
+  "gloss": "〔maile 私が｜nepālmā sikeko ネパールで学んだ〕→ śabda 単語｜ma＋lāī 私に〈与格〉｜ajhai まだ｜yād cha 記憶がある"
+ },
+ {
+  "no": 590,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "तपाईंले भन्नुभएको होटल यहाँबाट टाढा छ?",
+  "roman": "tapāī̃le bhannubhaeko hoṭal yahā̃bāṭa ṭāḍhā cha?",
+  "katakana": "タパインレ バンヌバエコ ホタル ヤハーンバータ ターダー チャ？",
+  "ja": "おっしゃっていたホテルはここから遠いですか？",
+  "gloss": "〔tapāī̃le あなたが｜bhannubhaeko おっしゃった〕→ hoṭal ホテル｜yahā̃bāṭa ここから｜ṭāḍhā 遠い｜cha だ"
+ },
+ {
+  "no": 591,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "नेपाली बोल्ने साथी भएकोले मैले धेरै सिकेँ।",
+  "roman": "nepālī bolne sāthī bhaekole maile dherai sikẽ.",
+  "katakana": "ネパーリ ボルネ サーティ バエコレ マイレ デライ シケン。",
+  "ja": "ネパール語を話す友達がいたので、たくさん学べました。",
+  "gloss": "〔〔nepālī bolne ネパール語を話す〕→ sāthī 友達｜bhaekole いたので〕｜maile 私が｜dherai たくさん｜sikẽ 学んだ ※節の中に節"
+ },
+ {
+  "no": 592,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "म पनि तपाईंसँग जान चाहन्छु।",
+  "roman": "ma pani tapāī̃sãga jāna cāhanchu.",
+  "katakana": "マ パニ タパインサンガ ジャーナ チャーハンチュ。",
+  "ja": "私もあなたと一緒に行きたいです。",
+  "gloss": "ma 私｜pani も｜tapāī̃＋sãga あなた＋と｜jāna 行くこと｜cāhanchu 望む"
+ },
+ {
+  "no": 593,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "तपाईं आउनुहुन्छ भन्ने मलाई थाहा थियो।",
+  "roman": "tapāī̃ āunuhuncha bhanne malāī thāhā thiyo.",
+  "katakana": "タパイン アーウヌフンチャ バンネ マライ ターハー ティヨ。",
+  "ja": "あなたがいらっしゃることは知っていました。",
+  "gloss": "〔tapāī̃ āunuhuncha あなたが来られる｜bhanne という〕｜ma＋lāī 私＋に｜thāhā 知識｜thiyo あった"
+ },
+ {
+  "no": 594,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "मैले खाना पकाउँदा आमाले मद्दत गर्नुभयो।",
+  "roman": "maile khānā pakāũdā āmāle maddat garnubhayo.",
+  "katakana": "マイレ カーナー パカーウンダー アーマーレ マッダト ガルヌバヨ。",
+  "ja": "私が料理をするとき、母が手伝ってくれました。",
+  "gloss": "〔maile 私が｜khānā 料理｜pakāũdā 作るとき〕｜āmā＋le 母＋が〈能格・敬語〉｜maddat garnubhayo 手伝ってくださった"
+ },
+ {
+  "no": 595,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "हिजो आएको मान्छे आज पनि आउला।",
+  "roman": "hijo āeko mānche āja pani āulā.",
+  "katakana": "ヒジョ アーエコ マーンチェ アージャ パニ アーウラー。",
+  "ja": "昨日来た人は、今日も来るでしょう。",
+  "gloss": "〔hijo āeko 昨日来た〕→ mānche 人｜āja pani 今日も｜āulā 来るだろう"
+ },
+ {
+  "no": 596,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "यो मेरो सबैभन्दा मन परेको खाना हो।",
+  "roman": "yo mero sabaibhandā man pareko khānā ho.",
+  "katakana": "ヨ メロ サバイバンダー マン パレコ カーナー ホ。",
+  "ja": "これは私のいちばん好きな料理です。",
+  "gloss": "yo これ｜mero 私の｜〔sabaibhandā man pareko いちばん気に入った〕→ khānā 料理｜ho ＝である"
+ },
+ {
+  "no": 597,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "म अझै नेपाली राम्रोसँग बोल्न सक्दिनँ, तर म सिकिरहेको छु।",
+  "roman": "ma ajhai nepālī rāmrosãga bolna sakdinã, tara ma sikiraheko chu.",
+  "katakana": "マ アジャイ ネパーリ ラームロサンガ ボルナ サクディナン、 タラ マ シキラヘコ チュ。",
+  "ja": "まだネパール語は上手に話せませんが、学び続けています。",
+  "gloss": "ma 私｜ajhai まだ｜nepālī ネパール語｜rāmrosãga 上手に｜bolna sakdinã 話せない｜tara でも｜ma sikiraheko chu 学び続けている"
+ },
+ {
+  "no": 598,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "तपाईंलाई थाहा छैन भने म भनिदिन्छु।",
+  "roman": "tapāī̃lāī thāhā chaina bhane ma bhanidinchu.",
+  "katakana": "タパインライ ターハー チャイナ バネ マ バニディンチュ。",
+  "ja": "ご存じないなら、私がお教えします。",
+  "gloss": "〔tapāī̃＋lāī あなたに｜thāhā chaina bhane 知識がないなら〕｜ma 私｜bhan＋i＋dinchu 言っ＋てあげる"
+ },
+ {
+  "no": 599,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "नेपालमा बोलिने नेपाली म यहाँ सिकिरहेको छु।",
+  "roman": "nepālmā boline nepālī ma yahā̃ sikiraheko chu.",
+  "katakana": "ネパールマー ボリネ ネパーリ マ ヤハーン シキラヘコ チュ。",
+  "ja": "ネパールで話されているネパール語を、私はここで学び続けています。",
+  "gloss": "〔nepālmā boline ネパールで話される〕→ nepālī ネパール語（を）｜ma 私〈継続形なので主格〉｜yahā̃ ここで｜sikiraheko chu 学び続けている"
+ },
+ {
+  "no": 600,
+  "set": 30,
+  "setTitle": "総合ミックス（格の判定・複文・補助動詞）",
+  "target": "पसल बन्द भइसकेकोले मैले केही किनिनँ।",
+  "roman": "pasal band bhaisakekole maile kehī kininã.",
+  "katakana": "パサル バンド バイサケコレ マイレ ケヒ キニナン。",
+  "ja": "お店がもう閉まっていたので、何も買えませんでした。",
+  "gloss": "〔pasal 店｜band bhai＋sake＋ko＋le 閉まっ＋てしまっ＋た＋ので〕｜maile 私が｜kehī 何も｜kininã 買わなかった"
+ }
+]

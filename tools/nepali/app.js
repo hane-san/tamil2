@@ -1,0 +1,193 @@
+{
+const M = window.META;
+const DATA_VERSION = '20261129-02';
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('ne600:' + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('ne600:' + k, JSON.stringify(v)); }catch(e){} }
+};
+let DATA = [], cur = null, rate = 1, token = 0, playing = false, voice = null;
+let mode = store.get('mode', 'split');
+let fs = store.get('fs2', 's');
+let hiFallback = store.get('hiFallback', true);
+let done = store.get('done', {});
+const partSel = {};
+
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return null;
+  const vs = speechSynthesis.getVoices();
+  const norm = v => (v.lang || '').toLowerCase().replace('_', '-');
+  const ne = vs.find(v => norm(v) === 'ne-np') || vs.find(v => norm(v).startsWith('ne')) || vs.find(v => /nepali|नेपाली/i.test(v.name));
+  if(ne) return ne;
+  if(!hiFallback) return null;
+  return vs.find(v => norm(v) === 'hi-in') || vs.find(v => norm(v).startsWith('hi')) || null;
+}
+function isNepali(v){ return !!v && ((v.lang || '').toLowerCase().startsWith('ne') || /nepali|नेपाली/i.test(v.name)); }
+function status(){
+  const s = $('status');
+  s.textContent = !voice ? 'この端末ではネパール語の音声が見つかりませんでしたの。カードは読めますけれど、読み上げはできませんわ。'
+    : isNepali(voice) ? '音声：' + voice.name
+    : 'ネパール語の声がないので、ヒンディー語の声（' + voice.name + '）で代わりに読んでいますの。文字は同じですけれど、発音は近似ですわ。';
+  s.classList.toggle('warn', !voice || !isNepali(voice));
+}
+function updVoice(){ voice = pickVoice(); status(); }
+if('speechSynthesis' in window){
+  updVoice();
+  try{ speechSynthesis.addEventListener('voiceschanged', updVoice); }catch(e){ speechSynthesis.onvoiceschanged = updVoice; }
+}else{ status(); }
+
+function speak(text){
+  return new Promise(res => {
+    if(!voice) updVoice();
+    if(!voice){ flashWarn(); res(false); return; }
+    try{
+      if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = voice; u.lang = voice.lang; u.rate = rate;
+      u.onend = () => res(true); u.onerror = () => res(false);
+      speechSynthesis.speak(u);
+    }catch(e){ res(false); }
+  });
+}
+function flashWarn(){
+  const sec = cur === null ? null : $('l' + cur);
+  if(!sec) return;
+  const t = sec.querySelector('.ptitle');
+  t.textContent = 'この端末ではネパール語の音声が見つかりませんでしたの（目次ページに詳細）。';
+  t.hidden = false; t.classList.add('warn');
+}
+function unmark(){ document.querySelectorAll('.cd2.on').forEach(e => e.classList.remove('on')); }
+function stop(){
+  token++; playing = false;
+  try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+  unmark();
+}
+async function one(el){
+  stop(); const t = token;
+  el.classList.add('on');
+  await speak(el.dataset.t);
+  if(t === token) el.classList.remove('on');
+}
+async function playAll(sec){
+  if(playing){ stop(); return; }
+  stop(); playing = true; const t = token;
+  const btn = sec.querySelector('.pl');
+  btn.textContent = '■ 停止'; btn.classList.add('on');
+  for(const el of [...sec.querySelectorAll('.list .cd2')]){
+    if(t !== token) return;
+    unmark(); el.classList.add('on');
+    el.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    const ok = await speak(el.dataset.t);
+    if(!ok || t !== token){ if(t === token) stop(); return; }
+    await new Promise(r => setTimeout(r, 700));
+  }
+  if(t === token) stop();
+}
+function add(el, cls, text, lang){
+  const div = document.createElement('div');
+  div.className = cls; div.textContent = text;
+  if(lang) div.lang = lang;
+  el.appendChild(div);
+}
+function renderCards(L){
+  const sec = $('l' + L); if(!sec || !DATA.length) return;
+  const les = M.lessons[L];
+  const p = partSel[L] || 0;
+  const t = sec.querySelector('.ptitle'); t.hidden = true; t.classList.remove('warn');
+  const list = sec.querySelector('.list'); list.replaceChildren();
+  let lastP = 0;
+  for(const d of DATA.filter(x => x.L === L && (!p || x.p === p))){
+    if(!p && d.p !== lastP){
+      lastP = d.p;
+      const h = document.createElement('div'); h.className = 'phd';
+      h.textContent = '練習' + d.p + '｜' + les.parts[d.p - 1].title;
+      list.appendChild(h);
+    }
+    const el = document.createElement('article');
+    el.className = 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
+    el.dataset.t = d.t; el.setAttribute('aria-label', d.id + 'を読み上げる');
+    add(el, 'no', d.id);
+    add(el, 'tx', d.t, 'ne'); add(el, 'ro', d.r, 'ne-Latn'); add(el, 'ka', d.k); add(el, 'ja', d.j); add(el, 'gl', d.g);
+    el.addEventListener('click', () => one(el));
+    el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el); } });
+    list.appendChild(el);
+  }
+}
+function applyMode(){
+  document.body.dataset.mode = mode;
+  document.body.dataset.fs = fs;
+  document.querySelectorAll('.fs button').forEach(b => b.classList.toggle('on', b.dataset.fs === fs));
+  document.querySelectorAll('.mode button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+}
+function refreshToc(){
+  document.querySelectorAll('.ti').forEach(a => a.classList.toggle('done', !!done[a.dataset.l]));
+  document.querySelectorAll('.done').forEach(b => {
+    const on = !!done[b.dataset.l];
+    b.classList.toggle('on', on);
+    b.textContent = on ? '終えましたわ ✓（押すと取り消し）' : 'この課を終えましたわ';
+  });
+  document.querySelectorAll('nav.lessons a').forEach(a => a.classList.toggle('done', !!done[a.dataset.l]));
+  const next = M.lessons.find(l => !done[l.L]);
+  const box = $('nextBox'); box.replaceChildren();
+  const a = document.createElement('a');
+  if(next){
+    a.href = '#l' + next.L;
+    a.innerHTML = '<span class="nk">今日の課</span>';
+    const s = document.createElement('span'); s.className = 'nt';
+    s.textContent = '第' + next.L + '課　' + next.title.replace(/<[^>]+>/g, '');
+    a.appendChild(s);
+    const n = document.createElement('span'); n.className = 'nm';
+    n.textContent = '例文' + next.count + '文　→';
+    a.appendChild(n);
+  }else{
+    a.href = '#l14'; a.textContent = '全15課を終えましたわ。おめでとうございます！ 好きな課から復習いたしましょう。';
+  }
+  box.appendChild(a);
+}
+function route(){
+  const h = location.hash.slice(1);
+  stop();
+  let target = 'toc';
+  const m = /^l(\d+)$/.exec(h);
+  if(m && $('l' + m[1])) target = Number(m[1]);
+  cur = target === 'toc' ? null : target;
+  $('toc').hidden = target !== 'toc';
+  document.querySelectorAll('.lesson').forEach(s => s.hidden = String(s.dataset.l) !== String(target));
+  document.querySelectorAll('nav.lessons a').forEach(a => a.classList.toggle('cur', a.dataset.l === String(target)));
+  const pill = document.querySelector('nav.lessons a.cur');
+  const nav = document.querySelector('nav.lessons');
+  if(pill && nav) nav.scrollLeft = pill.offsetLeft - nav.clientWidth / 2 + pill.offsetWidth / 2;
+  document.body.classList.toggle('inlesson', target !== 'toc');
+  if(cur !== null){ renderCards(cur); store.set('last', cur); }
+  const sec = cur === null ? null : $('l' + cur);
+  if(sec) sec.querySelectorAll('.pane').forEach(p => p.scrollTop = 0);
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.lesson').forEach(sec => {
+  const L = Number(sec.dataset.l);
+  sec.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; store.set('mode', mode); applyMode(); }));
+  sec.querySelectorAll('.fs button').forEach(b => b.addEventListener('click', () => { fs = b.dataset.fs; store.set('fs2', fs); applyMode(); }));
+  sec.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    rate = Number(b.dataset.rate); store.set('rate', rate);
+      }));
+});
+document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () => {
+  const L = b.dataset.l;
+  if(done[L]) delete done[L]; else done[L] = 1;
+  store.set('done', done); refreshToc();
+}));
+[['optJa', 'hja'], ['optGl', 'hgl'], ['optKa', 'hka'], ['optRo', 'hro']].forEach(([id, cls]) => {
+  const box = $(id); box.checked = store.get(id, true);
+  document.body.classList.toggle(cls, !box.checked);
+  box.addEventListener('change', () => { document.body.classList.toggle(cls, !box.checked); store.set(id, box.checked); });
+});
+{
+  const hb = $('optHi');
+  if(hb){ hb.checked = hiFallback; hb.addEventListener('change', () => { hiFallback = hb.checked; store.set('hiFallback', hiFallback); updVoice(); }); }
+}
+window.addEventListener('hashchange', route);
+applyMode(); refreshToc(); route();
+fetch('cards.json?v=' + DATA_VERSION).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { DATA = d; if(cur !== null) renderCards(cur); })
+  .catch(() => { document.querySelectorAll('.list').forEach(l => { l.textContent = '例文を読み込めませんでしたの。ページを開き直してくださいませ。'; }); });
+}
