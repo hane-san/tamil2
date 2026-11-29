@@ -1,14 +1,14 @@
 /* VOICE: お嬢様の家庭教師がまとめた、品のよい文法ノート。理屈は図、語りはやわらかく
 IDEA: カトマンズの書店の紺表紙ノートに、紅のしおりと手書きの芯メモ
 PICTURE: 冒頭に日本語とネパール語の語順をそろえた図。全デーヴァナーガリーの下にローマ字のルビ
-COLOUR and TYPE: 白地、紺 #1d3a8a、紅 #c8102e、薄紅のマーカー。見出し Zen Maru Gothic、本文 Noto Sans JP／Devanagari
+COLOUR and TYPE: 白地、紺 #1d3a8a、紅 #c8102e、薄紅のマーカー。見出し Zen Maru Gothic、本文 Noto Sans JP／現地文字（--sf、course.json の googleFont）
 LAYOUT: 1段組 760px。章ピル、目次グリッド、章頭に芯、図は縦積み */
 :root{color-scheme:light dark;--bg:light-dark(#fcf7ef,#121417);--ink:light-dark(#1b1d22,#eceef2);--mu:light-dark(#5d626c,#a7adb8);--ln:light-dark(#eadfd2,#2c3038);--navy:light-dark(#003893,#9db8ff);--navyb:light-dark(#e9eefa,#1a2645);--red:light-dark(#dc143c,#ff8a9a);--redb:light-dark(#fdecef,#3a1820);--grn:light-dark(#1f6b4f,#7fd8b2);--grnb:light-dark(#e8f5ef,#14302a);--gry:light-dark(#f5f3f1,#1d2026);--mark:light-dark(#ffdfe7,#552030);--rt:light-dark(#3d5bb0,#a9c0ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Noto Sans JP","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Noto Sans JP",var(--sf),system-ui,sans-serif;overflow-x:clip}
 header{background:var(--navy);color:light-dark(#fff,#0d1530);padding:clamp(28px,6vw,60px) max(5vw,16px) 40px;border-bottom:6px solid var(--red)}
 .hw{max-width:760px;margin:0 auto}
 .kick{margin:0;font-size:14px;opacity:.85;letter-spacing:.04em}
@@ -28,7 +28,7 @@ h3{font:500 17px/1.5 "Zen Maru Gothic","Noto Sans JP",sans-serif;margin:24px 0 8
 p{margin:8px 0}.lead{font-size:17px}
 mark{background:linear-gradient(transparent 45%,var(--mark) 45%);color:inherit;padding:0 1px}
 span.dv{display:inline-flex;flex-direction:column;align-items:center;line-height:1.25;margin:0 2px;padding-bottom:2px}
-.db0{font-family:"Noto Sans Devanagari",sans-serif;font-weight:500;white-space:nowrap}
+.db0{font-family:var(--sf),sans-serif;font-weight:500;white-space:nowrap}
 .rt{font-family:"Noto Sans JP",sans-serif;font-weight:400;font-size:.66em;color:var(--rt);white-space:nowrap;line-height:1.15}
 h2 .rt,h3 .rt{font-size:.52em}
 p,li,.note,.ct,td,.pi span{line-height:2.05}
@@ -48,7 +48,7 @@ table.wide td,table.wide th{white-space:nowrap}
 .pts{padding-left:1.1em;margin:12px 0}.pts li{margin:8px 0}
 .note{background:var(--gry);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px}
 .ex{border-left:3px solid var(--red);border-radius:0;padding:6px 0 6px 12px;margin:14px 0}
-.ed{font-family:"Noto Sans Devanagari",sans-serif;font-size:21px;font-weight:500;line-height:1.5}
+.ed{font-family:var(--sf),sans-serif;font-size:21px;font-weight:500;line-height:1.5}
 .er{font-size:15px;color:var(--navy);font-weight:500}
 .ek{color:var(--mu);font-size:13px}
 .ej{font-size:15px}.en{font-size:13px;color:var(--red);margin-top:2px}
@@ -85,3 +85,7 @@ table.wide td,table.wide th{white-space:nowrap}
 .pi{border-radius:14px;padding:12px 14px}.pi b{display:block;font-weight:500;margin-bottom:2px}.pi span{font-size:15px}
 .pi.c1{background:var(--navyb)}.pi.c2{background:var(--redb)}.pi.c3{background:var(--grnb)}.pi.c4{background:var(--gry)}
 @media(max-width:600px){table{font-size:13px}.alr{grid-template-columns:1fr}.all{margin-bottom:-4px}.ab{font-size:13px;padding:7px 2px}}
+.pdg td,.pdg th{vertical-align:top}
+.pdg .end{color:var(--mu)}
+.pdg td.hot{background:var(--redb)}
+.pdg td.hot .end{color:var(--red)}
