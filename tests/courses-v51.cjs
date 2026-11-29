@@ -64,6 +64,12 @@ function boot(html, cards, storage, voices) {
     const lex = spawnSync("python3", [path.join(root, "tools/course-engine/make_lex.py"), "--course", name, "--check"], { encoding: "utf8" });
     assert(lex.status === 0, `${tag} tools/${name}/lex.json must equal make_lex.py output: ${lex.stdout}${lex.stderr}`);
 
+    // Courses whose items.json is compiled from a source (tools/<course>/make_items.py) must be current.
+    if (fs.existsSync(path.join(root, "tools", name, "make_items.py"))) {
+      const mi = spawnSync("python3", [path.join(root, "tools", name, "make_items.py"), "--check"], { encoding: "utf8" });
+      assert(mi.status === 0, `${tag} tools/${name}/items.json must equal make_items.py output: ${mi.stdout}${mi.stderr}`);
+    }
+
     // The native-review list (if the course has one) is up to date with the sentences.
     if (fs.existsSync(path.join(root, "tools", name, "review.json"))) {
       const rv = spawnSync("python3", [path.join(root, "tools/course-engine/review_list.py"), "--course", name, "--check"], { encoding: "utf8" });

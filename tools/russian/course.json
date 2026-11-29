@@ -1,0 +1,22 @@
+{
+  "code": "ru",
+  "label": "ロシア語",
+  "subtitle": "文法と例文600",
+  "title": "ロシア語 文法と例文600",
+  "outDir": "russian",
+  "scriptName": "キリル文字",
+  "scriptRegex": "[\\u0400-\\u04FF]",
+  "googleFont": "Noto+Sans",
+  "themeColor": "#1f4ea0",
+  "storagePrefix": "ru600:",
+  "dataVersion": "20261129-01",
+  "launcherVersion": "20261129-01",
+  "manifest": "manifest-v50.webmanifest?v=20261129-01",
+  "voice": {
+    "codes": [
+      "ru-ru"
+    ],
+    "prefix": "ru",
+    "nameRe": "russian|русский|milena|yuri|katya"
+  }
+}

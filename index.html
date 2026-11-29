@@ -9,7 +9,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>歌と文法で学ぶ語学｜tamil2</title>
-  <meta name="description" content="タミル語（歌で学ぶ）とネパール語（文法と例文600）を、ワンタップで選んで始めるスマートフォン教材。">
+  <meta name="description" content="タミル語（歌で学ぶ）、ネパール語とロシア語（文法と例文600）を、ワンタップで選んで始めるスマートフォン教材。">
   <link rel="icon" type="image/png" href="app-icon.png">
   <link rel="apple-touch-icon" href="app-icon.png">
   <link rel="manifest" href="manifest-v50.webmanifest?v=20261129-01">
@@ -27,6 +27,8 @@
     .ne{border-left:5px solid #dc143c}
     .ta .glyph{background:#0b6f68;box-shadow:inset 0 -6px 0 #c9971c;font-family:"Noto Sans Tamil","Tamil Sangam MN",sans-serif}
     .ne .glyph{background:#003893;font-family:"Noto Sans Devanagari","Kohinoor Devanagari",sans-serif;box-shadow:inset 0 -6px 0 #dc143c}
+    .ru{border-left:5px solid #1f4ea0}
+    .ru .glyph{background:#1f4ea0;box-shadow:inset 0 -6px 0 #e9edf5}
     .lang b{font-size:20px;font-weight:600}
     .lang span{font-size:14px;color:var(--mu);line-height:1.5}
     .lang .last{font-size:12px;color:#c8102e;font-weight:600}
@@ -43,7 +45,7 @@
 </head>
 <body>
 <main>
-  <h1>どちらを学びますか</h1>
+  <h1>どれを学びますか</h1>
   <p class="lead">タップするとそのまま始まります</p>
   <a class="cont" id="cont" href="./" hidden><span><small>続きから</small><b id="contLabel"></b></span><i aria-hidden="true">→</i></a>
   <div class="pick">
@@ -57,6 +59,12 @@
       <div class="glyph" lang="ne">न</div>
       <b>ネパール語</b>
       <span>文法と例文600（全15課・解説と例文を並べて学ぶ）</span>
+      <span class="last" hidden>前回はこちら</span>
+    </a>
+    <a class="lang ru" href="russian/?v=20261129-01" data-lang="ru" data-course="ru600:">
+      <div class="glyph" lang="ru">Я</div>
+      <b>ロシア語</b>
+      <span>文法と例文600（全18課・検定4級〜3級の文法）</span>
       <span class="last" hidden>前回はこちら</span>
     </a>
   </div>

@@ -28,6 +28,7 @@ E = html.escape
 EXAMPLES = []
 LEX = json.load(open(os.path.join(COURSE, "lex.json"), encoding="utf-8"))
 MAN = {}
+ROMAN = None
 MISSING = set()
 PUNCT = punct(CFG)
 STRIP = "".join(PUNCT)
@@ -41,6 +42,7 @@ def rom(tok):
     tail = "".join(PUNCT.get(ch, ch) for ch in tail)
     if core in MAN: return MAN[core] + tail
     if core in LEX: return LEX[core] + tail
+    if ROMAN: return ROMAN(core) + tail  # 規則で決まる翻字（content.py で ROMAN を定義したコース）
     MISSING.add(core); return "??"
 
 def rb(text):
@@ -143,7 +145,8 @@ def check_chip(it, c):
     """変化チップ：w は例文の語、stem＋end＝w。lemma・tag は必須、new（その課で新しく習う）・alt（語幹が変わる）は任意。"""
     where = it["target"]
     for k in ("w", "lemma", "stem", "end", "tag"):
-        assert isinstance(c.get(k), str) and (c[k] or k == "end"), f"chip needs {k}: {where}"
+        assert isinstance(c.get(k), str) and (c[k] or k in ("stem", "end")), f"chip needs {k}: {where}"
+    assert c["w"], f"chip needs w: {where}"
     assert c["stem"] + c["end"] == c["w"], f"chip stem+end must equal the word ({c['stem']}+{c['end']} != {c['w']}): {where}"
     assert c["w"] in [t.strip(STRIP) for t in where.split()], f"chip word must appear in the sentence ({c['w']}): {where}"
     out = {k: c[k] for k in ("w", "lemma", "stem", "end", "tag")}

@@ -1,6 +1,6 @@
 # tamil2 — 作業ガイド（Claude Code／Codex 共通）
 
-スマートフォン向けの静的な語学教材（GitHub Pages で公開）。入口 `index.html` は言語の選択画面で、タミル語（`songs/` 歌教材・`textbook.html` 文法教科書）と、文法コース（今は `nepali/`）に分かれる。文法コースは共通エンジン `tools/course-engine/` で、言語ごとの原稿 `tools/<course>/` から生成する。
+スマートフォン向けの静的な語学教材（GitHub Pages で公開）。入口 `index.html` は言語の選択画面で、タミル語（`songs/` 歌教材・`textbook.html` 文法教科書）と、文法コース（`nepali/`・`russian/`）に分かれる。文法コースは共通エンジン `tools/course-engine/` で、言語ごとの原稿 `tools/<course>/` から生成する。
 
 ## 会話のしかた（このリポジトリで作業するときの約束）
 
@@ -16,7 +16,7 @@
 2. `docs/WORKLOG.md`：これまでの作業の要約（新しいものが上）
 3. `README.md`：現在の版・範囲・監査状態
 4. 言語判断：タミル語は `APPROVED_RULES.md`・`REGISTER_AND_KANA_RULES.md`、文法コースは `docs/languages/`（言語一覧・層と検査の規則・言語プロファイル）
-5. 変更ごとの判断の記録：`*_AUDIT.md`（最新は `NEPALI_LAUNCHER_AUDIT.md`）
+5. 変更ごとの判断の記録：`*_AUDIT.md`（エンジン・選択画面は `NEPALI_LAUNCHER_AUDIT.md`、ロシア語は `RUSSIAN_COURSE_AUDIT.md`）
 
 ## 変えてはいけないこと
 
@@ -24,7 +24,7 @@
 2. **一語形一読み**：同じ綴りには、どの課でも同じローマ字・同じカナ。テストで固定している。
 3. **語形を発明しない**：新しい例文は、検証済みの語形と課が教える規則の組み合わせだけ。確信のない形は【要確認】として報告し、監査記録に残す。隣の高資源言語の形を混ぜない（ネパール語にヒンディー語、ロシア語にウクライナ語、カザフ語にトルコ語など）。
 4. **公開済みの言語データを黙って変えない**：現地文字・訳・問題・正答・進捗キー（localStorage のキー）は、明示の指示と監査記録なしに変えない。
-5. **生成物を手で直さない**：`nepali/` など文法コースの出力は `tools/course-engine/build.py` で作る。フックが直接の編集を止める。
+5. **生成物を手で直さない**：`nepali/`・`russian/` など文法コースの出力は `tools/course-engine/build.py` で作る。フックが直接の編集を止める。
 6. **テストを弱めない・飛ばさない**：落ちたら原因を直す。仕様が変わったときだけ、理由を監査記録に書いてテストを更新する。
 7. **公開リポジトリに個人情報を入れない**：呼び名、メール、Notion のページID、私的な運用の詳細など。例文の人名も一般的な名前にする。
 8. **ネイティブ確認済みと書かない**：端末の読み上げはネイティブ監査の代わりにならない。状態は「機械検査済み・ネイティブ確認待ち」。
@@ -38,7 +38,7 @@
 | `textbook.html` ほか版付き `*-vNN.js` | タミル語の文法教科書（本課・補講・実践パック）。使っている版は `sw.js` の `APP_FILES` が正。古い `sw-v24〜28.js` は端末に登録が残りうるので消さない |
 | `tools/course-engine/` | 文法コースの生成エンジン（`build.py`・`app.js`・`base.css`・`layout.css`・`make_lex.py`・共通部 `common.py`・既定値 `defaults.json`） |
 | `tools/<course>/` | コースの原稿（`course.json`・`content.py`・`items.json`・`lex.json`・`theme.css`） |
-| `nepali/` | 生成物（`index.html`・`cards.json`）。手で直さない |
+| `nepali/`・`russian/` | 生成物（`index.html`・`cards.json`）。手で直さない。ロシア語は `tools/russian/sentences.txt` → `make_items.py`（ローマ字・カナは `ruphon.py`）→ `items.json` → エンジン（`npm run build:russian`） |
 | `tools/lang-check/` | 層と一語形一読みの機械検査 `layers_check.py`（多言語対応の登録簿 `langs.py`） |
 | `tests/` | すべての検査。`courses-v51.cjs` は全コースと検査用の架空コース（`tests/fixtures/`）を自動で検査する |
 | `.claude/` | このリポジトリ用のスキル・コマンド・フック・権限 |
