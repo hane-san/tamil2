@@ -9,7 +9,7 @@
   "googleFont": "Noto+Sans",
   "themeColor": "#1f4ea0",
   "storagePrefix": "ru600:",
-  "dataVersion": "20261129-02",
+  "dataVersion": "20261129-03",
   "launcherVersion": "20261129-01",
   "manifest": "manifest-v50.webmanifest?v=20261129-01",
   "voice": {
@@ -18,5 +18,6 @@
     ],
     "prefix": "ru",
     "nameRe": "russian|русский|milena|yuri|katya"
-  }
+  },
+  "romanFont": "Noto Sans"
 }

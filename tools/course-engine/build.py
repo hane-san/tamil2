@@ -7,7 +7,8 @@
 
 コースの原稿は tools/<course>/ に置く:
   course.json   言語の設定（文字の範囲・音声・保存キー・版・題名・出力先）
-                任意: punct（現地の句読点 → ローマ字側の句読点）、dir（"rtl" で現地文字の行を右→左に）
+                任意: punct（現地の句読点 → ローマ字側の句読点）、dir（"rtl" で現地文字の行を右→左に）、
+                      romanFont（ローマ字の層のフォント。googleFont で読み込まれる書体を指定する）
   content.py    解説本文 sec(...)、課の割り当て ORDER、ローマ字の補助表 MAN、目次の図 HERO
   items.json    例文（set・setTitle・target・roman・katakana・ja・gloss）
   lex.json      語→ローマ字の対応（解説中の自動ローマ字に使う）
@@ -106,10 +107,11 @@ def paradigm(head, rows, hot=()):
     """語尾の表。セルは「語幹|語尾」（例 "книг|у"）。hot は (行, 列) の組で、その課で習う欄（薄紅・語尾は紅）。
     列 0 は行の見出し。語尾は hot の欄だけ紅、ほかは灰（カードの変化チップと同じ約束）。"""
     hot = set(hot)
-    h = "".join(f"<th>{c}</th>" for c in head)
+    # 見出しと行の見出しも本文と同じ描画を通す（現地文字にローマ字を付け、現地文字のフォントで描く）
+    h = "".join(f"<th>{fix(c)}</th>" for c in head)
     body = []
     for r, row in enumerate(rows):
-        tds = [f'<th scope="row">{row[0]}</th>']
+        tds = [f'<th scope="row">{fix(row[0])}</th>']
         for c, cell in enumerate(row[1:], 1):
             if not cell:
                 tds.append("<td></td>"); continue
@@ -210,7 +212,9 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <main id="main">{''.join(lesson_html)}</main>""")
 
 FONT = CFG["googleFont"].replace("+", " ")
-CSS = f':root{{--sf:"{FONT}"}}\n' + "".join(open(f, encoding="utf-8").read() for f in (os.path.join(HERE, "base.css"), os.path.join(HERE, "layout.css"), os.path.join(COURSE, "theme.css")))
+# 任意の romanFont：ローマ字の層（カードのローマ字・解説のローマ字・分解訳）を、重ねた発音記号を正しく描けるフォントで描く
+ROMAN_CSS = (f'.cd2 .ro,.rt,.cd2 .gl,.chip .tg{{font-family:"{CFG["romanFont"]}","Noto Sans JP",sans-serif}}\n') if CFG.get("romanFont") else ""
+CSS = f':root{{--sf:"{FONT}"}}\n' + ROMAN_CSS + "".join(open(f, encoding="utf-8").read() for f in (os.path.join(HERE, "base.css"), os.path.join(HERE, "layout.css"), os.path.join(COURSE, "theme.css")))
 JS = open(os.path.join(HERE, "app.js"), encoding="utf-8").read().replace("__DATA_VERSION__", CFG["dataVersion"])
 meta = {"lessons": lessons, "cfg": {k: CFG.get(k) for k in ("code", "label", "storagePrefix", "voice", "dir")}}
 page = f"""<!DOCTYPE html>

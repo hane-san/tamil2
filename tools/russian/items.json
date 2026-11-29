@@ -204,10 +204,10 @@
   "set": 2,
   "setTitle": "「これは〜です」と名詞の性（он・она́・оно́）",
   "target": "Э́то дом.",
-  "roman": "È́to dom.",
+  "roman": "Èto dom.",
   "katakana": "エータ ドーム。",
   "ja": "これは家です。",
-  "gloss": "è́to これ｜dom 家〈男・子音で終わる〉",
+  "gloss": "èto これ｜dom 家〈男・子音で終わる〉",
   "m": [
    {
     "w": "дом",
@@ -225,10 +225,10 @@
   "set": 2,
   "setTitle": "「これは〜です」と名詞の性（он・она́・оно́）",
   "target": "Э́то кни́га.",
-  "roman": "È́to kníga.",
+  "roman": "Èto kníga.",
   "katakana": "エータ クニーガ。",
   "ja": "これは本です。",
-  "gloss": "è́to これ｜kníga 本〈女・-a〉",
+  "gloss": "èto これ｜kníga 本〈女・-a〉",
   "m": [
    {
     "w": "кни́га",
@@ -246,10 +246,10 @@
   "set": 2,
   "setTitle": "「これは〜です」と名詞の性（он・она́・оно́）",
   "target": "Э́то окно́.",
-  "roman": "È́to oknó.",
+  "roman": "Èto oknó.",
   "katakana": "エータ アクノー。",
   "ja": "これは窓です。",
-  "gloss": "è́to これ｜oknó 窓〈中・-o〉",
+  "gloss": "èto これ｜oknó 窓〈中・-o〉",
   "m": [
    {
     "w": "окно́",
@@ -267,10 +267,10 @@
   "set": 2,
   "setTitle": "「これは〜です」と名詞の性（он・она́・оно́）",
   "target": "Э́то ма́ма.",
-  "roman": "È́to máma.",
+  "roman": "Èto máma.",
   "katakana": "エータ マーマ。",
   "ja": "これはお母さんです。",
-  "gloss": "è́to これ｜máma お母さん〈女〉",
+  "gloss": "èto これ｜máma お母さん〈女〉",
   "m": [
    {
     "w": "ма́ма",
@@ -288,10 +288,10 @@
   "set": 2,
   "setTitle": "「これは〜です」と名詞の性（он・она́・оно́）",
   "target": "Э́то па́па.",
-  "roman": "È́to pápa.",
+  "roman": "Èto pápa.",
   "katakana": "エータ パーパ。",
   "ja": "これはお父さんです。",
-  "gloss": "è́to これ｜pápa お父さん〈男〉※-a で終わっても男性",
+  "gloss": "èto これ｜pápa お父さん〈男〉※-a で終わっても男性",
   "m": [
    {
     "w": "па́па",
@@ -309,10 +309,10 @@
   "set": 2,
   "setTitle": "「これは〜です」と名詞の性（он・она́・оно́）",
   "target": "Э́то Ива́н.",
-  "roman": "È́to Iván.",
+  "roman": "Èto Iván.",
   "katakana": "エータ イヴァーン。",
   "ja": "これはイワンです。",
-  "gloss": "è́to これ｜Iván イワン（人名）〈男〉",
+  "gloss": "èto これ｜Iván イワン（人名）〈男〉",
   "swap": "名詞"
  },
  {
@@ -320,10 +320,10 @@
   "set": 2,
   "setTitle": "「これは〜です」と名詞の性（он・она́・оно́）",
   "target": "Э́то А́нна.",
-  "roman": "È́to Ánna.",
+  "roman": "Èto Ánna.",
   "katakana": "エータ アーンナ。",
   "ja": "これはアンナです。",
-  "gloss": "è́to これ｜Ánna アンナ（人名）〈女〉",
+  "gloss": "èto これ｜Ánna アンナ（人名）〈女〉",
   "swap": "名詞"
  },
  {
@@ -331,20 +331,20 @@
   "set": 2,
   "setTitle": "「これは〜です」と名詞の性（он・она́・оно́）",
   "target": "Кто э́то?",
-  "roman": "Kto è́to?",
+  "roman": "Kto èto?",
   "katakana": "クトー エータ？",
   "ja": "これは誰ですか。",
-  "gloss": "kto 誰｜è́to これ ※「〜です」の動詞は現在では言わない"
+  "gloss": "kto 誰｜èto これ ※「〜です」の動詞は現在では言わない"
  },
  {
   "no": 29,
   "set": 2,
   "setTitle": "「これは〜です」と名詞の性（он・она́・оно́）",
   "target": "Что э́то?",
-  "roman": "Čto è́to?",
+  "roman": "Čto èto?",
   "katakana": "シトー エータ？",
   "ja": "これは何ですか。",
-  "gloss": "čto 何｜è́to これ ※čto は「シト」と発音"
+  "gloss": "čto 何｜èto これ ※čto は「シト」と発音"
  },
  {
   "no": 30,
@@ -461,20 +461,20 @@
   "set": 2,
   "setTitle": "「これは〜です」と名詞の性（он・она́・оно́）",
   "target": "Э́то не дом, э́то шко́ла.",
-  "roman": "È́to ne dom, è́to škóla.",
+  "roman": "Èto ne dom, èto škóla.",
   "katakana": "エータ ニ ドーム、 エータ シコーラ。",
   "ja": "これは家ではなく、学校です。",
-  "gloss": "è́to これ｜ne 〜でない｜dom 家｜škóla 学校〈女〉"
+  "gloss": "èto これ｜ne 〜でない｜dom 家｜škóla 学校〈女〉"
  },
  {
   "no": 41,
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то мой дом.",
-  "roman": "È́to moj dom.",
+  "roman": "Èto moj dom.",
   "katakana": "エータ モーイ ドーム。",
   "ja": "これは私の家です。",
-  "gloss": "è́to これ｜moj 私の〈男〉｜dom 家〈男〉",
+  "gloss": "èto これ｜moj 私の〈男〉｜dom 家〈男〉",
   "m": [
    {
     "w": "мой",
@@ -492,10 +492,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то моя́ кни́га.",
-  "roman": "È́to mojá kníga.",
+  "roman": "Èto mojá kníga.",
   "katakana": "エータ マヤー クニーガ。",
   "ja": "これは私の本です。",
-  "gloss": "è́to これ｜mojá 私の〈女〉｜kníga 本〈女〉",
+  "gloss": "èto これ｜mojá 私の〈女〉｜kníga 本〈女〉",
   "m": [
    {
     "w": "моя́",
@@ -513,10 +513,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то моё окно́.",
-  "roman": "È́to moë oknó.",
+  "roman": "Èto moë oknó.",
   "katakana": "エータ マヨー アクノー。",
   "ja": "これは私の窓です。",
-  "gloss": "è́to これ｜moë 私の〈中〉｜oknó 窓〈中〉",
+  "gloss": "èto これ｜moë 私の〈中〉｜oknó 窓〈中〉",
   "m": [
    {
     "w": "моё",
@@ -534,10 +534,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то твой стол?",
-  "roman": "È́to tvoj stol?",
+  "roman": "Èto tvoj stol?",
   "katakana": "エータ トヴォーイ ストール？",
   "ja": "これは君の机？",
-  "gloss": "è́to これ｜tvoj 君の〈男〉｜stol 机",
+  "gloss": "èto これ｜tvoj 君の〈男〉｜stol 机",
   "m": [
    {
     "w": "твой",
@@ -555,10 +555,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то твоя́ ру́чка?",
-  "roman": "È́to tvojá rúčka?",
+  "roman": "Èto tvojá rúčka?",
   "katakana": "エータ トヴァヤー ルーチカ？",
   "ja": "これは君のペン？",
-  "gloss": "è́to これ｜tvojá 君の〈女〉｜rúčka ペン",
+  "gloss": "èto これ｜tvojá 君の〈女〉｜rúčka ペン",
   "m": [
    {
     "w": "твоя́",
@@ -576,10 +576,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то твоё письмо́?",
-  "roman": "È́to tvoë pisʹmó?",
+  "roman": "Èto tvoë pisʹmó?",
   "katakana": "エータ トヴァヨー ピシモー？",
   "ja": "これは君の手紙？",
-  "gloss": "è́to これ｜tvoë 君の〈中〉｜pisʹmó 手紙",
+  "gloss": "èto これ｜tvoë 君の〈中〉｜pisʹmó 手紙",
   "m": [
    {
     "w": "твоё",
@@ -597,10 +597,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Да, э́то моё письмо́.",
-  "roman": "Da, è́to moë pisʹmó.",
+  "roman": "Da, èto moë pisʹmó.",
   "katakana": "ダー、 エータ マヨー ピシモー。",
   "ja": "うん、これは私の手紙。",
-  "gloss": "da はい｜è́to これ｜moë 私の〈中〉｜pisʹmó 手紙",
+  "gloss": "da はい｜èto これ｜moë 私の〈中〉｜pisʹmó 手紙",
   "m": [
    {
     "w": "моё",
@@ -616,10 +616,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то наш дом.",
-  "roman": "È́to naš dom.",
+  "roman": "Èto naš dom.",
   "katakana": "エータ ナーシ ドーム。",
   "ja": "これは私たちの家です。",
-  "gloss": "è́to これ｜naš 私たちの〈男〉｜dom 家",
+  "gloss": "èto これ｜naš 私たちの〈男〉｜dom 家",
   "m": [
    {
     "w": "наш",
@@ -637,10 +637,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то на́ша шко́ла.",
-  "roman": "È́to náša škóla.",
+  "roman": "Èto náša škóla.",
   "katakana": "エータ ナーシャ シコーラ。",
   "ja": "これは私たちの学校です。",
-  "gloss": "è́to これ｜náša 私たちの〈女〉｜škóla 学校",
+  "gloss": "èto これ｜náša 私たちの〈女〉｜škóla 学校",
   "m": [
    {
     "w": "на́ша",
@@ -658,10 +658,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то на́ше окно́.",
-  "roman": "È́to náše oknó.",
+  "roman": "Èto náše oknó.",
   "katakana": "エータ ナーシ アクノー。",
   "ja": "これは私たちの窓です。",
-  "gloss": "è́to これ｜náše 私たちの〈中〉※š の後は -e｜oknó 窓",
+  "gloss": "èto これ｜náše 私たちの〈中〉※š の後は -e｜oknó 窓",
   "m": [
    {
     "w": "на́ше",
@@ -679,10 +679,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то ваш чай?",
-  "roman": "È́to vaš čaj?",
+  "roman": "Èto vaš čaj?",
   "katakana": "エータ ヴァーシ チャーイ？",
   "ja": "これはあなたのお茶ですか。",
-  "gloss": "è́to これ｜vaš あなたの〈男〉｜čaj お茶",
+  "gloss": "èto これ｜vaš あなたの〈男〉｜čaj お茶",
   "m": [
    {
     "w": "ваш",
@@ -699,10 +699,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то ва́ша ру́чка?",
-  "roman": "È́to váša rúčka?",
+  "roman": "Èto váša rúčka?",
   "katakana": "エータ ヴァーシャ ルーチカ？",
   "ja": "これはあなたのペンですか。",
-  "gloss": "è́to これ｜váša あなたの〈女〉｜rúčka ペン",
+  "gloss": "èto これ｜váša あなたの〈女〉｜rúčka ペン",
   "m": [
    {
     "w": "ва́ша",
@@ -719,30 +719,30 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то его́ кни́га.",
-  "roman": "È́to egó kníga.",
+  "roman": "Èto egó kníga.",
   "katakana": "エータ イヴォー クニーガ。",
   "ja": "これは彼の本です。",
-  "gloss": "è́to これ｜egó 彼の〈変化しない〉｜kníga 本 ※egó の g は v と発音"
+  "gloss": "èto これ｜egó 彼の〈変化しない〉｜kníga 本 ※egó の g は v と発音"
  },
  {
   "no": 54,
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то её дом.",
-  "roman": "È́to eë dom.",
+  "roman": "Èto eë dom.",
   "katakana": "エータ イヨー ドーム。",
   "ja": "これは彼女の家です。",
-  "gloss": "è́to これ｜eë 彼女の〈変化しない〉｜dom 家"
+  "gloss": "èto これ｜eë 彼女の〈変化しない〉｜dom 家"
  },
  {
   "no": 55,
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то мой па́па.",
-  "roman": "È́to moj pápa.",
+  "roman": "Èto moj pápa.",
   "katakana": "エータ モーイ パーパ。",
   "ja": "これは私のお父さんです。",
-  "gloss": "è́to これ｜moj 私の〈男〉｜pápa お父さん〈男〉",
+  "gloss": "èto これ｜moj 私の〈男〉｜pápa お父さん〈男〉",
   "m": [
    {
     "w": "мой",
@@ -758,10 +758,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то моя́ ма́ма.",
-  "roman": "È́to mojá máma.",
+  "roman": "Èto mojá máma.",
   "katakana": "エータ マヤー マーマ。",
   "ja": "これは私のお母さんです。",
-  "gloss": "è́to これ｜mojá 私の〈女〉｜máma お母さん",
+  "gloss": "èto これ｜mojá 私の〈女〉｜máma お母さん",
   "m": [
    {
     "w": "моя́",
@@ -834,10 +834,10 @@
   "set": 3,
   "setTitle": "所有代名詞 мой・моя́・моё",
   "target": "Э́то не моя́ ру́чка.",
-  "roman": "È́to ne mojá rúčka.",
+  "roman": "Èto ne mojá rúčka.",
   "katakana": "エータ ニ マヤー ルーチカ。",
   "ja": "これは私のペンではありません。",
-  "gloss": "è́to これ｜ne 〜でない｜mojá 私の〈女〉｜rúčka ペン",
+  "gloss": "èto これ｜ne 〜でない｜mojá 私の〈女〉｜rúčka ペン",
   "m": [
    {
     "w": "моя́",
@@ -853,10 +853,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то столы́.",
-  "roman": "È́to stolý.",
+  "roman": "Èto stolý.",
   "katakana": "エータ スタルィー。",
   "ja": "これらは机です。",
-  "gloss": "è́to これ（ら）｜stolý 机〈複・主格〉※強勢が語尾へ",
+  "gloss": "èto これ（ら）｜stolý 机〈複・主格〉※強勢が語尾へ",
   "m": [
    {
     "w": "столы́",
@@ -874,10 +874,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то кни́ги.",
-  "roman": "È́to knígi.",
+  "roman": "Èto knígi.",
   "katakana": "エータ クニーギ。",
   "ja": "これらは本です。",
-  "gloss": "è́to これ（ら）｜knígi 本〈複・主格〉※g・k・x の後は -y でなく -i",
+  "gloss": "èto これ（ら）｜knígi 本〈複・主格〉※g・k・x の後は -y でなく -i",
   "m": [
    {
     "w": "кни́ги",
@@ -895,10 +895,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то о́кна.",
-  "roman": "È́to ókna.",
+  "roman": "Èto ókna.",
   "katakana": "エータ オークナ。",
   "ja": "これらは窓です。",
-  "gloss": "è́to これ（ら）｜ókna 窓〈複・主格〉※強勢が語幹へ",
+  "gloss": "èto これ（ら）｜ókna 窓〈複・主格〉※強勢が語幹へ",
   "m": [
    {
     "w": "о́кна",
@@ -916,10 +916,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то пи́сьма.",
-  "roman": "È́to písʹma.",
+  "roman": "Èto písʹma.",
   "katakana": "エータ ピーシマ。",
   "ja": "これらは手紙です。",
-  "gloss": "è́to これ（ら）｜písʹma 手紙〈複・主格〉※強勢が語幹へ",
+  "gloss": "èto これ（ら）｜písʹma 手紙〈複・主格〉※強勢が語幹へ",
   "m": [
    {
     "w": "пи́сьма",
@@ -937,10 +937,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то дома́.",
-  "roman": "È́to domá.",
+  "roman": "Èto domá.",
   "katakana": "エータ ダマー。",
   "ja": "これらは家です。",
-  "gloss": "è́to これ（ら）｜domá 家〈複・主格〉※-á になる男性名詞",
+  "gloss": "èto これ（ら）｜domá 家〈複・主格〉※-á になる男性名詞",
   "m": [
    {
     "w": "дома́",
@@ -958,10 +958,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то города́.",
-  "roman": "È́to gorodá.",
+  "roman": "Èto gorodá.",
   "katakana": "エータ ガラダー。",
   "ja": "これらは町です。",
-  "gloss": "è́to これ（ら）｜gorodá 町〈複・主格〉※-á になる男性名詞",
+  "gloss": "èto これ（ら）｜gorodá 町〈複・主格〉※-á になる男性名詞",
   "m": [
    {
     "w": "города́",
@@ -979,10 +979,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то сёстры.",
-  "roman": "È́to sëstry.",
+  "roman": "Èto sëstry.",
   "katakana": "エータ ショーストルィ。",
   "ja": "これは姉妹たちです。",
-  "gloss": "è́to これ（ら）｜sëstry 姉妹〈複・主格〉※e が ë に",
+  "gloss": "èto これ（ら）｜sëstry 姉妹〈複・主格〉※e が ë に",
   "m": [
    {
     "w": "сёстры",
@@ -1001,10 +1001,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то ру́чки.",
-  "roman": "È́to rúčki.",
+  "roman": "Èto rúčki.",
   "katakana": "エータ ルーチキ。",
   "ja": "これらはペンです。",
-  "gloss": "è́to これ（ら）｜rúčki ペン〈複・主格〉※k の後は -i",
+  "gloss": "èto これ（ら）｜rúčki ペン〈複・主格〉※k の後は -i",
   "m": [
    {
     "w": "ру́чки",
@@ -1022,10 +1022,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то шко́лы.",
-  "roman": "È́to škóly.",
+  "roman": "Èto škóly.",
   "katakana": "エータ シコールィ。",
   "ja": "これらは学校です。",
-  "gloss": "è́to これ（ら）｜škóly 学校〈複・主格〉",
+  "gloss": "èto これ（ら）｜škóly 学校〈複・主格〉",
   "m": [
    {
     "w": "шко́лы",
@@ -1125,10 +1125,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то на́ши дома́.",
-  "roman": "È́to náši domá.",
+  "roman": "Èto náši domá.",
   "katakana": "エータ ナーシ ダマー。",
   "ja": "これらは私たちの家です。",
-  "gloss": "è́to これ（ら）｜náši 私たちの〈複〉｜domá 家〈複〉",
+  "gloss": "èto これ（ら）｜náši 私たちの〈複〉｜domá 家〈複〉",
   "m": [
    {
     "w": "на́ши",
@@ -1152,10 +1152,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то ва́ши ру́чки?",
-  "roman": "È́to váši rúčki?",
+  "roman": "Èto váši rúčki?",
   "katakana": "エータ ヴァーシ ルーチキ？",
   "ja": "これらはあなたのペンですか。",
-  "gloss": "è́to これ（ら）｜váši あなたの〈複〉｜rúčki ペン〈複〉",
+  "gloss": "èto これ（ら）｜váši あなたの〈複〉｜rúčki ペン〈複〉",
   "m": [
    {
     "w": "ва́ши",
@@ -1200,10 +1200,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то студе́нты.",
-  "roman": "È́to studénty.",
+  "roman": "Èto studénty.",
   "katakana": "エータ ストゥジェーントゥィ。",
   "ja": "これは学生たちです。",
-  "gloss": "è́to これ（ら）｜studénty 学生〈男・複〉",
+  "gloss": "èto これ（ら）｜studénty 学生〈男・複〉",
   "m": [
    {
     "w": "студе́нты",
@@ -1220,10 +1220,10 @@
   "set": 4,
   "setTitle": "名詞の複数主格と強勢の移動",
   "target": "Э́то студе́нтки.",
-  "roman": "È́to studéntki.",
+  "roman": "Èto studéntki.",
   "katakana": "エータ ストゥジェーントキ。",
   "ja": "これは女子学生たちです。",
-  "gloss": "è́to これ（ら）｜studéntki 女子学生〈女・複〉※k の後は -i",
+  "gloss": "èto これ（ら）｜studéntki 女子学生〈女・複〉※k の後は -i",
   "m": [
    {
     "w": "студе́нтки",
@@ -1573,10 +1573,10 @@
   "set": 5,
   "setTitle": "動詞の現在：第1変化（-ешь型）",
   "target": "Мы зна́ем э́то.",
-  "roman": "My znáem è́to.",
+  "roman": "My znáem èto.",
   "katakana": "ムィー ズナーイム エータ。",
   "ja": "私たちはそれを知っています。",
-  "gloss": "my 私たち｜znáem 知っている〈1複〉｜è́to それ",
+  "gloss": "my 私たち｜znáem 知っている〈1複〉｜èto それ",
   "m": [
    {
     "w": "зна́ем",
@@ -4942,10 +4942,10 @@
   "set": 14,
   "setTitle": "生格：「〜の」と量（мно́го・ма́ло）",
   "target": "Э́то кни́га бра́та.",
-  "roman": "È́to kníga bráta.",
+  "roman": "Èto kníga bráta.",
   "katakana": "エータ クニーガ ブラータ。",
   "ja": "これは兄（弟）の本です。",
-  "gloss": "è́to これ｜kníga 本｜bráta 兄・弟の〈生格〉※持ち主は後ろから生格で",
+  "gloss": "èto これ｜kníga 本｜bráta 兄・弟の〈生格〉※持ち主は後ろから生格で",
   "m": [
    {
     "w": "бра́та",
@@ -4963,10 +4963,10 @@
   "set": 14,
   "setTitle": "生格：「〜の」と量（мно́го・ма́ло）",
   "target": "Э́то дом па́пы.",
-  "roman": "È́to dom pápy.",
+  "roman": "Èto dom pápy.",
   "katakana": "エータ ドーム パープィ。",
   "ja": "これはお父さんの家です。",
-  "gloss": "è́to これ｜dom 家｜pápy お父さんの〈生格〉",
+  "gloss": "èto これ｜dom 家｜pápy お父さんの〈生格〉",
   "m": [
    {
     "w": "па́пы",
@@ -4984,10 +4984,10 @@
   "set": 14,
   "setTitle": "生格：「〜の」と量（мно́го・ма́ло）",
   "target": "Э́то маши́на ма́мы.",
-  "roman": "È́to mašína mámy.",
+  "roman": "Èto mašína mámy.",
   "katakana": "エータ マシーナ マームィ。",
   "ja": "これはお母さんの車です。",
-  "gloss": "è́to これ｜mašína 車｜mámy お母さんの〈生格〉",
+  "gloss": "èto これ｜mašína 車｜mámy お母さんの〈生格〉",
   "m": [
    {
     "w": "ма́мы",
@@ -5005,10 +5005,10 @@
   "set": 14,
   "setTitle": "生格：「〜の」と量（мно́го・ма́ло）",
   "target": "Э́то ко́мната сестры́.",
-  "roman": "È́to kómnata sestrý.",
+  "roman": "Èto kómnata sestrý.",
   "katakana": "エータ コームナタ シストルィー。",
   "ja": "これは姉（妹）の部屋です。",
-  "gloss": "è́to これ｜kómnata 部屋｜sestrý 姉・妹の〈生格〉",
+  "gloss": "èto これ｜kómnata 部屋｜sestrý 姉・妹の〈生格〉",
   "m": [
    {
     "w": "сестры́",
@@ -5026,20 +5026,20 @@
   "set": 14,
   "setTitle": "生格：「〜の」と量（мно́го・ма́ло）",
   "target": "Чья э́то кни́га?",
-  "roman": "Čʹja è́to kníga?",
+  "roman": "Čʹja èto kníga?",
   "katakana": "チヤー エータ クニーガ？",
   "ja": "これは誰の本ですか。",
-  "gloss": "čʹja 誰の〈女〉※kníga に合わせて女性形｜è́to これ｜kníga 本"
+  "gloss": "čʹja 誰の〈女〉※kníga に合わせて女性形｜èto これ｜kníga 本"
  },
  {
   "no": 266,
   "set": 14,
   "setTitle": "生格：「〜の」と量（мно́го・ма́ло）",
   "target": "Э́то ру́чка Ива́на.",
-  "roman": "È́to rúčka Ivána.",
+  "roman": "Èto rúčka Ivána.",
   "katakana": "エータ ルーチカ イヴァーナ。",
   "ja": "これはイワンのペンです。",
-  "gloss": "è́to これ｜rúčka ペン｜Ivána イワンの〈生格〉",
+  "gloss": "èto これ｜rúčka ペン｜Ivána イワンの〈生格〉",
   "m": [
    {
     "w": "Ива́на",
@@ -5056,10 +5056,10 @@
   "set": 14,
   "setTitle": "生格：「〜の」と量（мно́го・ма́ло）",
   "target": "Э́то письмо́ А́нны.",
-  "roman": "È́to pisʹmó Ánny.",
+  "roman": "Èto pisʹmó Ánny.",
   "katakana": "エータ ピシモー アーンヌィ。",
   "ja": "これはアンナの手紙です。",
-  "gloss": "è́to これ｜pisʹmó 手紙｜Ánny アンナの〈生格〉",
+  "gloss": "èto これ｜pisʹmó 手紙｜Ánny アンナの〈生格〉",
   "m": [
    {
     "w": "А́нны",
@@ -5076,10 +5076,10 @@
   "set": 14,
   "setTitle": "生格：「〜の」と量（мно́го・ма́ло）",
   "target": "Э́то центр Москвы́.",
-  "roman": "È́to centr Moskvý.",
+  "roman": "Èto centr Moskvý.",
   "katakana": "エータ ツェーントル マスクヴィー。",
   "ja": "ここはモスクワの中心です。",
-  "gloss": "è́to これ｜centr 中心｜Moskvý モスクワの〈生格〉",
+  "gloss": "èto これ｜centr 中心｜Moskvý モスクワの〈生格〉",
   "m": [
    {
     "w": "Москвы́",
@@ -5219,10 +5219,10 @@
   "set": 14,
   "setTitle": "生格：「〜の」と量（мно́го・ма́ло）",
   "target": "Э́то учи́тель бра́та.",
-  "roman": "È́to učítelʹ bráta.",
+  "roman": "Èto učítelʹ bráta.",
   "katakana": "エータ ウチーチリ ブラータ。",
   "ja": "これは兄（弟）の先生です。",
-  "gloss": "è́to これ｜učítelʹ 先生｜bráta 兄・弟の〈生格〉",
+  "gloss": "èto これ｜učítelʹ 先生｜bráta 兄・弟の〈生格〉",
   "m": [
    {
     "w": "бра́та",
@@ -5238,10 +5238,10 @@
   "set": 14,
   "setTitle": "生格：「〜の」と量（мно́го・ма́ло）",
   "target": "Э́то друг па́пы.",
-  "roman": "È́to drug pápy.",
+  "roman": "Èto drug pápy.",
   "katakana": "エータ ドルーク パープィ。",
   "ja": "これはお父さんの友だちです。",
-  "gloss": "è́to これ｜drug 友だち｜pápy お父さんの〈生格〉",
+  "gloss": "èto これ｜drug 友だち｜pápy お父さんの〈生格〉",
   "m": [
    {
     "w": "па́пы",
@@ -5257,10 +5257,10 @@
   "set": 14,
   "setTitle": "生格：「〜の」と量（мно́го・ма́ло）",
   "target": "Э́то стол учи́теля.",
-  "roman": "È́to stol učítelja.",
+  "roman": "Èto stol učítelja.",
   "katakana": "エータ ストール ウチーチリャ。",
   "ja": "これは先生の机です。",
-  "gloss": "è́to これ｜stol 机｜učítelja 先生の〈生格〉※-ʹ → -ja",
+  "gloss": "èto これ｜stol 机｜učítelja 先生の〈生格〉※-ʹ → -ja",
   "m": [
    {
     "w": "учи́теля",
@@ -5277,10 +5277,10 @@
   "set": 14,
   "setTitle": "生格：「〜の」と量（мно́го・ма́ло）",
   "target": "Э́то сын А́нны.",
-  "roman": "È́to syn Ánny.",
+  "roman": "Èto syn Ánny.",
   "katakana": "エータ スィーン アーンヌィ。",
   "ja": "これはアンナの息子です。",
-  "gloss": "è́to これ｜syn 息子｜Ánny アンナの〈生格〉",
+  "gloss": "èto これ｜syn 息子｜Ánny アンナの〈生格〉",
   "m": [
    {
     "w": "А́нны",
@@ -6968,10 +6968,10 @@
   "set": 19,
   "setTitle": "形容詞の一致（単数）",
   "target": "Э́то но́вый дом.",
-  "roman": "È́to nóvyj dom.",
+  "roman": "Èto nóvyj dom.",
   "katakana": "エータ ノーヴィイ ドーム。",
   "ja": "これは新しい家です。",
-  "gloss": "è́to これ｜nóvyj 新しい〈男・主格〉｜dom 家〈男〉",
+  "gloss": "èto これ｜nóvyj 新しい〈男・主格〉｜dom 家〈男〉",
   "m": [
    {
     "w": "но́вый",
@@ -6989,10 +6989,10 @@
   "set": 19,
   "setTitle": "形容詞の一致（単数）",
   "target": "Э́то но́вая кни́га.",
-  "roman": "È́to nóvaja kníga.",
+  "roman": "Èto nóvaja kníga.",
   "katakana": "エータ ノーヴァヤ クニーガ。",
   "ja": "これは新しい本です。",
-  "gloss": "è́to これ｜nóvaja 新しい〈女・主格〉｜kníga 本〈女〉",
+  "gloss": "èto これ｜nóvaja 新しい〈女・主格〉｜kníga 本〈女〉",
   "m": [
    {
     "w": "но́вая",
@@ -7010,10 +7010,10 @@
   "set": 19,
   "setTitle": "形容詞の一致（単数）",
   "target": "Э́то но́вое окно́.",
-  "roman": "È́to nóvoe oknó.",
+  "roman": "Èto nóvoe oknó.",
   "katakana": "エータ ノーヴァイ アクノー。",
   "ja": "これは新しい窓です。",
-  "gloss": "è́to これ｜nóvoe 新しい〈中・主格〉｜oknó 窓〈中〉",
+  "gloss": "èto これ｜nóvoe 新しい〈中・主格〉｜oknó 窓〈中〉",
   "m": [
    {
     "w": "но́вое",
@@ -7031,10 +7031,10 @@
   "set": 19,
   "setTitle": "形容詞の一致（単数）",
   "target": "Э́то хоро́ший друг.",
-  "roman": "È́to xoróšij drug.",
+  "roman": "Èto xoróšij drug.",
   "katakana": "エータ ハローシイ ドルーク。",
   "ja": "これはいい友だちです。",
-  "gloss": "è́to これ｜xoróšij よい〈男・主格〉※š の後は -ij｜drug 友だち",
+  "gloss": "èto これ｜xoróšij よい〈男・主格〉※š の後は -ij｜drug 友だち",
   "m": [
    {
     "w": "хоро́ший",
@@ -7051,10 +7051,10 @@
   "set": 19,
   "setTitle": "形容詞の一致（単数）",
   "target": "Э́то хоро́шая шко́ла.",
-  "roman": "È́to xoróšaja škóla.",
+  "roman": "Èto xoróšaja škóla.",
   "katakana": "エータ ハローシャヤ シコーラ。",
   "ja": "これはいい学校です。",
-  "gloss": "è́to これ｜xoróšaja よい〈女・主格〉｜škóla 学校",
+  "gloss": "èto これ｜xoróšaja よい〈女・主格〉｜škóla 学校",
   "m": [
    {
     "w": "хоро́шая",
@@ -7071,10 +7071,10 @@
   "set": 19,
   "setTitle": "形容詞の一致（単数）",
   "target": "Э́то большо́й го́род.",
-  "roman": "È́to bolʹšój górod.",
+  "roman": "Èto bolʹšój górod.",
   "katakana": "エータ バリショーイ ゴーラト。",
   "ja": "これは大きな町です。",
-  "gloss": "è́to これ｜bolʹšój 大きい〈男・主格〉※強勢のある語尾は -ój｜górod 町",
+  "gloss": "èto これ｜bolʹšój 大きい〈男・主格〉※強勢のある語尾は -ój｜górod 町",
   "m": [
    {
     "w": "большо́й",
@@ -7091,10 +7091,10 @@
   "set": 19,
   "setTitle": "形容詞の一致（単数）",
   "target": "Э́то краси́вое мо́ре.",
-  "roman": "È́to krasívoe móre.",
+  "roman": "Èto krasívoe móre.",
   "katakana": "エータ クラシーヴァイ モーリ。",
   "ja": "これは美しい海です。",
-  "gloss": "è́to これ｜krasívoe 美しい〈中・主格〉｜móre 海〈中〉",
+  "gloss": "èto これ｜krasívoe 美しい〈中・主格〉｜móre 海〈中〉",
   "m": [
    {
     "w": "краси́вое",
@@ -7291,10 +7291,10 @@
   "set": 19,
   "setTitle": "形容詞の一致（単数）",
   "target": "Э́то мой ста́рший брат.",
-  "roman": "È́to moj stáršij brat.",
+  "roman": "Èto moj stáršij brat.",
   "katakana": "エータ モーイ スタールシイ ブラート。",
   "ja": "これは私の兄です。",
-  "gloss": "è́to これ｜moj 私の｜stáršij 年上の〈男・主格〉｜brat 兄弟",
+  "gloss": "èto これ｜moj 私の｜stáršij 年上の〈男・主格〉｜brat 兄弟",
   "m": [
    {
     "w": "ста́рший",
@@ -8388,10 +8388,10 @@
   "set": 22,
   "setTitle": "体：完了体の未来",
   "target": "Я прочита́ю э́то за́втра.",
-  "roman": "Ja pročitáju è́to závtra.",
+  "roman": "Ja pročitáju èto závtra.",
   "katakana": "ヤー プラチターユ エータ ザーフトラ。",
   "ja": "それは明日読みます。",
-  "gloss": "ja 私｜pročitáju 読み終える〈完了体・未来〉｜è́to それ｜závtra 明日",
+  "gloss": "ja 私｜pročitáju 読み終える〈完了体・未来〉｜èto それ｜závtra 明日",
   "m": [
    {
     "w": "прочита́ю",
@@ -10188,10 +10188,10 @@
   "set": 26,
   "setTitle": "複数の格：与格・造格・対格（活動体）と形容詞",
   "target": "Э́то дом с больши́ми о́кнами.",
-  "roman": "È́to dom s bolʹšími óknami.",
+  "roman": "Èto dom s bolʹšími óknami.",
   "katakana": "エータ ドーム ス バリシーミ オークナミ。",
   "ja": "これは大きな窓のある家です。",
-  "gloss": "è́to これ｜dom 家｜s 〜のある｜bolʹšími 大きい〈造格・複〉｜óknami 窓〈造格・複〉",
+  "gloss": "èto これ｜dom 家｜s 〜のある｜bolʹšími 大きい〈造格・複〉｜óknami 窓〈造格・複〉",
   "m": [
    {
     "w": "больши́ми",
@@ -10560,10 +10560,10 @@
   "set": 27,
   "setTitle": "数詞：1・2〜4・5以上と順序数詞",
   "target": "Э́то пе́рвый уро́к.",
-  "roman": "È́to pérvyj urók.",
+  "roman": "Èto pérvyj urók.",
   "katakana": "エータ ピェールヴィイ ウローク。",
   "ja": "これは第1課です。",
-  "gloss": "è́to これ｜pérvyj 1番目の〈男・主格〉※順序数詞は形容詞と同じ変化｜urók 課",
+  "gloss": "èto これ｜pérvyj 1番目の〈男・主格〉※順序数詞は形容詞と同じ変化｜urók 課",
   "m": [
    {
     "w": "пе́рвый",
@@ -10607,10 +10607,10 @@
   "set": 27,
   "setTitle": "数詞：1・2〜4・5以上と順序数詞",
   "target": "Э́то моя́ пе́рвая кни́га.",
-  "roman": "È́to mojá pérvaja kníga.",
+  "roman": "Èto mojá pérvaja kníga.",
   "katakana": "エータ マヤー ピェールヴァヤ クニーガ。",
   "ja": "これは私の最初の本です。",
-  "gloss": "è́to これ｜mojá 私の｜pérvaja 1番目の〈女・主格〉｜kníga 本",
+  "gloss": "èto これ｜mojá 私の｜pérvaja 1番目の〈女・主格〉｜kníga 本",
   "m": [
    {
     "w": "пе́рвая",
@@ -10874,10 +10874,10 @@
   "set": 28,
   "setTitle": "比較級と最上級",
   "target": "Э́то интере́снее.",
-  "roman": "È́to interésnee.",
+  "roman": "Èto interésnee.",
   "katakana": "エータ インチリェースニイ。",
   "ja": "こちらのほうが面白い。",
-  "gloss": "è́to これ｜interésnee より面白い〈比較級〉",
+  "gloss": "èto これ｜interésnee より面白い〈比較級〉",
   "m": [
    {
     "w": "интере́снее",
@@ -10894,10 +10894,10 @@
   "set": 28,
   "setTitle": "比較級と最上級",
   "target": "Э́то са́мый большо́й го́род в Росси́и.",
-  "roman": "È́to sámyj bolʹšój górod v Rossíi.",
+  "roman": "Èto sámyj bolʹšój górod v Rossíi.",
   "katakana": "エータ サームィイ バリショーイ ゴーラト ヴ ラシーイ。",
   "ja": "これはロシアで一番大きな町です。",
-  "gloss": "è́to これ｜sámyj 最も〈男〉｜bolʹšój 大きい〈男〉｜górod 町｜v 〜で｜Rossíi ロシア",
+  "gloss": "èto これ｜sámyj 最も〈男〉｜bolʹšój 大きい〈男〉｜górod 町｜v 〜で｜Rossíi ロシア",
   "m": [
    {
     "w": "са́мый",
@@ -10915,10 +10915,10 @@
   "set": 28,
   "setTitle": "比較級と最上級",
   "target": "Э́то са́мая интере́сная кни́га.",
-  "roman": "È́to sámaja interésnaja kníga.",
+  "roman": "Èto sámaja interésnaja kníga.",
   "katakana": "エータ サーマヤ インチリェースナヤ クニーガ。",
   "ja": "これは一番面白い本です。",
-  "gloss": "è́to これ｜sámaja 最も〈女〉｜interésnaja 面白い〈女〉｜kníga 本",
+  "gloss": "èto これ｜sámaja 最も〈女〉｜interésnaja 面白い〈女〉｜kníga 本",
   "m": [
    {
     "w": "са́мая",
@@ -10936,10 +10936,10 @@
   "set": 28,
   "setTitle": "比較級と最上級",
   "target": "Э́то са́мое краси́вое ме́сто.",
-  "roman": "È́to sámoe krasívoe mésto.",
+  "roman": "Èto sámoe krasívoe mésto.",
   "katakana": "エータ サーマイ クラシーヴァイ ミェースタ。",
   "ja": "ここは一番きれいな場所です。",
-  "gloss": "è́to これ｜sámoe 最も〈中〉｜krasívoe 美しい〈中〉｜mésto 場所",
+  "gloss": "èto これ｜sámoe 最も〈中〉｜krasívoe 美しい〈中〉｜mésto 場所",
   "m": [
    {
     "w": "са́мое",
@@ -11080,10 +11080,10 @@
   "set": 28,
   "setTitle": "比較級と最上級",
   "target": "Э́то лу́чший день.",
-  "roman": "È́to lúčšij denʹ.",
+  "roman": "Èto lúčšij denʹ.",
   "katakana": "エータ ルーチシイ ジェーニ。",
   "ja": "最高の一日です。",
-  "gloss": "è́to これ｜lúčšij 最もよい〈男〉｜denʹ 日",
+  "gloss": "èto これ｜lúčšij 最もよい〈男〉｜denʹ 日",
   "m": [
    {
     "w": "лу́чший",
@@ -11100,10 +11100,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то дом, кото́рый я люблю́.",
-  "roman": "È́to dom, kotóryj ja ljubljú.",
+  "roman": "Èto dom, kotóryj ja ljubljú.",
   "katakana": "エータ ドーム、 カトールィイ ヤー リュブリュー。",
   "ja": "これは私の大好きな家です。",
-  "gloss": "è́to これ｜dom 家〈男〉｜kotóryj 〜するところの〈男・対格＝主格と同形〉※性・数は先行詞、格は節の中の役割｜ja 私｜ljubljú 好き",
+  "gloss": "èto これ｜dom 家〈男〉｜kotóryj 〜するところの〈男・対格＝主格と同形〉※性・数は先行詞、格は節の中の役割｜ja 私｜ljubljú 好き",
   "m": [
    {
     "w": "кото́рый",
@@ -11120,10 +11120,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то кни́га, кото́рую я чита́ю.",
-  "roman": "È́to kníga, kotóruju ja čitáju.",
+  "roman": "Èto kníga, kotóruju ja čitáju.",
   "katakana": "エータ クニーガ、 カトールユ ヤー チターユ。",
   "ja": "これは私が読んでいる本です。",
-  "gloss": "è́to これ｜kníga 本〈女〉｜kotóruju 〜するところの〈女・対格〉｜ja 私｜čitáju 読む",
+  "gloss": "èto これ｜kníga 本〈女〉｜kotóruju 〜するところの〈女・対格〉｜ja 私｜čitáju 読む",
   "m": [
    {
     "w": "кото́рую",
@@ -11140,10 +11140,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то друг, кото́рый живёт в Москве́.",
-  "roman": "È́to drug, kotóryj živët v Moskvé.",
+  "roman": "Èto drug, kotóryj živët v Moskvé.",
   "katakana": "エータ ドルーク、 カトールィイ ジヴョート ヴ マスクヴィェー。",
   "ja": "これはモスクワに住んでいる友だちです。",
-  "gloss": "è́to これ｜drug 友だち〈男〉｜kotóryj 〜するところの〈男・主格〉｜živët 住む｜v Moskvé モスクワに",
+  "gloss": "èto これ｜drug 友だち〈男〉｜kotóryj 〜するところの〈男・主格〉｜živët 住む｜v Moskvé モスクワに",
   "m": [
    {
     "w": "кото́рый",
@@ -11160,10 +11160,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то де́вушка, кото́рая говори́т по-ру́сски.",
-  "roman": "È́to dévuška, kotóraja govorít po-rússki.",
+  "roman": "Èto dévuška, kotóraja govorít po-rússki.",
   "katakana": "エータ ジェーヴシカ、 カトーラヤ ガヴァリート パルースキ。",
   "ja": "これはロシア語を話す女の子です。",
-  "gloss": "è́to これ｜dévuška 女の子〈女〉｜kotóraja 〜するところの〈女・主格〉｜govorít 話す｜po-rússki ロシア語で",
+  "gloss": "èto これ｜dévuška 女の子〈女〉｜kotóraja 〜するところの〈女・主格〉｜govorít 話す｜po-rússki ロシア語で",
   "m": [
    {
     "w": "кото́рая",
@@ -11180,10 +11180,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то письмо́, кото́рое написа́ла ма́ма.",
-  "roman": "È́to pisʹmó, kotóroe napisála máma.",
+  "roman": "Èto pisʹmó, kotóroe napisála máma.",
   "katakana": "エータ ピシモー、 カトーライ ナピサーラ マーマ。",
   "ja": "これはお母さんが書いた手紙です。",
-  "gloss": "è́to これ｜pisʹmó 手紙〈中〉｜kotóroe 〜するところの〈中・対格〉｜napisála 書いた〈完了体・過去・女〉｜máma お母さん",
+  "gloss": "èto これ｜pisʹmó 手紙〈中〉｜kotóroe 〜するところの〈中・対格〉｜napisála 書いた〈完了体・過去・女〉｜máma お母さん",
   "m": [
    {
     "w": "кото́рое",
@@ -11200,10 +11200,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то студе́нты, кото́рые у́чат ру́сский язы́к.",
-  "roman": "È́to studénty, kotórye účat rússkij jazýk.",
+  "roman": "Èto studénty, kotórye účat rússkij jazýk.",
   "katakana": "エータ ストゥジェーントゥィ、 カトールィイ ウーチト ルースキイ イズィーク。",
   "ja": "これはロシア語を学んでいる学生たちです。",
-  "gloss": "è́to これ｜studénty 学生〈複〉｜kotórye 〜するところの〈複・主格〉｜účat 学ぶ｜rússkij jazýk ロシア語",
+  "gloss": "èto これ｜studénty 学生〈複〉｜kotórye 〜するところの〈複・主格〉｜účat 学ぶ｜rússkij jazýk ロシア語",
   "m": [
    {
     "w": "кото́рые",
@@ -11258,10 +11258,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то го́род, в кото́ром я живу́.",
-  "roman": "È́to górod, v kotórom ja živú.",
+  "roman": "Èto górod, v kotórom ja živú.",
   "katakana": "エータ ゴーラト、 ヴ カトーラム ヤー ジヴー。",
   "ja": "これは私が住んでいる町です。",
-  "gloss": "è́to これ｜górod 町〈男〉｜v 〜に｜kotórom 〜するところの〈男・前置格〉｜ja 私｜živú 住む",
+  "gloss": "èto これ｜górod 町〈男〉｜v 〜に｜kotórom 〜するところの〈男・前置格〉｜ja 私｜živú 住む",
   "m": [
    {
     "w": "кото́ром",
@@ -11279,10 +11279,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то шко́ла, в кото́рой рабо́тает моя́ ма́ма.",
-  "roman": "È́to škóla, v kotóroj rabótaet mojá máma.",
+  "roman": "Èto škóla, v kotóroj rabótaet mojá máma.",
   "katakana": "エータ シコーラ、 ヴ カトーライ ラボータイト マヤー マーマ。",
   "ja": "これは母が働いている学校です。",
-  "gloss": "è́to これ｜škóla 学校〈女〉｜v 〜で｜kotóroj 〜するところの〈女・前置格〉｜rabótaet 働く｜mojá máma 私の母",
+  "gloss": "èto これ｜škóla 学校〈女〉｜v 〜で｜kotóroj 〜するところの〈女・前置格〉｜rabótaet 働く｜mojá máma 私の母",
   "m": [
    {
     "w": "кото́рой",
@@ -11300,10 +11300,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то друг, кото́рому я звоню́.",
-  "roman": "È́to drug, kotóromu ja zvonjú.",
+  "roman": "Èto drug, kotóromu ja zvonjú.",
   "katakana": "エータ ドルーク、 カトーラム ヤー ズヴァニュー。",
   "ja": "これは私が電話する友だちです。",
-  "gloss": "è́to これ｜drug 友だち〈男〉｜kotóromu 〜するところの〈男・与格〉｜ja 私｜zvonjú 電話する",
+  "gloss": "èto これ｜drug 友だち〈男〉｜kotóromu 〜するところの〈男・与格〉｜ja 私｜zvonjú 電話する",
   "m": [
    {
     "w": "кото́рому",
@@ -11320,10 +11320,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то учи́тель, с кото́рым я говори́л.",
-  "roman": "È́to učítelʹ, s kotórym ja govoríl.",
+  "roman": "Èto učítelʹ, s kotórym ja govoríl.",
   "katakana": "エータ ウチーチリ、 ス カトールィム ヤー ガヴァリール。",
   "ja": "これは私が話した先生です。",
-  "gloss": "è́to これ｜učítelʹ 先生〈男〉｜s 〜と｜kotórym 〜するところの〈男・造格〉｜ja 私｜govoríl 話した",
+  "gloss": "èto これ｜učítelʹ 先生〈男〉｜s 〜と｜kotórym 〜するところの〈男・造格〉｜ja 私｜govoríl 話した",
   "m": [
    {
     "w": "кото́рым",
@@ -11341,10 +11341,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то де́вушка, о кото́рой я ду́маю.",
-  "roman": "È́to dévuška, o kotóroj ja dúmaju.",
+  "roman": "Èto dévuška, o kotóroj ja dúmaju.",
   "katakana": "エータ ジェーヴシカ、 ア カトーライ ヤー ドゥーマユ。",
   "ja": "これは私が思っている女の子です。",
-  "gloss": "è́to これ｜dévuška 女の子〈女〉｜o 〜について｜kotóroj 〜するところの〈女・前置格〉｜ja 私｜dúmaju 考える",
+  "gloss": "èto これ｜dévuška 女の子〈女〉｜o 〜について｜kotóroj 〜するところの〈女・前置格〉｜ja 私｜dúmaju 考える",
   "m": [
    {
     "w": "кото́рой",
@@ -11399,10 +11399,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то челове́к, кото́рого я зна́ю.",
-  "roman": "È́to čelovék, kotórogo ja znáju.",
+  "roman": "Èto čelovék, kotórogo ja znáju.",
   "katakana": "エータ チラヴィェーク、 カトーラヴァ ヤー ズナーユ。",
   "ja": "これは私の知っている人です。",
-  "gloss": "è́to これ｜čelovék 人〈男〉｜kotórogo 〜するところの〈男・対格・活動体〉※g は v と発音｜ja 私｜znáju 知っている",
+  "gloss": "èto これ｜čelovék 人〈男〉｜kotórogo 〜するところの〈男・対格・活動体〉※g は v と発音｜ja 私｜znáju 知っている",
   "m": [
    {
     "w": "кото́рого",
@@ -11438,10 +11438,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то музе́й, в кото́ром мы бы́ли вчера́.",
-  "roman": "È́to muzéj, v kotórom my býli včerá.",
+  "roman": "Èto muzéj, v kotórom my býli včerá.",
   "katakana": "エータ ムジェーイ、 ヴ カトーラム ムィー ブィーリ フチラー。",
   "ja": "これは昨日私たちが行った博物館です。",
-  "gloss": "è́to これ｜muzéj 博物館〈男〉｜v 〜に｜kotórom 〜するところの〈男・前置格〉｜my 私たち｜býli いた｜včerá 昨日",
+  "gloss": "èto これ｜muzéj 博物館〈男〉｜v 〜に｜kotórom 〜するところの〈男・前置格〉｜my 私たち｜býli いた｜včerá 昨日",
   "m": [
    {
     "w": "кото́ром",
@@ -11457,10 +11457,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то сестра́, кото́рой я помога́ю.",
-  "roman": "È́to sestrá, kotóroj ja pomogáju.",
+  "roman": "Èto sestrá, kotóroj ja pomogáju.",
   "katakana": "エータ シストラー、 カトーライ ヤー パマガーユ。",
   "ja": "これは私が手伝っている姉（妹）です。",
-  "gloss": "è́to これ｜sestrá 姉妹〈女〉｜kotóroj 〜するところの〈女・与格〉｜ja 私｜pomogáju 手伝う",
+  "gloss": "èto これ｜sestrá 姉妹〈女〉｜kotóroj 〜するところの〈女・与格〉｜ja 私｜pomogáju 手伝う",
   "m": [
    {
     "w": "кото́рой",
@@ -11477,10 +11477,10 @@
   "set": 29,
   "setTitle": "関係代名詞 кото́рый",
   "target": "Э́то друзья́, с кото́рыми я гуля́ю.",
-  "roman": "È́to druzʹjá, s kotórymi ja guljáju.",
+  "roman": "Èto druzʹjá, s kotórymi ja guljáju.",
   "katakana": "エータ ドルジヤー、 ス カトールィミ ヤー グリャーユ。",
   "ja": "これは私が一緒に散歩する友だちです。",
-  "gloss": "è́to これ｜druzʹjá 友だち〈複〉｜s 〜と｜kotórymi 〜するところの〈複・造格〉｜ja 私｜guljáju 散歩する",
+  "gloss": "èto これ｜druzʹjá 友だち〈複〉｜s 〜と｜kotórymi 〜するところの〈複・造格〉｜ja 私｜guljáju 散歩する",
   "m": [
    {
     "w": "кото́рыми",
@@ -11747,10 +11747,10 @@
   "set": 30,
   "setTitle": "命令形の入口と総まとめ",
   "target": "Э́то кни́га, кото́рую я прочита́л вчера́.",
-  "roman": "È́to kníga, kotóruju ja pročitál včerá.",
+  "roman": "Èto kníga, kotóruju ja pročitál včerá.",
   "katakana": "エータ クニーガ、 カトールユ ヤー プラチタール フチラー。",
   "ja": "これは昨日読み終えた本です。",
-  "gloss": "è́to これ｜kníga 本｜kotóruju 〜するところの〈女・対格〉｜ja 私｜pročitál 読み終えた〈完了体〉｜včerá 昨日"
+  "gloss": "èto これ｜kníga 本｜kotóruju 〜するところの〈女・対格〉｜ja 私｜pročitál 読み終えた〈完了体〉｜včerá 昨日"
  },
  {
   "no": 598,

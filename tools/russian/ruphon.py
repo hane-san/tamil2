@@ -68,6 +68,8 @@ def roman(word):
     out = []
     for ch in word:
         if ch == ACUTE:
+            if out and out[-1] in ("è", "È"):
+                continue  # э の強勢はローマ字に書かない（è́ は小さい字で ě と見分けにくい。強勢は第1列とカナの「ー」が持つ）
             out.append(ch); continue
         low = ch.lower()
         if low not in ROMAN:

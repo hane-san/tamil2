@@ -11,7 +11,7 @@ description: tamil2 の文法コース（解説＋例文カード、全15課前�
 
 | ファイル | 役割 |
 |---|---|
-| `course.json` | `code`（BCP-47 の言語部分）、`label`、`subtitle`、`title`、`outDir`、`scriptName`、`scriptRegex`（現地文字の範囲。例 `[Ѐ-ӿ]`）、`googleFont`、`themeColor`、`storagePrefix`（例 `ru600:`。他コースと重ねない）、`dataVersion`、`launcherVersion`、`manifest`、`voice`（`codes`・`prefix`・`nameRe`、任意で `fallback`）。任意：`punct`（現地の句読点 → ローマ字側。既定は `tools/course-engine/defaults.json`）、`dir`（`"rtl"`） |
+| `course.json` | 任意の `romanFont`（ローマ字の層のフォント）も使える。`code`（BCP-47 の言語部分）、`label`、`subtitle`、`title`、`outDir`、`scriptName`、`scriptRegex`（現地文字の範囲。例 `[Ѐ-ӿ]`）、`googleFont`、`themeColor`、`storagePrefix`（例 `ru600:`。他コースと重ねない）、`dataVersion`、`launcherVersion`、`manifest`、`voice`（`codes`・`prefix`・`nameRe`、任意で `fallback`）。任意：`punct`（現地の句読点 → ローマ字側。既定は `tools/course-engine/defaults.json`）、`dir`（`"rtl"`） |
 | `items.json` | 例文。1件 = `set`・`setTitle`・`target`・`roman`・`katakana`・`ja`・`gloss`。20文で1セット、1セット1文法事項 |
 | `content.py` | `MAN`（解説だけに出る語のローマ字）、`ORDER`（課の順と各課のセット）、`HERO`（目次の語順図）、`sec(...)`（各課の解説） |
 | `lex.json` | 語→ローマ字。`python3 tools/course-engine/make_lex.py --course <course>` で例文から作る（検査は `--check` で最新かを確かめる） |

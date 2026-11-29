@@ -7,7 +7,7 @@ const failures = [];
 let assertions = 0;
 const VERSION = "20261129-01";
 const NE_VERSION = "20261129-02"; // Nepali cards.json data version
-const CACHE_VERSION = "20261129-08"; // bump with every runtime change, even when no data changes
+const CACHE_VERSION = "20261129-09"; // bump with every runtime change, even when no data changes
 function assert(condition, message) { assertions += 1; if (!condition) failures.push(message); }
 const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
 
