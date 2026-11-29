@@ -1,17 +1,7 @@
-"""ネパール語コースの生成スクリプト。
+# ネパール語コースの原稿（解説本文・課の割り当て・ローマ字の補助表）
+# 生成: python3 tools/course-engine/build.py --course nepali
+# この中では engine の部品 E, D, ex, tbl, align, flow, decide, core, sec が使える。
 
-使い方: python3 tools/nepali/build.py   → nepali/index.html と nepali/cards.json を作り直す
-        python3 tools/nepali/build.py --out DIR  → 別の場所へ出力（検査用）
-原稿: items.json（例文）, build.py（解説本文・語彙表）, assemble.py（ページの組み立て）, app.js, style*.css
-生成物（nepali/）は手で直さない。
-"""
-import html, json, re, os, sys
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(ROOT, "nepali")
-E = html.escape
-EXAMPLES = []
-LEX = json.load(open(os.path.join(HERE, "lex.json")))
 MAN = {
  "-छु":"-chu","-दिनँ":"-dinã","-एँ":"-ẽ","-इनँ":"-inã","-दै":"-dai","-एको":"-eko","-थेँ":"-thẽ","-नेछु":"-nechu",
  "-नु":"-nu","-न":"-na","-ने":"-ne","-दा":"-dā","-एपछि":"-epachi","-नुअघि":"-nuaghi","-एकोले":"-ekole","-ए":"-e",
@@ -36,83 +26,15 @@ MAN = {
  "बजे":"baje","कसको":"kasko","कसलाई":"kaslāī","कोसँग":"kosãga","कहाँबाट":"kahā̃bāṭa","कहिले":"kahile",
  "खान्छ":"khāncha","-इन्छ":"-incha","-इयो":"-iyo","-उँला":"-ũlā","-ऊ":"-ū","-औ":"-au","-छौ":"-chau","-नुभएन":"-nubhaena","-नुभयो":"-nubhayo","-नुहुन्छ":"-nuhuncha","-नुहुन्न":"-nuhunna","-बाट":"-bāṭa","-भन्दा":"-bhandā","-यौ":"-yau","-ले":"-le","-सँग":"-sãga","हौ":"hau","छौ":"chau","खान्छौ":"khānchau","खाँदैनौ":"khā̃dainau","खायौ":"khāyau","खाऊ":"khāū","खानुहुन्छ":"khānuhuncha","खानुहुन्न":"khānuhunna","खानुभयो":"khānubhayo","खानुहोस्":"khānuhos","—":"—","-इदिनुहोस्":"-idinuhos","गरिनँ":"garinã","गर्थेँ":"garthẽ","न":"na","बाट":"bāṭa","भन्दा":"bhandā","मा":"mā","लाई":"lāī","ले":"le","सँग":"sãga","सबै":"sabai","सम्म":"samma","छन्":"chan","हुन्छु":"hunchu","छ":"cha","हो":"ho",
 }
-MISSING = set()
 
-def rom(tok):
-    core = tok.strip("।?,.!")
-    tail = tok[len(core):] if tok.startswith(core) else ""
-    tail = tail.replace("।", ".")
-    if core in MAN: return MAN[core] + tail
-    if core in LEX: return LEX[core] + tail
-    MISSING.add(core); return "??"
+# 課の順番と、各課に割り当てる例文セット（items.json の set 番号）
+ORDER = [("s0",[5]),("s1",[3]),("s2",[1,2]),("s3",[7]),("s4",[6,4]),("s5",[21,22]),("s6",[8]),
+         ("s8",[11,12,13,15]),("s7",[9,10,14]),("s9",[23,24]),("s10",[17,18]),("s11",[19,20]),
+         ("s12",[25,26,27]),("s13",[28]),("s14",[16,29,30])]
 
-def rb(text):
-    out = []
-    for tok in text.split(" "):
-        if not tok: continue
-        if re.search(r"[ऀ-ॿ]", tok) or tok.startswith("-"):
-            core = tok.strip("।?,.!")
-            out.append(f'<span class="dv"><span class="db0" lang="ne">{E(tok)}</span><span class="rt" lang="ne-Latn">{E(rom(tok))}</span></span>')
-        else:
-            out.append(E(tok))
-    return " ".join(out)
-
-TOK = re.compile(r"-?[\u0900-\u097F]+")
-def fix(s):
-    parts = re.split(r"(⟦.+?⟧)", s)
-    for i, p in enumerate(parts):
-        if not p.startswith("⟦"):
-            parts[i] = TOK.sub(lambda m: "⟦" + m.group(0) + "⟧", p)
-    s = "".join(parts)
-    s = re.sub(r"⟦(.+?)⟧", lambda m: rb(m.group(1)), s)
-    return re.sub(r"§P(\d+)§", lambda m: PROT[int(m.group(1))], s)
-
-PROT = []
-def ex(d, r, k, j, note=""):
-    EXAMPLES.append({"target": d, "roman": r, "katakana": k, "ja": j})
-    n = f'<div class="en">{note}</div>' if note else ""
-    PROT.append(f'<div class="ed" lang="ne">{E(d)}</div>')
-    return f'<div class="ex">§P{len(PROT)-1}§<div class="er">{E(r)}</div><div class="ek">{E(k)}</div><div class="ej">{E(j)}</div>{n}</div>'
-def _unused(d, r, k, j, note=""):
-    n=""
-    return f'<div class="ex"><div class="ed" lang="ne">{E(d)}</div><div class="er">{E(r)}</div><div class="ek">{E(k)}</div><div class="ej">{E(j)}</div>{n}</div>'
-
-def tbl(head, rows, cls=""):
-    h = "".join(f"<th>{c}</th>" for c in head)
-    b = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
-    return f'<div class="scroll"><table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
-
-def D(t): return f"⟦{t}⟧"
-
-def align(rows, legend=True):
-    out = ['<div class="al">']
-    for label, cells in rows:
-        out.append(f'<div class="alr"><div class="all">{label}</div><div class="alc">')
-        for kind, main, sub in cells:
-            s = f'<span class="as">{sub}</span>' if sub else ""
-            out.append(f'<div class="ab {kind}"><span class="am">{main}</span>{s}</div>')
-        out.append("</div></div>")
-    if legend:
-        out.append('<div class="lg"><span><i class="k1"></i>修飾・節</span><span><i class="k2"></i>中心の名詞</span><span><i class="k3"></i>述語</span></div>')
-    out.append("</div>")
-    return "".join(out)
-
-def flow(steps):
-    out = ['<div class="fl">']
-    for i, (cls, title, sub) in enumerate(steps):
-        if i: out.append('<div class="fa" aria-hidden="true">↓</div>')
-        out.append(f'<div class="fb {cls}"><b>{title}</b>' + (f'<span>{sub}</span>' if sub else "") + "</div>")
-    out.append("</div>")
-    return "".join(out)
-
-def decide(q, branches):
-    bs = "".join(f'<div class="db {c}"><div class="dq">{a}</div><div class="dr">{r}</div></div>' for c, a, r in branches)
-    return f'<div class="dc"><div class="dh">{q}</div><div class="dg">{bs}</div></div>'
-
-def core(t): return f'<div class="core"><span class="cl">芯</span><span class="ct">{t}</span></div>'
-
-S = []
-def sec(id_, short, title, body): S.append((id_, short, title, body))
+# 目次の冒頭に置く「語順の対応図」
+HERO = [("日本語", [("k1","この店で",""),("k1","作った",""),("k2","カレー",""),("k3","おいしい","")]),
+        ("ネパール語", [("k1",D("यो पसलमा"),"yo pasalmā"),("k1",D("बनाएको"),"banā＋eko"),("k2",D("तरकारी"),"tarkārī"),("k3",D("मीठो छ"),"mīṭho cha")])]
 
 sec("s0","全体像","0　全体像：ネパール語は「日本語型」ですの", f"""
 {core("語順は日本語と同じ。違うのは「動詞の後ろ」と「主語の格」の二つだけですわ。")}
@@ -388,4 +310,3 @@ sec("s14","まとめ","14　総まとめ：四本の柱", f"""
 </div>
 <p class="lead">この四本の柱で、例文の600文はすべて説明がつきますの。ここまでの理屈が通っていれば、もう「暗記」ではなく「組み立て」でネパール語が読めますわよ。えへへ、わたくしも誇らしいですわ♪</p>""")
 
-exec(open(os.path.join(HERE, "assemble.py")).read())

@@ -1,0 +1,123 @@
+// Every grammar course built by tools/course-engine (tools/<course>/course.json) is checked here:
+// the generated files equal their sources, the data layers are clean, one written form has one
+// reading, the launcher and service worker are wired, and the page boots and speaks safely.
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const { JSDOM, VirtualConsole } = require("jsdom");
+
+const root = path.resolve(__dirname, "..");
+const failures = [];
+let assertions = 0;
+function assert(condition, message) { assertions += 1; if (!condition) failures.push(message); }
+const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+const courses = fs.readdirSync(path.join(root, "tools"))
+  .filter(d => fs.existsSync(path.join(root, "tools", d, "course.json")))
+  .map(d => ({ name: d, cfg: JSON.parse(read(`tools/${d}/course.json`)) }));
+assert(courses.length >= 1, "at least one course must exist under tools/<course>/course.json");
+
+const launcher = read("index.html");
+const sw = read("sw.js");
+
+function boot(html, cards, storage, voices) {
+  const errors = [];
+  const vc = new VirtualConsole();
+  vc.on("jsdomError", e => errors.push(e.message));
+  const dom = new JSDOM(html, { url: "https://tamil2.local/course/#l1", runScripts: "dangerously", virtualConsole: vc, beforeParse(w) {
+    for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, JSON.stringify(v));
+    w.HTMLElement.prototype.scrollIntoView = function () {};
+    w.scrollTo = () => {};
+    w.matchMedia = () => ({ matches: false });
+    w.fetch = async () => ({ ok: true, json: async () => cards });
+    w.__spoken = [];
+    w.speechSynthesis = { getVoices: () => voices, speak: u => w.__spoken.push(u), cancel() {}, speaking: false, pending: false, addEventListener() {} };
+    w.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  } });
+  return { dom, errors };
+}
+
+(async () => {
+  for (const { name, cfg } of courses) {
+    const tag = `[${name}]`;
+    for (const k of ["code", "label", "title", "outDir", "scriptName", "scriptRegex", "storagePrefix", "dataVersion", "launcherVersion", "manifest", "voice"]) {
+      assert(cfg[k] !== undefined && cfg[k] !== "", `${tag} course.json must define ${k}`);
+    }
+    const out = cfg.outDir;
+    const script = new RegExp(cfg.scriptRegex, "u");
+
+    // Generated files equal the output of the engine.
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `${name}-build-`));
+    const run = spawnSync("python3", [path.join(root, "tools/course-engine/build.py"), "--course", name, "--out", tmp], { encoding: "utf8" });
+    assert(run.status === 0, `${tag} tools/course-engine/build.py must run: ${run.stderr || run.error}`);
+    assert(!/MISSING/.test(run.stdout || ""), `${tag} every word in the explanations must have a romanisation (fill MAN in content.py)`);
+    if (run.status === 0) for (const f of ["index.html", "cards.json"]) {
+      assert(fs.readFileSync(path.join(tmp, f), "utf8") === read(`${out}/${f}`), `${tag} ${out}/${f} must equal the engine output (edit tools/${name}/, then rebuild)`);
+    }
+
+    // Wiring: launcher button, service worker, data version.
+    assert(launcher.includes(`href="${out}/?v=`), `${tag} launcher must link to ${out}/`);
+    assert(sw.includes(`"./${out}/index.html"`) && sw.includes(`"./${out}/cards.json?v=${cfg.dataVersion}"`), `${tag} service worker must precache ${out}/ with the current data version`);
+    const html = read(`${out}/index.html`);
+    assert(html.includes(`const DATA_VERSION = '${cfg.dataVersion}';`), `${tag} page must fetch the current data version`);
+    assert(html.includes(`href="../?v=${cfg.launcherVersion}"`), `${tag} page must link back to the launcher`);
+    assert(!/はねさん/u.test(html), `${tag} public files must not contain personal nicknames`);
+
+    // Data layers and one form, one reading.
+    const cards = JSON.parse(read(`${out}/cards.json`));
+    const ids = new Set(), texts = new Set();
+    const romanOf = new Map(), kanaOf = new Map();
+    const strip = s => s.replace(/[।?,.!？、。]/gu, "").split(/\s+/u).filter(Boolean);
+    for (const c of cards) {
+      ids.add(c.id); texts.add(c.t);
+      for (const k of ["id", "L", "p", "t", "r", "j", "g"]) assert(c[k] !== undefined && c[k] !== "", `${tag} ${c.id}: field ${k} must be present`);
+      assert(script.test(c.t), `${tag} ${c.id}: script layer must use ${cfg.scriptName}`);
+      assert(!script.test(c.r), `${tag} ${c.id}: romanisation must not contain ${cfg.scriptName}`);
+      if (c.k) assert(/[ァ-ヶー]/u.test(c.k) && !script.test(c.k), `${tag} ${c.id}: kana layer must be katakana`);
+      assert(c.id.startsWith(`${c.L}-`), `${tag} ${c.id}: id must start with its lesson number`);
+      const t = strip(c.t), r = strip(c.r), k = c.k ? strip(c.k) : null;
+      assert(t.length === r.length && (!k || t.length === k.length), `${tag} ${c.id}: word counts must align across layers`);
+      t.forEach((w, i) => {
+        if (romanOf.has(w)) assert(romanOf.get(w) === r[i], `${tag} ${w}: one form must have one romanisation (${romanOf.get(w)} / ${r[i]})`);
+        else romanOf.set(w, r[i]);
+        if (k) {
+          if (kanaOf.has(w)) assert(kanaOf.get(w) === k[i], `${tag} ${w}: one form must have one kana reading (${kanaOf.get(w)} / ${k[i]})`);
+          else kanaOf.set(w, k[i]);
+        }
+      });
+    }
+    assert(ids.size === cards.length, `${tag} sentence ids must be unique`);
+    assert(texts.size === cards.length, `${tag} sentences must not repeat`);
+
+    // Boot: default split view with cards first, small explanation text, safe speech.
+    const own = [{ lang: cfg.voice.codes[0], name: "own" }];
+    const fb = cfg.voice.fallback;
+    {
+      const { dom, errors } = boot(html, cards, {}, own);
+      const w = dom.window, d = w.document;
+      await wait(50);
+      const sec = d.getElementById("l1");
+      assert(sec && !sec.hidden, `${tag} #l1 must open lesson 1`);
+      assert(sec.querySelectorAll(".cd2").length === cards.filter(c => c.L === 1).length, `${tag} lesson 1 must render all its sentences`);
+      assert(d.body.dataset.mode === "split" && d.body.dataset.fs === "s", `${tag} default view must be split with small explanation text`);
+      const first = sec.querySelector(".cd2");
+      first.click();
+      await wait(20);
+      assert(w.__spoken.length === 1 && w.__spoken[0].text === first.dataset.t.replace(/́/g, ""), `${tag} tapping a card must speak only the script line, once`);
+      assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
+    }
+    if (fb) {
+      const { dom, errors } = boot(html, cards, { [`${cfg.storagePrefix}hiFallback`]: false }, [{ lang: fb.codes[0], name: "stand-in" }]);
+      const w = dom.window, d = w.document;
+      await wait(50);
+      d.getElementById("l1").querySelector(".cd2").click();
+      await wait(20);
+      assert(w.__spoken.length === 0, `${tag} with the stand-in off, another language's voice must never read the course`);
+      assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
+    }
+  }
+  if (failures.length) { console.error(failures.slice(0, 40).join("\n")); console.error(`course validation failed: ${failures.length} of ${assertions}`); process.exit(1); }
+  console.log(`course validation passed: ${courses.length} course(s), ${assertions} assertions`);
+})();
