@@ -31,6 +31,12 @@
     .lang span{font-size:14px;color:var(--mu);line-height:1.5}
     .lang .last{font-size:12px;color:#c8102e;font-weight:600}
     .lang:focus-visible{outline:3px solid #1d3a8a;outline-offset:3px}
+    .cont{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;background:#1d3a8a;border-radius:16px;padding:14px 18px;margin:0 0 18px;min-height:64px}
+    .cont[hidden]{display:none}
+    .cont small{display:block;font-size:12px;opacity:.85}
+    .cont b{font-size:17px;font-weight:600}
+    .cont i{margin-left:auto;font-style:normal;font-size:20px}
+    .cont:focus-visible{outline:3px solid #c8102e;outline-offset:3px}
     .sub{margin:18px 0 0;text-align:center;font-size:14px}
     .sub a{color:var(--mu)}
   </style>
@@ -39,6 +45,7 @@
 <main>
   <h1>どちらを学びますか</h1>
   <p class="lead">タップするとそのまま始まります</p>
+  <a class="cont" id="cont" href="./" hidden><span><small>続きから</small><b id="contLabel"></b></span><i aria-hidden="true">→</i></a>
   <div class="pick">
     <a class="lang ta" href="songs/?v=20261017-01" data-lang="ta">
       <div class="glyph" lang="ta">த</div>
@@ -46,23 +53,36 @@
       <span>歌で学ぶ口語タミル語（全10曲）</span>
       <span class="last" hidden>前回はこちら</span>
     </a>
-    <a class="lang ne" href="nepali/?v=20261129-01" data-lang="ne">
+    <a class="lang ne" href="nepali/?v=20261129-01" data-lang="ne" data-course="ne600:">
       <div class="glyph" lang="ne">न</div>
       <b>ネパール語</b>
       <span>文法と例文600（全15課・解説と例文を並べて学ぶ）</span>
       <span class="last" hidden>前回はこちら</span>
     </a>
   </div>
-  <p class="sub"><a href="textbook.html">タミル語の文法教科書を開く</a></p>
+  <p class="sub"><a href="textbook.html" data-lang="tb" data-label="タミル語の文法教科書">タミル語の文法教科書を開く</a></p>
 </main>
 <script>
 {
   let last = null;
   try { last = localStorage.getItem('tamil2-launcher-last-v1'); } catch (e) {}
-  document.querySelectorAll('.lang').forEach(a => {
-    if (a.dataset.lang === last) a.querySelector('.last').hidden = false;
+  document.querySelectorAll('a[data-lang]').forEach(a => {
+    const mark = a.querySelector('.last');
+    if (mark && a.dataset.lang === last) mark.hidden = false;
     a.addEventListener('click', () => { try { localStorage.setItem('tamil2-launcher-last-v1', a.dataset.lang); } catch (e) {} });
   });
+  // "Continue": one tap back to the last place (a grammar course opens its last lesson). Never opens by itself.
+  const from = last && document.querySelector('a[data-lang="' + last + '"]');
+  if (from) {
+    let href = from.getAttribute('href'), label = from.dataset.label || from.querySelector('b').textContent;
+    if (from.dataset.course) {
+      let lesson = null;
+      try { lesson = JSON.parse(localStorage.getItem(from.dataset.course + 'last')); } catch (e) {}
+      if (Number.isInteger(lesson)) { href += '#l' + lesson; label += '　第' + lesson + '課'; }
+    }
+    const cont = document.getElementById('cont');
+    cont.href = href; document.getElementById('contLabel').textContent = label; cont.hidden = false;
+  }
 }
 </script>
 </body>

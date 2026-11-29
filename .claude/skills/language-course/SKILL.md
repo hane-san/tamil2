@@ -29,7 +29,7 @@ description: tamil2 の文法コース（解説＋例文カード、全15課前�
 6. **機械検査**：`python3 tools/lang-check/layers_check.py tools/<course>/items.json --lang <code>`（ERROR 0）と `npm run test:courses`。
 7. **配線**：選択画面 `index.html` にボタンを足す（`.lang` の型をまねる、`data-lang` を付ける）。`sw.js` の `APP_FILES` に `./<outDir>/`・`./<outDir>/index.html`・`./<outDir>/cards.json?v=<dataVersion>` を足し、`CACHE_NAME` を変える。README と監査記録（`<LANG>_COURSE_AUDIT.md`）を書く。
 8. **見た目の確認**：390px と 1280px で、目次・1課の並べる表示・カードを見る。
-9. **PR**：変更ごとの番号節、変えていないもの、検査、ネイティブ確認待ち（確信度が一段低い形の一覧）。マージは了承を得てから。
+9. **PR**：変更ごとの番号節、変えていないもの、検査、ネイティブ確認待ち（確信度が一段低い形の一覧）。CI がすべて成功したらマージする。
 
 ## 活用の激しい言語（ロシア語・カザフ語・ペルシャ語など）
 

@@ -12,6 +12,8 @@ let mode = store.get('mode', 'split');
 let fs = store.get('fs2', 's');
 let hiFallback = store.get('hiFallback', !!(FB && FB.defaultOn));
 let done = store.get('done', {});
+let pos = store.get('pos', {});
+try{ localStorage.setItem('tamil2-launcher-last-v1', C.code); }catch(e){}
 
 function pickVoice(){
   if(!('speechSynthesis' in window)) return null;
@@ -130,6 +132,7 @@ function refreshToc(){
   box.appendChild(a);
 }
 function route(){
+  writePos();
   const h = location.hash.slice(1);
   stop();
   let target = 'toc';
@@ -144,10 +147,30 @@ function route(){
   if(pill && nav) nav.scrollLeft = pill.offsetLeft - nav.clientWidth / 2 + pill.offsetWidth / 2;
   document.body.classList.toggle('inlesson', target !== 'toc');
   if(cur !== null){ renderCards(cur); store.set('last', cur); }
-  const sec = cur === null ? null : $('l' + cur);
-  if(sec) sec.querySelectorAll('.pane').forEach(p => p.scrollTop = 0);
-  window.scrollTo(0, 0);
+  restorePos();
 }
+// Where the learner was in each lesson: both panes (split view) and the page (read/cards view).
+function restorePos(){
+  const sec = cur === null ? null : $('l' + cur);
+  const p = (cur !== null && pos[cur]) || {};
+  if(sec){
+    sec.querySelector('.exp').scrollTop = p.e || 0;
+    sec.querySelector('.prc').scrollTop = p.c || 0;
+  }
+  window.scrollTo(0, p.w || 0);
+}
+let saveTimer = 0;
+function writePos(){
+  clearTimeout(saveTimer);
+  const sec = cur === null ? null : $('l' + cur);
+  if(!sec || sec.hidden) return;
+  pos[cur] = { e: Math.round(sec.querySelector('.exp').scrollTop), c: Math.round(sec.querySelector('.prc').scrollTop), w: Math.round(window.scrollY) };
+  store.set('pos', pos);
+}
+function savePos(){ clearTimeout(saveTimer); saveTimer = setTimeout(writePos, 250); }
+document.querySelectorAll('.pane').forEach(p => p.addEventListener('scroll', savePos, { passive: true }));
+window.addEventListener('scroll', savePos, { passive: true });
+window.addEventListener('pagehide', writePos);
 document.querySelectorAll('.lesson').forEach(sec => {
   sec.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; store.set('mode', mode); applyMode(); }));
   sec.querySelectorAll('.fs button').forEach(b => b.addEventListener('click', () => { fs = b.dataset.fs; store.set('fs2', fs); applyMode(); }));
@@ -167,8 +190,13 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
   if(hb){ hb.checked = hiFallback; hb.addEventListener('change', () => { hiFallback = hb.checked; store.set('hiFallback', hiFallback); updVoice(); }); }
 }
 window.addEventListener('hashchange', route);
+{
+  // Opening the course without a lesson in the address resumes the last lesson.
+  const last = store.get('last', null);
+  if(!location.hash && last !== null && $('l' + last)) history.replaceState(null, '', '#l' + last);
+}
 applyMode(); refreshToc(); route();
 fetch('cards.json?v=' + DATA_VERSION).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { DATA = d; if(cur !== null) renderCards(cur); })
+  .then(d => { DATA = d; if(cur !== null){ renderCards(cur); restorePos(); } })
   .catch(() => { document.querySelectorAll('.list').forEach(l => { l.textContent = '例文を読み込めませんでしたの。ページを開き直してくださいませ。'; }); });
 }

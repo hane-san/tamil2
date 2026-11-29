@@ -116,6 +116,35 @@ function boot(html, cards, storage, voices) {
       assert(w.__spoken.length === 1 && w.__spoken[0].text === first.dataset.t.replace(/́/g, ""), `${tag} tapping a card must speak only the script line, once`);
       assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
     }
+    // Resume: without a lesson in the address, open the last lesson and its scroll positions.
+    {
+      const last = cards[cards.length - 1].L;
+      const storage = { [`${cfg.storagePrefix}last`]: last, [`${cfg.storagePrefix}pos`]: { [last]: { e: 120, c: 340, w: 0 } } };
+      const errors = [];
+      const vc = new VirtualConsole(); vc.on("jsdomError", e => errors.push(e.message));
+      const dom = new JSDOM(html, { url: "https://tamil2.local/course/", runScripts: "dangerously", virtualConsole: vc, beforeParse(w) {
+        for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, JSON.stringify(v));
+        w.HTMLElement.prototype.scrollIntoView = function () {};
+        w.scrollTo = () => {};
+        w.matchMedia = () => ({ matches: false });
+        w.fetch = async () => ({ ok: true, json: async () => cards });
+        w.speechSynthesis = { getVoices: () => own, speak() {}, cancel() {}, speaking: false, pending: false, addEventListener() {} };
+        w.SpeechSynthesisUtterance = function (t) { this.text = t; };
+      } });
+      const w = dom.window, d = w.document;
+      await wait(50);
+      const sec = d.getElementById(`l${last}`);
+      assert(w.location.hash === `#l${last}` && sec && !sec.hidden, `${tag} opening without a hash must resume the last lesson`);
+      assert(w.localStorage.getItem("tamil2-launcher-last-v1") === cfg.code, `${tag} opening a course must mark it as the launcher's last choice`);
+      assert(sec.querySelector(".exp").scrollTop === 120 && sec.querySelector(".prc").scrollTop === 340, `${tag} the last lesson must restore its pane scroll positions`);
+      sec.querySelector(".exp").scrollTop = 500;
+      w.location.hash = "#toc";
+      await wait(30);
+      assert(!d.getElementById("toc").hidden, `${tag} the table of contents must stay reachable`);
+      const saved = JSON.parse(w.localStorage.getItem(`${cfg.storagePrefix}pos`));
+      assert(saved[last] && saved[last].e === 500, `${tag} leaving a lesson must save its scroll position`);
+      assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
+    }
     if (fb) {
       const { dom, errors } = boot(html, cards, { [`${cfg.storagePrefix}hiFallback`]: false }, [{ lang: fb.codes[0], name: "stand-in" }]);
       const w = dom.window, d = w.document;
