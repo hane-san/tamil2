@@ -3,9 +3,11 @@
 使い方:
   python3 tools/course-engine/build.py --course nepali            # nepali/ を作り直す
   python3 tools/course-engine/build.py --course nepali --out DIR  # 別の場所へ（検査用）
+  python3 tools/course-engine/build.py --course path/to/dir --out DIR  # tools/ の外の原稿（検査用の架空コース）
 
 コースの原稿は tools/<course>/ に置く:
   course.json   言語の設定（文字の範囲・音声・保存キー・版・題名・出力先）
+                任意: punct（現地の句読点 → ローマ字側の句読点）、dir（"rtl" で現地文字の行を右→左に）
   content.py    解説本文 sec(...)、課の割り当て ORDER、ローマ字の補助表 MAN、目次の図 HERO
   items.json    例文（set・setTitle・target・roman・katakana・ja・gloss）
   lex.json      語→ローマ字の対応（解説中の自動ローマ字に使う）
@@ -14,23 +16,29 @@
 """
 import html, json, re, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-COURSE_NAME = sys.argv[sys.argv.index("--course") + 1] if "--course" in sys.argv else "nepali"
-COURSE = os.path.join(ROOT, "tools", COURSE_NAME)
-CFG = json.load(open(os.path.join(COURSE, "course.json")))
+sys.path.insert(0, HERE)
+from common import ROOT, arg, course_dir, load_cfg, punct
+COURSE = course_dir(arg("--course", "nepali"))
+CFG = load_cfg(COURSE)
 LANG = CFG["code"]
-OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(ROOT, CFG["outDir"])
+DIR = f' dir="{CFG["dir"]}"' if CFG.get("dir") else ""
+OUT = arg("--out") or os.path.join(ROOT, CFG["outDir"])
 os.makedirs(OUT, exist_ok=True)
 E = html.escape
 EXAMPLES = []
-LEX = json.load(open(os.path.join(COURSE, "lex.json")))
+LEX = json.load(open(os.path.join(COURSE, "lex.json"), encoding="utf-8"))
 MAN = {}
 MISSING = set()
+PUNCT = punct(CFG)
+STRIP = "".join(PUNCT)
+SCRIPT = re.compile(CFG["scriptRegex"])
+# 現地文字の語。強勢記号などの結合記号（U+0300–036F）は現地文字の直後なら語の一部とみなす。
+TOK = re.compile("-?" + CFG["scriptRegex"] + "(?:" + CFG["scriptRegex"] + "|[̀-ͯ])*")
 
 def rom(tok):
-    core = tok.strip("।?,.!")
+    core = tok.strip(STRIP)
     tail = tok[len(core):] if tok.startswith(core) else ""
-    tail = tail.replace("।", ".")
+    tail = "".join(PUNCT.get(ch, ch) for ch in tail)
     if core in MAN: return MAN[core] + tail
     if core in LEX: return LEX[core] + tail
     MISSING.add(core); return "??"
@@ -39,14 +47,12 @@ def rb(text):
     out = []
     for tok in text.split(" "):
         if not tok: continue
-        if re.search(r"[ऀ-ॿ]", tok) or tok.startswith("-"):
-            core = tok.strip("।?,.!")
-            out.append(f'<span class="dv"><span class="db0" lang="{LANG}">{E(tok)}</span><span class="rt" lang="{LANG}-Latn">{E(rom(tok))}</span></span>')
+        if SCRIPT.search(tok) or tok.startswith("-"):
+            out.append(f'<span class="dv"><span class="db0" lang="{LANG}"{DIR}>{E(tok)}</span><span class="rt" lang="{LANG}-Latn">{E(rom(tok))}</span></span>')
         else:
             out.append(E(tok))
     return " ".join(out)
 
-TOK = re.compile("-?" + CFG["scriptRegex"] + "+")
 def fix(s):
     parts = re.split(r"(⟦.+?⟧)", s)
     for i, p in enumerate(parts):
@@ -60,7 +66,7 @@ PROT = []
 def ex(d, r, k, j, note=""):
     EXAMPLES.append({"target": d, "roman": r, "katakana": k, "ja": j})
     n = f'<div class="en">{note}</div>' if note else ""
-    PROT.append(f'<div class="ed" lang="{LANG}">{E(d)}</div>')
+    PROT.append(f'<div class="ed" lang="{LANG}"{DIR}>{E(d)}</div>')
     return f'<div class="ex">§P{len(PROT)-1}§<div class="er">{E(r)}</div><div class="ek">{E(k)}</div><div class="ej">{E(j)}</div>{n}</div>'
 def tbl(head, rows, cls=""):
     h = "".join(f"<th>{c}</th>" for c in head)
@@ -100,12 +106,12 @@ S = []
 def sec(id_, short, title, body): S.append((id_, short, title, body))
 
 # ---- コースの原稿を読み込む（MAN・ORDER・HERO・sec(...) が定義される） ----
-exec(open(os.path.join(COURSE, "content.py")).read())
+exec(open(os.path.join(COURSE, "content.py"), encoding="utf-8").read())
 
 # ---- ページを組み立てる ----
 
 SEC = {i: (sh, t, b) for i, sh, t, b in S}
-items = json.load(open(os.path.join(COURSE, "items.json")))
+items = json.load(open(os.path.join(COURSE, "items.json"), encoding="utf-8"))
 by_set = {}
 for it in items:
     by_set.setdefault(it["set"], []).append(it)
@@ -123,10 +129,7 @@ for L, (sid, sets) in enumerate(ORDER):
             n += 1
             cards.append({"id": f"{L}-{n:02d}", "L": L, "p": P, "t": it["target"], "r": it["roman"], "k": it["katakana"], "j": it["ja"], "g": it["gloss"]})
     lessons.append({"L": L, "sid": sid, "short": sh, "title": title, "parts": parts, "count": n})
-json.dump(cards, open(os.path.join(OUT, "cards.json"), "w"), ensure_ascii=False, separators=(",", ":"))
-
-def fix_refs(s):
-    return s.replace("2章の", "第2課の").replace("10章とのつながり", "第10課とのつながり")
+json.dump(cards, open(os.path.join(OUT, "cards.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 core_re = re.compile(r'<div class="core">.*?</div></div>|<div class="core">.*?</span></div>', re.S)
 lesson_html = []
@@ -140,7 +143,7 @@ for les in lessons:
 <div class="lmeta">例文 {les["count"]}文・目安 {"1日" if les["count"] <= 20 else ("1〜2日" if les["count"] <= 60 else "2日")}</div>
 <div class="ctl"><div class="mode" role="group" aria-label="表示"><button type="button" data-mode="split">並べる</button><button type="button" data-mode="read">解説</button><button type="button" data-mode="cards">例文</button></div><div class="fs" role="group" aria-label="解説の文字の大きさ"><button type="button" data-fs="s" aria-label="文字 小">あ</button><button type="button" data-fs="m" aria-label="文字 中">あ</button><button type="button" data-fs="l" aria-label="文字 大">あ</button><button type="button" data-fs="xl" aria-label="文字 特大">あ</button></div></div></div>
 <div class="panes">
-<div class="pane exp" aria-label="解説">{fix_refs(b)}<div class="done-wrap"><button type="button" class="done" data-l="{L}">この課を終えましたわ</button></div></div>
+<div class="pane exp" aria-label="解説">{b}<div class="done-wrap"><button type="button" class="done" data-l="{L}">この課を終えましたわ</button></div></div>
 <div class="pane prc" aria-label="例文"><div class="ptitle" hidden></div><div class="list"></div></div>
 </div></section>''')
 
@@ -154,7 +157,7 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <section class="toc" id="toc" hidden><div class="tw">
 <div class="hero">{hero}</div>
 <div class="next" id="nextBox"></div>
-<h2>全15課</h2><div class="tl">{toc}</div>
+<h2>全{len(lessons)}課</h2><div class="tl">{toc}</div>
 <div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{CFG['scriptName']}にはすべて下にローマ字、例文は ①文字 ②ローマ字 ③カナ ④訳 ⑤分解。カードはどこをタップしても{CFG['label']}だけを読み上げますの。課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>
 <div class="note opts"><b>例文の表示</b>：
 <label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label><label><input type="checkbox" id="optRo" checked>ローマ字</label>
@@ -163,9 +166,9 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 </div></section>
 <main id="main">{''.join(lesson_html)}</main>""")
 
-CSS = open(os.path.join(HERE, "base.css")).read() + open(os.path.join(HERE, "layout.css")).read() + open(os.path.join(COURSE, "theme.css")).read()
-JS = open(os.path.join(HERE, "app.js")).read().replace("__DATA_VERSION__", CFG["dataVersion"])
-meta = {"lessons": lessons, "cfg": {k: CFG[k] for k in ("code", "label", "storagePrefix", "voice")}}
+CSS = "".join(open(f, encoding="utf-8").read() for f in (os.path.join(HERE, "base.css"), os.path.join(HERE, "layout.css"), os.path.join(COURSE, "theme.css")))
+JS = open(os.path.join(HERE, "app.js"), encoding="utf-8").read().replace("__DATA_VERSION__", CFG["dataVersion"])
+meta = {"lessons": lessons, "cfg": {k: CFG.get(k) for k in ("code", "label", "storagePrefix", "voice", "dir")}}
 page = f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{CFG['title']}｜tamil2</title>
@@ -176,12 +179,12 @@ page = f"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family={CFG['googleFont']}:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body id="top">
-<header><div class="hw"><p class="kick"><a href="../?v={CFG['launcherVersion']}" style="color:inherit">← 言語を選ぶ</a>　歌と文法で学ぶ語学</p><h1>{CFG['label']}<br>{CFG['subtitle']}</h1><p class="sub">全15課。1課ずつ、解説を読みながら同じ画面で例文を聴いて口に出す。わたくしが毎日ご一緒いたしますわ。</p></div></header>
+<header><div class="hw"><p class="kick"><a href="../?v={CFG['launcherVersion']}" style="color:inherit">← 言語を選ぶ</a>　歌と文法で学ぶ語学</p><h1>{CFG['label']}<br>{CFG['subtitle']}</h1><p class="sub">全{len(lessons)}課。1課ずつ、解説を読みながら同じ画面で例文を聴いて口に出す。わたくしが毎日ご一緒いたしますわ。</p></div></header>
 {READ}
 <script>window.META={json.dumps(meta, ensure_ascii=False)};</script>
 <script>{JS}</script>
 </body></html>"""
 if MISSING:
     print("MISSING", sorted(MISSING))
-open(os.path.join(OUT, "index.html"), "w").write(page)
+open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page)
 print("built", OUT, len(cards), "sentences", [l["count"] for l in lessons])

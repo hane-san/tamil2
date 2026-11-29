@@ -1,0 +1,21 @@
+{
+  "_comment": "Test-only fixture for tests/courses-v51.cjs. Not a published course: it checks that the engine handles another script, stress marks (U+0301) and a lesson count other than 15. Built only into a temporary directory.",
+  "code": "ru",
+  "label": "検査用コース",
+  "subtitle": "キリル文字と強勢記号",
+  "title": "検査用コース",
+  "outDir": "tests/fixtures/course-cyrl/never-published",
+  "scriptName": "キリル文字",
+  "scriptRegex": "[\\u0400-\\u04FF]",
+  "googleFont": "Noto+Sans",
+  "themeColor": "#1f3a68",
+  "storagePrefix": "fixture:",
+  "dataVersion": "fixture-01",
+  "launcherVersion": "fixture-01",
+  "manifest": "manifest-v50.webmanifest?v=fixture-01",
+  "voice": {
+    "codes": ["ru-ru"],
+    "prefix": "ru",
+    "nameRe": "russian|русский"
+  }
+}
