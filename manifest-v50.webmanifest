@@ -1,0 +1,19 @@
+{
+  "name": "歌と文法で学ぶ語学（タミル語・ネパール語）",
+  "short_name": "語学",
+  "description": "タミル語（歌で学ぶ）とネパール語（文法と例文600）をワンタップで選んで始める教材",
+  "lang": "ja",
+  "start_url": "./?v=20261129-01",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f0df",
+  "theme_color": "#08796c",
+  "icons": [
+    {
+      "src": "app-icon.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const { JSDOM, VirtualConsole } = require("jsdom");
+
+const root = path.resolve(__dirname, "..");
+const failures = [];
+let assertions = 0;
+const VERSION = "20261129-01";
+function assert(condition, message) { assertions += 1; if (!condition) failures.push(message); }
+const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
+
+// 1. Launcher: one tap to either language, no automatic redirect.
+const launcher = read("index.html");
+assert(launcher.includes('href="songs/?v=20261017-01"'), "launcher must link to the Tamil song library");
+assert(launcher.includes(`href="nepali/?v=${VERSION}"`), "launcher must link to the Nepali course");
+assert(!/http-equiv="refresh"/i.test(launcher), "launcher must not auto-redirect with meta refresh");
+assert(!/location\.replace/.test(launcher), "launcher must not auto-redirect with location.replace");
+assert(launcher.includes(`manifest-v50.webmanifest?v=${VERSION}`), "launcher must use manifest v50");
+
+// 2. Manifest and wiring.
+const manifest = JSON.parse(read("manifest-v50.webmanifest"));
+assert(manifest.start_url === `./?v=${VERSION}`, "manifest v50 must start at the launcher");
+assert(manifest.scope === "./", "manifest scope must stay ./");
+assert(read("songs/index.html").includes(`../manifest-v50.webmanifest?v=${VERSION}`), "song library must use manifest v50");
+assert(read("songs/index.html").includes(`href="../?v=${VERSION}"`), "song library must link back to the launcher");
+assert(read("textbook.html").includes("manifest-v50.webmanifest"), "textbook must use manifest v50");
+const sw = read("sw.js");
+assert(sw.includes(`tamil2-launcher-${VERSION}`), "service worker cache name must change for this release");
+for (const f of ["./manifest-v50.webmanifest", "./nepali/", "./nepali/index.html", `./nepali/cards.json?v=${VERSION}`]) {
+  assert(sw.includes(`"${f}"`), `service worker must precache ${f}`);
+}
+
+// 3. Nepali data layer.
+const cards = JSON.parse(read("nepali/cards.json"));
+assert(cards.length === 600, `Nepali course must contain 600 sentences; got ${cards.length}`);
+const ids = new Set();
+const deva = /[ऀ-ॿ]/u;
+for (const c of cards) {
+  ids.add(c.id);
+  for (const k of ["id", "L", "p", "t", "r", "k", "j", "g"]) assert(c[k] !== undefined && c[k] !== "", `${c.id}: field ${k} must be present`);
+  assert(deva.test(c.t) && !/[A-Za-z]/.test(c.t), `${c.id}: script layer must be Devanagari only`);
+  assert(!deva.test(c.r), `${c.id}: romanisation must not contain Devanagari`);
+  assert(/[ァ-ヶー]/u.test(c.k) && !deva.test(c.k), `${c.id}: kana layer must be katakana`);
+  assert(Number.isInteger(c.L) && c.L >= 0 && c.L <= 14, `${c.id}: lesson index out of range`);
+  assert(c.id.startsWith(`${c.L}-`), `${c.id}: id must start with its lesson number`);
+}
+assert(ids.size === cards.length, "Nepali sentence ids must be unique");
+assert(new Set(cards.map(c => c.t)).size === cards.length, "Nepali sentences must not repeat");
+// One written form, one reading (word level, romanisation and kana).
+const strip = s => s.replace(/[।?,.!？、。]/gu, "").split(/\s+/u).filter(Boolean);
+const romanOf = new Map(), kanaOf = new Map();
+for (const c of cards) {
+  const t = strip(c.t), r = strip(c.r), k = strip(c.k);
+  assert(t.length === r.length && t.length === k.length, `${c.id}: word counts must align across layers`);
+  t.forEach((w, i) => {
+    if (romanOf.has(w)) assert(romanOf.get(w) === r[i], `${w}: one form must have one romanisation (${romanOf.get(w)} / ${r[i]})`);
+    else romanOf.set(w, r[i]);
+    if (kanaOf.has(w)) assert(kanaOf.get(w) === k[i], `${w}: one form must have one kana reading (${kanaOf.get(w)} / ${k[i]})`);
+    else kanaOf.set(w, k[i]);
+  });
+}
+
+// 4. Nepali page boots, renders a lesson and refuses to speak with a non-Nepali voice.
+const html = read("nepali/index.html");
+assert(html.includes(`fetch('cards.json?v=${VERSION}')`), "Nepali page must fetch the versioned data file");
+assert(html.includes(`href="../?v=${VERSION}"`), "Nepali page must link back to the launcher");
+assert(!/はねさん/u.test(html + JSON.stringify(cards)), "public files must not contain personal nicknames");
+const errors = [];
+const vc = new VirtualConsole();
+vc.on("jsdomError", e => errors.push(e.message));
+const dom = new JSDOM(html, { url: "https://tamil2.local/nepali/#l4", runScripts: "dangerously", virtualConsole: vc, beforeParse(w) {
+  w.HTMLElement.prototype.scrollIntoView = function () {};
+  w.scrollTo = () => {};
+  w.matchMedia = () => ({ matches: false });
+  w.fetch = async () => ({ ok: true, json: async () => cards });
+  const spoken = [];
+  w.__spoken = spoken;
+  w.speechSynthesis = { getVoices: () => [{ lang: "hi-IN", name: "Hindi" }], speak: u => spoken.push(u), cancel() {}, addEventListener() {} };
+  w.SpeechSynthesisUtterance = function (t) { this.text = t; };
+} });
+(async () => {
+  const w = dom.window, d = w.document;
+  await new Promise(r => setTimeout(r, 50));
+  assert(d.querySelectorAll(".lesson").length === 15, "Nepali page must have 15 lessons");
+  const l4 = d.getElementById("l4");
+  assert(l4 && !l4.hidden, "#l4 must open lesson 4");
+  const shown = l4.querySelectorAll(".cd2").length;
+  assert(shown === cards.filter(c => c.L === 4).length && shown > 0, `lesson 4 must render its sentences; got ${shown}`);
+  l4.querySelector(".cd2").click();
+  await new Promise(r => setTimeout(r, 20));
+  assert(w.__spoken.length === 0, "a Hindi voice must never read Nepali");
+  assert(d.getElementById("status").textContent.includes("ネパール語の音声が見つかりません"), "missing Nepali voice must be reported");
+  w.location.hash = "toc";
+  await new Promise(r => setTimeout(r, 20));
+  assert(!d.getElementById("toc").hidden, "#toc must show the table of contents");
+  assert(errors.length === 0, `Nepali page must boot without errors: ${errors.join(" | ")}`);
+  if (failures.length) { console.error(failures.slice(0, 30).join("\n")); console.error(`launcher validation failed: ${failures.length} of ${assertions}`); process.exit(1); }
+  console.log(`launcher and Nepali course validation passed: ${assertions} assertions`);
+})();
