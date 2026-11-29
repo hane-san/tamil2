@@ -7,7 +7,7 @@ const failures = [];
 let assertions = 0;
 const VERSION = "20261129-01";
 const NE_VERSION = "20261129-02"; // Nepali cards.json data version
-const CACHE_VERSION = "20261129-06"; // bump with every runtime change, even when no data changes
+const CACHE_VERSION = "20261129-07"; // bump with every runtime change, even when no data changes
 function assert(condition, message) { assertions += 1; if (!condition) failures.push(message); }
 const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
 
@@ -36,6 +36,9 @@ assert(launcher.includes(`manifest-v50.webmanifest?v=${VERSION}`), "launcher mus
   w = bootLauncher({ "tamil2-launcher-last-v1": "ne" });
   cont = w.document.getElementById("cont");
   assert(!cont.hidden && cont.getAttribute("href") === `nepali/?v=${VERSION}`, "continue button without a stored lesson must open the course");
+  w = bootLauncher({ "tamil2-launcher-last-v1": "ru", "ru600:last": "12" });
+  cont = w.document.getElementById("cont");
+  assert(!cont.hidden && cont.getAttribute("href") === `russian/?v=${VERSION}#l12` && cont.textContent.includes("ロシア語") && cont.textContent.includes("第12課"), "continue button must open the last Russian lesson");
   w = bootLauncher({ "tamil2-launcher-last-v1": "ta" });
   assert(w.document.getElementById("cont").getAttribute("href") === "songs/?v=20261017-01", "continue button must open the Tamil songs");
   w = bootLauncher({ "tamil2-launcher-last-v1": "tb" });
