@@ -65,6 +65,8 @@ function stop(){
   unmark();
 }
 async function one(el){
+  // Recall mode: the first tap reveals the sentence (and reads it), like turning a flashcard.
+  if(document.body.classList.contains('recall')) el.classList.add('open');
   stop(); const t = token;
   el.classList.add('on');
   await speak(el.dataset.t);
@@ -213,6 +215,15 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
   document.body.classList.toggle(cls, !box.checked);
   box.addEventListener('change', () => { document.body.classList.toggle(cls, !box.checked); store.set(id, box.checked); });
 });
+{
+  const rv = $('optRv');
+  rv.checked = store.get('optRv', false);
+  document.body.classList.toggle('recall', rv.checked);
+  rv.addEventListener('change', () => {
+    document.body.classList.toggle('recall', rv.checked); store.set('optRv', rv.checked);
+    document.querySelectorAll('.cd2.open').forEach(e => e.classList.remove('open'));
+  });
+}
 {
   const hb = $('optHi');
   if(hb){ hb.checked = hiFallback; hb.addEventListener('change', () => { hiFallback = hb.checked; store.set('hiFallback', hiFallback); updVoice(); }); }
