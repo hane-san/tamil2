@@ -11,6 +11,7 @@
 
 ## 現在の状態
 
+- `v5.16.1-preview`：インドネシア語コースのマレー語の行は、マレー語の声だけで読む（インドネシア語の声で代わりに読む設定を既定オフに。声がない端末には声の足し方を表示）。
 - `v5.16.0-preview`：タミル語の入口を「歌から学ぶ」「文法から学ぶ」に分け、文法教科書を共通エンジンの全19課に作り直した（`TAMIL_COURSE_AUDIT.md`）。旧 `textbook.html` は新しい課への転送ページ。歌の「この形の詳しい説明」は文法の課へリンクする。
 - それ以前：v5.15 YouTube と行を合わせて聴く（`SONG_STUDY_UI_AUDIT.md`）、v5.14「形から聴く」（`SONG_RULES_AUDIT.md`）、ロシア語・インドネシア語コース。
 - 文法コースはすべて共通エンジン `tools/course-engine/` と言語ごとの原稿 `tools/<course>/` から生成する（`npm run build:tamil` など）。作業の決まりは `CLAUDE.md`、次にやることは `docs/ROADMAP.md`。

@@ -298,15 +298,26 @@ function boot(html, cards, storage, voices) {
         assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
       }
       {
-        // No alt voice: with the fallback on (default) the course voice reads the alt line; with it off, nothing is read.
+        // No alt voice: by default (fallback off, 2026-12-05) the alt line is never read in the course voice;
+        // the status says so and shows how to add the voice. Turning the fallback on reads it in the course voice.
         const { dom } = boot(html, cards, {}, [voices[0]]);
         const w = dom.window, d = w.document;
+        const fb = d.getElementById("optAltFb");
+        assert(fb && !fb.checked && !html.includes('id="optAltFb" checked'), `${tag} the alt-voice fallback is off by default`);
+        const st = d.getElementById("status").textContent;
+        assert(st.includes("マレー語の行は読み上げません") && st.includes("（検査用の案内）"), `${tag} the status explains the missing alt voice and how to add it (got ${st})`);
         w.location.hash = "#l0"; await wait(60);
         d.querySelectorAll("#l0 .cd2")[1].querySelector(".alt .at").click(); await wait(10);
-        assert(w.__spoken.length === 1 && w.__spoken[0].lang === "id-ID", `${tag} without an alt voice the fallback reads the alt line in the course voice`);
-        const fb = d.getElementById("optAltFb"); fb.checked = false; fb.dispatchEvent(new w.Event("change"));
+        assert(w.__spoken.length === 0, `${tag} without an alt voice, the alt line is not read in another voice by default`);
+        fb.checked = true; fb.dispatchEvent(new w.Event("change"));
         d.querySelectorAll("#l0 .cd2")[1].querySelector(".alt .at").click(); await wait(10);
-        assert(w.__spoken.length === 1, `${tag} with the fallback off, the alt line is not read in another voice`);
+        assert(w.__spoken.length === 1 && w.__spoken[0].lang === "id-ID", `${tag} with the fallback turned on, the course voice reads the alt line`);
+        assert(w.localStorage.getItem("fixlat:altFb") === "true", `${tag} the fallback choice is remembered`);
+        // The course sentence itself is never read in the alt voice, even when only the alt voice exists.
+        const only = boot(html, cards, {}, [voices[1]]);
+        only.dom.window.location.hash = "#l0"; await wait(60);
+        only.dom.window.document.querySelectorAll("#l0 .cd2")[1].querySelector(".tx").click(); await wait(10);
+        assert(only.dom.window.__spoken.length === 0, `${tag} the course sentence is not read in the alt voice`);
       }
     }
   }

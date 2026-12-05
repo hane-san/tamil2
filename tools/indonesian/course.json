@@ -14,14 +14,25 @@
   "launcherVersion": "20261129-01",
   "manifest": "manifest-v50.webmanifest?v=20261129-01",
   "voice": {
-    "codes": ["id-id", "in-id"],
+    "codes": [
+      "id-id",
+      "in-id"
+    ],
     "prefix": "id",
-    "nameRe": "indonesia|damayanti"
+    "nameRe": "indonesia|damayanti",
+    "hint": "iPhone なら「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「インドネシア語」で声を足せますわ。"
   },
   "alt": {
     "label": "マレー語",
     "short": "MY",
     "code": "ms",
-    "voice": {"codes": ["ms-my"], "prefix": "ms", "nameRe": "malay|melayu|amira"}
+    "voice": {
+      "codes": [
+        "ms-my"
+      ],
+      "prefix": "ms",
+      "nameRe": "malay|melayu|amira",
+      "hint": "iPhone なら「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「マレー語」で声を足せますわ。"
+    }
   }
 }
