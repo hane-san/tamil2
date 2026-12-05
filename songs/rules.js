@@ -91,7 +91,7 @@
       const ol = el('ol', 'rule-steps'); steps.forEach(s => ol.append(el('li', null, s)));
       card.append(head, coreP, el('div', 'rule-label', '判定手順'), ol);
       const tools = el('div', 'rule-tools');
-      ch.forEach(n => { const link = el('a', 'study-button', '教科書 第' + n + '課で詳しく'); link.href = '../textbook.html#ch=' + n + '&view=read'; tools.append(link); });
+      ch.forEach(n => { const link = el('a', 'study-button', '文法 第' + n + '課で詳しく'); link.href = '../tamil/?v=20261129-01#l' + n; tools.append(link); });
       const fam = kinds.map(familiesOfKind).flat()[0];
       if (fam) { const b = el('button', 'study-button', 'この形を聞き分ける'); b.type = 'button'; b.onclick = () => { setFamily(fam); document.getElementById('drill').scrollIntoView({ block: 'start' }); nextQuestion(); }; tools.append(b); }
       card.append(tools);

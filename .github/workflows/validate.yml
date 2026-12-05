@@ -27,33 +27,11 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
-      - name: Validate song-first entry, song lessons and 形から聴く and YouTube line sync (tests/song-rules.cjs, tests/song-sync.cjs)
+      - name: Validate song lessons, 形から聴く and YouTube line sync (tests/song-rules.cjs, tests/song-sync.cjs)
         run: npm run test:songs
-      - name: Validate language launcher and Nepali course
+      - name: Validate language launcher (Tamil songs / grammar entry) and old textbook redirect
         run: npm run test:launcher
-      - name: Validate grammar courses (all tools/<course>)
+      - name: Validate grammar courses (tamil, nepali, russian, indonesian and fixtures)
         run: npm run test:courses
-      - name: Validate public PART 0 and lessons 1–20
-        run: npm run test:data
-      - name: Validate one reading per word form
-        run: npm run test:reading
-      - name: Validate v4.9 practice pack
-        run: npm run test:practice
-      - name: Validate supplement A–H structure
-        run: npm run test:supplements
-      - name: Validate Japanese copy polish
-        run: npm run test:copy
-      - name: Validate supplement E
-        run: npm run test:supplement-e
-      - name: Validate supplement F
-        run: npm run test:supplement-f
-      - name: Validate supplement G
-        run: npm run test:supplement-g
-      - name: Validate supplement H
-        run: npm run test:supplement-h
-      - name: Validate isolated supplement progress model
-        run: npm run test:supplement-ui
-      - name: Validate integrated supplement preview
-        run: npm run test:supplement-app
-      - name: Validate existing DOM and audio behaviour
-        run: npm run test:dom
+      - name: Check example layers and one reading per word form (tools/lang-check)
+        run: npm run check:layers

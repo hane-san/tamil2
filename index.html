@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b6f68">
-  <meta name="app-version" content="5.0.0-preview">
+  <meta name="app-version" content="5.16.0-preview">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>歌と文法で学ぶ語学｜tamil2</title>
-  <meta name="description" content="タミル語（歌で学ぶ）、ネパール語（文法と例文600）とロシア語（文法と例文740）を、ワンタップで選んで始めるスマートフォン教材。">
+  <meta name="description" content="タミル語（歌から・文法から）、ネパール語、ロシア語、インドネシア語を、ワンタップで選んで始めるスマートフォン教材。">
   <link rel="icon" type="image/png" href="app-icon.png">
   <link rel="apple-touch-icon" href="app-icon.png">
   <link rel="manifest" href="manifest-v50.webmanifest?v=20261129-01">
@@ -32,6 +32,14 @@
     .id{border-left:5px solid #b3261e}
     .id .glyph{background:#7a3b1f;box-shadow:inset 0 -6px 0 #b3261e;font-size:26px}
     .lang b{font-size:20px;font-weight:600}
+    .ta .glyph{grid-row:span 2}
+    .ways{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    .way{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:10px 14px;border-radius:14px;text-decoration:none;color:#fff;background:#0b6f68;box-shadow:inset 0 -4px 0 #c9971c}
+    .way+.way{background:#07534f}
+    .lang .way b{font-size:17px}
+    .lang .way small{font-size:12px;opacity:.9;line-height:1.4}
+    .lang .way .last{color:#ffe08a;font-size:11px}
+    .way:focus-visible{outline:3px solid #1d3a8a;outline-offset:3px}
     .lang span{font-size:14px;color:var(--mu);line-height:1.5}
     .lang .last{font-size:12px;color:#c8102e;font-weight:600}
     .lang:focus-visible{outline:3px solid #1d3a8a;outline-offset:3px}
@@ -51,12 +59,15 @@
   <p class="lead">タップするとそのまま始まります</p>
   <a class="cont" id="cont" href="./" hidden><span><small>続きから</small><b id="contLabel"></b></span><i aria-hidden="true">→</i></a>
   <div class="pick">
-    <a class="lang ta" href="songs/?v=20261017-01" data-lang="ta">
+    <div class="lang ta" role="group" aria-labelledby="ta-name">
       <div class="glyph" lang="ta">த</div>
-      <b>タミル語</b>
-      <span>歌で学ぶ口語タミル語（全10曲）</span>
-      <span class="last" hidden>前回はこちら</span>
-    </a>
+      <b id="ta-name">タミル語</b>
+      <span>チェンナイで通じる口語を、二つの入口から</span>
+      <div class="ways">
+        <a class="way" href="songs/?v=20261017-01" data-lang="ta" data-label="タミル語　歌から学ぶ"><b>歌から学ぶ</b><small>全10曲・形から聴く</small><span class="last" hidden>前回はこちら</span></a>
+        <a class="way" href="tamil/?v=20261129-01" data-lang="tg" data-course="tagr:" data-label="タミル語　文法から学ぶ"><b>文法から学ぶ</b><small>全19課・例文427</small><span class="last" hidden>前回はこちら</span></a>
+      </div>
+    </div>
     <a class="lang ne" href="nepali/?v=20261129-01" data-lang="ne" data-course="ne600:">
       <div class="glyph" lang="ne">न</div>
       <b>ネパール語</b>
@@ -76,12 +87,12 @@
       <span class="last" hidden>前回はこちら</span>
     </a>
   </div>
-  <p class="sub"><a href="textbook.html" data-lang="tb" data-label="タミル語の文法教科書">タミル語の文法教科書を開く</a></p>
 </main>
 <script>
 {
   let last = null;
   try { last = localStorage.getItem('tamil2-launcher-last-v1'); } catch (e) {}
+  if (last === 'tb') last = 'tg'; // the former Tamil textbook now lives in the grammar course
   document.querySelectorAll('a[data-lang]').forEach(a => {
     const mark = a.querySelector('.last');
     if (mark && a.dataset.lang === last) mark.hidden = false;
@@ -99,6 +110,8 @@
     const cont = document.getElementById('cont');
     cont.href = href; document.getElementById('contLabel').textContent = label; cont.hidden = false;
   }
+  // Offline copy of the launcher and the grammar courses (sw.js). The former textbook used to register it.
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
 </body>

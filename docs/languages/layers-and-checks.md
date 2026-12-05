@@ -10,7 +10,7 @@
 |---|---|---|
 | `target` | ①現地文字（言語ごとの別名：タミル語は `targetTamil`） | 常に最大 |
 | `tts` | 読み上げ用。現地文字＋空白＋句読点だけ（省けば `target`） | 非表示 |
-| `roman` | ②ローマ字（方式はプロファイルで決まる。タミル語は構造ローマ字 `structuredRoman`） | 2行目 |
+| `roman` | ②ローマ字（方式はプロファイルで決まる。タミル語は構造ローマ字 `structuredRoman`。文法コース `tools/tamil/items.json` はカードに発音ローマ字 `roman` を出し、`structuredRoman` も持つ。`layers_check.py` は `structuredRoman` があればそちらを検査する） | 2行目 |
 | `orthographic` | 厳密転写（固定表がある言語だけ） | 監査用 |
 | `pronunciation` | 発音ローマ字（発音層を持つ言語だけ。カナの根拠） | 任意 |
 | `katakana` | ③カナ（その言語のカナ規格に従う） | 3行目 |
