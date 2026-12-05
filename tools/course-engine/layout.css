@@ -155,7 +155,12 @@ body[data-mode=split] .prc{order:-1}
 @media(prefers-reduced-motion:no-preference){.cd2.flash{transition:outline-color .6s}}
 
 /* 並べて示す近い言語の行（例：インドネシア語コースのマレー語）。違う語に印。タップでその言語の声で読む */
-.cd2 .alt{display:flex;gap:6px;align-items:baseline;font-size:15px;line-height:1.55;margin:4px 0 2px;padding:3px 0 0;border-top:1px dashed var(--ln);color:var(--ink);cursor:pointer}
+.cd2 .alt{display:flex;gap:6px;align-items:baseline;font-size:15px;line-height:1.55;margin:4px -6px 2px;padding:3px 6px 1px;border-radius:0 0 8px 8px;border-top:1px dashed var(--ln);color:var(--ink);cursor:pointer}
+/* Which line is being read: the alt line alone is marked while it plays. On PC the alt line shows where its click area is. */
+.cd2.on.alt-on{background:var(--bg)}
+.cd2.on.alt-on .alt{background:var(--mark)}
+@media (hover:hover){.cd2 .alt:hover{background:var(--grnb)}}
+.cd2 .alt:focus-visible{outline:2px solid var(--red);outline-offset:1px}
 .cd2 .alt .bd,.ex .ea .bd{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:6px;background:var(--grnb);color:var(--grn);padding:1px 6px}
 .cd2 .alt mark.df{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 body.halt .cd2 .alt{display:none}

@@ -30,7 +30,7 @@
         "ms-my"
       ],
       "prefix": "ms",
-      "nameRe": "malay|melayu",
+      "nameRe": "malay(?!alam)|melayu",
       "hint": "（検査用の案内）"
     }
   }
