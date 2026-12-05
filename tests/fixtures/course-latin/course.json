@@ -1,0 +1,19 @@
+{
+  "_comment": "Test-only fixture for tests/courses-v51.cjs: a Latin-script course (no romanisation layer) with a parallel line in a neighbouring language and prefix chips. Built only into a temporary directory.",
+  "code": "id",
+  "label": "検査用コース",
+  "subtitle": "ラテン文字と並べる言語",
+  "title": "検査用ラテン文字コース",
+  "outDir": "tests/fixtures/course-latin/never-published",
+  "scriptName": "ラテン文字",
+  "scriptRegex": "[A-Za-z]",
+  "latin": true,
+  "googleFont": "Noto+Sans",
+  "themeColor": "#b3261e",
+  "storagePrefix": "fixlat:",
+  "dataVersion": "fixture-01",
+  "launcherVersion": "fixture-01",
+  "manifest": "manifest-v50.webmanifest?v=fixture-01",
+  "voice": {"codes": ["id-id"], "prefix": "id", "nameRe": "indonesia"},
+  "alt": {"label": "マレー語", "short": "MY", "code": "ms", "voice": {"codes": ["ms-my"], "prefix": "ms", "nameRe": "malay|melayu"}}
+}

@@ -255,6 +255,16 @@ body[data-mode=split] .prc{order:-1}
 .fnote,.fmore{font-size:12.5px;color:var(--mu)}
 .cd2.flash{outline:3px solid var(--red);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){.cd2.flash{transition:outline-color .6s}}
+
+/* 並べて示す近い言語の行（例：インドネシア語コースのマレー語）。違う語に印。タップでその言語の声で読む */
+.cd2 .alt{display:flex;gap:6px;align-items:baseline;font-size:15px;line-height:1.55;margin:4px 0 2px;padding:3px 0 0;border-top:1px dashed var(--ln);color:var(--ink);cursor:pointer}
+.cd2 .alt .bd,.ex .ea .bd{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:6px;background:var(--grnb);color:var(--grn);padding:1px 6px}
+.cd2 .alt mark.df{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+body.halt .cd2 .alt{display:none}
+body.recall .cd2:not(.open) .alt{display:none}
+.ex .ea{display:flex;gap:6px;align-items:baseline;font-size:14px;margin-top:2px}
+.chip .end.pre{margin-right:0}
+.dvl .db0{font-weight:500}
 /* ロシア：グジェリの藍（白地に藍の絵付け）と白樺の白い地。見出しに白樺の樹皮の模様と藍の花。国旗は使わない */
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111317);--ink:light-dark(#1a1d24,#eceef2);--mu:light-dark(#5b616c,#a7adb8);--ln:light-dark(#e3e2dc,#2b2f37);--navy:light-dark(#1f4ea0,#a3bcff);--navyb:light-dark(#e8eef9,#18243f);--red:light-dark(#c8102e,#ff8f9c);--redb:light-dark(#fcebee,#3a1820);--grn:light-dark(#1f6b4f,#7fd8b2);--grnb:light-dark(#e8f5ef,#14302a);--gry:light-dark(#f3f3f0,#1c1f25);--mark:light-dark(#dfe8fb,#22345c);--rt:light-dark(#2f5bb5,#a9c0ff)}
 header{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cg fill='%23ffffff' fill-opacity='.16'%3E%3Cpath d='M60 18c7 0 11 7 6 13c8-3 14 4 9 11c6 3 4 12-4 12c2 8-6 12-11 6c-5 6-13 2-11-6c-8 0-10-9-4-12c-5-7 1-14 9-11c-5-6-1-13 6-13z'/%3E%3C/g%3E%3Ccircle cx='60' cy='42' r='5' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E"),repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.07) 46px 58px,transparent 58px 97px,rgba(255,255,255,.05) 97px 103px);background-repeat:no-repeat,repeat;background-position:right 5% top 14px,0 0;background-size:auto 64px,auto}
@@ -563,7 +573,7 @@ header{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 <div class="done-wrap"><button type="button" class="done" data-l="17">この課を終えましたわ</button></div><nav class="lnav" aria-label="前後の課"><a class="lp" href="#l16"><small>前の課</small>第16課　<span class="dv"><span class="db0" lang="ru">кото́рый</span><span class="rt" lang="ru-Latn">kotóryj</span></span></a><a class="ln" href="#toc"><small>おしまい</small>目次へ</a></nav></div>
 <div class="pane prc" aria-label="例文"><div class="ptitle" hidden></div><div class="list"></div></div>
 </div></section></main>
-<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "発音", "title": "文字・発音・強勢：音を決めるのは強勢ですの", "parts": [{"p": 1, "title": "文字・発音・強勢", "count": 20}, {"p": 2, "title": "強勢と発音のドリル（4級 文法Ⅰ・Ⅱ）", "count": 20}], "count": 40}, {"L": 1, "sid": "s1", "short": "名詞の性", "title": "「これは〜です」と名詞の性", "parts": [{"p": 1, "title": "「これは〜です」と名詞の性（он・она́・оно́）", "count": 20}, {"p": 2, "title": "所有代名詞 мой・моя́・моё", "count": 20}], "count": 40}, {"L": 2, "sid": "s2", "short": "複数", "title": "名詞の複数主格と強勢の移動", "parts": [{"p": 1, "title": "名詞の複数主格と強勢の移動", "count": 20}], "count": 20}, {"L": 3, "sid": "s3", "short": "現在形", "title": "動詞の現在：二つの変化", "parts": [{"p": 1, "title": "動詞の現在：第1変化（-ешь型）", "count": 20}, {"p": 2, "title": "動詞の現在：第2変化（-ишь型）", "count": 20}, {"p": 3, "title": "хоте́ть・мочь と頻出の副詞", "count": 20}], "count": 60}, {"L": 4, "sid": "s4", "short": "前置格", "title": "前置格：「どこで」と「何について」", "parts": [{"p": 1, "title": "前置格：場所（в・на）", "count": 20}, {"p": 2, "title": "前置格：話題（о）と人称代名詞", "count": 20}], "count": 40}, {"L": 5, "sid": "s5", "short": "対格", "title": "対格：目的語の形", "parts": [{"p": 1, "title": "対格：もの（不活動体）", "count": 20}, {"p": 2, "title": "対格：人（活動体）と人称代名詞", "count": 20}], "count": 40}, {"L": 6, "sid": "s6", "short": "過去形", "title": "過去形：性と数で変わる", "parts": [{"p": 1, "title": "過去形：性と数で変わる", "count": 20}, {"p": 2, "title": "быть の過去「〜にいた」", "count": 20}], "count": 40}, {"L": 7, "sid": "s7", "short": "生格", "title": "生格：「ない」「〜の」「たくさんの」", "parts": [{"p": 1, "title": "生格：「ない」と「〜を持っている」", "count": 20}, {"p": 2, "title": "生格：「〜の」と量（мно́го・ма́ло）", "count": 20}, {"p": 3, "title": "生格を取る前置詞と「ни-」の否定", "count": 20}], "count": 60}, {"L": 8, "sid": "s8", "short": "与格", "title": "与格：「〜に」「〜にとって」", "parts": [{"p": 1, "title": "与格：「〜にとって」好き・必要・気分", "count": 20}, {"p": 2, "title": "与格：「〜に」電話する・手伝う・あげる", "count": 20}], "count": 40}, {"L": 9, "sid": "s9", "short": "造格", "title": "造格：「〜と」「〜として」「〜に（時）」", "parts": [{"p": 1, "title": "造格：「〜と一緒に」（с）", "count": 20}, {"p": 2, "title": "造格：職業「〜として」と時の副詞", "count": 20}], "count": 40}, {"L": 10, "sid": "s10", "short": "形容詞・未来", "title": "形容詞の一致と未来（4級の総まとめ）", "parts": [{"p": 1, "title": "形容詞の一致（単数）", "count": 20}, {"p": 2, "title": "未来：бу́ду ＋ 不定形（4級の総まとめ）", "count": 20}], "count": 40}, {"L": 11, "sid": "s11", "short": "体", "title": "体：不完了体と完了体", "parts": [{"p": 1, "title": "体：過去の不完了体と完了体", "count": 20}, {"p": 2, "title": "体：完了体の未来", "count": 20}], "count": 40}, {"L": 12, "sid": "s12", "short": "移動", "title": "移動の動詞：行く・通う", "parts": [{"p": 1, "title": "移動の動詞：идти́・ходи́ть（歩いて行く）", "count": 20}, {"p": 2, "title": "移動の動詞：е́хать・е́здить（乗り物で行く）", "count": 20}, {"p": 3, "title": "移動の動詞：走る・飛ぶ・泳ぐ・運ぶ・連れて行く（3級の8組）", "count": 20}], "count": 60}, {"L": 13, "sid": "s13", "short": "複数の格", "title": "複数の格変化", "parts": [{"p": 1, "title": "複数の格：生格と前置格", "count": 20}, {"p": 2, "title": "複数の格：与格・造格・対格（活動体）と形容詞", "count": 20}, {"p": 3, "title": "весь・свой・э́тот・тот・тако́й", "count": 20}], "count": 60}, {"L": 14, "sid": "s14", "short": "数詞", "title": "数詞：数で名詞の形が変わる", "parts": [{"p": 1, "title": "数詞：1・2〜4・5以上と順序数詞", "count": 20}, {"p": 2, "title": "値段・時間・期間", "count": 20}], "count": 40}, {"L": 15, "sid": "s15", "short": "比較", "title": "比較級と最上級", "parts": [{"p": 1, "title": "比較級と最上級", "count": 20}], "count": 20}, {"L": 16, "sid": "s16", "short": "кото́рый", "title": "関係代名詞 кото́рый", "parts": [{"p": 1, "title": "関係代名詞 кото́рый", "count": 20}], "count": 20}, {"L": 17, "sid": "s17", "short": "命令・まとめ", "title": "命令形の入口と総まとめ（3級）", "parts": [{"p": 1, "title": "命令形の入口と総まとめ", "count": 20}, {"p": 2, "title": "つなぐ言葉とよく使う語（総まとめ）", "count": 20}], "count": 40}], "cfg": {"code": "ru", "label": "ロシア語", "storagePrefix": "ru600:", "voice": {"codes": ["ru-ru"], "prefix": "ru", "nameRe": "russian|русский|milena|yuri|katya"}, "dir": null}};</script>
+<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "発音", "title": "文字・発音・強勢：音を決めるのは強勢ですの", "parts": [{"p": 1, "title": "文字・発音・強勢", "count": 20}, {"p": 2, "title": "強勢と発音のドリル（4級 文法Ⅰ・Ⅱ）", "count": 20}], "count": 40}, {"L": 1, "sid": "s1", "short": "名詞の性", "title": "「これは〜です」と名詞の性", "parts": [{"p": 1, "title": "「これは〜です」と名詞の性（он・она́・оно́）", "count": 20}, {"p": 2, "title": "所有代名詞 мой・моя́・моё", "count": 20}], "count": 40}, {"L": 2, "sid": "s2", "short": "複数", "title": "名詞の複数主格と強勢の移動", "parts": [{"p": 1, "title": "名詞の複数主格と強勢の移動", "count": 20}], "count": 20}, {"L": 3, "sid": "s3", "short": "現在形", "title": "動詞の現在：二つの変化", "parts": [{"p": 1, "title": "動詞の現在：第1変化（-ешь型）", "count": 20}, {"p": 2, "title": "動詞の現在：第2変化（-ишь型）", "count": 20}, {"p": 3, "title": "хоте́ть・мочь と頻出の副詞", "count": 20}], "count": 60}, {"L": 4, "sid": "s4", "short": "前置格", "title": "前置格：「どこで」と「何について」", "parts": [{"p": 1, "title": "前置格：場所（в・на）", "count": 20}, {"p": 2, "title": "前置格：話題（о）と人称代名詞", "count": 20}], "count": 40}, {"L": 5, "sid": "s5", "short": "対格", "title": "対格：目的語の形", "parts": [{"p": 1, "title": "対格：もの（不活動体）", "count": 20}, {"p": 2, "title": "対格：人（活動体）と人称代名詞", "count": 20}], "count": 40}, {"L": 6, "sid": "s6", "short": "過去形", "title": "過去形：性と数で変わる", "parts": [{"p": 1, "title": "過去形：性と数で変わる", "count": 20}, {"p": 2, "title": "быть の過去「〜にいた」", "count": 20}], "count": 40}, {"L": 7, "sid": "s7", "short": "生格", "title": "生格：「ない」「〜の」「たくさんの」", "parts": [{"p": 1, "title": "生格：「ない」と「〜を持っている」", "count": 20}, {"p": 2, "title": "生格：「〜の」と量（мно́го・ма́ло）", "count": 20}, {"p": 3, "title": "生格を取る前置詞と「ни-」の否定", "count": 20}], "count": 60}, {"L": 8, "sid": "s8", "short": "与格", "title": "与格：「〜に」「〜にとって」", "parts": [{"p": 1, "title": "与格：「〜にとって」好き・必要・気分", "count": 20}, {"p": 2, "title": "与格：「〜に」電話する・手伝う・あげる", "count": 20}], "count": 40}, {"L": 9, "sid": "s9", "short": "造格", "title": "造格：「〜と」「〜として」「〜に（時）」", "parts": [{"p": 1, "title": "造格：「〜と一緒に」（с）", "count": 20}, {"p": 2, "title": "造格：職業「〜として」と時の副詞", "count": 20}], "count": 40}, {"L": 10, "sid": "s10", "short": "形容詞・未来", "title": "形容詞の一致と未来（4級の総まとめ）", "parts": [{"p": 1, "title": "形容詞の一致（単数）", "count": 20}, {"p": 2, "title": "未来：бу́ду ＋ 不定形（4級の総まとめ）", "count": 20}], "count": 40}, {"L": 11, "sid": "s11", "short": "体", "title": "体：不完了体と完了体", "parts": [{"p": 1, "title": "体：過去の不完了体と完了体", "count": 20}, {"p": 2, "title": "体：完了体の未来", "count": 20}], "count": 40}, {"L": 12, "sid": "s12", "short": "移動", "title": "移動の動詞：行く・通う", "parts": [{"p": 1, "title": "移動の動詞：идти́・ходи́ть（歩いて行く）", "count": 20}, {"p": 2, "title": "移動の動詞：е́хать・е́здить（乗り物で行く）", "count": 20}, {"p": 3, "title": "移動の動詞：走る・飛ぶ・泳ぐ・運ぶ・連れて行く（3級の8組）", "count": 20}], "count": 60}, {"L": 13, "sid": "s13", "short": "複数の格", "title": "複数の格変化", "parts": [{"p": 1, "title": "複数の格：生格と前置格", "count": 20}, {"p": 2, "title": "複数の格：与格・造格・対格（活動体）と形容詞", "count": 20}, {"p": 3, "title": "весь・свой・э́тот・тот・тако́й", "count": 20}], "count": 60}, {"L": 14, "sid": "s14", "short": "数詞", "title": "数詞：数で名詞の形が変わる", "parts": [{"p": 1, "title": "数詞：1・2〜4・5以上と順序数詞", "count": 20}, {"p": 2, "title": "値段・時間・期間", "count": 20}], "count": 40}, {"L": 15, "sid": "s15", "short": "比較", "title": "比較級と最上級", "parts": [{"p": 1, "title": "比較級と最上級", "count": 20}], "count": 20}, {"L": 16, "sid": "s16", "short": "кото́рый", "title": "関係代名詞 кото́рый", "parts": [{"p": 1, "title": "関係代名詞 кото́рый", "count": 20}], "count": 20}, {"L": 17, "sid": "s17", "short": "命令・まとめ", "title": "命令形の入口と総まとめ（3級）", "parts": [{"p": 1, "title": "命令形の入口と総まとめ", "count": 20}, {"p": 2, "title": "つなぐ言葉とよく使う語（総まとめ）", "count": 20}], "count": 40}], "cfg": {"code": "ru", "label": "ロシア語", "storagePrefix": "ru600:", "voice": {"codes": ["ru-ru"], "prefix": "ru", "nameRe": "russian|русский|milena|yuri|katya"}, "dir": null, "latin": null, "alt": null}};</script>
 <script>{
 const M = window.META;
 const DATA_VERSION = '20261205-01';
@@ -579,6 +589,9 @@ let fs = store.get('fs2', 's');
 let hiFallback = store.get('hiFallback', !!(FB && FB.defaultOn));
 let done = store.get('done', {});
 let pos = store.get('pos', {});
+// A neighbouring language shown beside each sentence (course.json "alt"), read with its own voice.
+const A = C.alt || null, AV = A ? A.voice : null;
+let voice2 = null, altFb = store.get('altFb', true);
 try{ localStorage.setItem('tamil2-launcher-last-v1', C.code); }catch(e){}
 
 function pickVoice(){
@@ -590,38 +603,50 @@ function pickVoice(){
   if(!FB || !hiFallback) return null;
   return vs.find(v => FB.codes.includes(norm(v))) || vs.find(v => norm(v).startsWith(FB.prefix)) || null;
 }
+function pickAlt(){
+  if(!AV || !('speechSynthesis' in window)) return null;
+  const vs = speechSynthesis.getVoices();
+  const norm = v => (v.lang || '').toLowerCase().replace('_', '-');
+  const own = vs.find(v => AV.codes.includes(norm(v))) || vs.find(v => norm(v).startsWith(AV.prefix)) || vs.find(v => new RegExp(AV.nameRe, 'i').test(v.name));
+  if(own) return own;
+  return altFb && voice && isOwnVoice(voice) ? voice : null;
+}
+function isAltVoice(v){ return !!v && !!AV && ((v.lang || '').toLowerCase().replace('_', '-').startsWith(AV.prefix) || new RegExp(AV.nameRe, 'i').test(v.name)); }
 function isOwnVoice(v){ return !!v && ((v.lang || '').toLowerCase().replace('_', '-').startsWith(V.prefix) || new RegExp(V.nameRe, 'i').test(v.name)); }
 function status(){
   const s = $('status');
   s.textContent = !voice ? 'この端末では' + C.label + 'の音声が見つかりませんでしたの。カードは読めますけれど、読み上げはできませんわ。'
     : isOwnVoice(voice) ? '音声：' + voice.name
     : C.label + 'の声がないので、' + (FB ? FB.label : '') + 'の声（' + voice.name + '）で代わりに読んでいますの。文字は同じですけれど、発音は近似ですわ。';
-  s.classList.toggle('warn', !voice || !isOwnVoice(voice));
+  if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + 'の行は読み上げません）。' : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
+  s.classList.toggle('warn', !voice || !isOwnVoice(voice) || (!!A && (!voice2 || !isAltVoice(voice2))));
 }
-function updVoice(){ voice = pickVoice(); status(); }
+function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); status(); }
 if('speechSynthesis' in window){
   updVoice();
   try{ speechSynthesis.addEventListener('voiceschanged', updVoice); }catch(e){ speechSynthesis.onvoiceschanged = updVoice; }
 }else{ status(); }
 
-function speak(text){
+function speak(text, which){
   return new Promise(res => {
-    if(!voice) updVoice();
-    if(!voice){ flashWarn(); res(false); return; }
+    const pick = () => which === 'alt' ? voice2 : voice;
+    if(!pick()) updVoice();
+    const use = pick();
+    if(!use){ flashWarn(which); res(false); return; }
     try{
       if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text.replace(/\u0301/g, ''));
-      u.voice = voice; u.lang = voice.lang;
+      u.voice = use; u.lang = use.lang;
       u.onend = () => res(true); u.onerror = () => res(false);
       speechSynthesis.speak(u);
     }catch(e){ res(false); }
   });
 }
-function flashWarn(){
+function flashWarn(which){
   const sec = cur === null ? null : $('l' + cur);
   if(!sec) return;
   const t = sec.querySelector('.ptitle');
-  t.textContent = 'この端末では' + C.label + 'の音声が見つかりませんでしたの（目次ページに詳細）。';
+  t.textContent = 'この端末では' + (which === 'alt' && A ? A.label : C.label) + 'の音声が見つかりませんでしたの（目次ページに詳細）。';
   t.hidden = false; t.classList.add('warn');
 }
 function unmark(){ document.querySelectorAll('.cd2.on').forEach(e => e.classList.remove('on')); }
@@ -630,12 +655,12 @@ function stop(){
   try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
   unmark();
 }
-async function one(el){
+async function one(el, which){
   // Recall mode: the first tap reveals the sentence (and reads it), like turning a flashcard.
-  if(document.body.classList.contains('recall')) el.classList.add('open');
+  if(document.body.classList.contains('recall') && !el.classList.contains('open')){ el.classList.add('open'); which = 'main'; }
   stop(); const t = token;
   el.classList.add('on');
-  await speak(el.dataset.t);
+  await speak(which === 'alt' ? el.dataset.a : el.dataset.t, which);
   if(t === token) el.classList.remove('on');
 }
 function add(el, cls, text, lang, dir){
@@ -654,6 +679,7 @@ function chips(m){
     const lemma = document.createElement('span'); lemma.className = 'lm'; lemma.lang = C.code; lemma.textContent = c.lemma;
     const form = document.createElement('span'); form.className = 'fm'; form.lang = C.code;
     if(C.dir) form.dir = C.dir;
+    if(c.pre){ const p = document.createElement('b'); p.className = 'end pre'; p.textContent = c.pre; form.appendChild(p); }
     form.append(c.stem);
     const end = document.createElement('b'); end.className = 'end'; end.textContent = c.end;
     form.appendChild(end);
@@ -662,6 +688,22 @@ function chips(m){
     box.appendChild(s);
   }
   return box;
+}
+// The neighbouring language's line: words that differ from the main sentence are marked. Tapping it reads it in its own voice.
+function altLine(t, a){
+  const P = /^[()（）"“”']+|[()（）"“”'।?,.!？、。！]+$/gu;
+  const seen = new Set(t.split(/\s+/u).map(w => w.replace(P, '').toLowerCase()));
+  const div = document.createElement('div'); div.className = 'alt'; div.setAttribute('role', 'button');
+  div.setAttribute('aria-label', A.label + 'で読み上げる');
+  const bd = document.createElement('span'); bd.className = 'bd'; bd.textContent = A.short; div.appendChild(bd);
+  const tx = document.createElement('span'); tx.className = 'at'; tx.lang = A.code;
+  a.split(/(\s+)/u).forEach(part => {
+    if(!part.trim()){ tx.append(part); return; }
+    if(seen.has(part.replace(P, '').toLowerCase())) tx.append(part);
+    else { const m = document.createElement('mark'); m.className = 'df'; m.textContent = part; tx.appendChild(m); }
+  });
+  div.appendChild(tx);
+  return div;
 }
 function renderCards(L){
   const sec = $('l' + L); if(!sec || !DATA.length) return;
@@ -687,10 +729,14 @@ function renderCards(L){
     el.className = 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
     el.dataset.t = d.t; el.dataset.id = d.id; el.setAttribute('aria-label', d.id + 'を読み上げる');
     add(el, 'no', d.id);
-    add(el, 'tx', d.t, C.code, C.dir); add(el, 'ro', d.r, C.code + '-Latn'); add(el, 'ka', d.k); add(el, 'ja', d.j);
+    add(el, 'tx', d.t, C.code, C.dir);
+    if(d.r) add(el, 'ro', d.r, C.code + '-Latn');
+    add(el, 'ka', d.k);
+    if(d.a && A){ el.dataset.a = d.a; el.appendChild(altLine(d.t, d.a)); }
+    add(el, 'ja', d.j);
     if(d.m) el.appendChild(chips(d.m));
     add(el, 'gl', d.g);
-    el.addEventListener('click', () => one(el));
+    el.addEventListener('click', e => one(el, e.target.closest && e.target.closest('.alt') ? 'alt' : 'main'));
     el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el); } });
     list.appendChild(el);
   }
@@ -729,12 +775,12 @@ function buildIndex(){
       if(!w) return;
       const key = w.toLowerCase();
       const rr = r[i] || '';
-      const m = meaning[rr.normalize('NFC').toLowerCase()] || '';
+      const m = meaning[(rr || w).normalize('NFC').toLowerCase()] || '';
       const e = words.get(key);
       if(e){ e.n++; if(!e.m && m) e.m = m; }
       else words.set(key, { t: w, r: rr, m, L: c.L, id: c.id, n: 1, f: fold(w + ' ' + rr) + ' ' + m });
     });
-    sents.push({ c, f: fold(c.t + ' ' + c.r) + ' ' + c.j });
+    sents.push({ c, f: fold(c.t + ' ' + c.r + ' ' + (c.a || '')) + ' ' + c.j });
   }
   INDEX = { words: [...words.values()], sents };
 }
@@ -853,7 +899,7 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
   if(done[L]) delete done[L]; else done[L] = 1;
   store.set('done', done); refreshToc();
 }));
-[['optJa', 'hja'], ['optGl', 'hgl'], ['optKa', 'hka'], ['optRo', 'hro'], ['optMc', 'hmc']].forEach(([id, cls]) => {
+[['optJa', 'hja'], ['optGl', 'hgl'], ['optKa', 'hka'], ['optRo', 'hro'], ['optMc', 'hmc'], ['optAlt', 'halt']].forEach(([id, cls]) => {
   const box = $(id); if(!box) return;
   box.checked = store.get(id, true);
   document.body.classList.toggle(cls, !box.checked);
@@ -867,6 +913,10 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
     document.body.classList.toggle('recall', rv.checked); store.set('optRv', rv.checked);
     document.querySelectorAll('.cd2.open').forEach(e => e.classList.remove('open'));
   });
+}
+{
+  const ab = $('optAltFb');
+  if(ab){ ab.checked = altFb; ab.addEventListener('change', () => { altFb = ab.checked; store.set('altFb', altFb); updVoice(); }); }
 }
 {
   const hb = $('optHi');

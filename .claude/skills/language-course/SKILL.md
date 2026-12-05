@@ -11,7 +11,7 @@ description: tamil2 の文法コース（解説＋例文カード、全15課前�
 
 | ファイル | 役割 |
 |---|---|
-| `course.json` | 任意の `romanFont`（ローマ字の層のフォント）も使える。`code`（BCP-47 の言語部分）、`label`、`subtitle`、`title`、`outDir`、`scriptName`、`scriptRegex`（現地文字の範囲。例 `[Ѐ-ӿ]`）、`googleFont`、`themeColor`、`storagePrefix`（例 `ru600:`。他コースと重ねない）、`dataVersion`、`launcherVersion`、`manifest`、`voice`（`codes`・`prefix`・`nameRe`、任意で `fallback`）。任意：`punct`（現地の句読点 → ローマ字側。既定は `tools/course-engine/defaults.json`）、`dir`（`"rtl"`） |
+| `course.json` | 任意の `romanFont`（ローマ字の層のフォント）、`latin: true`（ラテン文字の言語。ローマ字の列を持たず、解説では `D()` で示した語だけを現地語として描く）、`alt`（並べる近い言語：`{"label","short","code","voice"}`。例文の `alt` を別の声で読める）も使える。`code`（BCP-47 の言語部分）、`label`、`subtitle`、`title`、`outDir`、`scriptName`、`scriptRegex`（現地文字の範囲。例 `[Ѐ-ӿ]`）、`googleFont`、`themeColor`、`storagePrefix`（例 `ru600:`。他コースと重ねない）、`dataVersion`、`launcherVersion`、`manifest`、`voice`（`codes`・`prefix`・`nameRe`、任意で `fallback`）。任意：`punct`（現地の句読点 → ローマ字側。既定は `tools/course-engine/defaults.json`）、`dir`（`"rtl"`） |
 | `items.json` | 例文。1件 = `set`・`setTitle`・`target`・`roman`・`katakana`・`ja`・`gloss`。20文で1セット、1セット1文法事項 |
 | `content.py` | `MAN`（解説だけに出る語のローマ字）、`ORDER`（課の順と各課のセット）、`HERO`（目次の語順図）、`sec(...)`（各課の解説） |
 | `lex.json` | 語→ローマ字。`python3 tools/course-engine/make_lex.py --course <course>` で例文から作る（検査は `--check` で最新かを確かめる） |
@@ -33,6 +33,9 @@ description: tamil2 の文法コース（解説＋例文カード、全15課前�
 10. **PR**：変更ごとの番号節、変えていないもの、検査、ネイティブ確認待ち（確信度が一段低い形の一覧）。CI がすべて成功したらマージする。
 
 ## 画面の部品（エンジン実装済み）
+
+- **並べる言語**（`alt`）：例文に `alt`（近い言語の同じ意味の文）を足すと、カードの訳の上に印つきの行が出る。主文と違う語に印が付き、その行をタップすると `alt.voice` の声で読む（声がない端末では、目次の設定がオンなら主の声で近似、オフなら読まない）。解説の `ex(..., alt="…")` も同じ。
+- **接頭辞のチップ**：チップに `pre` を足すと「接頭辞（紅）＋語幹＋語尾」で示す（`pre＋stem＋end＝語` を生成時に検査）。
 
 単語帳と例文検索（`#find`）、課の終わりの前後リンク、目次の完了数、続きからの再開、「訳から思い出す」はエンジンが全コースに付ける。単語帳の意味は分解訳から取るので、分解訳は `roman 意味｜…` の形を守る（全語が分解訳に現れることを検査が確かめる）。
 

@@ -13,6 +13,9 @@ let fs = store.get('fs2', 's');
 let hiFallback = store.get('hiFallback', !!(FB && FB.defaultOn));
 let done = store.get('done', {});
 let pos = store.get('pos', {});
+// A neighbouring language shown beside each sentence (course.json "alt"), read with its own voice.
+const A = C.alt || null, AV = A ? A.voice : null;
+let voice2 = null, altFb = store.get('altFb', true);
 try{ localStorage.setItem('tamil2-launcher-last-v1', C.code); }catch(e){}
 
 function pickVoice(){
@@ -24,38 +27,50 @@ function pickVoice(){
   if(!FB || !hiFallback) return null;
   return vs.find(v => FB.codes.includes(norm(v))) || vs.find(v => norm(v).startsWith(FB.prefix)) || null;
 }
+function pickAlt(){
+  if(!AV || !('speechSynthesis' in window)) return null;
+  const vs = speechSynthesis.getVoices();
+  const norm = v => (v.lang || '').toLowerCase().replace('_', '-');
+  const own = vs.find(v => AV.codes.includes(norm(v))) || vs.find(v => norm(v).startsWith(AV.prefix)) || vs.find(v => new RegExp(AV.nameRe, 'i').test(v.name));
+  if(own) return own;
+  return altFb && voice && isOwnVoice(voice) ? voice : null;
+}
+function isAltVoice(v){ return !!v && !!AV && ((v.lang || '').toLowerCase().replace('_', '-').startsWith(AV.prefix) || new RegExp(AV.nameRe, 'i').test(v.name)); }
 function isOwnVoice(v){ return !!v && ((v.lang || '').toLowerCase().replace('_', '-').startsWith(V.prefix) || new RegExp(V.nameRe, 'i').test(v.name)); }
 function status(){
   const s = $('status');
   s.textContent = !voice ? 'この端末では' + C.label + 'の音声が見つかりませんでしたの。カードは読めますけれど、読み上げはできませんわ。'
     : isOwnVoice(voice) ? '音声：' + voice.name
     : C.label + 'の声がないので、' + (FB ? FB.label : '') + 'の声（' + voice.name + '）で代わりに読んでいますの。文字は同じですけれど、発音は近似ですわ。';
-  s.classList.toggle('warn', !voice || !isOwnVoice(voice));
+  if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + 'の行は読み上げません）。' : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
+  s.classList.toggle('warn', !voice || !isOwnVoice(voice) || (!!A && (!voice2 || !isAltVoice(voice2))));
 }
-function updVoice(){ voice = pickVoice(); status(); }
+function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); status(); }
 if('speechSynthesis' in window){
   updVoice();
   try{ speechSynthesis.addEventListener('voiceschanged', updVoice); }catch(e){ speechSynthesis.onvoiceschanged = updVoice; }
 }else{ status(); }
 
-function speak(text){
+function speak(text, which){
   return new Promise(res => {
-    if(!voice) updVoice();
-    if(!voice){ flashWarn(); res(false); return; }
+    const pick = () => which === 'alt' ? voice2 : voice;
+    if(!pick()) updVoice();
+    const use = pick();
+    if(!use){ flashWarn(which); res(false); return; }
     try{
       if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text.replace(/\u0301/g, ''));
-      u.voice = voice; u.lang = voice.lang;
+      u.voice = use; u.lang = use.lang;
       u.onend = () => res(true); u.onerror = () => res(false);
       speechSynthesis.speak(u);
     }catch(e){ res(false); }
   });
 }
-function flashWarn(){
+function flashWarn(which){
   const sec = cur === null ? null : $('l' + cur);
   if(!sec) return;
   const t = sec.querySelector('.ptitle');
-  t.textContent = 'この端末では' + C.label + 'の音声が見つかりませんでしたの（目次ページに詳細）。';
+  t.textContent = 'この端末では' + (which === 'alt' && A ? A.label : C.label) + 'の音声が見つかりませんでしたの（目次ページに詳細）。';
   t.hidden = false; t.classList.add('warn');
 }
 function unmark(){ document.querySelectorAll('.cd2.on').forEach(e => e.classList.remove('on')); }
@@ -64,12 +79,12 @@ function stop(){
   try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
   unmark();
 }
-async function one(el){
+async function one(el, which){
   // Recall mode: the first tap reveals the sentence (and reads it), like turning a flashcard.
-  if(document.body.classList.contains('recall')) el.classList.add('open');
+  if(document.body.classList.contains('recall') && !el.classList.contains('open')){ el.classList.add('open'); which = 'main'; }
   stop(); const t = token;
   el.classList.add('on');
-  await speak(el.dataset.t);
+  await speak(which === 'alt' ? el.dataset.a : el.dataset.t, which);
   if(t === token) el.classList.remove('on');
 }
 function add(el, cls, text, lang, dir){
@@ -88,6 +103,7 @@ function chips(m){
     const lemma = document.createElement('span'); lemma.className = 'lm'; lemma.lang = C.code; lemma.textContent = c.lemma;
     const form = document.createElement('span'); form.className = 'fm'; form.lang = C.code;
     if(C.dir) form.dir = C.dir;
+    if(c.pre){ const p = document.createElement('b'); p.className = 'end pre'; p.textContent = c.pre; form.appendChild(p); }
     form.append(c.stem);
     const end = document.createElement('b'); end.className = 'end'; end.textContent = c.end;
     form.appendChild(end);
@@ -96,6 +112,22 @@ function chips(m){
     box.appendChild(s);
   }
   return box;
+}
+// The neighbouring language's line: words that differ from the main sentence are marked. Tapping it reads it in its own voice.
+function altLine(t, a){
+  const P = /^[()（）"“”']+|[()（）"“”'।?,.!？、。！]+$/gu;
+  const seen = new Set(t.split(/\s+/u).map(w => w.replace(P, '').toLowerCase()));
+  const div = document.createElement('div'); div.className = 'alt'; div.setAttribute('role', 'button');
+  div.setAttribute('aria-label', A.label + 'で読み上げる');
+  const bd = document.createElement('span'); bd.className = 'bd'; bd.textContent = A.short; div.appendChild(bd);
+  const tx = document.createElement('span'); tx.className = 'at'; tx.lang = A.code;
+  a.split(/(\s+)/u).forEach(part => {
+    if(!part.trim()){ tx.append(part); return; }
+    if(seen.has(part.replace(P, '').toLowerCase())) tx.append(part);
+    else { const m = document.createElement('mark'); m.className = 'df'; m.textContent = part; tx.appendChild(m); }
+  });
+  div.appendChild(tx);
+  return div;
 }
 function renderCards(L){
   const sec = $('l' + L); if(!sec || !DATA.length) return;
@@ -121,10 +153,14 @@ function renderCards(L){
     el.className = 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
     el.dataset.t = d.t; el.dataset.id = d.id; el.setAttribute('aria-label', d.id + 'を読み上げる');
     add(el, 'no', d.id);
-    add(el, 'tx', d.t, C.code, C.dir); add(el, 'ro', d.r, C.code + '-Latn'); add(el, 'ka', d.k); add(el, 'ja', d.j);
+    add(el, 'tx', d.t, C.code, C.dir);
+    if(d.r) add(el, 'ro', d.r, C.code + '-Latn');
+    add(el, 'ka', d.k);
+    if(d.a && A){ el.dataset.a = d.a; el.appendChild(altLine(d.t, d.a)); }
+    add(el, 'ja', d.j);
     if(d.m) el.appendChild(chips(d.m));
     add(el, 'gl', d.g);
-    el.addEventListener('click', () => one(el));
+    el.addEventListener('click', e => one(el, e.target.closest && e.target.closest('.alt') ? 'alt' : 'main'));
     el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el); } });
     list.appendChild(el);
   }
@@ -163,12 +199,12 @@ function buildIndex(){
       if(!w) return;
       const key = w.toLowerCase();
       const rr = r[i] || '';
-      const m = meaning[rr.normalize('NFC').toLowerCase()] || '';
+      const m = meaning[(rr || w).normalize('NFC').toLowerCase()] || '';
       const e = words.get(key);
       if(e){ e.n++; if(!e.m && m) e.m = m; }
       else words.set(key, { t: w, r: rr, m, L: c.L, id: c.id, n: 1, f: fold(w + ' ' + rr) + ' ' + m });
     });
-    sents.push({ c, f: fold(c.t + ' ' + c.r) + ' ' + c.j });
+    sents.push({ c, f: fold(c.t + ' ' + c.r + ' ' + (c.a || '')) + ' ' + c.j });
   }
   INDEX = { words: [...words.values()], sents };
 }
@@ -287,7 +323,7 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
   if(done[L]) delete done[L]; else done[L] = 1;
   store.set('done', done); refreshToc();
 }));
-[['optJa', 'hja'], ['optGl', 'hgl'], ['optKa', 'hka'], ['optRo', 'hro'], ['optMc', 'hmc']].forEach(([id, cls]) => {
+[['optJa', 'hja'], ['optGl', 'hgl'], ['optKa', 'hka'], ['optRo', 'hro'], ['optMc', 'hmc'], ['optAlt', 'halt']].forEach(([id, cls]) => {
   const box = $(id); if(!box) return;
   box.checked = store.get(id, true);
   document.body.classList.toggle(cls, !box.checked);
@@ -301,6 +337,10 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
     document.body.classList.toggle('recall', rv.checked); store.set('optRv', rv.checked);
     document.querySelectorAll('.cd2.open').forEach(e => e.classList.remove('open'));
   });
+}
+{
+  const ab = $('optAltFb');
+  if(ab){ ab.checked = altFb; ab.addEventListener('change', () => { altFb = ab.checked; store.set('altFb', altFb); updVoice(); }); }
 }
 {
   const hb = $('optHi');

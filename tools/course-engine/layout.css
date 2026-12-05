@@ -153,3 +153,13 @@ body[data-mode=split] .prc{order:-1}
 .fnote,.fmore{font-size:12.5px;color:var(--mu)}
 .cd2.flash{outline:3px solid var(--red);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){.cd2.flash{transition:outline-color .6s}}
+
+/* 並べて示す近い言語の行（例：インドネシア語コースのマレー語）。違う語に印。タップでその言語の声で読む */
+.cd2 .alt{display:flex;gap:6px;align-items:baseline;font-size:15px;line-height:1.55;margin:4px 0 2px;padding:3px 0 0;border-top:1px dashed var(--ln);color:var(--ink);cursor:pointer}
+.cd2 .alt .bd,.ex .ea .bd{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:6px;background:var(--grnb);color:var(--grn);padding:1px 6px}
+.cd2 .alt mark.df{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+body.halt .cd2 .alt{display:none}
+body.recall .cd2:not(.open) .alt{display:none}
+.ex .ea{display:flex;gap:6px;align-items:baseline;font-size:14px;margin-top:2px}
+.chip .end.pre{margin-right:0}
+.dvl .db0{font-weight:500}
