@@ -9,6 +9,7 @@
   course.json   言語の設定（文字の範囲・音声・保存キー・版・題名・出力先）
                 任意: punct（現地の句読点 → ローマ字側の句読点）、dir（"rtl" で現地文字の行を右→左に）、
                       romanFont（ローマ字の層のフォント。googleFont で読み込まれる書体を指定する）
+                      title・subtitle（任意で {N} を含める。例文の数に置き換わる。例 "文法と例文{N}"）
   content.py    解説本文 sec(...)、課の割り当て ORDER、ローマ字の補助表 MAN、目次の図 HERO
   items.json    例文（set・setTitle・target・roman・katakana・ja・gloss）
   lex.json      語→ローマ字の対応（解説中の自動ローマ字に使う）
@@ -219,7 +220,7 @@ JS = open(os.path.join(HERE, "app.js"), encoding="utf-8").read().replace("__DATA
 meta = {"lessons": lessons, "cfg": {k: CFG.get(k) for k in ("code", "label", "storagePrefix", "voice", "dir")}}
 page = f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{CFG['title']}｜tamil2</title>
+<title>{CFG['title'].replace('{N}', str(len(cards)))}｜tamil2</title>
 <meta name="theme-color" content="{CFG['themeColor']}">
 <link rel="icon" type="image/png" href="../app-icon.png">
 <link rel="apple-touch-icon" href="../app-icon.png">
@@ -227,7 +228,7 @@ page = f"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family={CFG['googleFont']}:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body id="top">
-<header><div class="hw"><p class="kick"><a href="../?v={CFG['launcherVersion']}" style="color:inherit">← 言語を選ぶ</a>　歌と文法で学ぶ語学</p><h1>{CFG['label']}<br>{CFG['subtitle']}</h1><p class="sub">全{len(lessons)}課。1課ずつ、解説を読みながら同じ画面で例文を聴いて口に出す。わたくしが毎日ご一緒いたしますわ。</p></div></header>
+<header><div class="hw"><p class="kick"><a href="../?v={CFG['launcherVersion']}" style="color:inherit">← 言語を選ぶ</a>　歌と文法で学ぶ語学</p><h1>{CFG['label']}<br>{CFG['subtitle'].replace('{N}', str(len(cards)))}</h1><p class="sub">全{len(lessons)}課。1課ずつ、解説を読みながら同じ画面で例文を聴いて口に出す。わたくしが毎日ご一緒いたしますわ。</p></div></header>
 {READ}
 <script>window.META={json.dumps(meta, ensure_ascii=False)};</script>
 <script>{JS}</script>
