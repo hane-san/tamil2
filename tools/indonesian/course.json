@@ -1,0 +1,27 @@
+{
+  "code": "id",
+  "label": "インドネシア語",
+  "subtitle": "文法と例文{N}・マレー語つき",
+  "title": "インドネシア語 文法と例文{N}",
+  "outDir": "indonesian",
+  "scriptName": "ラテン文字",
+  "scriptRegex": "[A-Za-z]",
+  "latin": true,
+  "googleFont": "Noto+Sans",
+  "themeColor": "#7a3b1f",
+  "storagePrefix": "idms:",
+  "dataVersion": "20261205-01",
+  "launcherVersion": "20261129-01",
+  "manifest": "manifest-v50.webmanifest?v=20261129-01",
+  "voice": {
+    "codes": ["id-id", "in-id"],
+    "prefix": "id",
+    "nameRe": "indonesia|damayanti"
+  },
+  "alt": {
+    "label": "マレー語",
+    "short": "MY",
+    "code": "ms",
+    "voice": {"codes": ["ms-my"], "prefix": "ms", "nameRe": "malay|melayu|amira"}
+  }
+}

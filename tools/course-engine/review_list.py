@@ -28,8 +28,13 @@ for s in spec:
     total += len(hits)
     out += [f"## {s['label']}（{len(hits)}文）", "", s["why"], ""]
     if hits:
-        out += ["| 番号 | 文 | ローマ字 | 訳 |", "|---|---|---|---|"]
-        out += [f"| {c['id']} | {c['t']} | {c['r']} | {c['j']} |" for c in hits]
+        if cfg.get("latin"):  # ラテン文字の言語はローマ字の層がないので、カナ（と並べる言語）を示す
+            alt = cfg.get("alt", {}).get("label")
+            out += [f"| 番号 | 文 | カナ |{f' {alt} |' if alt else ''} 訳 |", "|---|---|---|" + ("---|" if alt else "") + "---|"]
+            out += [f"| {c['id']} | {c['t']} | {c['k']} |{f' {c.get(chr(97), chr(8212))} |' if alt else ''} {c['j']} |" for c in hits]
+        else:
+            out += ["| 番号 | 文 | ローマ字 | 訳 |", "|---|---|---|---|"]
+            out += [f"| {c['id']} | {c['t']} | {c['r']} | {c['j']} |" for c in hits]
     else:
         out += ["（今の例文には出てこない）"]
     out.append("")

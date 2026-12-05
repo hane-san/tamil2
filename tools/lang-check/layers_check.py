@@ -164,7 +164,7 @@ EDGE_PUNCT = "\"'“”‘’()（）「」『』,，、.。?？!！…;；:：�
 FINAL = re.compile(r"[.?!。？！।॥។៕။؟]+$")
 KANA_OK = re.compile(r"^[\u30A0-\u30FF\u31F0-\u31FF\s0-9。、？！「」（）…‥〜～.,?!()'\"／/;；:：\-]+$")
 JAPANESE = re.compile(r"[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]")
-SPEC_KANA = {"ta", "ne", "kk", "ru"}  # カナ規格がある言語（ru は語学規格書04、docs/languages/kana-ru.md）
+SPEC_KANA = {"ta", "ne", "kk", "ru", "id"}  # カナ規格がある言語（ru は語学規格書04 kana-ru.md、id は語学規格書05 kana-id.md）
 
 
 def tokens(value: str | None, kana: bool = False) -> list[str]:
@@ -338,7 +338,14 @@ def check_te(item: dict, add, tw, rw, pw, kw) -> None:
         add("WARN", item["id"], f"ś・ṣ などの ISO 15919 の字を使う（sh・zh は使わない）：{item.get('roman')}")
 
 
-LANGUAGE_CHECKS = {"ta": check_ta, "ne": check_ne, "kk": check_kk, "te": check_te}
+def check_id(item: dict, add, tw, rw, pw, kw) -> None:
+    """語学規格書05（docs/languages/kana-id.md）：インドネシア語に母音の長短はなく、カナに長音符を使わない。"""
+    kana = item.get("katakana", "")
+    if "ー" in kana:
+        add("ERROR", item["id"], f"インドネシア語のカナに長音符は使わない（語学規格書05 §0-4）：{kana}")
+
+
+LANGUAGE_CHECKS = {"ta": check_ta, "ne": check_ne, "kk": check_kk, "te": check_te, "id": check_id}
 
 
 # ---------------------------------------------------------------- 自己テスト
