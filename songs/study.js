@@ -109,12 +109,33 @@
     hero.after(glossary());
   }
 
+  // A YouTube link, any common form, reduced to its 11-character video id (or null).
+  function youtubeId(value){
+    try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
+      const host=u.hostname.replace(/^(www|m|music)\./,'');let id=null;
+      if(host==='youtu.be')id=u.pathname.slice(1).split('/')[0];
+      else if(host==='youtube.com'||host==='youtube-nocookie.com'){if(u.pathname==='/watch')id=u.searchParams.get('v');else{const m=u.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)\/?$/);id=m&&m[1];}}
+      return id&&/^[A-Za-z0-9_-]{11}$/.test(id)?id:null;}catch(_){return null;}
+  }
+  let onYouTube=null;
   function music(){
     const d=el('details','music-panel');d.id='music';d.append(el('summary',null,'音源を選ぶ · Spotify / YouTube'));
+    d.append(el('p','music-tip','いちばん手軽なのは、Spotifyアプリで曲を流したまま、この画面で「次の行 →」を押す方法です。行と曲を合わせたいときは、下のYouTubeを使います。'));
     const row=el('div','music-links');
     const query=lesson[1]+' '+lesson[2];
     [['Spotifyで曲を探す','https://open.spotify.com/search/'+encodeURIComponent(query)],['YouTubeで曲を探す','https://www.youtube.com/results?search_query='+encodeURIComponent(query+' official')]].forEach(([text,url])=>{const a=link(text,url);a.target='_blank';a.rel='noopener noreferrer';row.append(a);});
-    d.append(row,el('p','study-muted','Spotifyアプリで流したままでも学べます。埋め込むときは、再生したい曲の「シェア → リンクをコピー」を使ってください。'));
+    d.append(row);
+    // YouTube: shown in the listening panel, where each line's start can be stamped.
+    const ytForm=el('form','youtube-form');const ytLabel=el('label',null,'YouTubeの動画URL（行と合わせて聴く）');ytLabel.htmlFor='youtube-url';
+    const ytInput=el('input');ytInput.id='youtube-url';ytInput.type='url';ytInput.placeholder='https://www.youtube.com/watch?v=…';ytInput.autocomplete='off';
+    const ytMessage=el('p','form-message');ytMessage.id='youtube-message';ytMessage.setAttribute('role','status');ytInput.setAttribute('aria-describedby',ytMessage.id);
+    const ytSubmit=button('聴く画面に表示',()=>{});ytSubmit.type='submit';ytForm.append(ytLabel,ytInput,ytSubmit);
+    if(record.youtube&&typeof record.youtube.id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(record.youtube.id))ytInput.value='https://www.youtube.com/watch?v='+record.youtube.id;
+    ytForm.onsubmit=e=>{e.preventDefault();const id=youtubeId(ytInput.value.trim());if(!id){ytInput.setAttribute('aria-invalid','true');ytMessage.textContent='youtube.com/watch?v=… か youtu.be/… の動画リンクを入力してください。';return;}
+      ytInput.removeAttribute('aria-invalid');ytMessage.textContent='聴く画面に動画を出しました。';if(onYouTube)onYouTube(id);};
+    d.append(ytForm,ytMessage,el('p','study-muted','動画を出したら、歌い出しで「⏱ 歌い出しで押す」を押して各行の時刻を記録します。記録した行は、頭出し・一行くり返し・歌に合わせた行送りができます。時刻はこのブラウザに保存します。'));
+    const spBox=el('details','spotify-embed');spBox.append(el('summary',null,'Spotifyのプレーヤーをこの画面に埋め込む'));
+    spBox.append(el('p','study-muted','再生したい曲の「シェア → リンクをコピー」で得たURLを貼ります。'));
     const form=el('form','spotify-form');const label=el('label',null,'Spotifyの曲URL');label.htmlFor='spotify-url';
     const input=el('input');input.id='spotify-url';input.type='url';input.placeholder='https://open.spotify.com/track/…';input.autocomplete='off';
     const error=el('p','form-message');error.id='spotify-message';error.setAttribute('role','status');input.setAttribute('aria-describedby',error.id);
@@ -130,13 +151,13 @@
     form.onsubmit=e=>{e.preventDefault();const id=trackId(input.value.trim());if(!id){input.setAttribute('aria-invalid','true');error.textContent='open.spotify.com/track/… の曲リンクを入力してください。短縮リンクはSpotifyで開いてからコピーしてください。';return;}
       input.removeAttribute('aria-invalid');record.spotify=id;persist();embed(id);
     };
-    form.append(label,input,submit);d.append(form,error,frameBox);
+    form.append(label,input,submit);spBox.append(form,error,frameBox);d.append(spBox);
     if(typeof record.spotify==='string'&&/^[A-Za-z0-9]{22}$/.test(record.spotify)){
-      d.open=true;
+      d.open=true;spBox.open=true;
       input.value='https://open.spotify.com/track/'+record.spotify;
       frameBox.append(button('保存した曲のプレーヤーを読み込む',()=>embed(record.spotify)));
     }
-    d.append(button('保存した曲を解除',()=>{delete record.spotify;persist();input.value='';frameBox.replaceChildren();error.textContent='この曲の保存済みリンクを解除しました。';}),el('p','study-muted','再生範囲・ログイン・地域の制限はSpotify側の仕様に従います。歌詞との自動同期・A/Bリピートには対応していません。'));
+    spBox.append(button('保存した曲を解除',()=>{delete record.spotify;persist();input.value='';frameBox.replaceChildren();error.textContent='この曲の保存済みリンクを解除しました。';}),el('p','study-muted','再生範囲・ログイン・地域の制限はSpotify側の仕様に従います。歌詞との自動同期・A/Bリピートには対応していません。'));
     return d;
   }
 
@@ -193,7 +214,7 @@
     const prev=button('← 前の行',()=>show(current-1));const next=button('次の行 →',()=>show(current+1));
     const controls=el('div','line-controls');controls.append(prev,next);
     const detail=link('この行の語彙・文法を読む','#');detail.onclick=e=>{e.preventDefault();setMode('read');const line=sourceLines[current];history.replaceState(null,'','#'+line.id);line.scrollIntoView({block:'start',behavior:'instant'});line.setAttribute('tabindex','-1');line.focus({preventScroll:true});};
-    panel.append(selectLabel,select,counter,stage,controls,detail);
+    const sync=el('div','sync-box'),syncSlot=el('div','sync-slot');panel.append(sync,selectLabel,select,counter,stage,syncSlot,controls,detail);
     workspace.append(panel,contrastGuide(),studyNotes(),settings(),glossary());
     const hero=main.querySelector('.hero');hero.after(workspace);
     const intro=el('nav','study-jumps');intro.setAttribute('aria-label','この課の学習順');
@@ -202,7 +223,7 @@
     workspace.before(intro);
     const contentNodes=[...main.children].filter(n=>n!==hero&&n!==workspace&&n!==intro);
     contentNodes.forEach(n=>n.classList.add('reading-content'));
-    function show(index){
+    function show(index,fromSync){
       window.dispatchEvent(new Event('song:stop-speech'));
       current=Math.max(0,Math.min(index,sourceLines.length-1));select.value=String(current);
       const clone=sourceLines[current].cloneNode(true);clone.removeAttribute('id');clone.removeAttribute('tabindex');
@@ -211,6 +232,7 @@
       if(translation){const toggle=button('意味を確かめる',()=>{translation.hidden=!translation.hidden;clone.querySelectorAll('.rule-chips').forEach(c=>{c.hidden=translation.hidden;});toggle.textContent=translation.hidden?'意味を確かめる':'意味を隠す';toggle.setAttribute('aria-expanded',String(!translation.hidden));});translation.hidden=true;clone.querySelectorAll('.rule-chips').forEach(c=>{c.hidden=true;});translation.id='listen-meaning';toggle.setAttribute('aria-controls',translation.id);toggle.setAttribute('aria-expanded','false');clone.append(toggle);}
       stage.replaceChildren(clone);counter.textContent=(current+1)+' / '+sourceLines.length+'行';prev.disabled=current===0;next.disabled=current===sourceLines.length-1;
       record.line=current;record.updated=Date.now();persist();
+      afterShow(!!fromSync);
     }
     function setMode(value){mode=value;document.body.dataset.studyMode=mode;panel.hidden=mode!=='listen';if(typeof toContents!=='undefined'&&mode!=='read')toContents.hidden=true;listenButton.setAttribute('aria-pressed',String(mode==='listen'));readButton.setAttribute('aria-pressed',String(mode==='read'));}
     select.onchange=()=>show(Number(select.value));
@@ -242,6 +264,87 @@
       if(e.key==='ArrowRight'){e.preventDefault();show(current+1);}
       if(e.key==='ArrowLeft'){e.preventDefault();show(current-1);}
     });
+    // Original audio in step with the lines (YouTube IFrame API, loaded only after the user asks for a video):
+    // stamp each line's start while the song plays, then jump to a line, loop it, or let the lines follow the song.
+    let player=null,ready=false,playing=false,loop=false,tick=null,lastFollow=null,clearArmed=false;
+    const ytRecord=()=>record.youtube&&typeof record.youtube==='object'&&typeof record.youtube.id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(record.youtube.id)?record.youtube:null;
+    const times=()=>{const y=ytRecord();if(!y)return {};if(!y.t||typeof y.t!=='object'||Array.isArray(y.t))y.t={};return y.t;};
+    const startOf=i=>{const v=times()[i];return Number.isFinite(v)?v:null;};
+    const endOf=i=>{const s=startOf(i);let e=null;Object.values(times()).forEach(v=>{if(Number.isFinite(v)&&v>s+0.2&&(e===null||v<e))e=v;});return e===null?s+10:e;};
+    const lineAt=now=>{let best=null,at=-1;Object.entries(times()).forEach(([k,v])=>{const i=Number(k);if(Number.isFinite(v)&&i<sourceLines.length&&v<=now+0.1&&v>at){at=v;best=i;}});return best;};
+    const stamped=()=>Object.entries(times()).filter(([k,v])=>Number.isFinite(v)&&Number(k)<sourceLines.length).length;
+    const clock=v=>Math.floor(v/60)+':'+(v%60).toFixed(1).padStart(4,'0');
+    const syncMsg=el('p','form-message sync-message');syncMsg.setAttribute('role','status');
+    const playerBox=el('div','yt-player');playerBox.hidden=true;
+    const syncBar=el('div','sync-bar');syncBar.hidden=true;
+    const fromLine=button('▶ この行から',()=>{const s=startOf(current);if(s===null)return;loopOff();lastFollow=current;player.seekTo(s,true);player.playVideo();});
+    const loopButton=button('🔁 この行をくり返す',()=>{if(loop){loopOff();return;}const s=startOf(current);if(s===null)return;loop=true;loopButton.setAttribute('aria-pressed','true');player.seekTo(s,true);player.playVideo();syncMsg.textContent=(current+1)+'行目をくり返します（'+clock(s)+'〜'+clock(endOf(current))+'）。';});
+    loopButton.setAttribute('aria-pressed','false');
+    const stamp=button('⏱ 歌い出しで押す',()=>{
+      if(!ready)return;const y=ytRecord();if(!y)return;const now=Math.max(0,Math.round(player.getCurrentTime()*10)/10);
+      times()[current]=now;record.updated=Date.now();persist();const done=current;lastFollow=done;
+      if(current<sourceLines.length-1)show(current+1,true);
+      syncMsg.textContent=(done+1)+'行目の歌い出しを '+clock(now)+' に記録しました。'+(done<sourceLines.length-1?'次の行の歌い出しで、もう一度押します。':'最後の行まで記録しました。');refreshSync();
+    });stamp.classList.add('primary','sync-stamp');
+    const followLabel=el('label','sync-follow');const follow=el('input');follow.type='checkbox';follow.id='sync-follow';followLabel.append(follow,document.createTextNode('歌に合わせて行を進める'));
+    follow.onchange=()=>{lastFollow=null;refreshSync();};
+    const syncInfo=el('p','study-muted sync-info');
+    const adjust=el('details','sync-adjust');adjust.append(el('summary',null,'時刻の調整・動画を外す'));
+    const nudge=delta=>{const s=startOf(current);if(s===null)return;const v=Math.max(0,Math.round((s+delta)*10)/10);times()[current]=v;persist();lastFollow=current;player.seekTo(v,true);player.playVideo();syncMsg.textContent=(current+1)+'行目を '+clock(v)+' にしました。';refreshSync();};
+    const earlier=button('−0.5秒',()=>nudge(-0.5)),later=button('+0.5秒',()=>nudge(0.5));
+    const forget=button('この行の時刻を消す',()=>{delete times()[current];persist();loopOff();syncMsg.textContent=(current+1)+'行目の時刻を消しました。';refreshSync();});
+    const clearAll=button('すべての時刻を消す',()=>{if(!clearArmed){clearArmed=true;clearAll.textContent='もう一度押すと、この曲の時刻をすべて消します';return;}clearArmed=false;clearAll.textContent='すべての時刻を消す';const y=ytRecord();if(y)y.t={};persist();loopOff();follow.checked=false;syncMsg.textContent='この曲の時刻をすべて消しました。';refreshSync();});
+    const unload=button('動画を外す',()=>{delete record.youtube;persist();stopPlayer();syncMsg.textContent='動画を外しました。音源の選択からいつでも出せます。';});
+    const adjustRow=el('div','sync-row');adjustRow.append(earlier,later,forget,clearAll,unload);adjust.append(adjustRow);
+    const mainRow=el('div','sync-row');mainRow.append(fromLine,loopButton);
+    syncBar.append(stamp,mainRow,followLabel,syncInfo,adjust);
+    sync.append(playerBox,syncMsg);syncSlot.append(syncBar);
+    function loopOff(){if(!loop)return;loop=false;loopButton.setAttribute('aria-pressed','false');}
+    function refreshSync(){
+      if(!ready)return;const s=startOf(current),n=stamped();
+      fromLine.disabled=s===null;loopButton.disabled=s===null;earlier.disabled=later.disabled=forget.disabled=s===null;
+      syncInfo.textContent='記録した行：'+n+' / '+sourceLines.length+'。'+(s===null?'この行はまだ時刻がありません。':'この行は '+clock(s)+' から。');
+    }
+    function stopPlayer(){clearInterval(tick);tick=null;if(player&&player.destroy)player.destroy();player=null;ready=false;playing=false;loopOff();playerBox.replaceChildren();playerBox.classList.remove('has-video');playerBox.hidden=true;syncBar.hidden=true;}
+    function onTick(){
+      if(!ready||!player)return;const now=player.getCurrentTime();
+      if(loop){const s=startOf(current);if(s===null){loopOff();return;}if(playing&&now>=endOf(current)-0.05)player.seekTo(s,true);return;}
+      if(follow.checked&&playing){const i=lineAt(now);if(i!==null&&i!==lastFollow){lastFollow=i;if(i!==current)show(i,true);}}
+    }
+    // Line changes made by the learner: while the song follows the lines, jump the song to that line.
+    function afterShow(fromSync){
+      if(!fromSync&&ready&&playing&&follow.checked){const s=startOf(current);if(s!==null){lastFollow=current;player.seekTo(s,true);}}
+      if(loop&&startOf(current)===null){loopOff();syncMsg.textContent='この行は時刻がないため、くり返しを止めました。';}
+      refreshSync();
+    }
+    function loadYouTubeApi(done){
+      if(window.YT&&window.YT.Player){done();return;}
+      (loadYouTubeApi.queue=loadYouTubeApi.queue||[]).push(done);
+      if(document.querySelector('script[src="https://www.youtube.com/iframe_api"]'))return;
+      const previous=window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady=()=>{if(typeof previous==='function')previous();loadYouTubeApi.queue.splice(0).forEach(f=>f());};
+      const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';
+      script.onerror=()=>{syncMsg.textContent='YouTubeを読み込めませんでした。通信を確かめるか、Spotifyアプリで流してください。';};document.head.append(script);
+    }
+    function loadVideo(id,remember){
+      if(remember){const old=ytRecord();record.youtube={id,t:old&&old.id===id?times():{}};record.updated=Date.now();persist();}
+      stopPlayer();window.dispatchEvent(new Event('song:stop-speech'));
+      playerBox.hidden=false;syncMsg.textContent='YouTubeを読み込んでいます…';
+      loadYouTubeApi(()=>{
+        const box=el('div');playerBox.replaceChildren(box);playerBox.classList.add('has-video');
+        player=new window.YT.Player(box,{videoId:id,host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
+          onReady:()=>{ready=true;syncBar.hidden=false;follow.checked=stamped()>=2;lastFollow=null;
+            syncMsg.textContent=stamped()?'記録した行の頭出し・くり返しができます。最初は動画の再生ボタンを押してください。':'動画の再生ボタンを押し、行の歌い出しで「⏱ 歌い出しで押す」を押します。押すたびに次の行へ進みます。';
+            refreshSync();tick=setInterval(onTick,200);},
+          onStateChange:e=>{playing=e.data===1;},
+          onError:e=>{syncMsg.textContent=e.data===101||e.data===150?'この動画は他のサイトでの再生が許可されていません。歌詞動画（lyric video）など、別の動画のURLを試してください。':'動画を再生できませんでした（コード '+e.data+'）。別の動画を試してください。';}
+        }});
+      });
+    }
+    onYouTube=id=>{loadVideo(id,true);setMode('listen');history.replaceState(null,'','#listen');panel.scrollIntoView({block:'start',behavior:'instant'});};
+    if(ytRecord()){const y=ytRecord();const resume=button('▶ 保存したYouTubeを出す（時刻 '+stamped()+' 行）',()=>loadVideo(y.id,false));resume.classList.add('sync-resume');playerBox.hidden=false;playerBox.append(resume);}
+    // Device TTS and the song should not talk over each other: tapping Tamil pauses the video.
+    document.addEventListener('click',e=>{if(playing&&player&&e.target.closest&&e.target.closest('t'))player.pauseVideo();},true);
     // 形から聴く: each lyric line lists the forms the rules page explains (a link to the rule, not a control).
     function addChips(R){
       const ruleOf={};R.rules.forEach(r=>r[6].forEach(k=>{ruleOf[k]=r[0];}));

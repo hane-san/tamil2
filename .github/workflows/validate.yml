@@ -27,7 +27,7 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
-      - name: Validate song-first entry, song lessons and 形から聴く (tests/song-rules.cjs)
+      - name: Validate song-first entry, song lessons and 形から聴く and YouTube line sync (tests/song-rules.cjs, tests/song-sync.cjs)
         run: npm run test:songs
       - name: Validate language launcher and Nepali course
         run: npm run test:launcher

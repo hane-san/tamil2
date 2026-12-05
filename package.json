@@ -1,6 +1,6 @@
 {
   "name": "spoken-tamil-textbook",
-  "version": "5.14.0-preview",
+  "version": "5.15.0-preview",
   "private": true,
   "scripts": {
     "test": "npm run test:songs && npm run test:launcher && npm run test:courses && npm run test:data && npm run test:reading && npm run test:practice && npm run test:supplements && npm run test:copy && npm run test:supplement-e && npm run test:supplement-f && npm run test:supplement-g && npm run test:supplement-h && npm run test:supplement-ui && npm run test:supplement-app && npm run test:dom",
@@ -18,7 +18,7 @@
     "test:supplement-app": "node tests/supplement-app-v46.mjs",
     "test:dom": "node tests/dom-v30.cjs",
     "build:song-rules": "python3 tools/songs/build_rules.py",
-    "test:songs": "node tests/validate-songs.mjs && node tests/validate-song-reader.cjs && node tests/song-study.cjs && node tests/song-rules.cjs && node tests/song-worker.cjs",
+    "test:songs": "node tests/validate-songs.mjs && node tests/validate-song-reader.cjs && node tests/song-study.cjs && node tests/song-rules.cjs && node tests/song-sync.cjs && node tests/song-worker.cjs",
     "test:launcher": "node tests/launcher-v50.cjs",
     "test:courses": "node tests/courses-v51.cjs",
     "build:nepali": "python3 tools/course-engine/build.py --course nepali",
