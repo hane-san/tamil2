@@ -92,15 +92,18 @@ function boot(html, cards, storage, voices) {
     const strip = s => s.replace(punctRe, "").split(/\s+/u).filter(Boolean);
     for (const c of cards) {
       ids.add(c.id); texts.add(c.t);
-      for (const k of ["id", "L", "p", "t", "r", "j", "g"]) assert(c[k] !== undefined && c[k] !== "", `${tag} ${c.id}: field ${k} must be present`);
+      for (const k of ["id", "L", "p", "t", "j", "g"].concat(cfg.latin ? [] : ["r"])) assert(c[k] !== undefined && c[k] !== "", `${tag} ${c.id}: field ${k} must be present`);
       assert(script.test(c.t), `${tag} ${c.id}: script layer must use ${cfg.scriptName}`);
-      assert(!script.test(c.r), `${tag} ${c.id}: romanisation must not contain ${cfg.scriptName}`);
+      if (cfg.latin) assert(c.r === "", `${tag} ${c.id}: a Latin-script course has no romanisation layer`);
+      else assert(!script.test(c.r), `${tag} ${c.id}: romanisation must not contain ${cfg.scriptName}`);
+      if (c.a !== undefined) assert(cfg.alt && c.a.trim() && !/[ァ-ヶぁ-ん一-龯]/u.test(c.a), `${tag} ${c.id}: the ${cfg.alt ? cfg.alt.label : "alt"} line must be a sentence in that language`);
       if (c.k) assert(/[ァ-ヶー]/u.test(c.k) && !script.test(c.k), `${tag} ${c.id}: kana layer must be katakana`);
       assert(c.id.startsWith(`${c.L}-`), `${tag} ${c.id}: id must start with its lesson number`);
-      const t = strip(c.t), r = strip(c.r), k = c.k ? strip(c.k) : null;
+      const t = strip(c.t), r = cfg.latin ? t : strip(c.r), k = c.k ? strip(c.k) : null;
       assert(t.length === r.length && (!k || t.length === k.length), `${tag} ${c.id}: word counts must align across layers`);
       t.forEach((w, i) => {
-        if (romanOf.has(w)) assert(romanOf.get(w) === r[i], `${tag} ${w}: one form must have one romanisation (${romanOf.get(w)} / ${r[i]})`);
+        if (cfg.latin) { /* no romanisation layer */ }
+        else if (romanOf.has(w)) assert(romanOf.get(w) === r[i], `${tag} ${w}: one form must have one romanisation (${romanOf.get(w)} / ${r[i]})`);
         else romanOf.set(w, r[i]);
         if (k) {
           if (kanaOf.has(w)) assert(kanaOf.get(w) === k[i], `${tag} ${w}: one form must have one kana reading (${kanaOf.get(w)} / ${k[i]})`);
@@ -126,7 +129,7 @@ function boot(html, cards, storage, voices) {
             parts.forEach(p => cov.add(norm(p)));
           }
         }
-        for (const w of c.r.split(/\s+/u).map(norm).filter(Boolean)) {
+        for (const w of (cfg.latin ? c.t : c.r).split(/\s+/u).map(norm).filter(Boolean)) {
           const ok = cov.has(w) || (alias[w] && cov.has(norm(alias[w].replace(/[＋+]/gu, ""))));
           assert(ok, `${tag} ${c.id}: the gloss must cover the word "${w}"`);
         }
@@ -244,6 +247,75 @@ function boot(html, cards, storage, voices) {
       assert(w.__spoken.length === 0, `${tag} with the stand-in off, another language's voice must never read the course`);
       assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
     }
+  }
+
+  // Latin-script course with a parallel neighbouring-language line (fixture course-latin).
+  {
+    const tag = "[fixture course-latin]";
+    const src = path.join(root, "tests/fixtures/course-latin");
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), "fixture-latin-"));
+    const run = spawnSync("python3", [path.join(root, "tools/course-engine/build.py"), "--course", src, "--out", out], { encoding: "utf8" });
+    assert(run.status === 0 && !/MISSING/.test(run.stdout), `${tag} must build: ${run.stderr}${run.stdout}`);
+    const lex = spawnSync("python3", [path.join(root, "tools/course-engine/make_lex.py"), "--course", src, "--check"], { encoding: "utf8" });
+    assert(lex.status === 0, `${tag} lex.json must stay empty for a Latin-script course: ${lex.stdout}`);
+    if (run.status === 0) {
+      const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+      const cards = JSON.parse(fs.readFileSync(path.join(out, "cards.json"), "utf8"));
+      assert(!html.includes('class="rt"') && html.includes('<span class="dv dvl"><span class="db0" lang="id">makan</span></span>'), `${tag} course words get no romanisation line`);
+      assert(html.includes("English words stay plain") && !html.includes('lang="id">English'), `${tag} only D() words are treated as the course language`);
+      assert(!html.includes('id="optRo"') && html.includes('id="optAlt"') && html.includes('id="optAltFb"'), `${tag} options: no romanisation toggle; the alt line and its voice fallback can be switched`);
+      assert(html.includes('<div class="ea"><span class="bd">MY</span><span lang="ms">Saya makan nasi.</span></div>'), `${tag} explanation examples can show the alt line`);
+      assert(cards.every(c => c.r === "") && cards[1].a === "Saya mahu ke pejabat.", `${tag} cards carry no romanisation and the alt sentence`);
+      const voices = [{ lang: "id-ID", name: "Damayanti" }, { lang: "ms-MY", name: "Amira" }];
+      {
+        const { dom, errors } = boot(html, cards, {}, voices);
+        const w = dom.window, d = w.document;
+        w.location.hash = "#l0"; await wait(60);
+        const card = d.querySelectorAll("#l0 .cd2")[1];
+        assert(card && !card.querySelector(".ro"), `${tag} a card has no romanisation line`);
+        const marks = [...card.querySelectorAll(".alt mark.df")].map(m => m.textContent);
+        assert(marks.join(" ") === "mahu pejabat.", `${tag} only the words that differ are marked in the alt line (got ${marks.join(" ")})`);
+        card.querySelector(".alt .at").click(); await wait(10);
+        const u = w.__spoken[w.__spoken.length - 1];
+        assert(u && u.text === "Saya mahu ke pejabat." && u.lang === "ms-MY", `${tag} tapping the alt line reads it in the alt voice`);
+        card.querySelector(".tx").click(); await wait(10);
+        const u2 = w.__spoken[w.__spoken.length - 1];
+        assert(u2.text === "Saya mau ke kantor." && u2.lang === "id-ID", `${tag} tapping elsewhere reads the course sentence in its own voice`);
+        w.location.hash = "#l1"; await wait(40);
+        const pre = d.querySelector("#l1 .chip .end.pre");
+        assert(pre && pre.textContent === "mem" && pre.parentElement.textContent === "membaca", `${tag} prefix chips show the prefix in red before the stem`);
+        w.location.hash = "#find"; await wait(30);
+        const q = d.getElementById("fq"); q.value = "kantor"; q.dispatchEvent(new w.Event("input"));
+        const row = [...d.querySelectorAll("#fwords .fw")].find(b => b.querySelector(".fwt").textContent === "kantor");
+        assert(row && row.querySelector(".fwm").textContent === "事務所", `${tag} the word book takes meanings from the gloss without a romanisation layer`);
+        q.value = "pejabat"; q.dispatchEvent(new w.Event("input"));
+        assert(d.querySelectorAll("#fsents .fs2").length === 1, `${tag} sentence search also looks in the alt line`);
+        assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
+      }
+      {
+        // No alt voice: with the fallback on (default) the course voice reads the alt line; with it off, nothing is read.
+        const { dom } = boot(html, cards, {}, [voices[0]]);
+        const w = dom.window, d = w.document;
+        w.location.hash = "#l0"; await wait(60);
+        d.querySelectorAll("#l0 .cd2")[1].querySelector(".alt .at").click(); await wait(10);
+        assert(w.__spoken.length === 1 && w.__spoken[0].lang === "id-ID", `${tag} without an alt voice the fallback reads the alt line in the course voice`);
+        const fb = d.getElementById("optAltFb"); fb.checked = false; fb.dispatchEvent(new w.Event("change"));
+        d.querySelectorAll("#l0 .cd2")[1].querySelector(".alt .at").click(); await wait(10);
+        assert(w.__spoken.length === 1, `${tag} with the fallback off, the alt line is not read in another voice`);
+      }
+    }
+  }
+
+  // A prefix chip whose prefix+stem+ending is not the word must stop the build.
+  {
+    const src = path.join(root, "tests/fixtures/course-latin");
+    const bad = fs.mkdtempSync(path.join(os.tmpdir(), "fixture-latin-bad-"));
+    for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(bad, f));
+    const items = JSON.parse(fs.readFileSync(path.join(bad, "items.json"), "utf8"));
+    items[2].m[0].pre = "me";
+    fs.writeFileSync(path.join(bad, "items.json"), JSON.stringify(items));
+    const run = spawnSync("python3", [path.join(root, "tools/course-engine/build.py"), "--course", bad, "--out", fs.mkdtempSync(path.join(os.tmpdir(), "fixture-latin-bad-out-"))], { encoding: "utf8" });
+    assert(run.status !== 0 && /stem\+end must equal the word/.test(run.stderr), "[fixture course-latin] a prefix chip that does not spell the word must fail the build");
   }
 
   // A chip whose stem+ending is not the word must stop the build.

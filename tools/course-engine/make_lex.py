@@ -11,10 +11,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import arg, course_dir, load_cfg, punct, words
 
 course = course_dir(arg("--course"))
-table = punct(load_cfg(course))
+cfg = load_cfg(course)
+table = punct(cfg)
 items = json.load(open(os.path.join(course, "items.json"), encoding="utf-8"))
 lex, bad = {}, []
-for it in items:
+for it in ([] if cfg.get("latin") else items):  # ラテン文字の言語はローマ字の表を持たない（lex.json は空）
     t, r = words(it["target"], table), words(it["roman"], table)
     if len(t) != len(r):
         bad.append(f"語数が合わない: {it['target']}")

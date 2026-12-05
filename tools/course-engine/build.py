@@ -10,6 +10,8 @@
                 任意: punct（現地の句読点 → ローマ字側の句読点）、dir（"rtl" で現地文字の行を右→左に）、
                       romanFont（ローマ字の層のフォント。googleFont で読み込まれる書体を指定する）
                       title・subtitle（任意で {N} を含める。例文の数に置き換わる。例 "文法と例文{N}"）
+                      latin（true：現地文字がラテン文字の言語。ローマ字の列を持たず、解説の語は D() で示したものだけを現地語として扱う）
+                      alt（並べて示す近い言語。{"label","short","code","voice":{...}}。例文の "alt" を別の声で読める）
   content.py    解説本文 sec(...)、課の割り当て ORDER、ローマ字の補助表 MAN、目次の図 HERO
   items.json    例文（set・setTitle・target・roman・katakana・ja・gloss）
   lex.json      語→ローマ字の対応（解説中の自動ローマ字に使う）
@@ -28,7 +30,9 @@ OUT = arg("--out") or os.path.join(ROOT, CFG["outDir"])
 os.makedirs(OUT, exist_ok=True)
 E = html.escape
 EXAMPLES = []
-LEX = json.load(open(os.path.join(COURSE, "lex.json"), encoding="utf-8"))
+LATIN = bool(CFG.get("latin"))
+LEXPATH = os.path.join(COURSE, "lex.json")
+LEX = json.load(open(LEXPATH, encoding="utf-8")) if os.path.exists(LEXPATH) else {}
 MAN = {}
 ROMAN = None
 MISSING = set()
@@ -51,7 +55,9 @@ def rb(text):
     out = []
     for tok in text.split(" "):
         if not tok: continue
-        if SCRIPT.search(tok) or tok.startswith("-"):
+        if LATIN:
+            out.append(f'<span class="dv dvl"><span class="db0" lang="{LANG}"{DIR}>{E(tok)}</span></span>')  # ラテン文字の言語はローマ字を添えない
+        elif SCRIPT.search(tok) or tok.startswith("-"):
             out.append(f'<span class="dv"><span class="db0" lang="{LANG}"{DIR}>{E(tok)}</span><span class="rt" lang="{LANG}-Latn">{E(rom(tok))}</span></span>')
         else:
             out.append(E(tok))
@@ -60,18 +66,21 @@ def rb(text):
 def fix(s):
     parts = re.split(r"(⟦.+?⟧)", s)
     for i, p in enumerate(parts):
-        if not p.startswith("⟦"):
+        if not p.startswith("⟦") and not LATIN:  # ラテン文字の言語は D() で示した語だけ
             parts[i] = TOK.sub(lambda m: "⟦" + m.group(0) + "⟧", p)
     s = "".join(parts)
     s = re.sub(r"⟦(.+?)⟧", lambda m: rb(m.group(1)), s)
     return re.sub(r"§P(\d+)§", lambda m: PROT[int(m.group(1))], s)
 
 PROT = []
-def ex(d, r, k, j, note=""):
+def ex(d, r, k, j, note="", alt=""):
+    """解説の中の例文。alt は並べて示す近い言語の文（course.json の alt）。"""
     EXAMPLES.append({"target": d, "roman": r, "katakana": k, "ja": j})
     n = f'<div class="en">{note}</div>' if note else ""
     PROT.append(f'<div class="ed" lang="{LANG}"{DIR}>{E(d)}</div>')
-    return f'<div class="ex">§P{len(PROT)-1}§<div class="er">{E(r)}</div><div class="ek">{E(k)}</div><div class="ej">{E(j)}</div>{n}</div>'
+    a = f'<div class="ea"><span class="bd">{E(CFG["alt"]["short"])}</span><span lang="{CFG["alt"]["code"]}">{E(alt)}</span></div>' if alt and CFG.get("alt") else ""
+    er = f'<div class="er">{E(r)}</div>' if r else ""
+    return f'<div class="ex">§P{len(PROT)-1}§{er}<div class="ek">{E(k)}</div><div class="ej">{E(j)}</div>{a}{n}</div>'
 def tbl(head, rows, cls=""):
     h = "".join(f"<th>{c}</th>" for c in head)
     b = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
@@ -145,14 +154,16 @@ for it in items:
 assert sorted(s for _, ss in ORDER for s in ss) == sorted(by_set), "every example set must be assigned to exactly one lesson"
 
 def check_chip(it, c):
-    """変化チップ：w は例文の語、stem＋end＝w。lemma・tag は必須、new（その課で新しく習う）・alt（語幹が変わる）は任意。"""
+    """変化チップ：w は例文の語、（pre＋）stem＋end＝w。lemma・tag は必須、pre（接頭辞）・new（その課で新しく習う）・alt（語幹が変わる）は任意。"""
     where = it["target"]
+    pre = c.get("pre", "")
     for k in ("w", "lemma", "stem", "end", "tag"):
         assert isinstance(c.get(k), str) and (c[k] or k in ("stem", "end")), f"chip needs {k}: {where}"
     assert c["w"], f"chip needs w: {where}"
-    assert c["stem"] + c["end"] == c["w"], f"chip stem+end must equal the word ({c['stem']}+{c['end']} != {c['w']}): {where}"
+    assert pre + c["stem"] + c["end"] == c["w"], f"chip stem+end must equal the word ({pre}+{c['stem']}+{c['end']} != {c['w']}): {where}"
     assert c["w"] in [t.strip(STRIP) for t in where.split()], f"chip word must appear in the sentence ({c['w']}): {where}"
     out = {k: c[k] for k in ("w", "lemma", "stem", "end", "tag")}
+    if pre: out["pre"] = pre
     if c.get("new"): out["new"] = 1
     if c.get("alt"): out["alt"] = 1
     return out
@@ -167,7 +178,9 @@ for L, (sid, sets) in enumerate(ORDER):
         parts.append({"p": P, "title": by_set[st][0]["setTitle"], "count": len(by_set[st])})
         for it in by_set[st]:
             n += 1
-            card = {"id": f"{L}-{n:02d}", "L": L, "p": P, "t": it["target"], "r": it["roman"], "k": it["katakana"], "j": it["ja"], "g": it["gloss"]}
+            card = {"id": f"{L}-{n:02d}", "L": L, "p": P, "t": it["target"], "r": "" if LATIN else it["roman"], "k": it["katakana"], "j": it["ja"], "g": it["gloss"]}
+            if it.get("alt"):
+                card["a"] = it["alt"]
             if it.get("m"):
                 card["m"] = [check_chip(it, c) for c in it["m"]]
             if it.get("swap"):
@@ -203,7 +216,9 @@ pills = '<a class="home" href="../?v=' + CFG['launcherVersion'] + '"><b>⇄</b>�
 hero = align(HERO)
 
 fb = CFG['voice'].get('fallback')
-FALLBACK_HTML = (f'<label class="hi"><input type="checkbox" id="optHi" checked>{CFG["label"]}の声がない端末では、{fb["label"]}の声で代わりに読む（発音は近似）</label>') if fb else ''
+ALT = CFG.get("alt") if any("a" in c for c in cards) else None
+ALT_HTML = (f'<label class="hi"><input type="checkbox" id="optAltFb" checked>{ALT["label"]}の声がない端末では、{CFG["label"]}の声で{ALT["label"]}の行を読む（発音は近似）</label>') if ALT else ''
+FALLBACK_HTML = ALT_HTML + ((f'<label class="hi"><input type="checkbox" id="optHi" checked>{CFG["label"]}の声がない端末では、{fb["label"]}の声で代わりに読む（発音は近似）</label>') if fb else '')
 READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <section class="toc" id="toc" hidden><div class="tw">
 <div class="hero">{hero}</div>
@@ -212,7 +227,7 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <h2>全{len(lessons)}課 <span class="prog" id="prog"></span></h2><div class="tl">{toc}</div>
 <div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{CFG['scriptName']}にはすべて下にローマ字、例文は ①文字 ②ローマ字 ③カナ ④訳 ⑤分解。カードはどこをタップしても{CFG['label']}だけを読み上げますの。課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>
 <div class="note opts"><b>例文の表示</b>：
-<label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label><label><input type="checkbox" id="optRo" checked>ローマ字</label>{'<label><input type="checkbox" id="optMc" checked>変化</label>' if any("m" in c for c in cards) else ''}
+<label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label>{'' if LATIN else '<label><input type="checkbox" id="optRo" checked>ローマ字</label>'}{'<label><input type="checkbox" id="optMc" checked>変化</label>' if any("m" in c for c in cards) else ''}{f'<label><input type="checkbox" id="optAlt" checked>{ALT["label"]}</label>' if ALT else ''}
 <label class="rv"><input type="checkbox" id="optRv">訳から思い出す（カードは訳だけを見せ、タップで{CFG['label']}を出して読み上げる）</label>
 {FALLBACK_HTML}
 <span class="st" id="status" aria-live="polite"></span></div>
@@ -232,7 +247,7 @@ FONT = CFG["googleFont"].replace("+", " ")
 ROMAN_CSS = (f'.cd2 .ro,.rt,.cd2 .gl,.chip .tg{{font-family:"{CFG["romanFont"]}","Noto Sans JP",sans-serif}}\n') if CFG.get("romanFont") else ""
 CSS = f':root{{--sf:"{FONT}"}}\n' + ROMAN_CSS + "".join(open(f, encoding="utf-8").read() for f in (os.path.join(HERE, "base.css"), os.path.join(HERE, "layout.css"), os.path.join(COURSE, "theme.css")))
 JS = open(os.path.join(HERE, "app.js"), encoding="utf-8").read().replace("__DATA_VERSION__", CFG["dataVersion"])
-meta = {"lessons": lessons, "cfg": {k: CFG.get(k) for k in ("code", "label", "storagePrefix", "voice", "dir")}}
+meta = {"lessons": lessons, "cfg": {**{k: CFG.get(k) for k in ("code", "label", "storagePrefix", "voice", "dir", "latin")}, "alt": ALT}}
 page = f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{CFG['title'].replace('{N}', str(len(cards)))}｜tamil2</title>
