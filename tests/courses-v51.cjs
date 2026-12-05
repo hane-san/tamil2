@@ -109,6 +109,29 @@ function boot(html, cards, storage, voices) {
       });
     }
     assert(ids.size === cards.length, `${tag} sentence ids must be unique`);
+
+    // Every word of every sentence appears in its gloss (the 分解訳 leaves nothing out).
+    {
+      const norm = s => s.normalize("NFC").toLowerCase().replace(/^[()（）]+|[()（）।?,.!？、。]+$/gu, "");
+      const latin = /[A-Za-zÀ-ɏḀ-ỿʹʺ]/u, japanese = /[ぁ-んァ-ヶ一-龯〈〉]/u;
+      const alias = cfg.glossAlias || {};
+      for (const c of cards) {
+        const cov = new Set();
+        for (let seg of c.g.split(/[｜〕→]/u)) {
+          seg = seg.split("※")[0].replace(/〔/gu, " ");
+          for (const tok of seg.split(/\s+/u).filter(Boolean)) {
+            if (!latin.test(tok) || japanese.test(tok)) break;
+            const parts = tok.split(/[＋+]/u).filter(Boolean);
+            cov.add(norm(parts.join("")));
+            parts.forEach(p => cov.add(norm(p)));
+          }
+        }
+        for (const w of c.r.split(/\s+/u).map(norm).filter(Boolean)) {
+          const ok = cov.has(w) || (alias[w] && cov.has(norm(alias[w].replace(/[＋+]/gu, ""))));
+          assert(ok, `${tag} ${c.id}: the gloss must cover the word "${w}"`);
+        }
+      }
+    }
     assert(texts.size === cards.length, `${tag} sentences must not repeat`);
 
     // Courses without chips keep their options unchanged.

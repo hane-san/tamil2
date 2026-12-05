@@ -12,7 +12,7 @@
   "googleFont": "Noto+Sans+Devanagari",
   "themeColor": "#003893",
   "storagePrefix": "ne600:",
-  "dataVersion": "20261129-02",
+  "dataVersion": "20261205-01",
   "launcherVersion": "20261129-01",
   "manifest": "manifest-v50.webmanifest?v=20261129-01",
   "voice": {
@@ -29,5 +29,8 @@
       "label": "ヒンディー語",
       "defaultOn": true
     }
+  },
+  "glossAlias": {
+    "maile": "ma＋le"
   }
 }
