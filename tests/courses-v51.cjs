@@ -319,6 +319,69 @@ function boot(html, cards, storage, voices) {
         only.dom.window.document.querySelectorAll("#l0 .cd2")[1].querySelector(".tx").click(); await wait(10);
         assert(only.dom.window.__spoken.length === 0, `${tag} the course sentence is not read in the alt voice`);
       }
+      {
+        // A Malayalam voice ("ml-IN", name contains "Malay") is never taken for Malay, even with the fallback on.
+        const vs = [voices[0], { lang: "ml-IN", name: "Microsoft Midhun Online (Natural) - Malayalam (India)" }];
+        const { dom } = boot(html, cards, {}, vs);
+        const w = dom.window, d = w.document;
+        assert(d.getElementById("status").textContent.includes("マレー語の行は読み上げません"), `${tag} a Malayalam voice is not reported as the alt voice`);
+        w.location.hash = "#l0"; await wait(60);
+        const card = d.querySelectorAll("#l0 .cd2")[1];
+        card.querySelector(".alt .at").click(); await wait(10);
+        assert(w.__spoken.length === 0, `${tag} the alt line is not read in a Malayalam voice`);
+        const fb = d.getElementById("optAltFb"); fb.checked = true; fb.dispatchEvent(new w.Event("change"));
+        card.querySelector(".alt .at").click(); await wait(10);
+        assert(w.__spoken.length === 1 && w.__spoken[0].lang === "id-ID", `${tag} with the fallback on, the course voice reads the alt line, not the Malayalam one`);
+        // A voice that reports no language code is recognised by its name.
+        const named = boot(html, cards, {}, [voices[0], { lang: "", name: "Bahasa Melayu" }]);
+        named.dom.window.location.hash = "#l0"; await wait(60);
+        named.dom.window.document.querySelectorAll("#l0 .cd2")[1].querySelector(".alt .at").click(); await wait(10);
+        assert(named.dom.window.__spoken.length === 1 && named.dom.window.__spoken[0].voice.name === "Bahasa Melayu", `${tag} a voice without a language code is matched by its name`);
+      }
+      {
+        // Which part was used: keyboard, text selection, and the highlight of the line being read.
+        const { dom } = boot(html, cards, {}, voices);
+        const w = dom.window, d = w.document;
+        w.location.hash = "#l0"; await wait(60);
+        const card = d.querySelectorAll("#l0 .cd2")[1], alt = card.querySelector(".alt");
+        assert(alt.tabIndex === 0, `${tag} the alt line can be reached with Tab`);
+        alt.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+        assert(w.__spoken.at(-1).lang === "ms-MY" && w.__spoken.at(-1).text === card.dataset.a, `${tag} Enter on the alt line reads the alt line in the alt voice`);
+        assert(card.classList.contains("on") && card.classList.contains("alt-on"), `${tag} while the alt line plays, the card shows that the alt line is being read`);
+        card.dispatchEvent(new w.KeyboardEvent("keydown", { key: " ", bubbles: true }));
+        assert(w.__spoken.at(-1).lang === "id-ID" && w.__spoken.at(-1).text === card.dataset.t, `${tag} Space on the card reads the course sentence`);
+        assert(card.classList.contains("on") && !card.classList.contains("alt-on"), `${tag} while the course sentence plays, the alt line is not marked`);
+        const n = w.__spoken.length;
+        const range = d.createRange(); range.selectNodeContents(card.querySelector(".tx"));
+        w.getSelection().removeAllRanges(); w.getSelection().addRange(range);
+        card.querySelector(".tx").click(); await wait(10);
+        assert(w.__spoken.length === n, `${tag} selecting text with the mouse does not read it aloud`);
+        w.getSelection().removeAllRanges();
+        card.querySelector(".alt .bd").click(); await wait(10);
+        assert(w.__spoken.length === n + 1 && w.__spoken.at(-1).lang === "ms-MY", `${tag} the alt badge belongs to the alt line`);
+      }
+      {
+        // Interrupting: a new tap stops the voice that is playing, and only the last tap is read.
+        const { dom } = boot(html, cards, {}, voices);
+        const w = dom.window, d = w.document;
+        let cur = null, cancels = 0; const said = [];
+        w.speechSynthesis = { getVoices: () => voices, addEventListener() {}, paused: false, get pending() { return false; }, get speaking() { return !!cur; },
+          cancel() { cancels++; if (cur) { const u = cur; cur = null; setTimeout(() => u.onerror && u.onerror({ error: "interrupted" }), 5); } },
+          speak(u) { said.push(u); cur = u; setTimeout(() => { if (cur === u) { cur = null; u.onend && u.onend(); } }, 300); } };
+        w.location.hash = "#l0"; await wait(60);
+        const card = d.querySelectorAll("#l0 .cd2")[1];
+        card.querySelector(".tx").click();
+        assert(said.length === 1 && said[0].lang === "id-ID", `${tag} the first tap reads at once`);
+        card.querySelector(".alt .at").click();
+        assert(said.length === 1 && cancels === 1, `${tag} a tap while a voice plays stops it first (and an idle engine is not cancelled; got ${cancels})`);
+        await wait(250);
+        assert(said.length === 2 && said[1].lang === "ms-MY" && said[1].text === card.dataset.a, `${tag} after the interruption the alt line is read in the alt voice`);
+        card.querySelector(".tx").click(); card.querySelector(".alt .at").click(); card.querySelector(".tx").click();
+        await wait(250);
+        assert(said.length === 3 && said[2].lang === "id-ID" && said[2].text === card.dataset.t, `${tag} after quick taps only the last one is read (got ${said.slice(2).map(u => u.lang).join(",")})`);
+        await wait(400);
+        assert(!card.classList.contains("on"), `${tag} the highlight goes when reading ends`);
+      }
     }
   }
 
