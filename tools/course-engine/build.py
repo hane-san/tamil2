@@ -177,6 +177,12 @@ for L, (sid, sets) in enumerate(ORDER):
 json.dump(cards, open(os.path.join(OUT, "cards.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 core_re = re.compile(r'<div class="core">.*?</div></div>|<div class="core">.*?</span></div>', re.S)
+def lesson_nav(L):
+    """課の終わりの「前の課・次の課」。"""
+    prev = f'<a class="lp" href="#l{L-1}"><small>前の課</small>第{L-1}課　{lessons[L-1]["short"]}</a>' if L > 0 else '<a class="lp" href="#toc"><small>戻る</small>目次</a>'
+    nxt = f'<a class="ln" href="#l{L+1}"><small>次の課</small>第{L+1}課　{lessons[L+1]["short"]}</a>' if L + 1 < len(lessons) else '<a class="ln" href="#toc"><small>おしまい</small>目次へ</a>'
+    return f'<nav class="lnav" aria-label="前後の課">{prev}{nxt}</nav>'
+
 lesson_html = []
 for les in lessons:
     sh, t, b = SEC[les["sid"]]
@@ -185,15 +191,15 @@ for les in lessons:
     core_html = m.group(0) if m else ""
     lesson_html.append(f'''<section class="lesson" id="l{L}" data-l="{L}" hidden>
 <div class="lhead"><div class="lnum">第{L}課</div><h2>{les["title"]}</h2>
-<div class="lmeta">例文 {les["count"]}文・目安 {"1日" if les["count"] <= 20 else ("1〜2日" if les["count"] <= 60 else "2日")}</div>
+<div class="lmeta">例文 {les["count"]}文・目安 {"1日" if les["count"] <= 20 else ("1〜2日" if les["count"] <= 60 else "2日")}・<a href="#find-l{L}">この課の単語</a></div>
 <div class="ctl"><div class="mode" role="group" aria-label="表示"><button type="button" data-mode="split">並べる</button><button type="button" data-mode="read">解説</button><button type="button" data-mode="cards">例文</button></div><div class="fs" role="group" aria-label="解説の文字の大きさ"><button type="button" data-fs="s" aria-label="文字 小">あ</button><button type="button" data-fs="m" aria-label="文字 中">あ</button><button type="button" data-fs="l" aria-label="文字 大">あ</button><button type="button" data-fs="xl" aria-label="文字 特大">あ</button></div></div></div>
 <div class="panes">
-<div class="pane exp" aria-label="解説">{b}<div class="done-wrap"><button type="button" class="done" data-l="{L}">この課を終えましたわ</button></div></div>
+<div class="pane exp" aria-label="解説">{b}<div class="done-wrap"><button type="button" class="done" data-l="{L}">この課を終えましたわ</button></div>{lesson_nav(L)}</div>
 <div class="pane prc" aria-label="例文"><div class="ptitle" hidden></div><div class="list"></div></div>
 </div></section>''')
 
 toc = "".join(f'<a class="ti" href="#l{les["L"]}" data-l="{les["L"]}"><span class="tn">{les["L"]}</span><span class="tt">{les["title"]}<small>{les["count"]}文</small></span><span class="tc" aria-hidden="true"></span></a>' for les in lessons)
-pills = '<a class="home" href="../?v=' + CFG['launcherVersion'] + '"><b>⇄</b>言語</a><a href="#toc" data-l="toc"><b>目</b>目次</a>' + "".join(f'<a href="#l{les["L"]}" data-l="{les["L"]}"><b>{les["L"]}</b>{les["short"]}</a>' for les in lessons)
+pills = '<a class="home" href="../?v=' + CFG['launcherVersion'] + '"><b>⇄</b>言語</a><a href="#toc" data-l="toc"><b>目</b>目次</a><a href="#find" data-l="find"><b>探</b>単語・例文</a>' + "".join(f'<a href="#l{les["L"]}" data-l="{les["L"]}"><b>{les["L"]}</b>{les["short"]}</a>' for les in lessons)
 hero = align(HERO)
 
 fb = CFG['voice'].get('fallback')
@@ -202,13 +208,22 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <section class="toc" id="toc" hidden><div class="tw">
 <div class="hero">{hero}</div>
 <div class="next" id="nextBox"></div>
-<h2>全{len(lessons)}課</h2><div class="tl">{toc}</div>
+<a class="findlink" href="#find"><b>単語・例文を探す</b><span>この講座の全単語の一覧と、例文の検索。単語をタップすると読み上げますの。</span></a>
+<h2>全{len(lessons)}課 <span class="prog" id="prog"></span></h2><div class="tl">{toc}</div>
 <div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{CFG['scriptName']}にはすべて下にローマ字、例文は ①文字 ②ローマ字 ③カナ ④訳 ⑤分解。カードはどこをタップしても{CFG['label']}だけを読み上げますの。課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>
 <div class="note opts"><b>例文の表示</b>：
 <label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label><label><input type="checkbox" id="optRo" checked>ローマ字</label>{'<label><input type="checkbox" id="optMc" checked>変化</label>' if any("m" in c for c in cards) else ''}
 <label class="rv"><input type="checkbox" id="optRv">訳から思い出す（カードは訳だけを見せ、タップで{CFG['label']}を出して読み上げる）</label>
 {FALLBACK_HTML}
 <span class="st" id="status" aria-live="polite"></span></div>
+</div></section>
+<section class="find" id="find" hidden><div class="tw">
+<h2>単語・例文を探す</h2>
+<div class="fbar"><input type="search" id="fq" placeholder="単語・ローマ字・意味で探す" autocomplete="off" aria-label="探す言葉"><select id="fl" aria-label="課で絞る"><option value="">全課の単語</option>{"".join(f'<option value="{les["L"]}">第{les["L"]}課の新出語</option>' for les in lessons)}</select></div>
+<p class="fsum" id="fsum" aria-live="polite"></p>
+<h3>単語</h3><div class="flist" id="fwords"></div>
+<h3>例文</h3><div class="flist" id="fsents"></div>
+<p class="fnote">単語は例文に出てくる形のまま、初めて出てくる課の順に並べています。意味は分解訳から取っていますの。ローマ字は強勢記号や長音符を付けずに入力しても見つかりますわ。</p>
 </div></section>
 <main id="main">{''.join(lesson_html)}</main>""")
 

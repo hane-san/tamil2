@@ -167,6 +167,45 @@ function boot(html, cards, storage, voices) {
       assert(!d.body.classList.contains("recall") && !sec.querySelector(".cd2.open"), `${tag} switching recall mode off must close opened cards`);
       assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
     }
+    // Lesson-end navigation, progress, word book and search.
+    {
+      const { dom, errors } = boot(html, cards, { [`${cfg.storagePrefix}done`]: { 0: 1 } }, own);
+      const w = dom.window, d = w.document;
+      await wait(50);
+      const nav1 = d.querySelector("#l1 .exp .lnav");
+      assert(nav1 && nav1.querySelector('a.lp').getAttribute("href") === "#l0" && nav1.querySelector('a.ln').getAttribute("href") === "#l2", `${tag} a lesson must end with links to the previous and next lessons`);
+      assert(d.querySelector("#l1 .list .lnav"), `${tag} the card list must end with the lesson links too`);
+      const lastL = cards[cards.length - 1].L;
+      assert(d.querySelector(`#l${lastL} .exp .lnav a.ln`).getAttribute("href") === "#toc", `${tag} the last lesson must lead back to the table of contents`);
+      assert(d.getElementById("prog").textContent.includes("1／"), `${tag} the table of contents must show how many lessons are done`);
+      w.location.hash = "#find";
+      await wait(30);
+      assert(!d.getElementById("find").hidden && d.getElementById("toc").hidden, `${tag} #find must open the word book`);
+      assert(d.querySelectorAll("#fwords .fw").length > 0, `${tag} the word book must list words`);
+      const probe = cards.find(c => c.L === 2) || cards[0];
+      const word = probe.t.split(/\s+/)[0].replace(/[।?,.!？、。！]/gu, "");
+      const q = d.getElementById("fq");
+      q.value = word.replace(/\u0301/g, ""); q.dispatchEvent(new w.Event("input"));
+      const rows = [...d.querySelectorAll("#fwords .fw .fwt")].map(e => e.textContent);
+      assert(rows.some(t => t.toLowerCase() === word.toLowerCase()), `${tag} searching "${word}" without stress marks must find the word`);
+      const sents = [...d.querySelectorAll("#fsents .fs2")];
+      assert(sents.length > 0, `${tag} searching must also find sentences`);
+      const first = d.querySelector("#fwords .fw");
+      first.click();
+      await wait(10);
+      assert(w.__spoken.length >= 1, `${tag} tapping a word must read it aloud`);
+      const target = sents[0];
+      target.click(); w.location.hash = target.getAttribute("href");
+      await wait(40);
+      const L = Number(target.getAttribute("href").slice(2));
+      assert(!d.getElementById("l" + L).hidden, `${tag} tapping a sentence must open its lesson`);
+      assert(d.querySelector(`#l${L} .cd2.flash`), `${tag} the found sentence must be highlighted`);
+      w.location.hash = "#find-l1";
+      await wait(30);
+      assert(d.getElementById("fl").value === "1" && [...d.querySelectorAll("#fwords .fwl")].every(e => e.textContent.startsWith("第1課")), `${tag} #find-l1 must list the new words of lesson 1`);
+      assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
+    }
+
     // Resume: without a lesson in the address, open the last lesson and its scroll positions.
     {
       const last = cards[cards.length - 1].L;
@@ -243,7 +282,7 @@ function boot(html, cards, storage, voices) {
       const d0 = dir ? ` dir="${dir}"` : "";
       assert(html.includes(`<span class="db0" lang="ru"${d0}>кни́га</span><span class="rt" lang="ru-Latn">kníga</span>`), `${tag} a word with a stress mark must stay one word with its romanisation (dir=${dir || "none"})`);
       assert(html.includes(`<div class="ed" lang="ru"${d0}>`), `${tag} explanation examples must carry the script direction (dir=${dir || "none"})`);
-      assert(html.includes("<h2>全2課</h2>") && !html.includes("全15課"), `${tag} the lesson count must come from the data`);
+      assert(/<h2>全2課[ <]/.test(html) && !html.includes("全15課"), `${tag} the lesson count must come from the data`);
       assert(cards.length === 3 && cards.every(c => c.id.startsWith(`${c.L}-`)), `${tag} cards must be numbered by lesson`);
       const { dom, errors } = boot(html, cards, { "fixture:done": { 0: 1, 1: 1 } }, [{ lang: "ru-RU", name: "own" }]);
       const w = dom.window, doc = w.document;
