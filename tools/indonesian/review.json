@@ -1,0 +1,9 @@
+[
+  {"label": "カナ：タリン（エ）かペペッ（ウ）か", "why": "綴りの e は二つの音（e と ə）を書き分けない。辞書の表記が揺れる語や、日常の発音が辞書と違うことがある語。カナは bélok・sépak・capék・daérah・macét をエ段、Lebaran をウ段（ペペッ）にした（kana-id.md §10）。", "pattern": "\\b([Bb]elok|sepak|capek|[Dd]aerah|macet|Lebaran)\\b"},
+  {"label": "カナ：語末の h（小さいㇵ）", "why": "語末の h は弱い息で、日本語のカナに当てる字がない。このコースは小さい「ㇵ」で書いた（kana-id.md §4）。カナを読む人にとって分かりやすいか、代表の文で確かめたい。", "pattern": "^(Terima kasih\\.|Ini rumah\\.|Itu teh\\.)$"},
+  {"label": "setengah の時刻と分量", "why": "インドネシア語の setengah delapan は「7時半」（8時に向かって半分）、マレー語の pukul tujuh setengah も「7時半」。基準にする時が違う（インドネシア語は次の時、マレー語は今の時）ので、両方の文と訳が合っているかを確かめたい。", "pattern": "setengah"},
+  {"label": "ter- と tutup の使い分け", "why": "店が閉まっているときは Toko itu tutup が普通で、tertutup は「（扉などが）閉じた状態」の含みが強いかもしれない。課の文法（ter-）を見せるために置いた。", "pattern": "^(Toko itu tertutup|Pintunya terbuka)"},
+  {"label": "受け身の oleh siapa", "why": "疑問詞を受け身の後ろに置く Jendela itu dibuka oleh siapa? は課の文法を見せる形。口語では Siapa yang membuka jendela itu? の方が自然かもしれない。", "pattern": "oleh siapa"},
+  {"label": "ke-an の口語性", "why": "kesiangan（寝坊する）・kebesaran（大きすぎる）は口語的。マレー語の対応は別の言い方（terlewat bangun・terlalu besar）にした。場面として自然かを確かめたい。", "pattern": "\\b(kesiangan|kebesaran|kehujanan)\\b"},
+  {"label": "マレー語の対応文：語の選び方", "why": "インドネシア語と違う語を選んだマレー語の行（Pusing kanan・Jalan ini sesak・Sila senyap・meletak kenderaan など）。マレーシアの日常の言い方として自然かを確かめたい。", "pattern": "^(Belok kanan|Jalan ini macet|Harap tenang|Dilarang parkir|Kami merayakan Lebaran|Saya membawakan oleh-oleh)"}
+]

@@ -139,7 +139,7 @@ function boot(html, cards, storage, voices) {
 
     // Courses without chips keep their options unchanged.
     if (!cards.some(c => c.m)) assert(!html.includes('id="optMc"'), `${tag} a course without chips must not show the chip toggle`);
-    for (const c of cards) if (c.m) for (const m of c.m) assert(m.stem + m.end === m.w && strip(c.t).includes(m.w), `${tag} ${c.id}: chip ${m.w} must split its word and appear in the sentence`);
+    for (const c of cards) if (c.m) for (const m of c.m) assert((m.pre || "") + m.stem + m.end === m.w && strip(c.t).includes(m.w), `${tag} ${c.id}: chip ${m.w} must split its word (prefix + stem + ending) and appear in the sentence`);
 
     // Boot: default split view with cards first, small explanation text, safe speech.
     const own = [{ lang: cfg.voice.codes[0], name: "own" }];

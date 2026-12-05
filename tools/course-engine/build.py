@@ -114,7 +114,7 @@ def decide(q, branches):
     return f'<div class="dc"><div class="dh">{q}</div><div class="dg">{bs}</div></div>'
 
 def paradigm(head, rows, hot=()):
-    """語尾の表。セルは「語幹|語尾」（例 "книг|у"）。hot は (行, 列) の組で、その課で習う欄（薄紅・語尾は紅）。
+    """語尾の表。セルは「語幹|語尾」（例 "книг|у"）、接頭辞があれば「接頭辞+語幹|語尾」（例 "mem+baca|"）。hot は (行, 列) の組で、その課で習う欄（薄紅・語尾は紅）。
     列 0 は行の見出し。語尾は hot の欄だけ紅、ほかは灰（カードの変化チップと同じ約束）。"""
     hot = set(hot)
     # 見出しと行の見出しも本文と同じ描画を通す（現地文字にローマ字を付け、現地文字のフォントで描く）
@@ -130,7 +130,11 @@ def paradigm(head, rows, hot=()):
             for w in cell.split(" / "):
                 stem, sep, end = w.partition("|")
                 assert sep, f"paradigm cell needs stem|ending: {w}"
-                words.append(f'<span class="dv"><span class="db0" lang="{LANG}"{DIR}>{E(stem)}<b class="end">{E(end)}</b></span><span class="rt" lang="{LANG}-Latn">{E(rom(stem + end))}</span></span>')
+                pre, plus, rest = stem.partition("+")  # 接頭辞＋語幹|語尾（例 "mem+baca|"）。接頭辞も語尾と同じ色
+                pre, stem = (pre, rest) if plus else ("", stem)
+                pre_html = f'<b class="end">{E(pre)}</b>' if pre else ""
+                rt = "" if LATIN else f'<span class="rt" lang="{LANG}-Latn">{E(rom(pre + stem + end))}</span>'
+                words.append(f'<span class="dv{" dvl" if LATIN else ""}"><span class="db0" lang="{LANG}"{DIR}>{pre_html}{E(stem)}<b class="end">{E(end)}</b></span>{rt}</span>')
             tds.append(f'<td class="{"hot" if on else ""}">{" ".join(words)}</td>')
         body.append("<tr>" + "".join(tds) + "</tr>")
     PROT.append(f'<div class="scroll"><table class="pdg"><thead><tr>{h}</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
@@ -218,6 +222,12 @@ hero = align(HERO)
 fb = CFG['voice'].get('fallback')
 ALT = CFG.get("alt") if any("a" in c for c in cards) else None
 ALT_HTML = (f'<label class="hi"><input type="checkbox" id="optAltFb" checked>{ALT["label"]}の声がない端末では、{CFG["label"]}の声で{ALT["label"]}の行を読む（発音は近似）</label>') if ALT else ''
+if LATIN:  # ラテン文字の言語：ローマ字の層がない。並べる言語があればその行も
+    HOWTO = (f"例文は ①{CFG['label']} ②カナ ③訳 ④分解" + (f" ⑤{ALT['label']}（{CFG['label']}と違う語に印）" if ALT else "") + "。"
+             + (f"カードをタップすると{CFG['label']}を読み上げ、{ALT['label']}の行をタップしたときだけ{ALT['label']}の声で読みますの。" if ALT
+                else f"カードはどこをタップしても{CFG['label']}だけを読み上げますの。"))
+else:
+    HOWTO = f"{CFG['scriptName']}にはすべて下にローマ字、例文は ①文字 ②ローマ字 ③カナ ④訳 ⑤分解。カードはどこをタップしても{CFG['label']}だけを読み上げますの。"
 FALLBACK_HTML = ALT_HTML + ((f'<label class="hi"><input type="checkbox" id="optHi" checked>{CFG["label"]}の声がない端末では、{fb["label"]}の声で代わりに読む（発音は近似）</label>') if fb else '')
 READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <section class="toc" id="toc" hidden><div class="tw">
@@ -225,7 +235,7 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <div class="next" id="nextBox"></div>
 <a class="findlink" href="#find"><b>単語・例文を探す</b><span>この講座の全単語の一覧と、例文の検索。単語をタップすると読み上げますの。</span></a>
 <h2>全{len(lessons)}課 <span class="prog" id="prog"></span></h2><div class="tl">{toc}</div>
-<div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{CFG['scriptName']}にはすべて下にローマ字、例文は ①文字 ②ローマ字 ③カナ ④訳 ⑤分解。カードはどこをタップしても{CFG['label']}だけを読み上げますの。課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>
+<div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{HOWTO}課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>
 <div class="note opts"><b>例文の表示</b>：
 <label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label>{'' if LATIN else '<label><input type="checkbox" id="optRo" checked>ローマ字</label>'}{'<label><input type="checkbox" id="optMc" checked>変化</label>' if any("m" in c for c in cards) else ''}{f'<label><input type="checkbox" id="optAlt" checked>{ALT["label"]}</label>' if ALT else ''}
 <label class="rv"><input type="checkbox" id="optRv">訳から思い出す（カードは訳だけを見せ、タップで{CFG['label']}を出して読み上げる）</label>
@@ -234,11 +244,11 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 </div></section>
 <section class="find" id="find" hidden><div class="tw">
 <h2>単語・例文を探す</h2>
-<div class="fbar"><input type="search" id="fq" placeholder="単語・ローマ字・意味で探す" autocomplete="off" aria-label="探す言葉"><select id="fl" aria-label="課で絞る"><option value="">全課の単語</option>{"".join(f'<option value="{les["L"]}">第{les["L"]}課の新出語</option>' for les in lessons)}</select></div>
+<div class="fbar"><input type="search" id="fq" placeholder="{'単語・意味で探す' if LATIN else '単語・ローマ字・意味で探す'}" autocomplete="off" aria-label="探す言葉"><select id="fl" aria-label="課で絞る"><option value="">全課の単語</option>{"".join(f'<option value="{les["L"]}">第{les["L"]}課の新出語</option>' for les in lessons)}</select></div>
 <p class="fsum" id="fsum" aria-live="polite"></p>
 <h3>単語</h3><div class="flist" id="fwords"></div>
 <h3>例文</h3><div class="flist" id="fsents"></div>
-<p class="fnote">単語は例文に出てくる形のまま、初めて出てくる課の順に並べています。意味は分解訳から取っていますの。ローマ字は強勢記号や長音符を付けずに入力しても見つかりますわ。</p>
+<p class="fnote">単語は例文に出てくる形のまま、初めて出てくる課の順に並べています。意味は分解訳から取っていますの。{'アクセント記号を付けずに入力しても見つかりますわ。' if LATIN else 'ローマ字は強勢記号や長音符を付けずに入力しても見つかりますわ。'}</p>
 </div></section>
 <main id="main">{''.join(lesson_html)}</main>""")
 

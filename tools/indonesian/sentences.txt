@@ -1,0 +1,817 @@
+// インドネシア語 文法と例文 の原稿。書き方は make_items.py の先頭。
+// 1行1文：インドネシア語 | マレー語（マレーシアの標準語） | 訳 [| チップ ; チップ] [| s=入れ替え] [| n=分解訳の注]
+// 分解訳は vocab.tsv（語→意味）から自動で作る。カナは idphon.py が作る。
+
+# 1 | 発音とあいさつ
+Selamat pagi. | Selamat pagi. | おはようございます。
+Selamat siang. | Selamat tengah hari. | こんにちは（昼）。 | n=マレー語は tengah hari（正午）
+Selamat sore. | Selamat petang. | こんにちは（夕方）。 | n=マレー語の夕方は petang
+Selamat malam. | Selamat malam. | こんばんは。
+Apa kabar? | Apa khabar? | お元気ですか。 | n=マレー語は khabar と綴る
+Baik, terima kasih. | Baik, terima kasih. | 元気です、ありがとう。
+Terima kasih. | Terima kasih. | ありがとう。
+Sama-sama. | Sama-sama. | どういたしまして。
+Permisi. | Tumpang lalu. | 失礼します（前を通ります）。 | n=マレー語では通るときは tumpang lalu
+Maaf. | Maaf. | ごめんなさい。
+Tidak apa-apa. | Tidak apa-apa. | 大丈夫です。
+Sampai jumpa. | Jumpa lagi. | またね。
+Selamat tinggal. | Selamat tinggal. | さようなら（去る人が言う）。
+Selamat jalan. | Selamat jalan. | さようなら（見送る人が言う）。
+Selamat datang. | Selamat datang. | ようこそ。
+Silakan. | Sila. | どうぞ。
+Tolong. | Tolong. | お願いします・助けて。
+Ya. | Ya. | はい。
+Tidak. | Tidak. | いいえ。
+Senang bertemu dengan Anda. | Gembira berjumpa dengan anda. | お会いできてうれしいです。 | n=マレー語の senang は「易しい」。「うれしい」は gembira
+
+# 2 | これ・それ（ini・itu）
+Ini buku. | Ini buku. | これは本です。 | s=名詞
+Itu meja. | Itu meja. | それは机です。 | s=名詞
+Ini rumah. | Ini rumah. | これは家です。 | s=名詞
+Itu sekolah. | Itu sekolah. | それは学校です。 | s=名詞
+Ini kantor. | Ini pejabat. | これは事務所です。 | s=名詞
+Itu mobil. | Itu kereta. | それは車です。 | s=名詞 | n=マレー語の kereta は「車」。インドネシア語の kereta は「列車」
+Ini kamar. | Ini bilik. | これは部屋です。 | s=名詞
+Itu toko. | Itu kedai. | それは店です。 | s=名詞
+Ini apa? | Ini apa? | これは何ですか。
+Itu apa? | Itu apa? | それは何ですか。
+Ini pensil. | Ini pensel. | これは鉛筆です。 | s=名詞
+Itu sepatu. | Itu kasut. | それは靴です。 | s=名詞
+Ini uang. | Ini wang. | これはお金です。 | s=名詞
+Itu sepeda. | Itu basikal. | それは自転車です。 | s=名詞
+Ini kopi. | Ini kopi. | これはコーヒーです。 | s=名詞
+Itu teh. | Itu teh. | それはお茶です。 | s=名詞
+Ini air. | Ini air. | これは水です。 | s=名詞
+Itu pasar. | Itu pasar. | それは市場です。 | s=名詞
+Ini rumah sakit. | Ini hospital. | これは病院です。 | s=名詞
+Itu kantor pos. | Itu pejabat pos. | それは郵便局です。 | s=名詞
+
+# 3 | 「〜は…です」：adalah・bukan と名詞の修飾
+Saya orang Jepang. | Saya orang Jepun. | 私は日本人です。 | n=名詞＋名詞は「後ろが前を説明する」：orang Jepang＝日本の人
+Dia orang Indonesia. | Dia orang Indonesia. | 彼（彼女）はインドネシア人です。
+Saya bukan orang Malaysia. | Saya bukan orang Malaysia. | 私はマレーシア人ではありません。 | n=名詞の否定は bukan
+Ini bukan buku, ini majalah. | Ini bukan buku, ini majalah. | これは本ではなく、雑誌です。
+Dia guru. | Dia guru. | 彼は先生です。
+Dia bukan dokter. | Dia bukan doktor. | 彼は医者ではありません。
+Saya mahasiswa. | Saya mahasiswa. | 私は大学生です。
+Jakarta adalah ibu kota Indonesia. | Jakarta ialah ibu kota Indonesia. | ジャカルタはインドネシアの首都です。 | n=マレー語では ialah をよく使う
+Kuala Lumpur adalah ibu kota Malaysia. | Kuala Lumpur ialah ibu kota Malaysia. | クアラルンプールはマレーシアの首都です。
+Ini buku bahasa Indonesia. | Ini buku bahasa Indonesia. | これはインドネシア語の本です。
+Itu rumah besar. | Itu rumah besar. | それは大きな家です。 | n=形容詞も名詞の後ろ
+Ini mobil baru. | Ini kereta baru. | これは新しい車です。
+Itu teh manis. | Itu teh manis. | それは甘いお茶です。
+Ini nasi goreng. | Ini nasi goreng. | これはナシゴレンです。
+Bukan, itu bukan kopi. | Bukan, itu bukan kopi. | いいえ、それはコーヒーではありません。
+Apakah ini teh? | Adakah ini teh? | これはお茶ですか。 | n=はい・いいえの疑問：インドネシア語は apakah、マレー語は adakah
+Ya, ini teh. | Ya, ini teh. | はい、これはお茶です。
+Apakah dia guru? | Adakah dia guru? | 彼は先生ですか。
+Bukan, dia dokter. | Bukan, dia doktor. | いいえ、彼は医者です。
+Ini kota Bandung. | Ini bandar Bandung. | ここはバンドンの町です。 | n=町：インドネシア語 kota、マレー語 bandar
+
+# 4 | 人称代名詞と呼びかけ
+Saya Ken. | Saya Ken. | 私はケンです。 | s=人称
+Aku mahasiswa. | Aku mahasiswa. | ぼくは大学生だよ。 | s=人称 | n=aku は親しい間柄の「私」
+Kamu orang Jepang? | Awak orang Jepun? | 君は日本人？ | s=人称 | n=親しい「君」：インドネシア語 kamu、マレー語 awak
+Apakah Anda guru? | Adakah anda guru? | あなたは先生ですか。 | s=人称 | n=Anda は丁寧な「あなた」。インドネシア語は大文字で書く
+Dia orang Bali. | Dia orang Bali. | 彼女はバリの人です。 | s=人称 | n=dia は彼・彼女の両方
+Kami orang Jepang. | Kami orang Jepun. | 私たちは日本人です。 | s=人称 | n=kami は聞き手を含まない「私たち」
+Kita teman. | Kita kawan. | 私たちは友だちだ。 | s=人称 | n=kita は聞き手を含む「私たち」
+Mereka mahasiswa. | Mereka mahasiswa. | 彼らは大学生です。 | s=人称
+Kami bukan orang Indonesia. | Kami bukan orang Indonesia. | 私たちはインドネシア人ではありません。
+Mereka guru. | Mereka guru. | 彼らは先生です。
+Beliau dosen. | Beliau pensyarah. | あの方は大学の先生です。 | n=beliau は敬意をこめた「あの方」
+Bapak orang Jepang? | Encik orang Jepun? | （男性に）あなたは日本の方ですか。 | s=呼びかけ | n=男性への敬称：インドネシア語 Bapak、マレー語 Encik
+Ibu dokter? | Puan doktor? | （女性に）あなたはお医者さんですか。 | s=呼びかけ | n=女性への敬称：インドネシア語 Ibu、マレー語 Puan
+Kita orang Asia. | Kita orang Asia. | 私たちはアジアの人です。
+Aku bukan guru. | Aku bukan guru. | ぼくは先生じゃないよ。
+Dia perempuan. | Dia perempuan. | その人は女性です。
+Dia laki-laki. | Dia lelaki. | その人は男性です。
+Mereka anak-anak. | Mereka kanak-kanak. | 彼らは子どもたちです。 | n=名詞を重ねると複数（anak-anak）
+Kami keluarga. | Kami keluarga. | 私たちは家族です。
+Kamu orang baik. | Awak orang baik. | 君はいい人だね。
+
+# 5 | 持ち主：名詞＋代名詞・-ku・-mu・-nya
+Ini buku saya. | Ini buku saya. | これは私の本です。 | s=持ち主 | n=持ち主は名詞の後ろ
+Itu rumah dia. | Itu rumah dia. | それは彼の家です。 | s=持ち主
+Ini rumahnya. | Ini rumahnya. | これは彼の家です。 | s=持ち主 | n=-nya＝彼（彼女）の
+Itu mobil Anda? | Itu kereta anda? | それはあなたの車ですか。 | s=持ち主
+Ini bukuku. | Ini bukuku. | これはぼくの本だよ。 | s=持ち主 | n=-ku＝aku の
+Itu tasmu. | Itu begmu. | それは君のかばんだね。 | s=持ち主 | n=-mu＝kamu の
+Nama saya Ken. | Nama saya Ken. | 私の名前はケンです。
+Namanya Siti. | Namanya Siti. | 彼女の名前はシティです。
+Ini kantor kami. | Ini pejabat kami. | これは私たちの事務所です。
+Itu sekolah mereka. | Itu sekolah mereka. | それは彼らの学校です。
+Ibu saya guru. | Ibu saya guru. | 私の母は先生です。
+Ayah saya dokter. | Ayah saya doktor. | 私の父は医者です。
+Teman saya orang Malaysia. | Kawan saya orang Malaysia. | 私の友だちはマレーシア人です。
+Kakaknya mahasiswa. | Kakaknya mahasiswa. | 彼の兄（姉）は大学生です。
+Rumah kita besar. | Rumah kita besar. | 私たちの家は大きい。
+Ini kamar saya. | Ini bilik saya. | これは私の部屋です。
+Itu uang Anda. | Itu wang anda. | それはあなたのお金です。
+Suami saya orang Jepang. | Suami saya orang Jepun. | 私の夫は日本人です。
+Istrinya orang Indonesia. | Isterinya orang Indonesia. | 彼の妻はインドネシア人です。 | n=マレー語は isteri と綴る
+Ini nomor telepon saya. | Ini nombor telefon saya. | これは私の電話番号です。
+
+# 6 | 動詞の文（語順は「主語＋動詞＋目的語」）
+Saya makan. | Saya makan. | 私は食べます。 | s=動詞
+Saya makan nasi. | Saya makan nasi. | 私はご飯を食べます。 | n=動詞は形が変わらない（人称・時制で変化しない）
+Dia minum kopi. | Dia minum kopi. | 彼はコーヒーを飲みます。
+Kami minum teh. | Kami minum teh. | 私たちはお茶を飲みます。
+Mereka tidur. | Mereka tidur. | 彼らは寝ています。 | s=動詞
+Saya mandi. | Saya mandi. | 私は水浴びをします。 | s=動詞
+Kamu pulang? | Awak balik? | 君は帰るの？ | n=帰る：インドネシア語 pulang、マレー語 balik
+Saya tahu. | Saya tahu. | 知っています。
+Dia datang. | Dia datang. | 彼が来ます。 | s=動詞
+Kami pergi. | Kami pergi. | 私たちは行きます。 | s=動詞
+Saya suka kopi. | Saya suka kopi. | 私はコーヒーが好きです。
+Dia suka buku. | Dia suka buku. | 彼は本が好きです。
+Mereka makan roti. | Mereka makan roti. | 彼らはパンを食べます。
+Kita duduk. | Kita duduk. | （私たち）座りましょう。
+Saya minum air. | Saya minum air. | 私は水を飲みます。
+Anak itu tidur. | Kanak-kanak itu tidur. | その子は寝ています。 | n=「その〜」は名詞の後ろに itu
+Saya tahu nama dia. | Saya tahu nama dia. | 私は彼の名前を知っています。
+Dia makan sate. | Dia makan sate. | 彼はサテを食べます。
+Saya suka nasi goreng. | Saya suka nasi goreng. | 私はナシゴレンが好きです。
+Kami pulang. | Kami balik. | 私たちは帰ります。
+
+# 7 | 否定：tidak（動詞・形容詞）と bukan（名詞）
+Saya tidak makan. | Saya tidak makan. | 私は食べません。 | s=否定
+Dia tidak minum kopi. | Dia tidak minum kopi. | 彼はコーヒーを飲みません。 | s=否定
+Saya tidak tahu. | Saya tidak tahu. | 知りません。 | s=否定
+Mereka tidak datang. | Mereka tidak datang. | 彼らは来ません。 | s=否定
+Kami tidak pergi. | Kami tidak pergi. | 私たちは行きません。 | s=否定
+Saya tidak suka teh. | Saya tidak suka teh. | 私はお茶が好きではありません。
+Ini tidak mahal. | Ini tidak mahal. | これは高くありません。 | n=形容詞の否定も tidak
+Itu tidak murah. | Itu tidak murah. | それは安くありません。
+Ini bukan teh, ini kopi. | Ini bukan teh, ini kopi. | これはお茶ではなくコーヒーです。 | n=名詞の否定は bukan
+Dia bukan guru saya. | Dia bukan guru saya. | 彼は私の先生ではありません。
+Saya tidak tidur. | Saya tidak tidur. | 私は寝ていません。
+Kamu tidak pulang? | Awak tidak balik? | 君は帰らないの？
+Dia tidak suka makan daging. | Dia tidak suka makan daging. | 彼は肉を食べるのが好きではありません。
+Saya tidak minum alkohol. | Saya tidak minum alkohol. | 私はお酒を飲みません。
+Mereka tidak tahu. | Mereka tidak tahu. | 彼らは知りません。
+Saya tidak makan pedas. | Saya tidak makan pedas. | 私は辛いものを食べません。
+Ini bukan rumah saya. | Ini bukan rumah saya. | これは私の家ではありません。
+Air ini tidak dingin. | Air ini tidak sejuk. | この水は冷たくありません。 | n=冷たい：インドネシア語 dingin、マレー語 sejuk
+Kopi ini tidak manis. | Kopi ini tidak manis. | このコーヒーは甘くありません。
+Saya tidak lapar. | Saya tidak lapar. | 私はお腹がすいていません。
+
+# 8 | 疑問詞：apa・siapa・mana
+Apa ini? | Apa ini? | これは何ですか。 | s=疑問詞
+Siapa dia? | Siapa dia? | あの人は誰ですか。 | s=疑問詞
+Siapa nama Anda? | Siapa nama anda? | お名前は何ですか。 | n=名前を尋ねるときは apa ではなく siapa
+Nama Anda siapa? | Nama anda siapa? | お名前は？ | n=疑問詞は文末にも置ける
+Di mana kantor pos? | Di mana pejabat pos? | 郵便局はどこですか。 | s=どこ
+Di mana toilet? | Di mana tandas? | トイレはどこですか。 | s=どこ | n=トイレ：インドネシア語 toilet、マレー語 tandas
+Ke mana Anda pergi? | Ke mana anda pergi? | どこへ行くのですか。 | s=どこ | n=di mana（どこで）・ke mana（どこへ）・dari mana（どこから）
+Dari mana Anda? | Dari mana anda? | どちらのご出身ですか。 | s=どこ
+Saya dari Jepang. | Saya dari Jepun. | 日本から来ました。
+Anda makan apa? | Anda makan apa? | 何を食べますか。
+Kamu minum apa? | Awak minum apa? | 何を飲む？
+Ini buku siapa? | Ini buku siapa? | これは誰の本ですか。
+Rumah Anda di mana? | Rumah anda di mana? | お宅はどこですか。
+Toko mana? | Kedai mana? | どの店ですか。
+Dia guru apa? | Dia guru apa? | 彼は何の先生ですか。
+Mereka pergi ke mana? | Mereka pergi ke mana? | 彼らはどこへ行くのですか。
+Siapa teman Anda? | Siapa kawan anda? | あなたの友だちは誰ですか。
+Ini bahasa apa? | Ini bahasa apa? | これは何語ですか。
+Dari mana dia datang? | Dari mana dia datang? | 彼はどこから来たのですか。
+Apakah Anda orang Jepang? | Adakah anda orang Jepun? | あなたは日本人ですか。
+
+# 9 | 疑問詞：kapan・berapa・bagaimana・mengapa
+Kapan Anda datang? | Bila anda datang? | いつ来ましたか。 | s=疑問詞 | n=いつ：インドネシア語 kapan、マレー語 bila
+Kapan dia pulang? | Bila dia balik? | 彼はいつ帰りますか。 | s=疑問詞
+Berapa harganya? | Berapa harganya? | いくらですか。 | s=疑問詞
+Berapa umur Anda? | Berapa umur anda? | おいくつですか。
+Bagaimana kabarnya? | Bagaimana khabarnya? | お元気ですか（いかがですか）。 | s=疑問詞
+Bagaimana rasanya? | Bagaimana rasanya? | 味はどうですか。
+Mengapa Anda tidak makan? | Mengapa anda tidak makan? | なぜ食べないのですか。 | s=疑問詞
+Kenapa dia tidak datang? | Kenapa dia tidak datang? | どうして彼は来ないの？ | n=kenapa は mengapa の話しことば
+Kapan kita pergi? | Bila kita pergi? | 私たち、いつ行く？
+Berapa orang? | Berapa orang? | 何名様ですか。
+Bagaimana cuacanya? | Bagaimana cuacanya? | 天気はどうですか。
+Bagaimana caranya? | Bagaimana caranya? | どうやるのですか。
+Kenapa kamu tidak tidur? | Kenapa awak tidak tidur? | どうして寝ないの？
+Kapan Anda pergi ke Bali? | Bila anda pergi ke Bali? | いつバリへ行きますか。
+Berapa anak Anda? | Berapa anak anda? | お子さんは何人ですか。
+Mengapa mereka pulang? | Mengapa mereka balik? | なぜ彼らは帰るのですか。
+Bagaimana bahasa Indonesia Anda? | Bagaimana bahasa Indonesia anda? | あなたのインドネシア語はどうですか。
+Kapan toko itu buka? | Bila kedai itu buka? | その店はいつ開きますか。
+Berapa lama? | Berapa lama? | どのくらいの時間ですか。
+Mengapa Anda belajar bahasa Indonesia? | Mengapa anda belajar bahasa Indonesia? | なぜインドネシア語を勉強しているのですか。
+
+# 10 | 場所：di・ke・dari
+Saya di rumah. | Saya di rumah. | 私は家にいます。 | s=場所 | n=di＋場所で「〜に・〜で」。「いる」の動詞はいらない
+Dia di kantor. | Dia di pejabat. | 彼は事務所にいます。 | s=場所
+Kami di sekolah. | Kami di sekolah. | 私たちは学校にいます。 | s=場所
+Saya pergi ke pasar. | Saya pergi ke pasar. | 私は市場へ行きます。 | s=方向 | n=ke＋場所で「〜へ」
+Dia pergi ke Jakarta. | Dia pergi ke Jakarta. | 彼はジャカルタへ行きます。 | s=方向
+Mereka datang dari Bandung. | Mereka datang dari Bandung. | 彼らはバンドンから来ます。 | n=dari＋場所で「〜から」
+Saya tinggal di Tokyo. | Saya tinggal di Tokyo. | 私は東京に住んでいます。
+Dia tinggal di Kuala Lumpur. | Dia tinggal di Kuala Lumpur. | 彼女はクアラルンプールに住んでいます。
+Kami pulang ke rumah. | Kami balik ke rumah. | 私たちは家に帰ります。
+Saya makan di restoran. | Saya makan di restoran. | 私はレストランで食べます。
+Anak-anak di sekolah. | Kanak-kanak di sekolah. | 子どもたちは学校にいます。
+Saya naik bus ke kantor. | Saya naik bas ke pejabat. | 私はバスで事務所へ行きます。 | n=乗り物は naik（乗る）＋乗り物
+Dia naik taksi ke bandara. | Dia naik teksi ke lapangan terbang. | 彼はタクシーで空港へ行きます。 | n=空港：インドネシア語 bandara、マレー語 lapangan terbang
+Kami naik kereta api ke Surabaya. | Kami naik kereta api ke Surabaya. | 私たちは列車でスラバヤへ行きます。
+Saya pergi ke rumah sakit. | Saya pergi ke hospital. | 私は病院へ行きます。
+Buku saya di sini. | Buku saya di sini. | 私の本はここにあります。
+Toilet di sana. | Tandas di sana. | トイレはあちらです。
+Dia datang dari Jepang. | Dia datang dari Jepun. | 彼は日本から来ました。
+Saya masuk ke kamar. | Saya masuk ke bilik. | 私は部屋に入ります。
+Mereka keluar dari toko. | Mereka keluar dari kedai. | 彼らは店から出ます。
+
+# 11 | ada（ある・いる）と位置の言葉
+Ada kopi? | Ada kopi? | コーヒーはありますか。 | s=ada
+Ada, tunggu sebentar. | Ada, tunggu sekejap. | あります、少々お待ちください。 | n=少し（の間）：インドネシア語 sebentar、マレー語 sekejap
+Di sini ada toko. | Di sini ada kedai. | ここに店があります。 | s=ada
+Tidak ada air. | Tiada air. | 水がありません。 | s=ada | n=「ない」：インドネシア語 tidak ada、マレー語 tiada
+Buku itu ada di atas meja. | Buku itu ada di atas meja. | その本は机の上にあります。 | s=位置
+Kucing ada di bawah kursi. | Kucing ada di bawah kerusi. | 猫は椅子の下にいます。 | s=位置
+Bank ada di depan hotel. | Bank ada di hadapan hotel. | 銀行はホテルの前にあります。 | s=位置
+Pasar ada di belakang stasiun. | Pasar ada di belakang stesen. | 市場は駅の裏にあります。 | s=位置
+Toko itu ada di samping bank. | Kedai itu ada di sebelah bank. | その店は銀行の隣にあります。 | s=位置
+Uang saya ada di dalam tas. | Wang saya ada di dalam beg. | 私のお金はかばんの中にあります。 | s=位置
+Anak-anak ada di luar. | Kanak-kanak ada di luar. | 子どもたちは外にいます。 | s=位置
+Ada kamar kosong? | Ada bilik kosong? | 空いている部屋はありますか。
+Saya punya mobil. | Saya ada kereta. | 私は車を持っています。 | n=持っている：インドネシア語 punya、マレー語は ada をよく使う
+Dia punya banyak buku. | Dia ada banyak buku. | 彼は本をたくさん持っています。
+Di mana ada apotek? | Di mana ada farmasi? | 薬局はどこにありますか。
+Tidak ada orang di rumah. | Tiada orang di rumah. | 家には誰もいません。
+Ada masalah? | Ada masalah? | 問題がありますか。
+Tidak ada masalah. | Tiada masalah. | 問題ありません。
+Restoran itu ada di lantai dua. | Restoran itu ada di tingkat dua. | そのレストランは2階にあります。 | n=階：インドネシア語 lantai、マレー語 tingkat
+Hotel kami ada di dekat pantai. | Hotel kami ada dekat dengan pantai. | 私たちのホテルは海岸の近くにあります。
+
+# 12 | 数と値段
+Satu, dua, tiga. | Satu, dua, tiga. | 1、2、3。 | s=数
+Empat, lima, enam. | Empat, lima, enam. | 4、5、6。 | s=数
+Tujuh, delapan, sembilan, sepuluh. | Tujuh, lapan, sembilan, sepuluh. | 7、8、9、10。 | s=数 | n=8：インドネシア語 delapan、マレー語 lapan
+Saya punya dua adik. | Saya ada dua adik. | 私には弟（妹）が2人います。 | n=数は名詞の前
+Dia punya tiga anak. | Dia ada tiga anak. | 彼には子どもが3人います。
+Harganya sepuluh ribu rupiah. | Harganya sepuluh ribu rupiah. | 値段は1万ルピアです。 | s=値段
+Berapa harga kopi ini? | Berapa harga kopi ini? | このコーヒーはいくらですか。 | s=値段
+Lima belas ribu. | Lima belas ribu. | 1万5千です。 | s=値段 | n=11〜19は -belas（lima belas＝15）
+Dua puluh lima ribu rupiah. | Dua puluh lima ribu rupiah. | 2万5千ルピアです。 | s=値段 | n=10の倍数は -puluh（dua puluh＝20）
+Seratus ribu rupiah. | Seratus ribu rupiah. | 10万ルピアです。 | s=値段 | n=se- は「1」：seratus＝100、seribu＝1000
+Ini mahal. | Ini mahal. | これは高い。
+Boleh kurang? | Boleh kurang? | まけてもらえますか。
+Saya beli dua. | Saya beli dua. | 2つ買います。
+Satu kilo berapa? | Satu kilo berapa? | 1キロいくらですか。
+Satu porsi nasi goreng. | Satu pinggan nasi goreng. | ナシゴレンを1皿。 | n=1人前：インドネシア語 porsi、マレー語 pinggan（皿）
+Dua gelas teh manis. | Dua gelas teh manis. | 甘いお茶を2杯。
+Kamar nomor tiga ratus. | Bilik nombor tiga ratus. | 300号室。
+Umur saya tiga puluh tahun. | Umur saya tiga puluh tahun. | 私は30歳です。
+Seribu, dua ribu, sejuta. | Seribu, dua ribu, sejuta. | 千、2千、100万。
+Nol delapan satu dua. | Kosong lapan satu dua. | 0812（電話番号）。 | n=0：インドネシア語 nol、マレー語 kosong
+
+# 13 | 時刻・曜日・月
+Jam berapa sekarang? | Pukul berapa sekarang? | 今何時ですか。 | s=時刻 | n=時刻：インドネシア語 jam、マレー語 pukul
+Sekarang jam tiga. | Sekarang pukul tiga. | 今3時です。 | s=時刻
+Sekarang jam tujuh pagi. | Sekarang pukul tujuh pagi. | 今、朝の7時です。 | s=時刻
+Jam setengah delapan. | Pukul tujuh setengah. | 7時半です。 | s=時刻 | n=インドネシア語の setengah delapan は「8時に向かって半分」＝7時半。マレー語は tujuh setengah（7時半）
+Saya bangun jam enam. | Saya bangun pukul enam. | 私は6時に起きます。
+Toko buka jam sembilan. | Kedai buka pukul sembilan. | 店は9時に開きます。
+Hari ini hari Senin. | Hari ini hari Isnin. | 今日は月曜日です。 | s=曜日 | n=月曜：インドネシア語 Senin、マレー語 Isnin
+Besok hari Selasa. | Esok hari Selasa. | 明日は火曜日です。 | s=曜日 | n=明日：インドネシア語 besok、マレー語 esok
+Kemarin hari Minggu. | Semalam hari Ahad. | 昨日は日曜日でした。 | s=曜日 | n=昨日：マレー語 semalam。日曜：マレー語 Ahad
+Hari Rabu saya bekerja. | Hari Rabu saya bekerja. | 水曜日は働きます。 | s=曜日
+Hari Kamis kami libur. | Hari Khamis kami bercuti. | 木曜日は休みです。 | s=曜日 | n=木曜：マレー語 Khamis。休み：インドネシア語 libur、マレー語 cuti
+Hari Jumat dia ke masjid. | Hari Jumaat dia ke masjid. | 金曜日、彼はモスクへ行きます。 | s=曜日
+Hari Sabtu saya di rumah. | Hari Sabtu saya di rumah. | 土曜日は家にいます。 | s=曜日
+Sekarang bulan Januari. | Sekarang bulan Januari. | 今は1月です。
+Bulan depan saya ke Bali. | Bulan depan saya ke Bali. | 来月バリへ行きます。 | n=ke＋場所だけで「〜へ行く」の意味にもなる
+Minggu lalu dia sakit. | Minggu lepas dia sakit. | 先週、彼は病気でした。 | n=先〜：インドネシア語 lalu、マレー語 lepas
+Tahun ini saya belajar bahasa Indonesia. | Tahun ini saya belajar bahasa Indonesia. | 今年、私はインドネシア語を勉強しています。
+Sampai jam lima. | Sampai pukul lima. | 5時までです。
+Lima menit lagi. | Lima minit lagi. | あと5分。 | n=分：インドネシア語 menit、マレー語 minit
+Sekarang jam dua belas siang. | Sekarang pukul dua belas tengah hari. | 今、昼の12時です。
+
+# 14 | 時を表す語：sudah・belum・sedang
+Saya sudah makan. | Saya sudah makan. | 私はもう食べました。 | s=sudah・belum | n=動詞は変わらず、前に sudah（もう〜した）
+Dia belum datang. | Dia belum datang. | 彼はまだ来ていません。 | s=sudah・belum
+Anda sudah makan? | Anda sudah makan? | もう食べましたか。 | s=sudah・belum
+Belum. | Belum. | まだです。 | s=sudah・belum | n=「もう〜した？」への「いいえ」は belum
+Saya sedang makan. | Saya sedang makan. | 私は食べているところです。 | s=sedang
+Dia sedang tidur. | Dia sedang tidur. | 彼は寝ているところです。 | s=sedang
+Mereka sedang belajar. | Mereka sedang belajar. | 彼らは勉強しているところです。 | s=sedang
+Kami sudah pulang. | Kami sudah balik. | 私たちはもう帰りました。
+Saya belum tahu. | Saya belum tahu. | まだわかりません。
+Kereta sudah datang. | Kereta api sudah tiba. | 列車がもう来ました。 | n=インドネシア語の kereta は「列車」。マレー語では kereta が「車」なので kereta api
+Dia sudah menikah. | Dia sudah berkahwin. | 彼はもう結婚しています。 | n=結婚する：インドネシア語 menikah、マレー語 berkahwin
+Saya belum menikah. | Saya belum berkahwin. | 私はまだ結婚していません。
+Anak-anak sedang bermain. | Kanak-kanak sedang bermain. | 子どもたちは遊んでいるところです。
+Ibu sedang memasak. | Ibu sedang memasak. | 母は料理をしているところです。
+Sudah jam sembilan. | Sudah pukul sembilan. | もう9時です。
+Saya sudah selesai. | Saya sudah selesai. | もう終わりました。
+Dia belum pulang dari kantor. | Dia belum balik dari pejabat. | 彼はまだ会社から帰っていません。
+Kami sedang di jalan. | Kami sedang dalam perjalanan. | 私たちは向かっている途中です。
+Toko itu sudah tutup. | Kedai itu sudah tutup. | その店はもう閉まりました。
+Hujan sudah berhenti. | Hujan sudah berhenti. | 雨はもうやみました。
+
+# 15 | 時を表す語：akan・pernah・masih・baru
+Saya akan pergi ke Bali. | Saya akan pergi ke Bali. | 私はバリへ行くつもりです。 | s=akan | n=akan（〜するだろう・〜するつもり）
+Besok dia akan datang. | Esok dia akan datang. | 明日彼が来ます。 | s=akan
+Saya pernah ke Indonesia. | Saya pernah ke Indonesia. | 私はインドネシアに行ったことがあります。 | s=pernah | n=pernah（〜したことがある）
+Dia belum pernah ke Jepang. | Dia belum pernah ke Jepun. | 彼は日本に行ったことがありません。 | s=pernah
+Anda pernah makan rendang? | Anda pernah makan rendang? | ルンダンを食べたことがありますか。 | s=pernah
+Saya masih belajar. | Saya masih belajar. | 私はまだ勉強中です。 | s=masih | n=masih（まだ〜している）
+Dia masih di kantor. | Dia masih di pejabat. | 彼はまだ会社にいます。 | s=masih
+Saya baru datang. | Saya baru sampai. | 私は今来たところです。 | s=baru | n=baru（〜したばかり）
+Mereka baru pulang. | Mereka baru balik. | 彼らは帰ってきたばかりです。 | s=baru
+Nanti saya telepon. | Nanti saya telefon. | あとで電話します。
+Tadi dia di sini. | Tadi dia di sini. | さっき彼はここにいました。
+Saya akan belajar bahasa Melayu juga. | Saya akan belajar bahasa Melayu juga. | マレー語も勉強するつもりです。
+Kami masih lapar. | Kami masih lapar. | 私たちはまだお腹がすいています。
+Adik saya masih kecil. | Adik saya masih kecil. | 私の弟はまだ小さい。
+Dia baru saja pergi. | Dia baru sahaja pergi. | 彼はたった今出かけました。 | n=ちょうど：インドネシア語 saja、マレー語 sahaja
+Saya tidak akan lupa. | Saya tidak akan lupa. | 忘れません。
+Pernah ke Malaysia? | Pernah ke Malaysia? | マレーシアに行ったことある？
+Tahun depan saya akan bekerja di Jakarta. | Tahun depan saya akan bekerja di Jakarta. | 来年はジャカルタで働くつもりです。
+Sekarang dia masih tidur. | Sekarang dia masih tidur. | 今、彼はまだ寝ています。
+Saya baru tahu. | Saya baru tahu. | 初めて知りました。
+
+# 16 | 形容詞と比べ方
+Rumah ini besar. | Rumah ini besar. | この家は大きい。 | s=形容詞 | n=形容詞はそのまま述語になる（「です」はいらない）
+Kamar itu kecil. | Bilik itu kecil. | その部屋は小さい。 | s=形容詞
+Makanan ini enak. | Makanan ini sedap. | この料理はおいしい。 | s=形容詞 | n=おいしい：インドネシア語 enak、マレー語 sedap
+Hari ini panas. | Hari ini panas. | 今日は暑い。 | s=形容詞
+Kopi ini enak sekali. | Kopi ini sedap sekali. | このコーヒーはとてもおいしい。 | s=程度 | n=sekali は形容詞の後ろで「とても」
+Bali sangat indah. | Bali sangat indah. | バリはとても美しい。 | s=程度 | n=sangat は形容詞の前で「とても」
+Ini terlalu mahal. | Ini terlalu mahal. | これは高すぎます。 | s=程度
+Jakarta lebih besar daripada Bandung. | Jakarta lebih besar daripada Bandung. | ジャカルタはバンドンより大きい。 | s=比較 | n=lebih＋形容詞＋daripada＝〜より…
+Kopi lebih mahal daripada teh. | Kopi lebih mahal daripada teh. | コーヒーはお茶より高い。 | s=比較
+Ini paling murah. | Ini paling murah. | これがいちばん安い。 | s=比較 | n=paling＋形容詞＝いちばん…
+Dia paling tinggi. | Dia paling tinggi. | 彼がいちばん背が高い。 | s=比較
+Bahasa Indonesia tidak sulit. | Bahasa Indonesia tidak susah. | インドネシア語は難しくない。 | n=難しい：インドネシア語 sulit、マレー語 susah
+Saya senang sekali. | Saya gembira sekali. | とてもうれしい。 | n=うれしい：インドネシア語 senang、マレー語 gembira
+Saya capek. | Saya penat. | 疲れました。 | n=疲れた：インドネシア語 capek、マレー語 penat
+Saya haus. | Saya dahaga. | のどが渇きました。 | n=のどが渇いた：インドネシア語 haus、マレー語 dahaga
+Film itu bagus. | Filem itu bagus. | その映画はいい。
+Jalan ini macet. | Jalan ini sesak. | この道は渋滞しています。 | n=渋滞：インドネシア語 macet、マレー語 sesak
+Kamarnya bersih. | Biliknya bersih. | 部屋はきれいです。
+Tasnya sama dengan tas saya. | Begnya sama dengan beg saya. | そのかばんは私のかばんと同じです。 | s=比較 | n=sama dengan＝〜と同じ
+Cuacanya cerah. | Cuacanya cerah. | 晴れています。
+
+# 17 | 〜したい・〜できる・〜しなければ
+Saya mau makan. | Saya mahu makan. | 食べたいです。 | s=助動詞 | n=〜したい：インドネシア語 mau、マレー語 mahu
+Saya ingin pergi ke Bali. | Saya ingin pergi ke Bali. | バリへ行きたいです。 | s=助動詞 | n=ingin は mau より改まった「〜したい」
+Anda mau minum apa? | Anda mahu minum apa? | 何を飲みますか。
+Saya bisa berbicara bahasa Indonesia. | Saya boleh bercakap bahasa Indonesia. | 私はインドネシア語が話せます。 | s=助動詞 | n=できる：インドネシア語 bisa、マレー語 boleh（マレー語の bisa は「毒」）
+Dia tidak bisa datang. | Dia tidak dapat datang. | 彼は来られません。 | n=dapat は改まった「できる」（両方の言語で使う）
+Bisa bicara pelan-pelan? | Boleh cakap perlahan-lahan? | ゆっくり話してもらえますか。 | n=ゆっくり：インドネシア語 pelan-pelan、マレー語 perlahan-lahan
+Saya harus pulang. | Saya mesti balik. | 帰らなければなりません。 | s=助動詞 | n=〜しなければ：インドネシア語 harus、マレー語 mesti
+Kamu harus makan. | Awak mesti makan. | 君は食べなきゃだめだよ。
+Boleh saya masuk? | Boleh saya masuk? | 入ってもいいですか。 | s=助動詞 | n=boleh（〜してよい）
+Boleh saya duduk di sini? | Boleh saya duduk di sini? | ここに座ってもいいですか。
+Di sini tidak boleh merokok. | Di sini tidak boleh merokok. | ここではたばこを吸ってはいけません。
+Saya tidak mau. | Saya tidak mahu. | いやです。
+Saya ingin belajar bahasa Melayu. | Saya ingin belajar bahasa Melayu. | マレー語を勉強したいです。
+Kami harus bekerja besok. | Kami mesti bekerja esok. | 私たちは明日働かなければなりません。
+Anda bisa datang besok? | Anda boleh datang esok? | 明日来られますか。
+Dia mau ke pasar. | Dia mahu ke pasar. | 彼は市場へ行きたがっています。
+Saya perlu uang. | Saya perlukan wang. | お金が必要です。 | n=必要だ：インドネシア語 perlu、マレー語 perlukan
+Kamu boleh pulang. | Awak boleh balik. | 帰っていいよ。
+Saya bisa naik sepeda. | Saya boleh naik basikal. | 私は自転車に乗れます。
+Mereka mau tinggal di Indonesia. | Mereka mahu tinggal di Indonesia. | 彼らはインドネシアに住みたがっています。
+
+# 18 | お願い・誘い・禁止（D級の総まとめ）
+Tolong bantu saya. | Tolong bantu saya. | 手伝ってください。 | s=お願い | n=tolong＋動詞＝〜してください
+Tolong tunggu sebentar. | Tolong tunggu sekejap. | 少し待ってください。 | s=お願い
+Silakan duduk. | Sila duduk. | どうぞお座りください。 | s=どうぞ | n=どうぞ：インドネシア語 silakan、マレー語 sila
+Silakan masuk. | Sila masuk. | どうぞお入りください。 | s=どうぞ
+Silakan makan. | Jemput makan. | どうぞ召し上がってください。 | s=どうぞ | n=食事を勧めるとき、マレー語は jemput（招く）を使う
+Mari kita makan. | Jom kita makan. | さあ、食べましょう。 | s=誘い | n=〜しましょう：インドネシア語 mari・ayo、マレー語 jom
+Ayo pergi! | Jom pergi! | さあ行こう！ | s=誘い
+Jangan pergi. | Jangan pergi. | 行かないで。 | s=禁止 | n=jangan＋動詞＝〜しないで
+Jangan lupa. | Jangan lupa. | 忘れないでね。 | s=禁止
+Jangan merokok di sini. | Jangan merokok di sini. | ここでたばこを吸わないでください。 | s=禁止
+Tolong panggil taksi. | Tolong panggil teksi. | タクシーを呼んでください。
+Tolong ulangi. | Tolong ulang. | もう一度言ってください。
+Tolong bicara pelan-pelan. | Tolong cakap perlahan-lahan. | ゆっくり話してください。 | n=話す：インドネシア語 bicara、マレー語 cakap
+Minta air putih. | Minta air kosong. | 水をください。 | n=（何も入っていない）水：インドネシア語 air putih、マレー語 air kosong
+Minta bon. | Minta bil. | お勘定をお願いします。 | n=勘定書：インドネシア語 bon、マレー語 bil
+Berhenti di sini, Pak. | Berhenti di sini, encik. | ここで止めてください（運転手に）。
+Belok kanan. | Pusing kanan. | 右に曲がってください。
+Jalan terus. | Jalan terus. | まっすぐ進んでください。
+Hati-hati di jalan. | Hati-hati di jalan. | 道中気をつけて。
+Selamat makan. | Selamat menjamu selera. | いただきます・召し上がれ。 | n=マレー語は selamat menjamu selera
+
+# 19 | ber- の動詞
+Saya bekerja di bank. | Saya bekerja di bank. | 私は銀行で働いています。 | bekerja=be+kerja|<kerja:ber-（語幹の最初の音節に r があると be-）!~ | s=ber- 動詞
+Dia belajar bahasa Jepang. | Dia belajar bahasa Jepun. | 彼は日本語を勉強しています。 | belajar=bel+ajar|<ajar:ber-（ajar だけ bel-）!~ | s=ber- 動詞
+Kami berbicara bahasa Indonesia. | Kami bercakap bahasa Indonesia. | 私たちはインドネシア語で話します。 | berbicara=ber+bicara|<bicara:ber- 動詞! | s=ber- 動詞
+Anak-anak bermain di taman. | Kanak-kanak bermain di taman. | 子どもたちは公園で遊んでいます。 | bermain=ber+main|<main:ber- 動詞! | s=ber- 動詞
+Mereka berangkat besok. | Mereka bertolak esok. | 彼らは明日出発します。 | berangkat=ber+angkat|<angkat:ber- 動詞! | n=出発する：インドネシア語 berangkat、マレー語 bertolak
+Saya berjalan kaki ke kantor. | Saya berjalan kaki ke pejabat. | 私は歩いて会社へ行きます。 | berjalan=ber+jalan|<jalan:ber- 動詞!
+Dia berenang di laut. | Dia berenang di laut. | 彼は海で泳ぎます。 | berenang=be+renang|<renang:ber-（r で始まる語幹の前は be-）!~
+Kami bertemu di stasiun. | Kami berjumpa di stesen. | 私たちは駅で会います。 | bertemu=ber+temu|<temu:ber- 動詞! | n=会う：インドネシア語 bertemu、マレー語 berjumpa
+Saya berbelanja di pasar. | Saya membeli-belah di pasar. | 私は市場で買い物をします。 | berbelanja=ber+belanja|<belanja:ber- 動詞!
+Dia bertanya kepada guru. | Dia bertanya kepada guru. | 彼は先生に質問します。 | bertanya=ber+tanya|<tanya:ber- 動詞!
+Kami berlibur ke Bali. | Kami bercuti ke Bali. | 私たちはバリへ休暇に行きます。 | berlibur=ber+libur|<libur:ber- 動詞!
+Saya berdiri di sini. | Saya berdiri di sini. | 私はここに立っています。 | berdiri=ber+diri|<diri:ber- 動詞!
+Mereka bernyanyi bersama. | Mereka menyanyi bersama. | 彼らは一緒に歌います。 | bernyanyi=ber+nyanyi|<nyanyi:ber- 動詞! | n=歌う：インドネシア語 bernyanyi、マレー語 menyanyi
+Kita beristirahat dulu. | Kita berehat dahulu. | まず休みましょう。 | beristirahat=ber+istirahat|<istirahat:ber- 動詞! | n=休む：インドネシア語 istirahat、マレー語 rehat
+Dia berbahasa Inggris dengan baik. | Dia berbahasa Inggeris dengan baik. | 彼は英語を上手に話します。 | berbahasa=ber+bahasa|<bahasa:ber-＋名詞（その言語を話す）! | s=ber-＋名詞
+Saya berasal dari Jepang. | Saya berasal dari Jepun. | 私は日本の出身です。 | berasal=ber+asal|<asal:ber-＋名詞（〜の出である）! | s=ber-＋名詞
+Kami berdua pergi ke pasar. | Kami berdua pergi ke pasar. | 私たちは2人で市場へ行きます。 | berdua=ber+dua|<dua:ber-＋数（〜人で）! | s=ber-＋名詞
+Saya bersepeda ke sekolah. | Saya berbasikal ke sekolah. | 私は自転車で学校へ行きます。 | bersepeda=ber+sepeda|<sepeda:ber-＋乗り物（〜で行く）! | s=ber-＋名詞
+Pesawat berangkat jam delapan. | Kapal terbang berlepas pukul lapan. | 飛行機は8時に出発します。 | berangkat=ber+angkat|<angkat:ber- 動詞 | n=飛行機：インドネシア語 pesawat、マレー語 kapal terbang
+Dia sudah berkeluarga. | Dia sudah berkeluarga. | 彼はもう家庭を持っています。 | berkeluarga=ber+keluarga|<keluarga:ber-＋名詞（〜を持つ）! | s=ber-＋名詞
+
+# 20 | ber-＋名詞・数と ber-…-an（互いに）
+Dia berkacamata. | Dia memakai cermin mata. | 彼はめがねをかけています。 | berkacamata=ber+kacamata|<kacamata:ber-＋名詞（身につけている）! | s=持っている・身につけている
+Rumah itu bertingkat dua. | Rumah itu bertingkat dua. | その家は2階建てです。 | bertingkat=ber+tingkat|<tingkat:ber-＋名詞（〜を持つ）! | s=持っている・身につけている
+Saya beragama Islam. | Saya beragama Islam. | 私はイスラム教徒です。 | beragama=ber+agama|<agama:ber-＋名詞! | s=持っている・身につけている
+Dia bernama Siti. | Dia bernama Siti. | 彼女はシティという名前です。 | bernama=ber+nama|<nama:ber-＋名詞! | s=持っている・身につけている
+Mereka bersaudara. | Mereka bersaudara. | 彼らはきょうだいです。 | bersaudara=ber+saudara|<saudara:ber-＋名詞!
+Kami berteman sejak kecil. | Kami berkawan sejak kecil. | 私たちは小さいころから友だちです。 | berteman=ber+teman|<teman:ber-＋名詞!
+Toko itu berwarna merah. | Kedai itu berwarna merah. | その店は赤い色です。 | berwarna=ber+warna|<warna:ber-＋名詞!
+Jalan ini berbahaya. | Jalan ini berbahaya. | この道は危険です。 | berbahaya=ber+bahaya|<bahaya:ber-＋名詞（〜がある）!
+Dia berumur dua puluh tahun. | Dia berumur dua puluh tahun. | 彼は20歳です。 | berumur=ber+umur|<umur:ber-＋名詞!
+Kami bertiga makan bersama. | Kami bertiga makan bersama. | 私たちは3人で一緒に食べます。 | bertiga=ber+tiga|<tiga:ber-＋数（〜人で）!
+Mereka bertengkar. | Mereka bergaduh. | 彼らはけんかしています。 | bertengkar=ber+tengkar|<tengkar:ber- 動詞! | n=けんかする：インドネシア語 bertengkar、マレー語 bergaduh
+Kami berpisah di bandara. | Kami berpisah di lapangan terbang. | 私たちは空港で別れました。 | berpisah=ber+pisah|<pisah:ber- 動詞!
+Mereka berpelukan. | Mereka berpelukan. | 彼らは抱き合いました。 | berpelukan=ber+peluk|an<peluk:ber-…-an（互いに〜し合う）! | s=ber-…-an
+Kami bersalaman. | Kami bersalam. | 私たちは握手しました。 | bersalaman=ber+salam|an<salam:ber-…-an（互いに）! | s=ber-…-an
+Dia bekerja sebagai guru. | Dia bekerja sebagai guru. | 彼は教師として働いています。 | bekerja=be+kerja|<kerja:ber- 動詞~
+Saya berharap Anda datang. | Saya berharap anda datang. | あなたが来てくれるといいと思います。 | berharap=ber+harap|<harap:ber- 動詞!
+Dia berhasil. | Dia berjaya. | 彼は成功しました。 | berhasil=ber+hasil|<hasil:ber-＋名詞! | n=成功する：インドネシア語 berhasil、マレー語 berjaya
+Kami berkenalan di kantor. | Kami berkenalan di pejabat. | 私たちは会社で知り合いました。 | berkenalan=ber+kenal|an<kenal:ber-…-an（互いに）! | s=ber-…-an
+Anak itu berlari ke sekolah. | Budak itu berlari ke sekolah. | その子は学校へ走っていきます。 | berlari=ber+lari|<lari:ber- 動詞!
+Saya bertemu dengan teman lama. | Saya berjumpa dengan kawan lama. | 私は昔の友だちに会いました。 | bertemu=ber+temu|<temu:ber- 動詞
+
+# 21 | meN- の動詞と音の変化
+Saya membaca buku. | Saya membaca buku. | 私は本を読みます。 | membaca=mem+baca|<baca:meN-（b の前は mem-）! | s=meN- の音変化
+Dia menulis surat. | Dia menulis surat. | 彼は手紙を書きます。 | menulis=me+nulis|<tulis:meN-（t が n に）!~ | s=meN- の音変化
+Saya mengajar bahasa Jepang. | Saya mengajar bahasa Jepun. | 私は日本語を教えています。 | mengajar=meng+ajar|<ajar:meN-（母音の前は meng-）! | s=meN- の音変化
+Ibu menyapu lantai. | Ibu menyapu lantai. | 母は床を掃いています。 | menyapu=me+nyapu|<sapu:meN-（s が ny に）!~ | s=meN- の音変化
+Saya memakai baju batik. | Saya memakai baju batik. | 私はバティックの服を着ています。 | memakai=me+makai|<pakai:meN-（p が m に）!~ | s=meN- の音変化
+Dia menonton televisi. | Dia menonton televisyen. | 彼はテレビを見ています。 | menonton=me+nonton|<tonton:meN-（t が n に）!~
+Kami menunggu bus. | Kami menunggu bas. | 私たちはバスを待っています。 | menunggu=me+nunggu|<tunggu:meN-（t が n に）!~
+Saya mencari kunci. | Saya mencari kunci. | 私は鍵を探しています。 | mencari=men+cari|<cari:meN-（c の前は men-）!
+Dia menjual buah. | Dia menjual buah. | 彼は果物を売っています。 | menjual=men+jual|<jual:meN-（j の前は men-）!
+Saya membeli tiket. | Saya membeli tiket. | 私は切符を買います。 | membeli=mem+beli|<beli:meN-（b の前は mem-）!
+Mereka mengirim surat. | Mereka menghantar surat. | 彼らは手紙を送ります。 | mengirim=me+ngirim|<kirim:meN-（k が ng に）!~ | n=送る：インドネシア語 mengirim、マレー語 menghantar
+Saya membaca koran. | Saya membaca surat khabar. | 私は新聞を読みます。 | membaca=mem+baca|<baca:meN- | n=新聞：インドネシア語 koran、マレー語 surat khabar
+Dia memasak nasi goreng. | Dia memasak nasi goreng. | 彼はナシゴレンを作ります。 | memasak=me+masak|<masak:meN-（m の前は me-）!
+Saya mendengar musik. | Saya mendengar muzik. | 私は音楽を聞きます。 | mendengar=men+dengar|<dengar:meN-（d の前は men-）!
+Kami melihat gunung. | Kami melihat gunung. | 私たちは山を見ます。 | melihat=me+lihat|<lihat:meN-（l の前は me-）!
+Dia menelepon ibunya. | Dia menelefon ibunya. | 彼はお母さんに電話します。 | menelepon=me+nelepon|<telepon:meN-（t が n に）!~
+Saya mengerti. | Saya faham. | わかります。 | mengerti=meng+erti|<erti:meN-（母音の前は meng-）! | n=わかる：インドネシア語 mengerti、マレー語 faham
+Dia mencuci baju. | Dia membasuh baju. | 彼は服を洗っています。 | mencuci=men+cuci|<cuci:meN-（c の前は men-）! | n=洗う：インドネシア語 mencuci、マレー語 membasuh
+Kami membantu teman. | Kami membantu kawan. | 私たちは友だちを手伝います。 | membantu=mem+bantu|<bantu:meN-（b の前は mem-）!
+Saya meminjam buku dari perpustakaan. | Saya meminjam buku dari perpustakaan. | 私は図書館から本を借ります。 | meminjam=me+minjam|<pinjam:meN-（p が m に）!~
+
+# 22 | meN- の動詞（日常）
+Saya menyewa mobil. | Saya menyewa kereta. | 私は車を借ります（レンタル）。 | menyewa=me+nyewa|<sewa:meN-（s が ny に）!~
+Dia mengajak saya makan. | Dia mengajak saya makan. | 彼は私を食事に誘います。 | mengajak=meng+ajak|<ajak:meN-（母音の前は meng-）!
+Kami menunggu di sini. | Kami menunggu di sini. | 私たちはここで待ちます。 | menunggu=me+nunggu|<tunggu:meN-~
+Saya mengenal dia. | Saya mengenali dia. | 私は彼を知っています。 | mengenal=me+ngenal|<kenal:meN-（k が ng に）!~ | n=（人を）知っている：マレー語は mengenali
+Dia menangis. | Dia menangis. | 彼女は泣いています。 | menangis=me+nangis|<tangis:meN-（t が n に）!~
+Saya menyanyi lagu Indonesia. | Saya menyanyi lagu Indonesia. | 私はインドネシアの歌を歌います。 | menyanyi=me+nyanyi|<nyanyi:meN-（ny の前は me-）!
+Mereka menari. | Mereka menari. | 彼らは踊っています。 | menari=me+nari|<tari:meN-（t が n に）!~
+Ibu membuat kue. | Ibu membuat kuih. | 母はお菓子を作ります。 | membuat=mem+buat|<buat:meN-（b の前は mem-）! | n=お菓子：インドネシア語 kue、マレー語 kuih
+Saya mengambil foto. | Saya mengambil gambar. | 私は写真を撮ります。 | mengambil=meng+ambil|<ambil:meN-（母音の前は meng-）! | n=写真：マレー語では gambar（絵・写真）
+Dia memotong rambut. | Dia memotong rambut. | 彼は髪を切ります。 | memotong=me+motong|<potong:meN-（p が m に）!~
+Saya memesan nasi goreng. | Saya memesan nasi goreng. | 私はナシゴレンを注文します。 | memesan=me+mesan|<pesan:meN-（p が m に）!~
+Kami mendaki gunung. | Kami mendaki gunung. | 私たちは山に登ります。 | mendaki=men+daki|<daki:meN-（d の前は men-）!
+Dia membuka jendela. | Dia membuka tingkap. | 彼は窓を開けます。 | membuka=mem+buka|<buka:meN-（b の前は mem-）! | n=窓：インドネシア語 jendela、マレー語 tingkap
+Dia menyetir mobil. | Dia memandu kereta. | 彼は車を運転します。 | menyetir=me+nyetir|<setir:meN-（s が ny に）!~ | n=運転する：インドネシア語 menyetir、マレー語 memandu
+Saya membayar di kasir. | Saya membayar di kaunter. | 私はレジで払います。 | membayar=mem+bayar|<bayar:meN-（b の前は mem-）!
+Mereka mengobrol di kafe. | Mereka berbual di kafe. | 彼らはカフェでおしゃべりしています。 | mengobrol=meng+obrol|<obrol:meN-（母音の前は meng-）! | n=おしゃべりする：インドネシア語 mengobrol、マレー語 berbual
+Anak itu menggambar kucing. | Budak itu melukis kucing. | その子は猫の絵を描いています。 | menggambar=meng+gambar|<gambar:meN-（g の前は meng-）! | n=絵を描く：インドネシア語 menggambar、マレー語 melukis
+Dia mengecat rumah. | Dia mengecat rumah. | 彼は家にペンキを塗ります。 | mengecat=menge+cat|<cat:meN-（1音節の語幹の前は menge-）!~
+Kami menyeberang jalan. | Kami melintas jalan. | 私たちは道を渡ります。 | menyeberang=me+nyeberang|<seberang:meN-（s が ny に）!~ | n=渡る：インドネシア語 menyeberang、マレー語 melintas
+Saya menerima surat dari Malaysia. | Saya menerima surat dari Malaysia. | 私はマレーシアから手紙を受け取ります。 | menerima=me+nerima|<terima:meN-（t が n に）!~
+
+# 23 | -kan（〜させる・〜してあげる）
+Tolong bukakan pintu. | Tolong bukakan pintu. | ドアを開けてください。 | bukakan=buka|kan<buka:-kan（〜してあげる）! | s=-kan
+Saya membelikan adik buku. | Saya membelikan adik buku. | 私は弟に本を買ってあげます。 | membelikan=mem+beli|kan<beli:meN-…-kan（〜のために）! | s=-kan
+Dia membacakan cerita untuk anak-anak. | Dia membacakan cerita untuk kanak-kanak. | 彼は子どもたちにお話を読んであげます。 | membacakan=mem+baca|kan<baca:meN-…-kan（〜のために）! | s=-kan
+Tolong matikan lampu. | Tolong tutup lampu. | 電気を消してください。 | matikan=mati|kan<mati:-kan（〜させる：消す）! | s=-kan | n=消す：インドネシア語 matikan（死なせる）、マレー語 tutup（閉じる）
+Tolong hidupkan kipas. | Tolong pasang kipas. | 扇風機をつけてください。 | hidupkan=hidup|kan<hidup:-kan（〜させる：つける）! | s=-kan | n=つける：マレー語では pasang
+Saya mengirimkan surat ke Jepang. | Saya menghantar surat ke Jepun. | 私は日本へ手紙を送ります。 | mengirimkan=me+ngirim|kan<kirim:meN-…-kan!~
+Dia menjelaskan aturannya. | Dia menerangkan peraturannya. | 彼は規則を説明します。 | menjelaskan=men+jelas|kan<jelas:meN-…-kan（明らかにする）! | n=説明する：インドネシア語 menjelaskan、マレー語 menerangkan
+Guru menyampaikan pesan. | Guru menyampaikan pesanan. | 先生が伝言を伝えます。 | menyampaikan=me+nyampai|kan<sampai:meN-…-kan（届かせる）!~
+Saya memperkenalkan teman saya. | Saya memperkenalkan kawan saya. | 友だちを紹介します。 | memperkenalkan=memper+kenal|kan<kenal:memper-…-kan（知り合わせる）!
+Tolong tuliskan nama Anda. | Tolong tuliskan nama anda. | お名前を書いてください。 | tuliskan=tulis|kan<tulis:-kan!
+Dia mendudukkan anaknya di kursi. | Dia mendudukkan anaknya di kerusi. | 彼は子どもを椅子に座らせます。 | mendudukkan=men+duduk|kan<duduk:meN-…-kan（〜させる）!
+Mereka membersihkan kamar. | Mereka membersihkan bilik. | 彼らは部屋を掃除します。 | membersihkan=mem+bersih|kan<bersih:meN-…-kan（きれいにする）!
+Saya meminjamkan buku kepada teman. | Saya meminjamkan buku kepada kawan. | 私は友だちに本を貸します。 | meminjamkan=me+minjam|kan<pinjam:meN-…-kan（借りさせる＝貸す）!~
+Tolong ambilkan air. | Tolong ambilkan air. | 水を取ってきてください。 | ambilkan=ambil|kan<ambil:-kan（〜してあげる）!
+Saya membawakan oleh-oleh. | Saya membawakan cenderamata. | お土産を持ってきました。 | membawakan=mem+bawa|kan<bawa:meN-…-kan! | n=お土産：インドネシア語 oleh-oleh、マレー語 cenderamata
+Polisi menghentikan mobil itu. | Polis memberhentikan kereta itu. | 警察がその車を止めました。 | menghentikan=meng+henti|kan<henti:meN-…-kan（止まらせる）!
+Dia menyelesaikan pekerjaannya. | Dia menyelesaikan kerjanya. | 彼は仕事を終わらせます。 | menyelesaikan=me+nyelesai|kan<selesai:meN-…-kan（終わらせる）!~
+Saya menyiapkan makan malam. | Saya menyediakan makan malam. | 私は夕食の支度をします。 | menyiapkan=me+nyiap|kan<siap:meN-…-kan（用意する）!~ | n=用意する：インドネシア語 menyiapkan、マレー語 menyediakan
+Kami merayakan Lebaran. | Kami menyambut Hari Raya. | 私たちはレバランを祝います。 | merayakan=me+raya|kan<raya:meN-…-kan（祝う）! | n=断食明けの祭り：インドネシア語 Lebaran、マレー語 Hari Raya
+Jangan lupa mematikan kompor. | Jangan lupa menutup dapur gas. | コンロを消すのを忘れないで。 | mematikan=me+mati|kan<mati:meN-…-kan（消す）!
+
+# 24 | -i（〜に対して）
+Saya menyukai musik. | Saya menyukai muzik. | 私は音楽が好きです。 | menyukai=me+nyuka|i<suka:meN-…-i!~ | s=-i
+Dia mendekati pintu. | Dia mendekati pintu. | 彼はドアに近づきます。 | mendekati=men+dekat|i<dekat:meN-…-i（〜に近づく）! | s=-i
+Saya mengunjungi nenek. | Saya melawat nenek. | 私は祖母を訪ねます。 | mengunjungi=me+ngunjung|i<kunjung:meN-…-i~ | s=-i
+Kami menghadiri rapat. | Kami menghadiri mesyuarat. | 私たちは会議に出席します。 | menghadiri=meng+hadir|i<hadir:meN-…-i（〜に出席する）! | s=-i | n=会議：インドネシア語 rapat、マレー語 mesyuarat
+Dia menemani saya. | Dia menemani saya. | 彼が私に付き添ってくれます。 | menemani=me+neman|i<teman:meN-…-i（〜に付き添う）!~
+Saya mengetahui hal itu. | Saya mengetahui hal itu. | 私はそのことを知っています。 | mengetahui=menge+tahu|i<tahu:meN-…-i（1音節の語幹の前は menge-）!~
+Guru memarahi murid. | Guru memarahi murid. | 先生が生徒を叱ります。 | memarahi=me+marah|i<marah:meN-…-i（〜に対して怒る）!
+Ibu menasihati anaknya. | Ibu menasihati anaknya. | 母は子どもに忠告します。 | menasihati=me+nasihat|i<nasihat:meN-…-i!
+Mereka memasuki ruangan. | Mereka memasuki bilik. | 彼らは部屋に入ります。 | memasuki=me+masuk|i<masuk:meN-…-i（〜に入る）!
+Kami menyeberangi sungai. | Kami menyeberangi sungai. | 私たちは川を渡ります。 | menyeberangi=me+nyeberang|i<seberang:meN-…-i!~
+Saya mencintai Indonesia. | Saya mencintai Indonesia. | 私はインドネシアを愛しています。 | mencintai=men+cinta|i<cinta:meN-…-i!
+Kami mengikuti peraturan. | Kami mematuhi peraturan. | 私たちは規則に従います。 | mengikuti=meng+ikut|i<ikut:meN-…-i
+Saya menamai kucing saya Momo. | Saya menamakan kucing saya Momo. | 私は猫をモモと名づけました。 | menamai=me+nama|i<nama:meN-…-i! | n=名づける：マレー語は -kan で menamakan
+Tolong tandatangani di sini. | Sila tandatangan di sini. | ここに署名してください。 | tandatangani=tandatangan|i<tanda tangan:-i（〜に署名する）!
+Dia menghubungi saya. | Dia menghubungi saya. | 彼が私に連絡してきました。 | menghubungi=meng+hubung|i<hubung:meN-…-i（〜に連絡する）!
+Kami menikmati makanan Indonesia. | Kami menikmati makanan Indonesia. | 私たちはインドネシア料理を楽しみます。 | menikmati=me+nikmat|i<nikmat:meN-…-i!
+Hujan membasahi jalan. | Hujan membasahi jalan. | 雨が道を濡らします。 | membasahi=mem+basah|i<basah:meN-…-i（〜を濡らす）!
+Saya memahami pertanyaan itu. | Saya memahami soalan itu. | 私はその質問を理解しています。 | memahami=me+maham|i<paham:meN-…-i（p が m に）!~ | n=質問：インドネシア語 pertanyaan、マレー語 soalan
+Dia menjawab pertanyaan saya. | Dia menjawab soalan saya. | 彼は私の質問に答えます。 | menjawab=men+jawab|<jawab:meN-（j の前は men-）!
+Saya mengirimi dia surat. | Saya menghantar surat kepadanya. | 私は彼に手紙を送ります。 | mengirimi=me+ngirim|i<kirim:meN-…-i（〜に送る）!~ | n=-i は「受け取る人」を目的語にする（-kan は「送る物」）
+
+# 25 | di- の受け身
+Buku itu dibaca oleh adik. | Buku itu dibaca oleh adik. | その本は弟に読まれました。 | dibaca=di+baca|<baca:di-（受け身）! | s=di- の受け身
+Surat ini ditulis oleh ibu. | Surat ini ditulis oleh ibu. | この手紙は母が書きました。 | ditulis=di+tulis|<tulis:di-（語幹はそのまま）! | s=di- の受け身
+Pintu dibuka jam delapan. | Pintu dibuka pukul lapan. | ドアは8時に開けられます。 | dibuka=di+buka|<buka:di-（受け身）! | s=di- の受け身
+Toko ini ditutup hari Minggu. | Kedai ini ditutup hari Ahad. | この店は日曜日は閉まっています。 | ditutup=di+tutup|<tutup:di-（受け身）! | n=日曜日：インドネシア語 Minggu、マレー語 Ahad
+Nasi goreng itu dimasak oleh ayah. | Nasi goreng itu dimasak oleh ayah. | そのナシゴレンは父が作りました。 | dimasak=di+masak|<masak:di-（受け身）!
+Rumah itu dijual. | Rumah itu dijual. | その家は売りに出ています。 | dijual=di+jual|<jual:di-（受け身）!
+Kamar ini sudah dibersihkan. | Bilik ini sudah dibersihkan. | この部屋はもう掃除されています。 | dibersihkan=di+bersih|kan<bersih:di-…-kan（受け身）!
+Dilarang merokok. | Dilarang merokok. | 禁煙。 | dilarang=di+larang|<larang:di-（禁じられる）! | n=掲示の決まり文句：dilarang＋動詞＝〜禁止
+Paket itu dikirim kemarin. | Bungkusan itu dihantar semalam. | その小包は昨日送られました。 | dikirim=di+kirim|<kirim:di-（k はそのまま）! | n=小包：インドネシア語 paket、マレー語 bungkusan。昨日：マレー語 semalam
+Lagu ini dinyanyikan oleh anak-anak. | Lagu ini dinyanyikan oleh kanak-kanak. | この歌は子どもたちが歌っています。 | dinyanyikan=di+nyanyi|kan<nyanyi:di-…-kan（受け身）!
+Mobil saya dicuri. | Kereta saya dicuri. | 私の車が盗まれました。 | dicuri=di+curi|<curi:di-（受け身）!
+Kunci ditemukan di bawah meja. | Kunci dijumpai di bawah meja. | 鍵は机の下で見つかりました。 | ditemukan=di+temu|kan<temu:di-…-kan（見つけられる）! | n=見つける：インドネシア語 menemukan、マレー語 menjumpai
+Makanan ini harus dimakan hari ini. | Makanan ini mesti dimakan hari ini. | この食べ物は今日中に食べなければなりません。 | dimakan=di+makan|<makan:di-（受け身）! | n=〜しなければ：インドネシア語 harus、マレー語 mesti
+Acara itu dibatalkan. | Majlis itu dibatalkan. | その催しは中止になりました。 | dibatalkan=di+batal|kan<batal:di-…-kan（受け身）! | n=催し：インドネシア語 acara、マレー語 majlis
+Bahasa Inggris dipakai di hotel ini. | Bahasa Inggeris digunakan di hotel ini. | このホテルでは英語が使われています。 | dipakai=di+pakai|<pakai:di-（p はそのまま）! | n=使う：インドネシア語は pakai もよく使う。マレー語は guna(kan)
+Tiket bisa dibeli di stasiun. | Tiket boleh dibeli di stesen. | 切符は駅で買えます。 | dibeli=di+beli|<beli:di-（受け身）! | n=できる：インドネシア語 bisa、マレー語 boleh
+Saya diundang ke pesta pernikahan. | Saya dijemput ke majlis perkahwinan. | 私は結婚式に招待されました。 | diundang=di+undang|<undang:di-（受け身）! | n=招く：マレー語は jemput（インドネシア語の jemput は「迎えに行く」）
+Dia dipanggil oleh guru. | Dia dipanggil oleh guru. | 彼は先生に呼ばれました。 | dipanggil=di+panggil|<panggil:di-（受け身）!
+Jendela itu dibuka oleh siapa? | Tingkap itu dibuka oleh siapa? | その窓は誰が開けたのですか。 | dibuka=di+buka|<buka:di-（受け身） | n=窓：インドネシア語 jendela、マレー語 tingkap
+Barang ini dibuat di Jepang. | Barang ini dibuat di Jepun. | この品物は日本製です。 | dibuat=di+buat|<buat:di-（受け身）!
+
+# 26 | 「私が〜した」型の受け身と ter-
+Buku itu sudah saya baca. | Buku itu sudah saya baca. | その本はもう読みました。 | s=目的語＋saya＋語幹 | n=行為者が「私・あなた・私たち」なら、目的語を前に出して「saya＋語幹」
+Surat ini akan saya kirim besok. | Surat ini akan saya hantar esok. | この手紙は明日送ります。 | s=目的語＋saya＋語幹 | n=akan・sudah などは代名詞の前に置く
+Kue ini saya buat sendiri. | Kuih ini saya buat sendiri. | このお菓子は自分で作りました。 | s=目的語＋saya＋語幹
+Pertanyaan itu belum saya jawab. | Soalan itu belum saya jawab. | その質問にはまだ答えていません。 | s=目的語＋saya＋語幹
+Lagu itu sudah kami dengar. | Lagu itu sudah kami dengar. | その歌はもう聞きました。
+Kopi ini boleh kamu minum. | Kopi ini boleh kamu minum. | このコーヒーは飲んでいいよ。
+Mobil ini kami sewa dari hotel. | Kereta ini kami sewa dari hotel. | この車はホテルで借りました。
+Pintunya terbuka. | Pintunya terbuka. | ドアが開いています。 | terbuka=ter+buka|<buka:ter-（状態：〜してある）! | s=ter-（状態）
+Toko itu tertutup. | Kedai itu tertutup. | その店は閉まっています。 | tertutup=ter+tutup|<tutup:ter-（状態）! | s=ter-（状態）
+Nama saya tertulis di sini. | Nama saya tertulis di sini. | 私の名前はここに書いてあります。 | tertulis=ter+tulis|<tulis:ter-（状態）! | s=ter-（状態）
+Dompet saya tertinggal di taksi. | Dompet saya tertinggal di teksi. | 財布をタクシーに置き忘れました。 | tertinggal=ter+tinggal|<tinggal:ter-（うっかり）! | s=ter-（うっかり） | n=タクシー：マレー語 teksi
+Saya tertidur di kereta. | Saya tertidur di dalam kereta api. | 私は電車で眠ってしまいました。 | tertidur=ter+tidur|<tidur:ter-（思わず）! | s=ter-（うっかり） | n=列車：インドネシア語 kereta、マレー語 kereta api
+Dia terjatuh di tangga. | Dia terjatuh di tangga. | 彼は階段で転んでしまいました。 | terjatuh=ter+jatuh|<jatuh:ter-（思わず）! | s=ter-（うっかり）
+Ini gedung tertinggi di kota ini. | Ini bangunan tertinggi di bandar ini. | これはこの町でいちばん高い建物です。 | tertinggi=ter+tinggi|<tinggi:ter-（いちばん）! | s=ter-（いちばん） | n=建物：インドネシア語 gedung、マレー語 bangunan。町：マレー語 bandar
+Dia murid terpandai di kelas. | Dia murid terpandai di kelas. | 彼はクラスでいちばん賢い生徒です。 | terpandai=ter+pandai|<pandai:ter-（いちばん）! | s=ter-（いちばん）
+Saya terlambat. | Saya terlewat. | 遅れました。 | terlambat=ter+lambat|<lambat:ter-（状態）! | n=遅れる：インドネシア語 terlambat、マレー語 terlewat
+Barang ini terbuat dari kayu. | Barang ini diperbuat daripada kayu. | この品物は木でできています。 | terbuat=ter+buat|<buat:ter-（状態）! | n=材料の「〜から」：マレー語は daripada
+Suaranya terdengar jelas. | Suaranya kedengaran jelas. | 彼の声ははっきり聞こえます。 | terdengar=ter+dengar|<dengar:ter-（聞こえる）! | n=聞こえる：マレー語は kedengaran
+Harganya terlalu mahal. | Harganya terlalu mahal. | 値段が高すぎます。 | n=terlalu＝〜すぎる（1語として覚える）
+Rumah itu terletak di dekat pantai. | Rumah itu terletak berhampiran pantai. | その家は海岸の近くにあります。 | terletak=ter+letak|<letak:ter-（位置）! | n=〜の近く：マレー語 berhampiran
+
+# 27 | 人・物・ことを表す peN-・-an・pe-…-an
+Dia penulis terkenal. | Dia penulis terkenal. | 彼は有名な作家です。 | penulis=pe+nulis|<tulis:peN-（〜する人。t が n に）!~ | s=peN-（〜する人）
+Penjual itu ramah. | Penjual itu peramah. | その売り手は感じがいいです。 | penjual=pen+jual|<jual:peN-（〜する人）! | s=peN-（〜する人） | n=感じがいい：インドネシア語 ramah、マレー語 peramah
+Pembeli harus membayar di kasir. | Pembeli mesti membayar di kaunter. | 買い手はレジで払わなければなりません。 | pembeli=pem+beli|<beli:peN-（〜する人）! | s=peN-（〜する人） | n=レジ：インドネシア語 kasir、マレー語 kaunter
+Penyanyi itu berasal dari Malaysia. | Penyanyi itu berasal dari Malaysia. | その歌手はマレーシア出身です。 | penyanyi=pe+nyanyi|<nyanyi:peN-（〜する人）!
+Saya pelajar dari Jepang. | Saya pelajar dari Jepun. | 私は日本から来た学生です。 | pelajar=pel+ajar|<ajar:pe-（ajar だけ pel-）!~
+Pemain sepak bola itu masih muda. | Pemain bola sepak itu masih muda. | そのサッカー選手はまだ若いです。 | pemain=pe+main|<main:peN-（m の前は pe-）! | n=サッカー：インドネシア語 sepak bola、マレー語 bola sepak（語順が逆）
+Pembaca majalah ini banyak. | Pembaca majalah ini ramai. | この雑誌の読者は多いです。 | pembaca=pem+baca|<baca:peN-（〜する人）! | n=（人が）多い：マレー語は ramai
+Makanan Indonesia enak. | Makanan Indonesia sedap. | インドネシア料理はおいしいです。 | makanan=makan|an<makan:-an（〜するもの）! | s=-an（〜するもの） | n=おいしい：インドネシア語 enak、マレー語 sedap
+Minuman ini terlalu manis. | Minuman ini terlalu manis. | この飲み物は甘すぎます。 | minuman=minum|an<minum:-an（〜するもの）! | s=-an（〜するもの）
+Tulisan anak itu bagus. | Tulisan budak itu cantik. | その子の字はきれいです。 | tulisan=tulis|an<tulis:-an（書いたもの）! | s=-an（〜するもの） | n=子ども：マレー語は budak もよく使う
+Jawaban Anda benar. | Jawapan anda betul. | あなたの答えは正しいです。 | jawaban=jawab|an<jawab:-an（答え）! | n=答え：インドネシア語 jawaban、マレー語 jawapan。正しい：マレー語 betul
+Pakaian ini murah. | Pakaian ini murah. | この服は安いです。 | pakaian=pakai|an<pakai:-an（身につけるもの）!
+Adik suka mainan itu. | Adik suka mainan itu. | 弟はそのおもちゃが好きです。 | mainan=main|an<main:-an（遊ぶもの）!
+Pekerjaan saya adalah guru. | Pekerjaan saya ialah guru. | 私の仕事は教師です。 | pekerjaan=pe+kerja|an<kerja:pe-…-an（すること：仕事）! | s=pe-…-an・per-…-an | n=〜である：マレー語は ialah もよく使う
+Pelajaran bahasa Indonesia mulai jam sembilan. | Pelajaran bahasa Indonesia bermula pukul sembilan. | インドネシア語の授業は9時に始まります。 | pelajaran=pel+ajar|an<ajar:pe-…-an（学ぶこと：授業）!~ | s=pe-…-an・per-…-an | n=始まる：インドネシア語 mulai、マレー語 bermula
+Pemandangan di sini indah. | Pemandangan di sini indah. | ここの景色はきれいです。 | pemandangan=pe+mandang|an<pandang:peN-…-an（眺め）!~ | s=pe-…-an・per-…-an
+Perjalanan ke Bali menyenangkan. | Perjalanan ke Bali menyeronokkan. | バリへの旅は楽しかったです。 | perjalanan=per+jalan|an<jalan:per-…-an（旅）! | n=楽しい：インドネシア語 menyenangkan、マレー語 menyeronokkan
+Saya punya satu pertanyaan. | Saya ada satu soalan. | 1つ質問があります。 | pertanyaan=per+tanya|an<tanya:per-…-an（質問）! | n=持っている：マレー語は ada をよく使う。質問：マレー語 soalan
+Pertemuan berikutnya hari Senin. | Pertemuan seterusnya hari Isnin. | 次の会合は月曜日です。 | pertemuan=per+temu|an<temu:per-…-an（会うこと）! | n=次の：マレー語 seterusnya。月曜日：インドネシア語 Senin、マレー語 Isnin
+Penjualan mobil naik. | Jualan kereta meningkat. | 車の販売が伸びています。 | penjualan=pen+jual|an<jual:peN-…-an（売ること）! | n=販売：マレー語は jualan
+
+# 28 | ke-…-an・ke-（〜番目）・-nya のいろいろ
+Kebersihan itu penting. | Kebersihan itu penting. | 清潔さは大切です。 | kebersihan=ke+bersih|an<bersih:ke-…-an（〜さ）! | s=ke-…-an（〜さ）
+Kesehatan lebih penting daripada uang. | Kesihatan lebih penting daripada wang. | 健康はお金より大切です。 | kesehatan=ke+sehat|an<sehat:ke-…-an（〜さ）! | s=ke-…-an（〜さ） | n=健康：インドネシア語 kesehatan、マレー語 kesihatan。お金：マレー語 wang
+Terima kasih atas kebaikan Anda. | Terima kasih atas kebaikan anda. | ご親切に感謝します。 | kebaikan=ke+baik|an<baik:ke-…-an（〜さ）! | s=ke-…-an（〜さ）
+Keamanan di kota ini baik. | Keselamatan di bandar ini baik. | この町の治安はいいです。 | keamanan=ke+aman|an<aman:ke-…-an（〜さ）! | n=治安：マレー語は keselamatan（インドネシア語の keselamatan は「無事」）
+Kebudayaan Bali sangat menarik. | Kebudayaan Bali sangat menarik. | バリの文化はとても魅力的です。 | kebudayaan=ke+budaya|an<budaya:ke-…-an（〜のこと）!
+Kedutaan Jepang di mana? | Kedutaan Jepun di mana? | 日本大使館はどこですか。 | kedutaan=ke+duta|an<duta:ke-…-an（場所：大使館）!
+Saya kehilangan paspor. | Saya kehilangan pasport. | パスポートをなくしました。 | kehilangan=ke+hilang|an<hilang:ke-…-an（困ったことが起きる）! | s=ke-…-an（困ったこと） | n=パスポート：マレー語 pasport
+Kami kehujanan di jalan. | Kami kehujanan di jalan. | 私たちは道で雨に降られました。 | kehujanan=ke+hujan|an<hujan:ke-…-an（困ったこと：雨に降られる）! | s=ke-…-an（困ったこと）
+Saya kesiangan hari ini. | Saya terlewat bangun hari ini. | 今日は寝坊しました。 | kesiangan=ke+siang|an<siang:ke-…-an（困ったこと：寝過ごす）! | s=ke-…-an（困ったこと） | n=寝坊する：マレー語は terlewat bangun
+Bajunya kebesaran. | Bajunya terlalu besar. | 彼の服は大きすぎます。 | kebesaran=ke+besar|an<besar:ke-…-an（〜すぎる・話しことば）! | n=マレー語は terlalu besar
+Ini kunjungan kedua saya. | Ini lawatan kedua saya. | これは2回目の訪問です。 | kedua=ke+dua|<dua:ke-（〜番目）! | s=ke-（〜番目） | n=訪問：インドネシア語 kunjungan、マレー語 lawatan
+Dia anak ketiga. | Dia anak ketiga. | 彼は3番目の子どもです。 | ketiga=ke+tiga|<tiga:ke-（〜番目）! | s=ke-（〜番目）
+Pertama, cuci tangan. | Pertama, basuh tangan. | まず、手を洗います。 | s=ke-（〜番目） | n=1番目は pertama。洗う：マレー語 basuh
+Kedua orang itu kakak beradik. | Kedua-dua orang itu adik-beradik. | その2人はきょうだいです。 | kedua=ke+dua|<dua:ke-（両方の） | n=両方の：マレー語 kedua-dua。きょうだい：マレー語 adik-beradik
+Rasanya manis sekali. | Rasanya manis sekali. | （その）味はとても甘いです。 | s=-nya | n=-nya＝その・例の（話に出ているもの）
+Rupanya dia sudah pulang. | Rupa-rupanya dia sudah pulang. | どうやら彼はもう帰ったようです。 | s=-nya | n=どうやら：マレー語は rupa-rupanya
+Besarnya rumah itu! | Besarnya rumah itu! | その家の大きいこと！ | s=-nya | n=形容詞＋-nya＝なんて〜なんだ
+Sebenarnya saya tidak suka durian. | Sebenarnya saya tidak suka durian. | 実は私はドリアンが好きではありません。 | s=-nya | n=se-…-nya で副詞になる
+Biasanya saya bangun jam enam. | Biasanya saya bangun pukul enam. | ふだん私は6時に起きます。 | n=biasa＋-nya＝ふだん
+Akhirnya kami sampai di hotel. | Akhirnya kami sampai di hotel. | ついにホテルに着きました。 | n=akhir＋-nya＝ついに
+
+# 29 | yang（後ろから名詞を説明する）
+Rumah yang besar itu milik saya. | Rumah yang besar itu milik saya. | その大きな家は私のものです。 | s=yang＋形容詞 | n=yang＝名詞を後ろから説明する
+Saya mau yang merah. | Saya mahu yang merah. | 赤いのがほしいです。 | s=yang＋形容詞 | n=yang＋形容詞だけで「〜なもの」
+Ini makanan yang paling enak. | Ini makanan yang paling sedap. | これはいちばんおいしい料理です。 | s=yang＋形容詞
+Yang penting kamu sehat. | Yang penting kamu sihat. | 大事なのはあなたが元気なことです。 | s=yang＋形容詞 | n=元気な：マレー語 sihat
+Orang yang memakai topi itu guru saya. | Orang yang memakai topi itu guru saya. | 帽子をかぶっている人は私の先生です。 | s=yang＋動詞
+Teman yang tinggal di Bali akan datang. | Kawan yang tinggal di Bali akan datang. | バリに住んでいる友だちが来ます。 | s=yang＋動詞
+Hotel yang dekat stasiun murah. | Hotel yang dekat dengan stesen murah. | 駅に近いホテルは安いです。 | s=yang＋動詞
+Saya mencari orang yang bisa berbahasa Jepang. | Saya mencari orang yang boleh bertutur dalam bahasa Jepun. | 日本語を話せる人を探しています。 | s=yang＋動詞 | n=〜語を話す：マレー語は bertutur dalam bahasa…
+Buku yang saya baca kemarin menarik. | Buku yang saya baca semalam menarik. | 昨日読んだ本はおもしろかったです。 | s=yang＋saya＋語幹 | n=yang＋saya＋語幹は第12課の形
+Kamar yang kami pesan di lantai lima. | Bilik yang kami tempah di tingkat lima. | 私たちが予約した部屋は5階です。 | s=yang＋saya＋語幹 | n=予約する：インドネシア語 pesan、マレー語 tempah。階：マレー語 tingkat
+Mobil yang dijual itu masih baru. | Kereta yang dijual itu masih baru. | 売りに出ているその車はまだ新しいです。 | s=yang＋di- | n=yang＋di-（受け身）
+Wanita yang berbaju merah itu kakak saya. | Wanita yang berbaju merah itu kakak saya. | 赤い服を着た女性は私の姉です。 | n=ber-＋名詞（第9課）
+Bus yang ke bandara berangkat jam sembilan. | Bas yang ke lapangan terbang bertolak pukul sembilan. | 空港行きのバスは9時に出発します。 | n=空港：インドネシア語 bandara、マレー語 lapangan terbang
+Ini kunci yang hilang itu. | Ini kunci yang hilang itu. | これがなくなっていたあの鍵です。
+Murid yang rajin akan lulus. | Murid yang rajin akan lulus. | まじめな生徒は合格するでしょう。
+Siapa yang datang? | Siapa yang datang? | 誰が来たのですか。 | s=疑問詞＋yang | n=疑問詞＋yang＝「〜したのは誰」
+Apa yang kamu cari? | Apa yang kamu cari? | 何を探しているの？ | s=疑問詞＋yang
+Ada yang bisa saya bantu? | Ada apa-apa yang boleh saya bantu? | 何かお手伝いできることはありますか。 | s=疑問詞＋yang | n=店員の決まり文句。マレー語は apa-apa を入れる
+Saya suka lagu yang ini. | Saya suka lagu yang ini. | 私はこっちの歌が好きです。 | n=yang ini＝こっちの（もの）
+Yang ini berapa? | Yang ini berapa? | こっちのはいくらですか。
+
+# 30 | 文をつなぐ（接続詞）
+Saya mau pergi, tetapi hujan. | Saya mahu pergi, tetapi hujan. | 行きたいけれど、雨です。 | s=けれど・ので・だから
+Saya tidak masuk kerja karena sakit. | Saya tidak masuk kerja kerana sakit. | 具合が悪いので仕事を休みました。 | s=けれど・ので・だから | n=〜なので：インドネシア語 karena、マレー語 kerana
+Hujan, jadi kami di rumah saja. | Hujan, jadi kami duduk di rumah sahaja. | 雨なので、家にいます。 | s=けれど・ので・だから | n=〜だけ：インドネシア語 saja、マレー語 sahaja
+Walaupun mahal, saya mau membelinya. | Walaupun mahal, saya mahu membelinya. | 高くても、買いたいです。 | s=けれど・ので・だから | n=walaupun＝〜ても
+Meskipun lelah, dia tetap tersenyum. | Meskipun penat, dia tetap tersenyum. | 疲れていても、彼女は笑顔のままです。 | n=疲れた：インドネシア語 lelah、マレー語 penat
+Kalau ada waktu, datanglah ke rumah saya. | Kalau ada masa, datanglah ke rumah saya. | 時間があれば、家に来てください。 | s=〜なら・〜とき | n=時間：インドネシア語 waktu、マレー語 masa
+Waktu saya kecil, saya tinggal di Osaka. | Semasa saya kecil, saya tinggal di Osaka. | 小さいころ、私は大阪に住んでいました。 | s=〜なら・〜とき | n=〜のとき：インドネシア語 waktu、マレー語 semasa
+Ketika saya sampai, dia sudah pergi. | Ketika saya sampai, dia sudah pergi. | 私が着いたとき、彼はもう出かけていました。 | s=〜なら・〜とき
+Sebelum makan, cuci tangan dulu. | Sebelum makan, basuh tangan dahulu. | 食べる前に、まず手を洗って。 | s=前・あと・ながら | n=洗う：マレー語 basuh。まず：マレー語 dahulu
+Setelah makan, kami minum kopi. | Selepas makan, kami minum kopi. | 食べたあとで、コーヒーを飲みます。 | s=前・あと・ながら | n=〜のあと：インドネシア語 setelah、マレー語 selepas
+Saya belajar sambil mendengarkan musik. | Saya belajar sambil mendengar muzik. | 私は音楽を聞きながら勉強します。 | s=前・あと・ながら | n=sambil＝〜しながら
+Dia terus bekerja sampai malam. | Dia terus bekerja sehingga malam. | 彼は夜まで働き続けました。 | n=〜まで：インドネシア語 sampai、マレー語 sehingga
+Dia bilang bahwa dia sibuk. | Dia kata bahawa dia sibuk. | 彼は忙しいと言いました。 | s=〜と言う・〜と思う | n=〜と：インドネシア語 bahwa、マレー語 bahawa。言う：インドネシア語の話しことば bilang、マレー語 kata
+Saya pikir dia orang Malaysia. | Saya fikir dia orang Malaysia. | 彼はマレーシア人だと思いました。 | s=〜と言う・〜と思う | n=思う：インドネシア語 pikir、マレー語 fikir
+Supaya tidak terlambat, kami naik taksi. | Supaya tidak terlewat, kami naik teksi. | 遅れないように、タクシーに乗りました。 | n=supaya＝〜するように
+Selain bahasa Inggris, dia juga belajar bahasa Jepang. | Selain bahasa Inggeris, dia juga belajar bahasa Jepun. | 英語のほかに、彼は日本語も勉強しています。 | n=selain＝〜のほかに
+Makin lama makin ramai. | Makin lama makin ramai. | だんだんにぎやかになります。 | n=makin…makin＝〜するほど〜
+Kamu mau teh atau kopi? | Kamu mahu teh atau kopi? | お茶とコーヒー、どちらがいい？ | n=atau＝または
+Jadi, kita bertemu jam berapa? | Jadi, kita berjumpa pukul berapa? | それで、何時に会いましょうか。 | n=jadi＝それで（話をまとめる）
+Kalau begitu, sampai besok. | Kalau begitu, jumpa esok. | それじゃ、また明日。 | n=また明日：インドネシア語 sampai besok、マレー語 jumpa esok
+
+# 31 | 掲示・案内を読む
+Dilarang masuk. | Dilarang masuk. | 立入禁止。 | s=掲示
+Dilarang parkir. | Dilarang meletak kenderaan. | 駐車禁止。 | s=掲示 | n=マレー語は「車両を置くこと禁止」
+Dorong. | Tolak. | 押す（ドアの表示）。 | s=掲示 | n=押す：インドネシア語 dorong、マレー語 tolak
+Tarik. | Tarik. | 引く（ドアの表示）。 | s=掲示
+Buka. | Buka. | 営業中。 | s=掲示
+Tutup. | Tutup. | 閉店。 | s=掲示
+Keluar. | Keluar. | 出口。 | s=掲示
+Pintu masuk. | Pintu masuk. | 入口。
+Toilet pria. | Tandas lelaki. | 男性用トイレ。 | n=トイレ：インドネシア語 toilet、マレー語 tandas。男性：インドネシア語 pria、マレー語 lelaki
+Toilet wanita. | Tandas wanita. | 女性用トイレ。
+Hati-hati, lantai licin. | Awas, lantai licin. | 足元注意、床が滑ります。 | n=気をつけて：マレー語の掲示は awas
+Harap tenang. | Sila senyap. | お静かに。 | n=〜してください（掲示）：インドネシア語 harap、マレー語 sila
+Buanglah sampah pada tempatnya. | Buanglah sampah ke dalam tong sampah. | ゴミはゴミ箱へ。 | n=-lah で命令がやわらかくなる
+Antre di sini. | Beratur di sini. | ここに並んでください。 | n=並ぶ：インドネシア語 antre、マレー語 beratur
+Diskon setengah harga. | Diskaun separuh harga. | 半額セール。 | n=割引：インドネシア語 diskon、マレー語 diskaun。半分：マレー語 separuh
+Tidak menerima kartu kredit. | Tidak menerima kad kredit. | クレジットカードは使えません。 | n=カード：インドネシア語 kartu、マレー語 kad
+Buka setiap hari. | Dibuka setiap hari. | 毎日営業。
+Pembayaran di kasir. | Pembayaran di kaunter. | お支払いはレジで。 | n=レジ：インドネシア語 kasir、マレー語 kaunter
+Matikan ponsel Anda. | Matikan telefon bimbit anda. | 携帯電話の電源をお切りください。 | n=携帯電話：インドネシア語 ponsel、マレー語 telefon bimbit
+Jalan ditutup sementara. | Jalan ditutup sementara. | 一時通行止め。
+
+# 32 | 総まとめの会話（ホテル・病院・電話・道案内）
+Permisi, apakah kamar ini masih kosong? | Maaf, adakah bilik ini masih kosong? | すみません、この部屋はまだ空いていますか。 | s=ホテル | n=〜ですか：インドネシア語 apakah、マレー語 adakah
+Saya sudah memesan kamar atas nama Tanaka. | Saya sudah menempah bilik atas nama Tanaka. | 田中の名前で部屋を予約してあります。 | s=ホテル | n=予約する：マレー語 menempah
+Boleh saya lihat paspor Anda? | Boleh saya lihat pasport anda? | パスポートを拝見できますか。 | s=ホテル
+Sarapan disediakan dari jam enam. | Sarapan disediakan dari pukul enam. | 朝食は6時からご用意しています。 | s=ホテル
+Saya merasa kurang enak badan. | Saya rasa kurang sihat. | 体調があまりよくありません。 | s=病院 | n=体調が悪い：インドネシア語 kurang enak badan、マレー語 kurang sihat
+Sejak kapan Anda sakit? | Sejak bila anda sakit? | いつから具合が悪いのですか。 | s=病院 | n=いつ：インドネシア語 kapan、マレー語 bila
+Minum obat ini tiga kali sehari. | Makan ubat ini tiga kali sehari. | この薬を1日3回飲んでください。 | s=病院 | n=薬を飲む：インドネシア語 minum obat、マレー語 makan ubat（「食べる」）
+Halo, bisa bicara dengan Pak Budi? | Helo, boleh bercakap dengan Encik Budi? | もしもし、ブディさんとお話しできますか。 | s=電話 | n=男性への敬称：インドネシア語 Pak、マレー語 Encik
+Maaf, dia sedang keluar. | Maaf, dia sedang keluar. | すみません、彼はいま外出中です。 | s=電話
+Nanti saya telepon lagi. | Nanti saya telefon semula. | あとでまた電話します。 | s=電話 | n=電話する：マレー語 telefon。また：マレー語 semula
+Bagaimana cara ke museum? | Bagaimana cara hendak ke muzium? | 博物館へはどう行けばいいですか。 | s=道案内 | n=博物館：マレー語 muzium
+Naik bus nomor tujuh, lalu turun di halte ketiga. | Naik bas nombor tujuh, kemudian turun di perhentian ketiga. | 7番のバスに乗って、3つ目の停留所で降りてください。 | s=道案内 | n=停留所：インドネシア語 halte、マレー語 perhentian。番号：マレー語 nombor
+Berapa lama perjalanannya? | Berapa lama perjalanannya? | 所要時間はどのくらいですか。 | s=道案内
+Kira-kira setengah jam. | Kira-kira setengah jam. | 30分くらいです。 | s=道案内
+Saya sudah tinggal di sini selama dua tahun. | Saya sudah tinggal di sini selama dua tahun. | 私はここに住んで2年になります。 | n=selama＝〜の間
+Apa hobi Anda? | Apa hobi anda? | 趣味は何ですか。
+Hobi saya mendaki gunung dan membaca. | Hobi saya mendaki gunung dan membaca. | 趣味は登山と読書です。
+Semoga perjalanan Anda menyenangkan. | Semoga perjalanan anda menyeronokkan. | 楽しい旅になりますように。 | n=semoga＝〜しますように
+Terima kasih atas bantuan Anda. | Terima kasih atas bantuan anda. | お手伝いありがとうございました。
+Sampai jumpa di Jakarta! | Jumpa lagi di Jakarta! | ジャカルタでまた会いましょう！ | n=またね：インドネシア語 sampai jumpa、マレー語 jumpa lagi
+
+# 33 | よく使う副詞（いつも・だけ・たぶん・すぐに）
+Saya selalu bangun pagi. | Saya selalu bangun pagi. | 私はいつも早起きします。
+Dia sering datang ke sini. | Dia kerap datang ke sini. | 彼はよくここに来ます。 | n=よく（何度も）：インドネシア語 sering、マレー語 kerap・selalu
+Saya hanya minum air. | Saya hanya minum air. | 私は水だけ飲みます。
+Cuma lima menit. | Cuma lima minit. | たった5分です。
+Saya mengerti sedikit. | Saya faham sedikit. | 少しわかります。
+Uangnya cukup. | Wangnya cukup. | お金は足ります。
+Kereta ini cepat sekali. | Kereta api ini laju sekali. | この列車はとても速いです。 | n=速い：マレー語では乗り物の速さに laju をよく使う
+Rumah saya jauh dari stasiun. | Rumah saya jauh dari stesen. | 私の家は駅から遠いです。
+Soal ini mudah. | Soalan ini mudah. | この問題はやさしいです。 | n=問題：インドネシア語 soal、マレー語 soalan
+Besok pasti hujan. | Esok pasti hujan. | 明日はきっと雨です。
+Mungkin dia sakit. | Mungkin dia sakit. | たぶん彼は病気です。
+Tentu saja boleh. | Sudah tentu boleh. | もちろんいいですよ。
+Memang mahal. | Memang mahal. | 確かに高いです。
+Saya akan segera pulang. | Saya akan segera pulang. | すぐに帰ります。
+Kami langsung ke hotel. | Kami terus ke hotel. | 私たちはまっすぐホテルへ行きます。 | n=まっすぐ・直接：インドネシア語 langsung、マレー語 terus
+Dia datang tepat waktu. | Dia datang tepat pada masanya. | 彼は時間どおりに来ます。 | n=時間どおり：マレー語は tepat pada masanya（マレー語の masa は「時間」）
+Dia kuat sekali. | Dia kuat sekali. | 彼はとても強いです。
+Saya takut anjing. | Saya takut anjing. | 私は犬が怖いです。
+Saya butuh air. | Saya perlu air. | 水が要ります。 | n=要る：インドネシア語 butuh・perlu、マレー語 perlu（マレーシアでは butuh を使わない。別の意味の語になる）
+Coba lagi. | Cuba lagi. | もう一度やってみて。
+
+# 34 | よく使う meN- の動詞（なる・試す・感じる）
+Saya ingin menjadi guru. | Saya mahu menjadi guru. | 私は先生になりたいです。 | menjadi=men+jadi|<jadi:meN-（j の前は men-）!
+Anak itu menjadi dokter. | Budak itu menjadi doktor. | その子は医者になりました。 | menjadi=men+jadi|<jadi:meN-
+Saya mencoba sate. | Saya mencuba sate. | サテを試してみます。 | mencoba=men+coba|<coba:meN-（c の前は men-）!
+Saya merasa senang. | Saya berasa gembira. | うれしい気持ちです。 | merasa=me+rasa|<rasa:meN-（r の前は me-）! | n=感じる：インドネシア語 merasa、マレー語 berasa
+Dia menjemput saya di bandara. | Dia menjemput saya di lapangan terbang. | 彼は空港に私を迎えに来ます。 | menjemput=men+jemput|<jemput:meN-（j の前は men-）! | n=空港：インドネシア語 bandara、マレー語 lapangan terbang
+Kami kembali ke hotel. | Kami balik ke hotel. | 私たちはホテルに戻ります。 | n=戻る：インドネシア語 kembali、マレー語 balik（kembali も使う）
+Kereta tiba jam lima. | Kereta api tiba pukul lima. | 列車は5時に着きます。
+Saya percaya kamu. | Saya percaya awak. | あなたを信じています。
+Dia sedang berada di kantor. | Dia sedang berada di pejabat. | 彼はいま事務所にいます。 | berada=ber+ada|<ada:ber-
+Ayah sayang anaknya. | Ayah sayang anaknya. | 父は子どもをかわいがっています。
+Saya lupa namanya. | Saya lupa namanya. | 名前を忘れました。
+Kami menunggu di tempat ini. | Kami menunggu di tempat ini. | 私たちはこの場所で待ちます。 | menunggu=me+nunggu|<tunggu:meN-
+Dia mencari tempat parkir. | Dia mencari tempat letak kereta. | 彼は駐車場所を探しています。 | mencari=men+cari|<cari:meN- | n=駐車場所：マレー語は tempat letak kereta（kereta は「車」）
+Mereka menonton film di bioskop. | Mereka menonton filem di pawagam. | 彼らは映画館で映画を見ます。 | menonton=me+nonton|<tonton:meN- | n=映画館：インドネシア語 bioskop、マレー語 pawagam
+Saya membawa payung. | Saya membawa payung. | 傘を持って行きます。 | membawa=mem+bawa|<bawa:meN-（b の前は mem-）!
+Dia mengambil foto. | Dia mengambil gambar. | 彼は写真を撮ります。 | mengambil=meng+ambil|<ambil:meN-（母音の前は meng-）! | n=写真：マレー語では gambar（「絵」と同じ語）
+Saya menerima surat. | Saya menerima surat. | 手紙を受け取ります。 | menerima=me+nerima|<terima:meN-（t が n に）!~ | n=terima kasih の terima と同じ語
+Anak itu menangis. | Budak itu menangis. | その子は泣いています。 | menangis=me+nangis|<tangis:meN-（t が n に）!~
+Kami memesan dua kopi. | Kami memesan dua kopi. | コーヒーを2つ注文します。 | memesan=me+mesan|<pesan:meN-（p が m に）!~
+Dia menyanyi dengan baik. | Dia menyanyi dengan baik. | 彼は上手に歌います。 | menyanyi=me+nyanyi|<nyanyi:meN-（ny の前は me-）!
+
+# 35 | よく使う -kan・-i・ter- の語
+Saya memiliki dua anak. | Saya mempunyai dua orang anak. | 私には子どもが2人います。 | memiliki=me+milik|i<milik:meN-＋-i! | n=持つ：インドネシア語 memiliki・punya、マレー語 mempunyai
+Jangan melakukan itu. | Jangan buat begitu. | それをしてはいけません。 | melakukan=me+laku|kan<laku:meN-＋-kan! | n=する：インドネシア語 melakukan、マレー語 buat・melakukan
+Saya menggunakan kartu kredit. | Saya menggunakan kad kredit. | クレジットカードを使います。 | menggunakan=meng+guna|kan<guna:meN-＋-kan! | n=カード：インドネシア語 kartu、マレー語 kad
+Dia mendapatkan hadiah. | Dia mendapat hadiah. | 彼はプレゼントをもらいました。 | mendapatkan=men+dapat|kan<dapat:meN-＋-kan!
+Dia mengatakan itu kepada saya. | Dia mengatakan itu kepada saya. | 彼はそれを私に言いました。 | mengatakan=me+ngata|kan<kata:meN-＋-kan（k が ng に）!~
+Guru memberikan buku kepada murid. | Guru memberikan buku kepada murid. | 先生は生徒に本を渡します。 | memberikan=mem+beri|kan<beri:meN-＋-kan!
+Saya menemukan dompet di jalan. | Saya terjumpa dompet di jalan. | 道で財布を見つけました。 | menemukan=me+nemu|kan<temu:meN-＋-kan（t が n に）!~ | n=見つける：インドネシア語 menemukan、マレー語 terjumpa・menjumpai
+Itu terjadi kemarin. | Itu berlaku semalam. | それは昨日起きました。 | terjadi=ter+jadi|<jadi:ter-! | n=起きる：マレー語は berlaku。マレー語の semalam は「昨日」（インドネシア語では「昨夜」）
+Gunung itu terlihat dari sini. | Gunung itu kelihatan dari sini. | その山はここから見えます。 | terlihat=ter+lihat|<lihat:ter-! | n=見える：インドネシア語 terlihat・kelihatan、マレー語 kelihatan
+Harganya termasuk sarapan. | Harganya termasuk sarapan. | 値段に朝食が含まれています。 | termasuk=ter+masuk|<masuk:ter-!
+Ini kereta terakhir. | Ini kereta api terakhir. | これが最終列車です。 | terakhir=ter+akhir|<akhir:ter-!
+Ini restoran terbaik di kota ini. | Ini restoran terbaik di bandar ini. | ここはこの町でいちばんいいレストランです。 | terbaik=ter+baik|<baik:ter-!
+Hotel tersebut dekat stasiun. | Hotel tersebut dekat stesen. | そのホテルは駅の近くです。 | tersebut=ter+sebut|<sebut:ter-! | n=tersebut は書き言葉で「先に述べた」
+Kamar ini digunakan untuk rapat. | Bilik ini digunakan untuk mesyuarat. | この部屋は会議に使われます。 | digunakan=di+guna|kan<guna:di-＋-kan! | n=会議：インドネシア語 rapat、マレー語 mesyuarat
+Tolong kembalikan buku ini. | Tolong pulangkan buku ini. | この本を返してください。 | kembalikan=kembali|kan<kembali:-kan! | n=返す：インドネシア語 kembalikan、マレー語 pulangkan
+Tolong jelaskan sekali lagi. | Tolong terangkan sekali lagi. | もう一度説明してください。 | jelaskan=jelas|kan<jelas:-kan! | n=説明する：インドネシア語 jelaskan、マレー語 terangkan
+Jangan dekati anjing itu. | Jangan dekati anjing itu. | その犬に近づかないで。 | dekati=dekat|i<dekat:-i!
+Kami mengunjungi museum. | Kami melawat muzium. | 私たちは博物館を訪れます。 | mengunjungi=me+ngunjung|i<kunjung:meN-＋-i（k が ng に）!~ | n=訪れる：インドネシア語 mengunjungi、マレー語 melawat
+Saya mencintai negara ini. | Saya mencintai negara ini. | 私はこの国を愛しています。 | mencintai=men+cinta|i<cinta:meN-＋-i!
+Tas saya dicuri di pasar. | Beg saya dicuri di pasar. | 市場でかばんを盗まれました。 | dicuri=di+curi|<curi:di-
+
+# 36 | 「みんな・いくつか・ひとつ」と社会の言葉
+Semua orang datang. | Semua orang datang. | みんな来ました。
+Seluruh keluarga saya tinggal di Tokyo. | Seluruh keluarga saya tinggal di Tokyo. | 私の家族は全員東京に住んでいます。
+Beberapa teman saya orang Indonesia. | Beberapa kawan saya orang Indonesia. | 私の友だちの何人かはインドネシア人です。
+Para tamu sudah datang. | Para tetamu sudah tiba. | お客さんたちはもう来ています。 | n=客：インドネシア語 tamu、マレー語 tetamu
+Saya punya seorang kakak. | Saya ada seorang kakak. | 私には兄（姉）が1人います。 | n=se-＋数える語で「1つの」（seorang＝1人、sebuah＝1個）
+Dia membeli sebuah mobil. | Dia membeli sebuah kereta. | 彼は車を1台買いました。
+Ini salah satu kota terbesar di Indonesia. | Ini salah satu bandar terbesar di Indonesia. | これはインドネシア有数の大都市です。
+Ada sesuatu di dalam tas. | Ada sesuatu di dalam beg. | かばんの中に何かあります。
+Ada seseorang di luar. | Ada seseorang di luar. | 外に誰かいます。
+Ada warna lain? | Ada warna lain? | ほかの色はありますか。
+Indonesia negara kepulauan. | Indonesia negara kepulauan. | インドネシアは島々の国です。 | kepulauan=ke+pulau|an<pulau:ke-…-an!
+Pemerintah membangun jalan baru. | Kerajaan membina jalan baru. | 政府は新しい道路を造っています。 | Pemerintah=Pe+merintah|<perintah:peN-（p が m に）!~ | n=政府：インドネシア語 pemerintah、マレー語 kerajaan（インドネシア語の kerajaan は「王国」）
+Masyarakat di sini ramah. | Masyarakat di sini ramah. | ここの人たちは親切です。
+Daerah ini terkenal dengan kopinya. | Kawasan ini terkenal dengan kopinya. | この地方はコーヒーで有名です。 | n=地方：インドネシア語 daerah、マレー語 kawasan（マレー語の daerah は行政区の「郡」）
+Dia bekerja di perusahaan Jepang. | Dia bekerja di syarikat Jepun. | 彼は日本の会社で働いています。 | perusahaan=per+usaha|an<usaha:per-…-an! | n=会社：インドネシア語 perusahaan、マレー語 syarikat
+Bahasa Inggris dipakai di seluruh dunia. | Bahasa Inggeris digunakan di seluruh dunia. | 英語は世界中で使われています。
+Manusia perlu air. | Manusia perlu air. | 人間には水が必要です。
+Kalian mau ke mana? | Kamu semua hendak ke mana? | あなたたちはどこへ行くの？ | n=あなたたち：インドネシア語 kalian、マレー語 kamu semua
+Ia tinggal di Bandung. | Dia tinggal di Bandung. | 彼はバンドンに住んでいます。 | n=ia は書き言葉の dia
+Bagian ini paling sulit. | Bahagian ini paling sukar. | この部分がいちばん難しいです。 | n=難しい：インドネシア語 sulit・sukar、マレー語 sukar（マレー語の sulit はふつう「機密の」）
+
+# 37 | 文をつなぐ言葉と前置詞（しかし・もし・〜によると）
+Saya suka kopi, tapi dia suka teh. | Saya suka kopi, tetapi dia suka teh. | 私はコーヒーが好きだけど、彼はお茶が好きです。 | n=tapi は tetapi の話し言葉
+Namun, dia tidak datang. | Namun, dia tidak datang. | しかし、彼は来ませんでした。
+Jika hujan, kami tidak pergi. | Jika hujan, kami tidak pergi. | 雨なら、私たちは行きません。
+Saya belajar setiap hari agar lulus ujian. | Saya belajar setiap hari supaya lulus peperiksaan. | 試験に受かるように毎日勉強します。 | n=試験：インドネシア語 ujian、マレー語 peperiksaan
+Dia sakit sehingga tidak masuk kerja. | Dia sakit, jadi dia tidak pergi kerja. | 彼は病気で、仕事を休みました。 | n=その結果：インドネシア語 sehingga、マレー語 jadi（マレー語の sehingga はふつう「〜まで」）
+Kami makan, kemudian jalan-jalan. | Kami makan, kemudian berjalan-jalan. | 私たちは食事をして、それから散歩します。
+Dia bahkan tidak tahu nama saya. | Dia bahkan tidak tahu nama saya. | 彼は私の名前さえ知りません。
+Saya membeli roti serta susu. | Saya membeli roti serta susu. | パンと牛乳を買います。 | n=serta は書き言葉の「および」
+Dia seperti ibunya. | Dia seperti ibunya. | 彼女はお母さんに似ています。
+Saya minum kopi tanpa gula. | Saya minum kopi tanpa gula. | 砂糖なしでコーヒーを飲みます。
+Toko ini buka hingga jam sepuluh malam. | Kedai ini dibuka hingga pukul sepuluh malam. | この店は夜10時まで開いています。
+Jarak antara Jakarta dan Bandung tidak jauh. | Jarak antara Jakarta dan Bandung tidak jauh. | ジャカルタとバンドンの間はそれほど遠くありません。
+Ada sekitar seratus orang. | Ada kira-kira seratus orang. | 百人くらいいます。
+Menurut berita, besok hujan. | Menurut berita, esok hujan. | ニュースによると、明日は雨です。
+Buku ini tentang sejarah Indonesia. | Buku ini tentang sejarah Indonesia. | これはインドネシアの歴史の本です。
+Dia ramah terhadap tamu. | Dia ramah terhadap tetamu. | 彼は客に親切です。
+Kami ke Bali melalui Surabaya. | Kami ke Bali melalui Surabaya. | 私たちはスラバヤ経由でバリへ行きます。
+Air bersih penting bagi kesehatan. | Air bersih penting bagi kesihatan. | きれいな水は健康にとって大切です。
+Pesawat telah tiba. | Kapal terbang telah tiba. | 飛行機が到着しました。 | n=telah は書き言葉の sudah。飛行機：インドネシア語 pesawat、マレー語 kapal terbang
+Saat saya tiba, dia sudah pergi. | Semasa saya tiba, dia sudah pergi. | 私が着いたとき、彼はもう出かけていました。
