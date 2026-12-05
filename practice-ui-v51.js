@@ -47,7 +47,10 @@
 
   function normalizePrefs(stored) {
     return {
-      textSize: TEXT_SIZES.some(size => size.id === stored.textSize) ? stored.textSize : "medium",
+      // v5.13 (2026-12-05): "small" is the default. A size saved before v5.13 was usually just the old default,
+      // so it counts only once the learner has picked a size themselves (sizeChosen).
+      textSize: stored.sizeChosen === true && TEXT_SIZES.some(size => size.id === stored.textSize) ? stored.textSize : "small",
+      sizeChosen: stored.sizeChosen === true,
       selfTest: stored.selfTest === true,
       scene: typeof stored.scene === "string" ? stored.scene : "ALL"
     };
@@ -281,6 +284,7 @@
       const button = event.target.closest("[data-text-size-option]");
       if (!button) return;
       prefs.textSize = button.dataset.textSizeOption;
+      prefs.sizeChosen = true;
       savePrefs();
       applyTextSize();
     });

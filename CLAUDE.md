@@ -35,7 +35,7 @@
 |---|---|
 | `index.html` | 言語の選択画面（前回の選択に印、「続きから」でワンタップ再開。自動では開かない） |
 | `songs/` | 歌で学ぶタミル語（全10曲）。`songs/README.md` |
-| `textbook.html` ほか版付き `*-vNN.js` | タミル語の文法教科書（本課・補講・実践パック）。使っている版は `sw.js` の `APP_FILES` が正。古い `sw-v24〜28.js` は端末に登録が残りうるので消さない |
+| `textbook.html` ほか版付き `*-vNN.js` | タミル語の文法教科書（本課・補講・実践パック）。使っている版は `sw.js` の `APP_FILES` が正。古い `sw-v24〜28.js` は端末に登録が残りうるので消さない。文字の大きさの既定は「小」（2026-12-05、利用者の希望）。スマホ幅の詰めは最後に読み込む `styles-compact-v51.css` |
 | `tools/course-engine/` | 文法コースの生成エンジン（`build.py`・`app.js`・`base.css`・`layout.css`・`make_lex.py`・共通部 `common.py`・既定値 `defaults.json`） |
 | `tools/<course>/` | コースの原稿（`course.json`・`content.py`・`items.json`・`lex.json`・`theme.css`） |
 | `nepali/`・`russian/`・`indonesian/` | 生成物（`index.html`・`cards.json`）。手で直さない。ロシア語は `tools/russian/sentences.txt` → `make_items.py`（ローマ字・カナは `ruphon.py`）→ `items.json` → エンジン（`npm run build:russian`）。インドネシア語も同じ型で、カナは `idphon.py`、分解訳は `vocab.tsv`（`npm run build:indonesian`） |

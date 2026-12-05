@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-- 言語の選択画面と文法コース：`v5.12.0-preview`。ロシア語コース「文法と例文740」（18課、検定4級〜3級の文法、`RUSSIAN_COURSE_AUDIT.md`）、インドネシア語コース「文法と例文740」（16課、検定D級〜C級の文法、マレー語つき、`INDONESIAN_COURSE_AUDIT.md`）。どちらも機械検査済み・ネイティブ確認待ち（manifest v50、起動先は選択画面）。文法コースは共通エンジン `tools/course-engine/` と言語ごとの原稿 `tools/<course>/` から生成（`npm run build:nepali`）。作業の決まりは `CLAUDE.md`、次にやることは `docs/ROADMAP.md`
+- 言語の選択画面と文法コース：`v5.13.0-preview`（スマホ幅の詰めと教科書の文字「小」の既定化、`NEPALI_LAUNCHER_AUDIT.md`）。ロシア語コース「文法と例文740」（18課、検定4級〜3級の文法、`RUSSIAN_COURSE_AUDIT.md`）、インドネシア語コース「文法と例文740」（16課、検定D級〜C級の文法、マレー語つき、`INDONESIAN_COURSE_AUDIT.md`）。どちらも機械検査済み・ネイティブ確認待ち（manifest v50、起動先は選択画面）。文法コースは共通エンジン `tools/course-engine/` と言語ごとの原稿 `tools/<course>/` から生成（`npm run build:nepali`）。作業の決まりは `CLAUDE.md`、次にやることは `docs/ROADMAP.md`
 - 公開・監査済みの本課：`v4.1-rc.1`
 - 本課の範囲：PART 0＋第1〜20課
 - アプリ内の補講プレビュー：`v4.7-preview`
@@ -118,7 +118,7 @@ npm run build:practice   # tools/practice-spec-v49.mjs → practice-v49.js
 ## 学習中の操作（v4.9）
 
 - 例文カードの「意味を隠して自己テスト」：日本語を伏せ、タップで表示
-- 文字の大きさ 小／中／大：タミル文字・カナ・訳をまとめて調整（カナは12px未満にしません）
+- 文字の大きさ 小／中／大：タミル文字・カナ・訳をまとめて調整（カナは12px未満にしません）。既定は「小」（v5.13）
 - 本課の5問を「やり直す」：これまでは学習記録全体を消すしかありませんでした
 - 追加ドリルも「やり直す」で何度でも解き直せます
 - 実践パックの進捗は `tamil-practice-drills-v49`、表示設定は `tamil-practice-prefs-v49` に保存し、本課・補講とは混ぜません
@@ -228,7 +228,8 @@ CIは次の層を別ステップで検査します。
 - `supplementA-v42.js`〜`supplementH-v45.js` — 補講教材データ
 - `copy-polish-v47.js` — 日本語説明・表示ラベルの仕上げ層
 - `practice-v49.js` — 実践フレーズ・追加ドリル（生成物）
-- `practice-ui-v49.js` — 実践パックの描画、自己テスト、文字サイズ、やり直し
+- `practice-ui-v51.js` — 実践パックの描画、自己テスト、文字サイズ（既定は「小」）、やり直し
+- `styles-compact-v51.css` — スマホ幅の詰め（見出し・章の冒頭・学習手順の列・長いローマ字の折り返し）
 - `styles-practice-v49.css` — 実践パックUIと、下部ナビの重なり修正
 - `tools/practice-spec-v49.mjs` — 実践パックの原稿と派生語形の宣言
 - `tools/build-practice-v49.mjs` — 監査済み語形から各層を組み立てるビルダー

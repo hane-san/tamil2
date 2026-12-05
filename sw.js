@@ -1,4 +1,4 @@
-const CACHE_NAME = "tamil2-launcher-20261205-05";
+const CACHE_NAME = "tamil2-launcher-20261205-06";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const APP_FILES = [
   "./styles-supplements-v46.css",
   "./styles-ui-v48.css",
   "./styles-practice-v49.css",
+  "./styles-compact-v51.css",
   "./tamil-core-v30.js",
   "./reference-v30.js",
   "./lesson01-v30.js",
@@ -51,7 +52,7 @@ const APP_FILES = [
   "./supplement-ui-v42.js",
   "./supplement-app-v46.js",
   "./ui-controls-v48.js",
-  "./practice-ui-v49.js",
+  "./practice-ui-v51.js",
   "./app-icon.png",
   "./manifest-v50.webmanifest",
   "./nepali/",

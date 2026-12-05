@@ -284,6 +284,11 @@ function boot(html, cards, storage, voices) {
         w.location.hash = "#l1"; await wait(40);
         const pre = d.querySelector("#l1 .chip .end.pre");
         assert(pre && pre.textContent === "mem" && pre.parentElement.textContent === "membaca", `${tag} prefix chips show the prefix in red before the stem`);
+        const vary = d.querySelector("#l1 .chip");
+        assert(vary.classList.contains("vary") && !vary.classList.contains("alt") && !vary.closest(".alt"), `${tag} a stem-change chip is not styled or handled as the alt line`);
+        vary.click(); await wait(10);
+        const u3 = w.__spoken[w.__spoken.length - 1];
+        assert(u3 && u3.text === "Dia membaca buku." && u3.lang === "id-ID", `${tag} tapping a stem-change chip reads the course sentence in its own voice`);
         w.location.hash = "#find"; await wait(30);
         const q = d.getElementById("fq"); q.value = "kantor"; q.dispatchEvent(new w.Event("input"));
         const row = [...d.querySelectorAll("#fwords .fw")].find(b => b.querySelector(".fwt").textContent === "kantor");
