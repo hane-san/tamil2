@@ -21,7 +21,7 @@ npm run test:songs
 npm test
 ```
 
-教材本文60ファイルは変更していません。検証内容と制限は [SONG_STUDY_UI_AUDIT.md](../SONG_STUDY_UI_AUDIT.md) を参照してください。
+教材本文60ファイルは変更していません。2026-12-05 には、スマホでの表の詰め方、節の移動リンク、目次へ戻るボタン、聴く画面の ←→、目次の記号の統一を足しました（`SONG_STUDY_UI_AUDIT.md`）。検証内容と制限は [SONG_STUDY_UI_AUDIT.md](../SONG_STUDY_UI_AUDIT.md) を参照してください。
 
 ## 役割
 

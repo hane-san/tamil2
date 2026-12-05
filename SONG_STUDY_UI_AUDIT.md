@@ -35,3 +35,15 @@ Curriculum validators now read `textbook.html`, the actual textbook entry. CI no
 ## Limits
 
 Lyrics are learning excerpts, with repeated passages sometimes omitted. There are no verified timestamps, automatic lyric synchronisation or A/B audio looping. Spotify full playback and regional/account restrictions are controlled by Spotify; authenticated playback was not verified with the user's account. Device TTS voice quality, iPhone gestures and native audio behaviour require a physical device. These checks do not constitute native linguistic or pronunciation approval.
+
+## 2026-12-05 追記：読む画面の使いやすさ（v5.10.0-preview）
+
+歌詞の引用と解説の本文（60の断片ファイル）は変えていない。変えたのは操作部（`study.js`・`study.css`）と、各曲のページの「この曲で掴む形」の見出し記号だけ。
+
+- **スマホでの表の詰め方**：単語・形の分解などの表は、スマホ（680px 以下）で1行を1枚のカードにし、列名を値の上に積んでいたため、1語で約330px、1曲の「読む」画面が最長で約7.9万pxになっていた。列名を左の細い列に置き、値を右に流すようにした（`study.css`、表の構造は変えない）。第1曲で約7.9万px → 約6.4万px（約18％短縮）。
+- **節の移動**：各節（A〜D）の最後に「次の節 → （次の節の見出し）」と「↑ この曲の目次」を置いた。最後の節は「累積復習へ」。
+- **目次へ戻るボタン**：「読む」画面で 1400px 以上下にいるとき、右下に「↑ 目次」を出す（聴く画面では出さない）。
+- **PC のキー操作**：聴く画面で ← → が前後の行（入力欄・行の選択中は動かない）。
+- **「この曲で掴む形」の見出し記号**：曲02〜09で、目次の記号（A〜H の項目番号）と、飛んだ先の見出しの記号（A〜D）が食い違っていた（例：曲03で「B｜」「C｜」がどちらも「A｜」の節へ飛ぶ）。各項目の記号を「飛んだ先の見出しの記号」に揃えた（記号のない見出しへ飛ぶ曲名の項目は「曲名」）。一つの節に複数の項目があるときは同じ記号が並ぶ。項目の文言は変えていない。
+- **版**：`study.js`・`study.css` の `?v=` を 20261205-01 に上げた（13ページ）。読み込みの検査が固定している `song-tamil-20261008.css`・`reader.js` の版は変えていない。
+- **検査**：`tests/song-study.cjs` に、全10曲で ← → の行移動、各節の次の節・目次へのリンク、目次へ戻るボタン（聴く画面では隠れる）、目次の記号が飛んだ先の見出しと一致することを加えた。全10曲 × 390px・1280px でエラー・横スクロールなし。

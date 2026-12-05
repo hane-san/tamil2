@@ -202,7 +202,7 @@
       stage.replaceChildren(clone);counter.textContent=(current+1)+' / '+sourceLines.length+'行';prev.disabled=current===0;next.disabled=current===sourceLines.length-1;
       record.line=current;record.updated=Date.now();persist();
     }
-    function setMode(value){mode=value;document.body.dataset.studyMode=mode;panel.hidden=mode!=='listen';listenButton.setAttribute('aria-pressed',String(mode==='listen'));readButton.setAttribute('aria-pressed',String(mode==='read'));}
+    function setMode(value){mode=value;document.body.dataset.studyMode=mode;panel.hidden=mode!=='listen';if(typeof toContents!=='undefined'&&mode!=='read')toContents.hidden=true;listenButton.setAttribute('aria-pressed',String(mode==='listen'));readButton.setAttribute('aria-pressed',String(mode==='read'));}
     select.onchange=()=>show(Number(select.value));
     function hashMode(){const hash=location.hash.slice(1);if(hash==='listen'){setMode('listen');}else if(hash){setMode('read');}}
     window.addEventListener('hashchange',hashMode);
@@ -210,6 +210,28 @@
     sourceLines.forEach((line,i)=>{const b=button('この行を聴く画面へ',()=>{show(i);setMode('listen');history.replaceState(null,'','#listen');panel.scrollIntoView({block:'start',behavior:'instant'});select.focus({preventScroll:true});});line.append(b);});
     const footer=el('nav','card lesson-pagination');footer.setAttribute('aria-label','前後の曲');
     const idx=catalog.indexOf(lesson);if(idx>0)footer.append(link('← 前の曲',catalog[idx-1][0]+'.html'));footer.append(link('曲一覧','index.html'));if(idx<9)footer.append(link('次の曲 →',catalog[idx+1][0]+'.html'));main.append(footer);
+    // Long reading pages: each section ends with a link to the next one, and a floating button returns to the song's contents.
+    const indexCard=main.querySelector('.card.index');if(indexCard&&!indexCard.id)indexCard.id='song-contents';
+    const heading=sec=>{const t=(sec.querySelector('h2,h3')?.textContent||sec.id.toUpperCase()).replace(/\s+/g,' ').trim();return t.length>34?t.slice(0,33)+'…':t;};
+    const parts=['a','b','c','d'].map(id=>document.getElementById(id)).filter(Boolean);
+    parts.forEach((sec,i)=>{
+      const nav=el('nav','section-next');nav.setAttribute('aria-label','節の移動');
+      const after=parts[i+1];const recall=document.getElementById('recall-'+page);
+      if(after)nav.append(link('次の節 → '+heading(after),'#'+after.id));
+      else if(recall)nav.append(link('累積復習へ →','#'+recall.id));
+      if(indexCard)nav.append(link('↑ この曲の目次','#'+indexCard.id));
+      sec.append(nav);
+    });
+    const toContents=button('↑ 目次',()=>{(indexCard||intro).scrollIntoView({block:'start'});});
+    toContents.className='to-contents';toContents.hidden=true;toContents.setAttribute('aria-label','この曲の目次へ戻る');document.body.append(toContents);
+    let ticking=false;const place=()=>{ticking=false;toContents.hidden=!(mode==='read'&&window.scrollY>1400);};
+    window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(place);}},{passive:true});
+    // PC: ← → move through the lines while listening (not while typing or choosing a line).
+    document.addEventListener('keydown',e=>{
+      if(mode!=='listen'||e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||''))return;
+      if(e.key==='ArrowRight'){e.preventDefault();show(current+1);}
+      if(e.key==='ArrowLeft'){e.preventDefault();show(current-1);}
+    });
     show(current);
     setMode(location.hash&&location.hash!=='#listen'?'read':'listen');
     if(location.hash){let id=location.hash.slice(1);try{id=decodeURIComponent(id);}catch(_){}document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'});}
