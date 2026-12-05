@@ -221,7 +221,7 @@ hero = align(HERO)
 
 fb = CFG['voice'].get('fallback')
 ALT = CFG.get("alt") if any("a" in c for c in cards) else None
-ALT_HTML = (f'<label class="hi"><input type="checkbox" id="optAltFb" checked>{ALT["label"]}の声がない端末では、{CFG["label"]}の声で{ALT["label"]}の行を読む（発音は近似）</label>') if ALT else ''
+ALT_HTML = (f'<label class="hi"><input type="checkbox" id="optAltFb">{ALT["label"]}の声がない端末では、{CFG["label"]}の声で{ALT["label"]}の行を読む（発音は近似）</label>') if ALT else ''
 if LATIN:  # ラテン文字の言語：ローマ字の層がない。並べる言語があればその行も
     HOWTO = (f"例文は ①{CFG['label']} ②カナ ③訳 ④分解" + (f" ⑤{ALT['label']}（{CFG['label']}と違う語に印）" if ALT else "") + "。"
              + (f"カードをタップすると{CFG['label']}を読み上げ、{ALT['label']}の行をタップしたときだけ{ALT['label']}の声で読みますの。" if ALT

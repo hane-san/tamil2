@@ -14,6 +14,24 @@
   "dataVersion": "fixture-01",
   "launcherVersion": "fixture-01",
   "manifest": "manifest-v50.webmanifest?v=fixture-01",
-  "voice": {"codes": ["id-id"], "prefix": "id", "nameRe": "indonesia"},
-  "alt": {"label": "マレー語", "short": "MY", "code": "ms", "voice": {"codes": ["ms-my"], "prefix": "ms", "nameRe": "malay|melayu"}}
+  "voice": {
+    "codes": [
+      "id-id"
+    ],
+    "prefix": "id",
+    "nameRe": "indonesia"
+  },
+  "alt": {
+    "label": "マレー語",
+    "short": "MY",
+    "code": "ms",
+    "voice": {
+      "codes": [
+        "ms-my"
+      ],
+      "prefix": "ms",
+      "nameRe": "malay|melayu",
+      "hint": "（検査用の案内）"
+    }
+  }
 }

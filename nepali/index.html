@@ -576,7 +576,8 @@ let done = store.get('done', {});
 let pos = store.get('pos', {});
 // A neighbouring language shown beside each sentence (course.json "alt"), read with its own voice.
 const A = C.alt || null, AV = A ? A.voice : null;
-let voice2 = null, altFb = store.get('altFb', true);
+// The alt line is read only in its own voice unless the learner turns the fallback on (off by default, 2026-12-05).
+let voice2 = null, altFb = store.get('altFb', false);
 try{ localStorage.setItem('tamil2-launcher-last-v1', C.code); }catch(e){}
 
 function pickVoice(){
@@ -600,10 +601,10 @@ function isAltVoice(v){ return !!v && !!AV && ((v.lang || '').toLowerCase().repl
 function isOwnVoice(v){ return !!v && ((v.lang || '').toLowerCase().replace('_', '-').startsWith(V.prefix) || new RegExp(V.nameRe, 'i').test(v.name)); }
 function status(){
   const s = $('status');
-  s.textContent = !voice ? 'この端末では' + C.label + 'の音声が見つかりませんでしたの。カードは読めますけれど、読み上げはできませんわ。'
+  s.textContent = !voice ? 'この端末では' + C.label + 'の音声が見つかりませんでしたの。カードは読めますけれど、読み上げはできませんわ。' + (V.hint || '')
     : isOwnVoice(voice) ? '音声：' + voice.name
     : C.label + 'の声がないので、' + (FB ? FB.label : '') + 'の声（' + voice.name + '）で代わりに読んでいますの。文字は同じですけれど、発音は近似ですわ。';
-  if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + 'の行は読み上げません）。' : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
+  if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + 'の行は読み上げません）。' + (AV.hint || '') : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
   s.classList.toggle('warn', !voice || !isOwnVoice(voice) || (!!A && (!voice2 || !isAltVoice(voice2))));
 }
 function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); status(); }
