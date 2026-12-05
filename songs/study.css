@@ -110,3 +110,12 @@ html[data-study-size=large] .line .kana{font-size:.95rem}
   table.reading-table>tbody>tr>td[data-label]{position:relative;padding:7px 12px 7px calc(5.2rem + 22px);min-height:2.6em;line-height:1.7}
   table.reading-table>tbody>tr>td[data-label]::before{position:absolute;left:12px;top:9px;width:5.2rem;margin:0;font-size:.7rem;line-height:1.45;overflow-wrap:anywhere}
 }
+
+/* 2026-12-05 形から聴く：各行の「この行の形」チップ（rules.html の規則へ移るリンク） */
+.rule-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px;padding-top:8px;border-top:1px dashed var(--line)}
+.rule-chips[hidden]{display:none}
+.rule-chips-label{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#6b5b49;margin-right:2px}
+.rule-chip{display:inline-flex;align-items:baseline;gap:6px;min-height:36px;padding:5px 10px;border:1px solid #d9c49c;border-radius:999px;background:#fff7e6;color:#5a3f20;font-size:.8rem;font-weight:700;line-height:1.5;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.rule-chip:hover{background:#fbe9c6}
+.rule-chip-form{font-family:"Noto Sans Tamil","Nirmala UI",sans-serif;color:var(--kumkum);font-weight:700}
+@media print{.rule-chips{display:none!important}}

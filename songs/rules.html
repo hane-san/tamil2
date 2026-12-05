@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08796c">
+<meta name="color-scheme" content="light">
+<title>形から聴く｜歌で学ぶタミル語</title>
+<meta name="description" content="規則を先に読み、10曲の歌詞で確かめ、耳で聞き分ける。タミル語口語の文法を演繹で学ぶページ。">
+<link rel="icon" type="image/png" href="../app-icon.png">
+<link rel="apple-touch-icon" href="../app-icon.png">
+<link rel="manifest" href="../manifest-v50.webmanifest?v=20261129-01">
+<link rel="stylesheet" href="song-tamil-20261008.css?v=20261017-01">
+<link rel="stylesheet" href="study.css?v=20261205-02">
+<link rel="stylesheet" href="rules.css?v=20261205-01">
+</head>
+<body class="rules-page">
+<header class="song-site-header"><a href="./">← 曲一覧</a><a href="../textbook.html">文法教科書 →</a></header>
+<main id="rulesMain" class="rules-main">
+  <section class="card rules-hero">
+    <div class="eyebrow">RULE → STEPS → LYRICS → EARS</div>
+    <h1>形から聴く</h1>
+    <p class="lead">歌詞を一行ずつ読む前に、<strong>語の右端の形</strong>から働きを決める規則を先に置きます。規則 → 判定手順 → 10曲の歌詞で確かめる → 耳で聞き分ける、の順に進みます。</p>
+    <ol class="rules-steps">
+      <li><b>規則</b>：一文の「芯」を読む</li>
+      <li><b>判定手順</b>：右端と右隣の語で働きを決める</li>
+      <li><b>歌詞で確かめる</b>：タップで一行を読み上げる</li>
+      <li><b>聞き分ける</b>：同じ音の語尾をドリルで判定</li>
+    </ol>
+    <p class="study-muted">読み上げは端末のタミル語音声（TTS）で、原曲の歌唱ではありません。原曲は各曲のページから Spotify／YouTube で流せます。</p>
+    <nav class="rules-jumps" aria-label="このページの目次" id="rulesToc"></nav>
+  </section>
+  <section class="card" id="sort">
+    <h2>聞き分けの表：同じ音、違う働き</h2>
+    <p>歌でいちばん迷うのは、同じ音で終わる語です。<mark class="rule">まず左が名詞か動詞かを決め、次に右隣の語を見る</mark>。この二段で、ほとんどの語尾は一つに決まります。</p>
+    <div class="table-scroll"><table class="sort-table">
+      <thead><tr><th>聞こえた右端</th><th>左が名詞・代名詞</th><th>左が動詞</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><t>-உம்</t> <r>-um</r></th><td>「〜も」（<t>நானும்</t> <r>nānum</r> 私も）</td><td>右隣が名詞 → 名詞修飾（<t>வரும் நாட்கள்</t> <r>varum nāṭkaḷ</r>）／文末 → 非過去（<t>காலம் ஓடும்</t> <r>kālam ōḍum</r>）</td></tr>
+        <tr><th scope="row"><t>-ல</t> <r>-la</r></th><td>場所格「〜で・〜の中で」（<t>காதுல</t> <r>kādhula</r>）</td><td>否定「〜ない」（<t>தெரியல</t> <r>theriyala</r>）</td></tr>
+        <tr><th scope="row"><t>-அ</t> <r>-a</r></th><td>口語の目的格「〜を」（<t>கண்ண</t> <r>kaṇṇa</r>）</td><td>不定形「〜すること」（<t>சொல்ல</t> <r>solla</r>）</td></tr>
+        <tr><th scope="row"><t>-ஆ</t> <r>-ā</r></th><td>文末・並列 → 問い（<t>நிஜமா கனவா</t> <r>nijamā kanavā</r>）／右に動詞 → 様態（<t>அழகா சிரிச்சா</t> <r>aḻagā siriccā</r>）</td><td>右に結果の文 → 条件（<t>காத்தடிச்சா</t> <r>kāttaḍiccā</r>）／主語が彼女で文が終わる → 過去（<t>சிரிச்சா</t> <r>siriccā</r>）</td></tr>
+        <tr><th scope="row"><t>-ஏ</t> <r>-ē</r></th><td>語りかける相手 → 呼びかけ（<t>மனசே</t> <r>manasē</r>）／文中 → 強調（<t>ஊரே</t> <r>ūrē</r>）</td><td>強調（<t>பார்த்தே</t> <r>pārttē</r> 見ただけで）</td></tr>
+        <tr><th scope="row"><t>-ஆ…</t> <r>-ā…</r>（否定）</th><td>—</td><td>-mal → 〜せずに／-dha → 〜しない（名詞）／-dhē → 〜しないで</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <div id="rulesBody"><div class="card loading" role="status">規則を読み込んでいます…</div></div>
+  <section class="card drill" id="drill" aria-labelledby="drillTitle">
+    <div class="eyebrow">LISTEN · DECIDE · CHECK</div>
+    <h2 id="drillTitle">聞き分けドリル</h2>
+    <p>歌詞の一行を聴き、<mark class="distinction">印の付いた語の働き</mark>を選びます。答えると、決め手になった「左」と「右隣」が出ます。</p>
+    <div class="drill-controls">
+      <label for="drillFamily">どの聞き分けを練習する？</label>
+      <select id="drillFamily"></select>
+      <div class="drill-toggles">
+        <label><input type="checkbox" id="drillEar"> 耳だけ（答えるまで歌詞を伏せる）</label>
+        <label><input type="checkbox" id="drillSlow"> ゆっくり読む</label>
+      </div>
+    </div>
+    <div class="drill-stage" id="drillStage" aria-live="polite"></div>
+    <details class="drill-stats" id="drillStats"><summary>形ごとの正答（このブラウザに保存）</summary><div></div></details>
+  </section>
+</main>
+<script src="rules-data.js?v=20261205-01"></script>
+<script src="rules.js?v=20261205-01"></script>
+</body>
+</html>
