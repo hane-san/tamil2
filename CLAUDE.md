@@ -16,7 +16,7 @@
 2. `docs/WORKLOG.md`：これまでの作業の要約（新しいものが上）
 3. `README.md`：現在の版・範囲・監査状態
 4. 言語判断：タミル語は `APPROVED_RULES.md`・`REGISTER_AND_KANA_RULES.md`、文法コースは `docs/languages/`（言語一覧・層と検査の規則・言語プロファイル）
-5. 変更ごとの判断の記録：`*_AUDIT.md`（エンジン・選択画面は `NEPALI_LAUNCHER_AUDIT.md`、ロシア語は `RUSSIAN_COURSE_AUDIT.md`、インドネシア語は `INDONESIAN_COURSE_AUDIT.md`）
+5. 変更ごとの判断の記録：`*_AUDIT.md`（エンジン・選択画面は `NEPALI_LAUNCHER_AUDIT.md`、ロシア語は `RUSSIAN_COURSE_AUDIT.md`、インドネシア語は `INDONESIAN_COURSE_AUDIT.md`、歌の「形から聴く」は `SONG_RULES_AUDIT.md`）
 
 ## 変えてはいけないこと
 
@@ -34,7 +34,7 @@
 | 場所 | 中身 |
 |---|---|
 | `index.html` | 言語の選択画面（前回の選択に印、「続きから」でワンタップ再開。自動では開かない） |
-| `songs/` | 歌で学ぶタミル語（全10曲）。`songs/README.md` |
+| `songs/` | 歌で学ぶタミル語（全10曲）。`songs/README.md`。「形から聴く」`rules.html` の実例 `rules-data.js` は生成物（`tools/songs/rules_spec.py` → `npm run build:song-rules`、手で直さない） |
 | `textbook.html` ほか版付き `*-vNN.js` | タミル語の文法教科書（本課・補講・実践パック）。使っている版は `sw.js` の `APP_FILES` が正。古い `sw-v24〜28.js` は端末に登録が残りうるので消さない。文字の大きさの既定は「小」（2026-12-05、利用者の希望）。スマホ幅の詰めは最後に読み込む `styles-compact-v51.css` |
 | `tools/course-engine/` | 文法コースの生成エンジン（`build.py`・`app.js`・`base.css`・`layout.css`・`make_lex.py`・共通部 `common.py`・既定値 `defaults.json`） |
 | `tools/<course>/` | コースの原稿（`course.json`・`content.py`・`items.json`・`lex.json`・`theme.css`） |

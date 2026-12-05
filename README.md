@@ -7,13 +7,13 @@
 - **ロシア語**：文法と例文740（`russian/`）。全18課、ロシア語能力検定4級〜3級の文法。詳細は [RUSSIAN_COURSE_AUDIT.md](RUSSIAN_COURSE_AUDIT.md)。
 - **インドネシア語**：文法と例文740（`indonesian/`）。全16課、インドネシア語技能検定D級〜C級の文法。全文にマレー語の対応文を並べ、マレー語の行をタップするとマレー語の声で読みます。状態は**機械検査済み・ネイティブ確認待ち**です。詳細は [INDONESIAN_COURSE_AUDIT.md](INDONESIAN_COURSE_AUDIT.md)。
 
-タミル語の入口は「歌で学ぶタミル語」です。好きな曲を聴きながら、一行ずつ意味と形を確かめられます。Spotifyの曲URLによる埋め込み、訳の自己テスト、続きと学習メモの保存に対応しています。使い方は [songs/README.md](songs/README.md) を参照してください。
+タミル語の入口は「歌で学ぶタミル語」です。好きな曲を聴きながら、一行ずつ意味と形を確かめられます。「形から聴く」（`songs/rules.html`）では、語の右端の形の規則を先に読み、10曲の歌詞で確かめ、聞き分けドリルで耳を試せます（[SONG_RULES_AUDIT.md](SONG_RULES_AUDIT.md)）。Spotifyの曲URLによる埋め込み、訳の自己テスト、続きと学習メモの保存に対応しています。使い方は [songs/README.md](songs/README.md) を参照してください。
 
 文法教科書は `textbook.html` から開きます。地域横断型の Standard Spoken Tamil（SST）を、タミル文字・形態・発音・カナの役割を分けて学ぶスマートフォン向け教材です。
 
 ## 現在の状態
 
-- 言語の選択画面と文法コース：`v5.13.0-preview`（スマホ幅の詰めと教科書の文字「小」の既定化、`NEPALI_LAUNCHER_AUDIT.md`）。ロシア語コース「文法と例文740」（18課、検定4級〜3級の文法、`RUSSIAN_COURSE_AUDIT.md`）、インドネシア語コース「文法と例文740」（16課、検定D級〜C級の文法、マレー語つき、`INDONESIAN_COURSE_AUDIT.md`）。どちらも機械検査済み・ネイティブ確認待ち（manifest v50、起動先は選択画面）。文法コースは共通エンジン `tools/course-engine/` と言語ごとの原稿 `tools/<course>/` から生成（`npm run build:nepali`）。作業の決まりは `CLAUDE.md`、次にやることは `docs/ROADMAP.md`
+- 言語の選択画面と文法コース：`v5.14.0-preview`（タミル語の歌「形から聴く」：規則 → 歌詞の実例300 → 聞き分けドリル、`SONG_RULES_AUDIT.md`。v5.13 はスマホ幅の詰めと教科書の文字「小」の既定化、`NEPALI_LAUNCHER_AUDIT.md`）。ロシア語コース「文法と例文740」（18課、検定4級〜3級の文法、`RUSSIAN_COURSE_AUDIT.md`）、インドネシア語コース「文法と例文740」（16課、検定D級〜C級の文法、マレー語つき、`INDONESIAN_COURSE_AUDIT.md`）。どちらも機械検査済み・ネイティブ確認待ち（manifest v50、起動先は選択画面）。文法コースは共通エンジン `tools/course-engine/` と言語ごとの原稿 `tools/<course>/` から生成（`npm run build:nepali`）。作業の決まりは `CLAUDE.md`、次にやることは `docs/ROADMAP.md`
 - 公開・監査済みの本課：`v4.1-rc.1`
 - 本課の範囲：PART 0＋第1〜20課
 - アプリ内の補講プレビュー：`v4.7-preview`

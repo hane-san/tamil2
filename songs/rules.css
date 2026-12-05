@@ -1,0 +1,92 @@
+/* 形から聴く (songs/rules.html). Loaded after song-tamil-20261008.css and study.css. */
+.rules-main{width:min(880px,calc(100% - 20px))}
+.rules-hero h1{font-size:clamp(1.9rem,7vw,3rem);margin-bottom:.4rem}
+.rules-steps{margin:.4rem 0 .6rem;padding-left:1.4rem;line-height:1.85}
+.rules-steps li{margin:.15rem 0}
+.rules-jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rules-jumps .study-button{flex:1 1 auto}
+
+/* Sorting table: scrolls inside itself, never the page. */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.sort-table{width:100%;min-width:560px;border-collapse:collapse;font-size:.88rem;line-height:1.7}
+.sort-table th,.sort-table td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top;text-align:left}
+.sort-table thead th{font-size:.8rem;color:var(--peacock-deep);background:#f3ede0;white-space:nowrap}
+.sort-table tbody th{white-space:nowrap;color:var(--kumkum)}
+.sort-table tbody th t{color:var(--kumkum)}
+
+/* Parts and rule cards. */
+.rules-part{margin:22px 0 0}
+.part-title{margin:0 4px .3rem;font-size:1.22rem}
+.part-lead{margin:0 4px 12px;color:#5b5148;font-size:.92rem;line-height:1.85}
+.rule-card{scroll-margin-top:12px}
+.rule-head{display:flex;align-items:baseline;gap:10px}
+.rule-head h3{margin:0;font-size:1.06rem;line-height:1.6}
+.rule-no{flex:none;font-size:.78rem;font-weight:800;color:#fff;background:var(--peacock-deep);border-radius:7px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.rule-core{margin:.7rem 0 .5rem;line-height:1.9}
+.rule-core b{color:var(--kumkum);font-size:.85rem}
+.rule-label{margin:14px 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.06em;color:var(--peacock-deep)}
+.rule-steps{margin:0;padding-left:1.35rem;font-size:.92rem;line-height:1.85}
+.rule-steps li{margin:.2rem 0}
+.rule-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.kind-block{border-top:1px dashed var(--line);margin-top:12px}
+.ex-list{display:grid;gap:8px}
+.ex{background:#fffaf0;border:1px solid #eadcc2;border-left:4px solid var(--turmeric);border-radius:11px;padding:9px 11px}
+.ex-ta{display:block;font-family:"Noto Serif Tamil","Noto Sans Tamil","Nirmala UI",serif;font-size:1.05rem;line-height:1.8;border-bottom:0}
+.ex-ta mark.hit,.drill-line mark.hit{background:#f6dcae;color:#6b2a1f;border-radius:4px;padding:0 2px;box-shadow:inset 0 -2px 0 var(--kumkum)}
+.ex-roman{font-style:italic;color:#6b655a;font-size:.85rem;line-height:1.6;overflow-wrap:anywhere}
+.ex-ja{font-size:.86rem;line-height:1.7;color:#3f362f}
+.ex-form{margin-top:5px;font-size:.84rem;line-height:1.7;color:#4c4339;overflow-wrap:anywhere}
+.ex-song{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:700;color:var(--indigo);text-decoration:none;min-height:32px;line-height:32px}
+.ex-song:hover{text-decoration:underline}
+.ex-more{margin-top:8px;width:100%}
+
+/* Drill. */
+.drill{scroll-margin-top:12px;border-color:var(--line-strong)}
+.drill-controls{display:grid;gap:8px;margin:10px 0 12px}
+.drill-controls label{font-size:.85rem;font-weight:700;color:#4c4339}
+.drill-controls select{min-height:44px;padding:6px 10px;width:100%}
+.drill-toggles{display:flex;flex-wrap:wrap;gap:6px 16px}
+.drill-toggles label{display:flex;align-items:center;gap:7px;min-height:40px;font-weight:600}
+.drill-toggles input{width:20px;height:20px;accent-color:var(--peacock-deep)}
+.drill-stage{background:#fbf6ea;border:1px solid #e6d6b6;border-radius:14px;padding:12px}
+.drill-top{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:var(--peacock-deep);font-variant-numeric:tabular-nums}
+.drill-play{width:100%;margin:8px 0}
+.drill-line{background:#fffdf8;border-radius:10px;padding:10px;border:1px solid #eadcc2}
+.drill-line .ex-ta{font-size:1.15rem}
+.drill-word{font-size:1.05rem}
+.drill-word span{font-size:.8rem;color:#5b5148}
+.drill-q{margin:10px 0 8px;font-weight:700;font-size:.95rem}
+.drill-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.drill-option{min-height:48px;padding:8px 10px;border:1px solid #b8c9bd;border-radius:11px;background:#fff;color:var(--peacock-deep);font-weight:700;font-size:.92rem;line-height:1.5}
+.drill-option:not(:disabled):hover{background:#eaf2e7}
+.drill-option:disabled{opacity:.6}
+.drill-option.correct{opacity:1;background:#dff0e4;border-color:#3c8a5c;color:#1f5a37}
+.drill-option.correct::before{content:"◯ "}
+.drill-option.wrong{opacity:1;background:#f6e0da;border-color:var(--kumkum);color:var(--kumkum)}
+.drill-option.wrong::before{content:"× "}
+.drill-feedback{margin-top:12px;border-radius:12px;padding:10px 12px;border:1px solid}
+.drill-feedback.is-right{background:#eef7f0;border-color:#b9dcc4}
+.drill-feedback.is-wrong{background:#fdf0ec;border-color:#ecc3b8}
+.drill-feedback .verdict{margin:0 0 6px;font-weight:800}
+.drill-feedback.is-right .verdict{color:#1f5a37}
+.drill-feedback.is-wrong .verdict{color:var(--kumkum)}
+.drill-feedback dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.86rem;line-height:1.7}
+.drill-feedback dt{font-weight:800;color:var(--peacock-deep);white-space:nowrap}
+.drill-feedback dd{margin:0;overflow-wrap:anywhere}
+.drill-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.drill-links .primary{flex:1 1 100%}
+.drill-stats{margin-top:12px}
+.drill-stats summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:.88rem;color:var(--peacock-deep);cursor:pointer}
+.stats-list{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:4px}
+.stats-list li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 2px;font-size:.88rem}
+.stats-list b{font-variant-numeric:tabular-nums}
+
+@media(max-width:680px){
+  .rules-main{width:100%;padding-inline:8px}
+  .rules-main .card{padding:15px 13px;border-radius:15px}
+  .rules-hero h1{font-size:1.8rem}
+  .sort-table{font-size:.82rem}
+  .rule-steps{font-size:.88rem}
+  .drill-feedback dl{grid-template-columns:1fr}
+  .drill-feedback dt{margin-top:4px}
+}
