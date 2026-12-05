@@ -123,3 +123,33 @@ body[data-fs=s]{--k:.88}body[data-fs=l]{--k:1.14}body[data-fs=xl]{--k:1.3}
 body[data-mode=split] .prc{order:-1}
 .opts .hi{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;line-height:1.6}
 .opts .hi input{flex:none;margin-top:4px}
+
+/* 課の終わりの前後リンク・単語と例文の検索 */
+.lnav{display:flex;gap:10px;margin:14px 0 6px}
+.lnav a{flex:1 1 0;min-width:0;display:grid;gap:2px;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5}
+.lnav a small{color:var(--mu);font-size:12px}
+.lnav a.ln{text-align:right;border-color:var(--navy);background:var(--navyb);color:var(--navy);font-weight:500}
+.lnav a .rt{display:none}
+.list .lnav{margin-top:6px}
+.lmeta a{color:var(--navy)}
+.findlink{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:0 0 18px;background:var(--bg)}
+.findlink b{color:var(--navy);font-weight:500}.findlink span{font-size:13px;color:var(--mu)}
+.prog{font-size:14px;color:var(--mu);font-weight:400}
+.find{padding:0}
+.find h2{margin:6px 0 10px}.find h3{font-size:15px;margin:18px 0 6px;color:var(--navy)}
+.fbar{display:flex;flex-wrap:wrap;gap:8px}
+.fbar input{flex:1 1 220px;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink)}
+.fbar select{min-height:44px;font-size:15px;padding:0 10px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink)}
+.fsum{font-size:13px;color:var(--mu);margin:8px 0 0}
+.flist{display:grid;gap:6px}
+.fw{appearance:none;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;column-gap:10px;align-items:baseline;text-align:left;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 12px;min-height:44px;cursor:pointer;font:inherit}
+.fw:active,.fw:focus-visible{border-color:var(--navy)}
+.fwt{font-family:var(--sf),sans-serif;font-size:19px;font-weight:500}
+.fwr{color:var(--navy);font-size:14px}
+.fwl{font-size:12px;color:var(--mu);white-space:nowrap}
+.fwm{grid-column:1/-1;font-size:13px;color:var(--mu);line-height:1.5}
+.fs2{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;background:var(--bg)}
+.fsn{font-size:11px;color:var(--mu)}.fst{font-family:var(--sf),sans-serif;font-size:17px}.fsj{font-size:13px;color:var(--mu)}
+.fnote,.fmore{font-size:12.5px;color:var(--mu)}
+.cd2.flash{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.cd2.flash{transition:outline-color .6s}}

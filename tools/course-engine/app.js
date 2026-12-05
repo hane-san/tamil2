@@ -7,7 +7,7 @@ const store = {
   get(k, d){ try{ const v = localStorage.getItem(C.storagePrefix + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(C.storagePrefix + k, JSON.stringify(v)); }catch(e){} }
 };
-let DATA = [], cur = null, token = 0, voice = null;
+let DATA = [], cur = null, token = 0, voice = null, pendingFocus = null, INDEX = null;
 let mode = store.get('mode', 'split');
 let fs = store.get('fs2', 's');
 let hiFallback = store.get('hiFallback', !!(FB && FB.defaultOn));
@@ -119,7 +119,7 @@ function renderCards(L){
     lastS = d.s || '';
     const el = document.createElement('article');
     el.className = 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
-    el.dataset.t = d.t; el.setAttribute('aria-label', d.id + 'を読み上げる');
+    el.dataset.t = d.t; el.dataset.id = d.id; el.setAttribute('aria-label', d.id + 'を読み上げる');
     add(el, 'no', d.id);
     add(el, 'tx', d.t, C.code, C.dir); add(el, 'ro', d.r, C.code + '-Latn'); add(el, 'ka', d.k); add(el, 'ja', d.j);
     if(d.m) el.appendChild(chips(d.m));
@@ -127,6 +127,79 @@ function renderCards(L){
     el.addEventListener('click', () => one(el));
     el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el); } });
     list.appendChild(el);
+  }
+  // The end of the cards: go on to the next lesson without scrolling back to the top.
+  const nav = sec.querySelector('.exp .lnav');
+  if(nav) list.appendChild(nav.cloneNode(true));
+  if(pendingFocus){
+    const el = list.querySelector('[data-id="' + pendingFocus + '"]');
+    pendingFocus = null;
+    if(el){
+      if(mode === 'read'){ mode = 'split'; applyMode(); }
+      el.scrollIntoView({ block: 'center' });
+      el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600);
+    }
+  }
+}
+// ---- Word book and search (built from cards.json: forms, romanisation, and the gloss meanings) ----
+const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ё/g, 'е').toLowerCase();
+const PUNCT = /^[()（）]+|[()（）।?,.!？、。！]+$/gu;
+function buildIndex(){
+  const words = new Map(), sents = [];
+  const latin = /[A-Za-zÀ-ɏḀ-ỿʹʺ]/u, japanese = /[ぁ-んァ-ヶ一-龯〈〉]/u;
+  for(const c of DATA){
+    const meaning = {};
+    for(let seg of c.g.split(/[｜〕→]/u)){
+      seg = seg.split('※')[0].replace(/〔/gu, ' ').trim();
+      const toks = seg.split(/\s+/u).filter(Boolean); let i = 0; const lat = [];
+      while(i < toks.length && latin.test(toks[i]) && !japanese.test(toks[i])) lat.push(toks[i++]);
+      const rest = toks.slice(i).join(' ').trim();
+      if(!lat.length || !rest) continue;
+      const keys = [lat.join('')].concat(lat.length > 1 ? lat : []);
+      for(const k of keys){ const key = k.replace(/[＋+]/gu, '').replace(PUNCT, '').normalize('NFC').toLowerCase(); if(!(key in meaning)) meaning[key] = rest; }
+    }
+    const t = c.t.split(/\s+/u).map(w => w.replace(PUNCT, '')), r = c.r.split(/\s+/u).map(w => w.replace(PUNCT, ''));
+    t.forEach((w, i) => {
+      if(!w) return;
+      const key = w.toLowerCase();
+      const rr = r[i] || '';
+      const m = meaning[rr.normalize('NFC').toLowerCase()] || '';
+      const e = words.get(key);
+      if(e){ e.n++; if(!e.m && m) e.m = m; }
+      else words.set(key, { t: w, r: rr, m, L: c.L, id: c.id, n: 1, f: fold(w + ' ' + rr) + ' ' + m });
+    });
+    sents.push({ c, f: fold(c.t + ' ' + c.r) + ' ' + c.j });
+  }
+  INDEX = { words: [...words.values()], sents };
+}
+function renderFind(){
+  if(!INDEX){ if(DATA.length) buildIndex(); else { $('fsum').textContent = '読み込み中ですの…'; return; } }
+  const q = fold($('fq').value.trim()), L = $('fl').value;
+  let ws = INDEX.words.filter(w => (L === '' || String(w.L) === L) && (!q || w.f.includes(q)));
+  const ss = q ? INDEX.sents.filter(s => (L === '' || String(s.c.L) === L) && s.f.includes(q)) : [];
+  $('fsum').textContent = (L === '' ? '全課' : '第' + L + '課の新出語') + '：単語 ' + ws.length + '語' + (q ? '・例文 ' + ss.length + '文' : '（例文は言葉を入れると探しますの）');
+  const wl = $('fwords'); wl.replaceChildren();
+  for(const w of ws.slice(0, q || L !== '' ? 300 : 120)){
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'fw';
+    const s1 = document.createElement('span'); s1.className = 'fwt'; s1.lang = C.code; if(C.dir) s1.dir = C.dir; s1.textContent = w.t;
+    const s2 = document.createElement('span'); s2.className = 'fwr'; s2.lang = C.code + '-Latn'; s2.textContent = w.r;
+    const s3 = document.createElement('span'); s3.className = 'fwm'; s3.textContent = w.m;
+    const s4 = document.createElement('span'); s4.className = 'fwl'; s4.textContent = '第' + w.L + '課' + (w.n > 1 ? '・' + w.n + '回' : '');
+    b.append(s1, s2, s4, s3);
+    b.setAttribute('aria-label', w.t + 'を読み上げる');
+    b.addEventListener('click', () => { stop(); speak(w.t); });
+    wl.appendChild(b);
+  }
+  if(!q && L === '' && ws.length > 120){ const p = document.createElement('p'); p.className = 'fmore'; p.textContent = '先頭の120語を表示中。言葉を入れるか課を選ぶと、全部から探しますわ。'; wl.appendChild(p); }
+  const sl = $('fsents'); sl.replaceChildren();
+  for(const s of ss.slice(0, 60)){
+    const a = document.createElement('a'); a.className = 'fs2'; a.href = '#l' + s.c.L;
+    const n = document.createElement('span'); n.className = 'fsn'; n.textContent = s.c.id;
+    const t = document.createElement('span'); t.className = 'fst'; t.lang = C.code; if(C.dir) t.dir = C.dir; t.textContent = s.c.t;
+    const j = document.createElement('span'); j.className = 'fsj'; j.textContent = s.c.j;
+    a.append(n, t, j);
+    a.addEventListener('click', () => { pendingFocus = s.c.id; });
+    sl.appendChild(a);
   }
 }
 function applyMode(){
@@ -143,6 +216,7 @@ function refreshToc(){
     b.textContent = on ? '終えましたわ ✓（押すと取り消し）' : 'この課を終えましたわ';
   });
   document.querySelectorAll('nav.lessons a').forEach(a => a.classList.toggle('done', !!done[a.dataset.l]));
+  $('prog').textContent = '（完了 ' + M.lessons.filter(l => done[l.L]).length + '／' + M.lessons.length + '）';
   const next = M.lessons.find(l => !done[l.L]);
   const box = $('nextBox'); box.replaceChildren();
   const a = document.createElement('a');
@@ -167,14 +241,18 @@ function route(){
   let target = 'toc';
   const m = /^l(\d+)$/.exec(h);
   if(m && $('l' + m[1])) target = Number(m[1]);
-  cur = target === 'toc' ? null : target;
+  const f = /^find(?:-l(\d+))?$/.exec(h);
+  if(f){ target = 'find'; if(f[1] !== undefined){ $('fl').value = f[1]; $('fq').value = ''; } }
+  cur = typeof target === 'number' ? target : null;
   $('toc').hidden = target !== 'toc';
+  $('find').hidden = target !== 'find';
+  if(target === 'find') renderFind();
   document.querySelectorAll('.lesson').forEach(s => s.hidden = String(s.dataset.l) !== String(target));
   document.querySelectorAll('nav.lessons a').forEach(a => a.classList.toggle('cur', a.dataset.l === String(target)));
   const pill = document.querySelector('nav.lessons a.cur');
   const nav = document.querySelector('nav.lessons');
   if(pill && nav) nav.scrollLeft = pill.offsetLeft - nav.clientWidth / 2 + pill.offsetWidth / 2;
-  document.body.classList.toggle('inlesson', target !== 'toc');
+  document.body.classList.toggle('inlesson', typeof target === 'number');
   if(cur !== null){ renderCards(cur); store.set('last', cur); }
   restorePos();
 }
@@ -228,6 +306,14 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
   const hb = $('optHi');
   if(hb){ hb.checked = hiFallback; hb.addEventListener('change', () => { hiFallback = hb.checked; store.set('hiFallback', hiFallback); updVoice(); }); }
 }
+$('fq').addEventListener('input', renderFind);
+$('fl').addEventListener('change', renderFind);
+// PC: ← → move between lessons (not while typing).
+document.addEventListener('keydown', e => {
+  if(cur === null || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test((e.target.tagName || ''))) return;
+  if(e.key === 'ArrowRight' && $('l' + (cur + 1))) location.hash = '#l' + (cur + 1);
+  if(e.key === 'ArrowLeft' && cur > 0) location.hash = '#l' + (cur - 1);
+});
 window.addEventListener('hashchange', route);
 {
   // Opening the course without a lesson in the address resumes the last lesson.
@@ -236,6 +322,6 @@ window.addEventListener('hashchange', route);
 }
 applyMode(); refreshToc(); route();
 fetch('cards.json?v=' + DATA_VERSION).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { DATA = d; if(cur !== null){ renderCards(cur); restorePos(); } })
+  .then(d => { DATA = d; INDEX = null; if(cur !== null){ renderCards(cur); restorePos(); } if(!$('find').hidden) renderFind(); })
   .catch(() => { document.querySelectorAll('.list').forEach(l => { l.textContent = '例文を読み込めませんでしたの。ページを開き直してくださいませ。'; }); });
 }
