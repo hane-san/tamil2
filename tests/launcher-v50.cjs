@@ -7,13 +7,15 @@ const failures = [];
 let assertions = 0;
 const VERSION = "20261129-01";
 const NE_VERSION = "20261205-01"; // Nepali cards.json data version
-const CACHE_VERSION = "20261205-08"; // bump with every runtime change, even when no data changes
+const CACHE_VERSION = "20261205-09"; // bump with every runtime change, even when no data changes
 function assert(condition, message) { assertions += 1; if (!condition) failures.push(message); }
 const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
 
 // 1. Launcher: one tap to either language, no automatic redirect.
 const launcher = read("index.html");
 assert(launcher.includes('href="songs/?v=20261017-01"'), "launcher must link to the Tamil song library");
+assert(launcher.includes(`href="tamil/?v=${VERSION}"`) && launcher.includes('data-course="tagr:"'), "launcher must link to the Tamil grammar course");
+assert(!launcher.includes('href="textbook.html"'), "the former textbook is reached through the grammar course, not a separate link");
 assert(launcher.includes(`href="nepali/?v=${VERSION}"`), "launcher must link to the Nepali course");
 assert(!/http-equiv="refresh"/i.test(launcher), "launcher must not auto-redirect with meta refresh");
 assert(!/location\.replace/.test(launcher), "launcher must not auto-redirect with location.replace");
@@ -41,13 +43,28 @@ assert(launcher.includes(`manifest-v50.webmanifest?v=${VERSION}`), "launcher mus
   assert(!cont.hidden && cont.getAttribute("href") === `russian/?v=${VERSION}#l12` && cont.textContent.includes("ロシア語") && cont.textContent.includes("第12課"), "continue button must open the last Russian lesson");
   w = bootLauncher({ "tamil2-launcher-last-v1": "ta" });
   assert(w.document.getElementById("cont").getAttribute("href") === "songs/?v=20261017-01", "continue button must open the Tamil songs");
+  // The Tamil card splits into songs and grammar; both are one tap from the launcher.
+  const ways = [...w.document.querySelectorAll('.lang.ta .way')].map(a => a.getAttribute("href"));
+  assert(ways.join() === `songs/?v=20261017-01,tamil/?v=${VERSION}`, "the Tamil card must offer songs and grammar");
+  w = bootLauncher({ "tamil2-launcher-last-v1": "tg", "tagr:last": "5" });
+  cont = w.document.getElementById("cont");
+  assert(!cont.hidden && cont.getAttribute("href") === `tamil/?v=${VERSION}#l5` && cont.textContent.includes("文法から学ぶ") && cont.textContent.includes("第5課"), "continue button must open the last Tamil grammar lesson");
+  // Someone who last chose the former textbook continues in the grammar course.
   w = bootLauncher({ "tamil2-launcher-last-v1": "tb" });
   cont = w.document.getElementById("cont");
-  assert(cont.getAttribute("href") === "textbook.html" && cont.textContent.includes("文法教科書"), "continue button must open the Tamil textbook");
+  assert(!cont.hidden && cont.getAttribute("href") === `tamil/?v=${VERSION}` && cont.textContent.includes("文法から学ぶ"), "a remembered textbook choice must continue in the grammar course");
   const ne = w.document.querySelector('.lang[data-lang="ne"]');
   ne.addEventListener("click", e => e.preventDefault());
   ne.click();
   assert(w.localStorage.getItem("tamil2-launcher-last-v1") === "ne", "choosing a language must remember it");
+  // The launcher (the app's start page) registers the offline worker over http(s) only.
+  const registered = [];
+  const bootWithWorker = url => new JSDOM(launcher, { url, runScripts: "dangerously", beforeParse(win) {
+    Object.defineProperty(win.navigator, "serviceWorker", { value: { register: (src) => { registered.push([url, src]); return Promise.resolve(); } } });
+  } });
+  bootWithWorker("https://tamil2.local/");
+  bootWithWorker("file:///tamil2/index.html");
+  assert(registered.length === 1 && registered[0][1] === "sw.js" && registered[0][0].startsWith("https:"), "the launcher must register sw.js over http(s) and not from file://");
 }
 
 // 2. Manifest and wiring.
@@ -56,7 +73,29 @@ assert(manifest.start_url === `./?v=${VERSION}`, "manifest v50 must start at the
 assert(manifest.scope === "./", "manifest scope must stay ./");
 assert(read("songs/index.html").includes(`../manifest-v50.webmanifest?v=${VERSION}`), "song library must use manifest v50");
 assert(read("songs/index.html").includes(`href="../?v=${VERSION}"`), "song library must link back to the launcher");
-assert(read("textbook.html").includes("manifest-v50.webmanifest"), "textbook must use manifest v50");
+assert(read("textbook.html").includes("manifest-v50.webmanifest"), "the former textbook address must use manifest v50");
+// 2a. The former textbook address forwards each old chapter link to the lesson that now holds it.
+{
+  const { spawnSync } = require("node:child_process");
+  const run = spawnSync("python3", ["-c", "import json,sys; sys.path.insert(0,'tools/tamil'); import make_items; print(json.dumps(make_items.LESSONS))"], { cwd: root, encoding: "utf8" });
+  assert(run.status === 0, `make_items.LESSONS must load: ${run.stderr}`);
+  const lessons = run.status === 0 ? JSON.parse(run.stdout) : [];
+  const lessonOf = key => lessons.findIndex(units => units.includes(key));
+  const forward = hash => {
+    const vc = new VirtualConsole();
+    const dom = new JSDOM(read("textbook.html"), { url: "https://tamil2.local/textbook.html" + hash, runScripts: "dangerously", virtualConsole: vc });
+    return dom.window.document.getElementById("go").getAttribute("href");
+  };
+  for (let n = 0; n <= 20; n++) {
+    const L = lessonOf(n === 0 ? "P0" : `L${n}`);
+    assert(L >= 0 && forward(`#ch=${n}&view=read`) === `tamil/?v=${VERSION}#l${L}`, `textbook #ch=${n} must open grammar lesson ${L}`);
+  }
+  for (const code of "ABCDEFGH") {
+    const L = lessonOf(code);
+    assert(L >= 0 && forward(`#supp=${code}`) === `tamil/?v=${VERSION}#l${L}`, `textbook supplement ${code} must open grammar lesson ${L}`);
+  }
+  assert(forward("") === `tamil/?v=${VERSION}` && forward("#settings") === `tamil/?v=${VERSION}`, "other textbook addresses open the grammar course contents");
+}
 const sw = read("sw.js");
 assert(sw.includes(`tamil2-launcher-${CACHE_VERSION}`), "service worker cache name must change for this release");
 for (const f of ["./manifest-v50.webmanifest", "./nepali/", "./nepali/index.html", `./nepali/cards.json?v=${NE_VERSION}`]) {

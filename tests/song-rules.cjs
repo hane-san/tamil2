@@ -14,6 +14,9 @@ let checks=0;const ok=(cond,msg)=>{assert(cond,msg);checks++;};const eq=(a,b,msg
 
 // 1. The data file is exactly what the generator makes from the lessons and the spec.
 execFileSync('python3',[path.join(root,'tools/songs/build_rules.py'),'--check'],{stdio:'pipe'});checks++;
+// Lessons of the Tamil grammar course (tamil/index.html sections #l0…), the target of each rule's link.
+const grammarLessons=new Set([...fs.readFileSync(path.join(root,'tamil/index.html'),'utf8').matchAll(/<section class="lesson" id="l(\d+)"/g)].map(m=>Number(m[1])));
+ok(grammarLessons.size>=15,'the grammar course has its lessons');
 const D=(()=>{const w={};new Function('window',dataSrc)(w);return w.SONG_RULES;})();
 eq(D.songs.length,10,'ten songs');
 eq(D.parts.map(p=>p[0]).join(),'noun,link,end','three parts in deductive order');
@@ -21,7 +24,7 @@ const kindRule={};
 D.rules.forEach(([id,part,title,core,steps,ch,kinds])=>{
   ok(D.parts.some(p=>p[0]===part),id+' belongs to a part');
   ok(title&&core&&steps.length>=2,id+' has a core and at least two decision steps');
-  ok(Array.isArray(ch)&&ch.every(n=>Number.isInteger(n)&&n>=1&&n<=20),id+' textbook chapters are 1–20');
+  ok(Array.isArray(ch)&&ch.every(n=>Number.isInteger(n)&&grammarLessons.has(n)),id+' grammar lessons exist in tamil/');
   kinds.forEach(k=>{ok(!kindRule[k],k+' belongs to one rule only');kindRule[k]=id;});
 });
 eq(Object.keys(kindRule).sort().join(),Object.keys(D.kinds).sort().join(),'every kind has a rule and a label');
@@ -133,8 +136,8 @@ async function bootSong(file,withRules){
     const card=d.getElementById('r-'+id);ok(card,'card r-'+id);
     eq(card.querySelector('.rule-core mark').textContent,core,id+' core first');
     eq(card.querySelectorAll('.rule-steps li').length,steps.length,id+' decision steps');
-    const tb=[...card.querySelectorAll('a[href^="../textbook.html"]')].map(a=>a.getAttribute('href'));
-    eq(tb.join(),ch.map(n=>'../textbook.html#ch='+n+'&view=read').join(),id+' textbook links match its chapters');
+    const tb=[...card.querySelectorAll('a[href^="../tamil/"]')].map(a=>a.getAttribute('href'));
+    eq(tb.join(),ch.map(n=>'../tamil/?v=20261129-01#l'+n).join(),id+' grammar-course links match its lessons');
   });
   d.querySelectorAll('.ex-song').forEach(a=>{
     const [file,hash]=a.getAttribute('href').split('#');const n=Number(hash.replace('lyric-',''));

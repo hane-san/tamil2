@@ -112,7 +112,8 @@ def transliterate_ta(value: str) -> str:
 
 FIELD_ALIASES = {
     "target": ("target", "native", "text", "tamil", "targetTamil", "targetText", "現地文字"),
-    "roman": ("roman", "structured", "structuredRoman", "romanization", "ローマ字"),
+    # 構造ローマ字を持つ素材（タミル語）は、表示用の roman（発音ローマ字）より構造ローマ字を優先して検査する。
+    "roman": ("structuredRoman", "structured", "roman", "romanization", "ローマ字"),
     "orthographic": ("orthographic", "orthographicRoman"),
     "pronunciation": ("pronunciation", "pronunciationRoman"),
     "katakana": ("katakana", "kana", "カナ"),

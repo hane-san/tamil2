@@ -1,0 +1,22 @@
+{
+  "code": "ta",
+  "label": "タミル語",
+  "subtitle": "文法と例文{N}",
+  "title": "タミル語 文法と例文{N}",
+  "outDir": "tamil",
+  "scriptName": "タミル文字",
+  "scriptRegex": "[\\u0B80-\\u0BFF]",
+  "googleFont": "Noto+Sans+Tamil",
+  "themeColor": "#0f5d5a",
+  "storagePrefix": "tagr:",
+  "dataVersion": "20261205-01",
+  "launcherVersion": "20261129-01",
+  "manifest": "manifest-v50.webmanifest?v=20261129-01",
+  "voice": {
+    "codes": [
+      "ta-in"
+    ],
+    "prefix": "ta",
+    "nameRe": "tamil|தமிழ்|valluvar|pallavi"
+  }
+}

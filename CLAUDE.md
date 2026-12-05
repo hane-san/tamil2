@@ -1,6 +1,6 @@
 # tamil2 — 作業ガイド（Claude Code／Codex 共通）
 
-スマートフォン向けの静的な語学教材（GitHub Pages で公開）。入口 `index.html` は言語の選択画面で、タミル語（`songs/` 歌教材・`textbook.html` 文法教科書）と、文法コース（`nepali/`・`russian/`・`indonesian/`）に分かれる。文法コースは共通エンジン `tools/course-engine/` で、言語ごとの原稿 `tools/<course>/` から生成する。
+スマートフォン向けの静的な語学教材（GitHub Pages で公開）。入口 `index.html` は言語の選択画面。タミル語は一つの入口から「歌から学ぶ」（`songs/`）と「文法から学ぶ」（`tamil/`）に分かれる。ほかは文法コース（`nepali/`・`russian/`・`indonesian/`）。文法コースはタミル語も含めて共通エンジン `tools/course-engine/` で、言語ごとの原稿 `tools/<course>/` から生成する。
 
 ## 会話のしかた（このリポジトリで作業するときの約束）
 
@@ -16,7 +16,7 @@
 2. `docs/WORKLOG.md`：これまでの作業の要約（新しいものが上）
 3. `README.md`：現在の版・範囲・監査状態
 4. 言語判断：タミル語は `APPROVED_RULES.md`・`REGISTER_AND_KANA_RULES.md`、文法コースは `docs/languages/`（言語一覧・層と検査の規則・言語プロファイル）
-5. 変更ごとの判断の記録：`*_AUDIT.md`（エンジン・選択画面は `NEPALI_LAUNCHER_AUDIT.md`、ロシア語は `RUSSIAN_COURSE_AUDIT.md`、インドネシア語は `INDONESIAN_COURSE_AUDIT.md`、歌の「形から聴く」は `SONG_RULES_AUDIT.md`）
+5. 変更ごとの判断の記録：`*_AUDIT.md`（エンジン・選択画面は `NEPALI_LAUNCHER_AUDIT.md`、タミル語の文法コースは `TAMIL_COURSE_AUDIT.md`、ロシア語は `RUSSIAN_COURSE_AUDIT.md`、インドネシア語は `INDONESIAN_COURSE_AUDIT.md`、歌の「形から聴く」は `SONG_RULES_AUDIT.md`）
 
 ## 変えてはいけないこと
 
@@ -24,7 +24,7 @@
 2. **一語形一読み**：同じ綴りには、どの課でも同じローマ字・同じカナ。テストで固定している。
 3. **語形を発明しない**：新しい例文は、検証済みの語形と課が教える規則の組み合わせだけ。確信のない形は【要確認】として報告し、監査記録に残す。隣の高資源言語の形を混ぜない（ネパール語にヒンディー語、ロシア語にウクライナ語、インドネシア語とマレー語の相互、カザフ語にトルコ語など）。
 4. **公開済みの言語データを黙って変えない**：現地文字・訳・問題・正答・進捗キー（localStorage のキー）は、明示の指示と監査記録なしに変えない。
-5. **生成物を手で直さない**：`nepali/`・`russian/`・`indonesian/` など文法コースの出力は `tools/course-engine/build.py` で作る。フックが直接の編集を止める。
+5. **生成物を手で直さない**：`tamil/`・`nepali/`・`russian/`・`indonesian/` など文法コースの出力は `tools/course-engine/build.py` で作る。フックが直接の編集を止める。
 6. **テストを弱めない・飛ばさない**：落ちたら原因を直す。仕様が変わったときだけ、理由を監査記録に書いてテストを更新する。
 7. **公開リポジトリに個人情報を入れない**：呼び名、メール、Notion のページID、私的な運用の詳細など。例文の人名も一般的な名前にする。
 8. **ネイティブ確認済みと書かない**：端末の読み上げはネイティブ監査の代わりにならない。状態は「機械検査済み・ネイティブ確認待ち」。
@@ -35,10 +35,10 @@
 |---|---|
 | `index.html` | 言語の選択画面（前回の選択に印、「続きから」でワンタップ再開。自動では開かない） |
 | `songs/` | 歌で学ぶタミル語（全10曲）。`songs/README.md`。「形から聴く」`rules.html` の実例 `rules-data.js` は生成物（`tools/songs/rules_spec.py` → `npm run build:song-rules`、手で直さない） |
-| `textbook.html` ほか版付き `*-vNN.js` | タミル語の文法教科書（本課・補講・実践パック）。使っている版は `sw.js` の `APP_FILES` が正。古い `sw-v24〜28.js` は端末に登録が残りうるので消さない。文字の大きさの既定は「小」（2026-12-05、利用者の希望）。スマホ幅の詰めは最後に読み込む `styles-compact-v51.css` |
+| `textbook.html` | 旧タミル語文法教科書の住所。`#ch=N`・`#supp=X` を「文法から学ぶ」の該当の課へ転送するだけ（対応表は `tools/tamil/make_items.py` の `LESSONS`、テストが照合）。教科書の本体は v5.16 で外した（`TAMIL_COURSE_AUDIT.md`）。古い `sw-v24〜28.js` は端末に登録が残りうるので消さない。オフライン用の `sw.js` は選択画面が登録する |
 | `tools/course-engine/` | 文法コースの生成エンジン（`build.py`・`app.js`・`base.css`・`layout.css`・`make_lex.py`・共通部 `common.py`・既定値 `defaults.json`） |
 | `tools/<course>/` | コースの原稿（`course.json`・`content.py`・`items.json`・`lex.json`・`theme.css`） |
-| `nepali/`・`russian/`・`indonesian/` | 生成物（`index.html`・`cards.json`）。手で直さない。ロシア語は `tools/russian/sentences.txt` → `make_items.py`（ローマ字・カナは `ruphon.py`）→ `items.json` → エンジン（`npm run build:russian`）。インドネシア語も同じ型で、カナは `idphon.py`、分解訳は `vocab.tsv`（`npm run build:indonesian`） |
+| `tamil/`・`nepali/`・`russian/`・`indonesian/` | 生成物（`index.html`・`cards.json`）。手で直さない。ロシア語は `tools/russian/sentences.txt` → `make_items.py`（ローマ字・カナは `ruphon.py`）→ `items.json` → エンジン（`npm run build:russian`）。インドネシア語も同じ型で、カナは `idphon.py`、分解訳は `vocab.tsv`（`npm run build:indonesian`）。タミル語は凍結した教科書データ `tools/tamil/source.json` → `make_items.py`（語形を作らず、課の割り当て・分解訳・層の検査だけ）→ `items.json` → エンジン（`npm run build:tamil`）。`source.json` の層の食い違いは `make_items.py` の `CORRECTIONS` で直し、監査記録に残す |
 | `tools/lang-check/` | 層と一語形一読みの機械検査 `layers_check.py`（多言語対応の登録簿 `langs.py`） |
 | `tests/` | すべての検査。`courses-v51.cjs` は全コースと検査用の架空コース（`tests/fixtures/`）を自動で検査する |
 | `.claude/` | このリポジトリ用のスキル・コマンド・フック・権限 |
