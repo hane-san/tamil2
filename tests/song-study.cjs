@@ -37,6 +37,24 @@ async function boot(file,options={}){
   assert.equal(d.querySelectorAll('.listen-stage button').length,1,'cloning does not copy navigation controls');
   const saved=JSON.parse(w.localStorage.getItem('tamil-song-study-v1'));
   assert.equal(saved[file.slice(0,2)].line,1,'line saved per song');
+  // PC keys move through lines while listening.
+  d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));assert.equal(select.value,'2',file+' ArrowRight goes to the next line');
+  d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));assert.equal(select.value,'1',file+' ArrowLeft goes back');
+  // Each section ends with a link to the next section (or the cumulative review) and back to the song's contents.
+  const secs=['a','b','c','d'].map(id=>d.getElementById(id)).filter(Boolean);
+  assert.equal(secs.length,4,file+' has sections a-d');
+  secs.forEach((sec,i)=>{
+    const links=[...sec.querySelectorAll(':scope>.section-next a')].map(a=>a.getAttribute('href'));
+    assert(links.includes(i<3?'#'+secs[i+1].id:'#recall-'+file.slice(0,2)),file+' section '+sec.id+' links onward');
+    assert(links.includes('#song-contents'),file+' section '+sec.id+' links back to the contents');
+  });
+  const back=d.querySelector('.to-contents');assert(back&&back.hidden,file+' has a hidden back-to-contents button while listening');
+  // Contents labels match the section each entry opens.
+  d.querySelectorAll('#song-contents a[href^="#"]').forEach(a=>{
+    const target=d.getElementById(a.getAttribute('href').slice(1));const label=a.textContent.split('｜')[0];
+    const heading=target&&target.querySelector('h2');if(!heading||!a.textContent.includes('｜')||!heading.textContent.includes('｜'))return;
+    assert.equal(label,heading.textContent.split('｜')[0].trim(),file+' contents label '+label+' must match the heading it opens');
+  });
   const note=d.querySelector('#song-note');note.value='語尾をもう一度聴く';note.dispatchEvent(new w.Event('input'));
   assert.equal(JSON.parse(w.localStorage.getItem('tamil-song-study-v1'))[file.slice(0,2)].note,note.value,'notes save while typing without requiring blur');
   assert.equal(d.querySelector('#songMain').getAttribute('aria-busy'),'false');
