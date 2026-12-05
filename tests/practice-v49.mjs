@@ -186,7 +186,7 @@ before.forEach((baseChapter, index) => {
 // ------------------------------------------------------------------- shipping
 
 const indexHtml = fs.readFileSync(path.join(root, "textbook.html"), "utf8");
-for (const file of ["practice-v49.js", "practice-ui-v49.js"]) {
+for (const file of ["practice-v49.js", "practice-ui-v51.js"]) {
   assert(indexHtml.includes(`src="${file}"`), `textbook.html does not load ${file}`);
 }
 assert(indexHtml.includes('href="styles-practice-v49.css"'), "textbook.html does not load styles-practice-v49.css");
@@ -195,12 +195,12 @@ assert(
   "practice-v49.js must load before curriculum-v41.js freezes the chapter list"
 );
 assert(
-  indexHtml.indexOf('src="app-v28.js"') < indexHtml.indexOf('src="practice-ui-v49.js"'),
-  "practice-ui-v49.js must load after the lesson app it extends"
+  indexHtml.indexOf('src="app-v28.js"') < indexHtml.indexOf('src="practice-ui-v51.js"'),
+  "practice-ui-v51.js must load after the lesson app it extends"
 );
 
 const serviceWorker = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-for (const file of ["practice-v49.js", "practice-ui-v49.js", "styles-practice-v49.css"]) {
+for (const file of ["practice-v49.js", "practice-ui-v51.js", "styles-practice-v49.css"]) {
   assert(serviceWorker.includes(`"./${file}"`), `sw.js does not cache ${file}`);
 }
 
@@ -208,7 +208,7 @@ const app = fs.readFileSync(path.join(root, "app-v28.js"), "utf8");
 assert(app.includes("window.TAMIL_APP_V28"), "app-v28.js must expose the redraw hook the practice UI uses");
 assert(app.includes("resetChapterQuiz"), "app-v28.js must expose a per-lesson quiz reset");
 
-const ui = fs.readFileSync(path.join(root, "practice-ui-v49.js"), "utf8");
+const ui = fs.readFileSync(path.join(root, "practice-ui-v51.js"), "utf8");
 assert(ui.includes("data-tts"), "scene cards must play through the audited Tamil-only TTS path");
 assert(ui.includes("tamil-practice-drills-v49"), "drill progress must use its own storage key");
 assert(!ui.includes("tamil-verb-engine-v2"), "the practice layer must not write the published lesson storage key");
@@ -228,6 +228,16 @@ if (/\.supplement-bottom-nav\s*\{[^}]*display\s*:/u.test(supplementStyles)) {
     "styles-practice-v49.css must load after styles-supplements-v46.css to win the cascade"
   );
 }
+
+assert(
+  /stored\.sizeChosen === true && [^\n]*: "small",/u.test(ui) && /prefs\.sizeChosen = true;/u.test(ui),
+  "the small text size is the default until the learner picks a size (v5.13)"
+);
+assert(
+  indexHtml.includes('href="styles-compact-v51.css"') &&
+    indexHtml.indexOf('href="styles-practice-v49.css"') < indexHtml.indexOf('href="styles-compact-v51.css"'),
+  "styles-compact-v51.css (phone layout) must load last"
+);
 
 const styles = fs.readFileSync(path.join(root, "styles-practice-v49.css"), "utf8");
 assert(/data-text-size="large"/u.test(styles), "text size control needs its large-size rules");

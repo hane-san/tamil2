@@ -1,5 +1,5 @@
 [
  {"set": 1, "setTitle": "検査1", "target": "Saya makan nasi.", "alt": "Saya makan nasi.", "katakana": "サヤ マカン ナシ。", "ja": "私はご飯を食べます。", "gloss": "saya 私｜makan 食べる｜nasi ご飯"},
  {"set": 1, "setTitle": "検査1", "target": "Saya mau ke kantor.", "alt": "Saya mahu ke pejabat.", "katakana": "サヤ マウ ク カントル。", "ja": "私は事務所へ行きたい。", "gloss": "saya 私｜mau 〜したい｜ke 〜へ｜kantor 事務所"},
- {"set": 2, "setTitle": "検査2", "target": "Dia membaca buku.", "alt": "Dia membaca buku.", "katakana": "ディア ムンバチャ ブク。", "ja": "彼は本を読みます。", "gloss": "dia 彼｜membaca 読む〈meN-＋baca〉｜buku 本", "m": [{"w": "membaca", "lemma": "baca", "pre": "mem", "stem": "baca", "end": "", "tag": "meN-動詞", "new": true}]}
+ {"set": 2, "setTitle": "検査2", "target": "Dia membaca buku.", "alt": "Dia membaca buku.", "katakana": "ディア ムンバチャ ブク。", "ja": "彼は本を読みます。", "gloss": "dia 彼｜membaca 読む〈meN-＋baca〉｜buku 本", "m": [{"w": "membaca", "lemma": "baca", "pre": "mem", "stem": "baca", "end": "", "tag": "meN-動詞", "new": true, "alt": true}]}
 ]

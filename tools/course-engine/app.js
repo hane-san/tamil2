@@ -99,7 +99,7 @@ function chips(m){
   const box = document.createElement('div'); box.className = 'mc';
   for(const c of m){
     const s = document.createElement('span');
-    s.className = 'chip' + (c.new ? ' new' : '') + (c.alt ? ' alt' : '');
+    s.className = 'chip' + (c.new ? ' new' : '') + (c.alt ? ' vary' : '');  // not 'alt': that class is the neighbouring language's line
     const lemma = document.createElement('span'); lemma.className = 'lm'; lemma.lang = C.code; lemma.textContent = c.lemma;
     const form = document.createElement('span'); form.className = 'fm'; form.lang = C.code;
     if(C.dir) form.dir = C.dir;

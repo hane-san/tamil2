@@ -171,14 +171,14 @@ body.recall .cd2:not(.open) .ja{display:block;font-size:17px;margin-top:0;paddin
 body.recall .cd2:not(.open)::after{content:"タップで答え";display:block;font-size:12px;color:var(--mu);margin-top:4px}
 .opts label.rv{display:flex;margin-top:4px}
 .mc{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
-.chip{display:inline-flex;align-items:baseline;gap:3px;font-size:12.5px;line-height:1.5;border:1px solid var(--ln);border-radius:999px;padding:1px 9px;color:var(--mu)}
-.chip .lm,.chip .fm{font-family:var(--sf),sans-serif}
+.chip{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:3px;row-gap:0;max-width:100%;font-size:12.5px;line-height:1.5;border:1px solid var(--ln);border-radius:14px;padding:1px 9px;color:var(--mu)}
+.chip .lm,.chip .fm{font-family:var(--sf),sans-serif;flex:none;white-space:nowrap}
 .chip .fm{color:var(--ink);font-weight:500}
 .chip .end{color:var(--mu);font-weight:600}
 .chip.new{border-color:var(--red)}
 .chip.new .end{color:var(--red)}
-.chip.alt .fm{text-decoration:underline dotted;text-underline-offset:3px}
-.chip .tg{font-size:11.5px;margin-left:2px}
+.chip.vary .fm{text-decoration:underline dotted;text-underline-offset:3px}
+.chip .tg{font-size:11.5px;margin-left:2px;min-width:0;overflow-wrap:anywhere}
 .swh{font-size:12px;color:var(--mu);margin:2px 0 -4px;padding-left:10px}
 .done-wrap{text-align:center;margin:24px 0 8px}
 .done{appearance:none;border:1.5px solid var(--red);background:var(--bg);color:var(--red);border-radius:999px;padding:10px 22px;min-height:46px;font:500 15px "Zen Maru Gothic","Noto Sans JP",sans-serif;cursor:pointer}
@@ -684,7 +684,7 @@ function chips(m){
   const box = document.createElement('div'); box.className = 'mc';
   for(const c of m){
     const s = document.createElement('span');
-    s.className = 'chip' + (c.new ? ' new' : '') + (c.alt ? ' alt' : '');
+    s.className = 'chip' + (c.new ? ' new' : '') + (c.alt ? ' vary' : '');  // not 'alt': that class is the neighbouring language's line
     const lemma = document.createElement('span'); lemma.className = 'lm'; lemma.lang = C.code; lemma.textContent = c.lemma;
     const form = document.createElement('span'); form.className = 'fm'; form.lang = C.code;
     if(C.dir) form.dir = C.dir;
