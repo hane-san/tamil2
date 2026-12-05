@@ -1,4 +1,4 @@
-const CACHE_NAME = "tamil2-launcher-20261205-07";
+const CACHE_NAME = "tamil2-launcher-20261205-08";
 const APP_FILES = [
   "./",
   "./index.html",

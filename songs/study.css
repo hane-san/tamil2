@@ -41,8 +41,8 @@ label{display:block;font-weight:600;font-size:.9rem}
 .music-panel{padding:0 16px;background:#f4f6ed;border-color:#c6d5bf}
 .music-panel>summary{font-size:1rem;min-height:52px}
 .music-links,.filter-row{display:flex;flex-wrap:wrap;gap:8px}
-.spotify-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:16px}
-.spotify-form label{grid-column:1/-1}
+.spotify-form,.youtube-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:16px}
+.spotify-form label,.youtube-form label{grid-column:1/-1}
 .spotify-player iframe{display:block;width:100%;border:0;border-radius:12px;margin:14px 0}
 .spotify-player .study-button{margin:0 0 14px}
 .form-message{font-size:.85rem;line-height:1.8;overflow-wrap:anywhere}
@@ -88,7 +88,7 @@ html[data-study-size=large] .line .kana{font-size:.95rem}
   .listen-stage .line{padding:18px 14px}.study-toolbar{padding:6px;gap:6px}
   .study-toolbar .study-button{padding:10px 6px;font-size:.82rem}
   .setting-fields{grid-template-columns:1fr}
-  .spotify-form{grid-template-columns:1fr}.spotify-form label{grid-column:auto}
+  .spotify-form,.youtube-form{grid-template-columns:1fr}.spotify-form label,.youtube-form label{grid-column:auto}
   .study-steps{gap:12px;flex-direction:column}
   .song-list{gap:14px}
 }
@@ -119,3 +119,26 @@ html[data-study-size=large] .line .kana{font-size:.95rem}
 .rule-chip:hover{background:#fbe9c6}
 .rule-chip-form{font-family:"Noto Sans Tamil","Nirmala UI",sans-serif;color:var(--kumkum);font-weight:700}
 @media print{.rule-chips{display:none!important}}
+
+/* 2026-12-05 行と合わせて聴く（YouTube）と、聴く画面の操作の固定 */
+.music-tip{font-size:.85rem;line-height:1.8;margin:.2rem 0 .7rem;color:#3f4a3c}
+.youtube-form{margin-top:14px}
+.spotify-embed{margin:10px 0 4px}
+.spotify-embed>summary{min-height:44px;display:flex;align-items:center;font-size:.88rem;font-weight:700;color:var(--peacock-deep);cursor:pointer}
+.sync-box{margin:4px 0 10px}
+.yt-player.has-video{position:relative;width:100%;aspect-ratio:16/9;max-height:30vh;border-radius:12px;overflow:hidden;background:#111;margin:6px 0 8px}
+.yt-player.has-video iframe,.yt-player.has-video>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sync-resume{width:100%;margin:4px 0 6px}
+.sync-message:empty{display:none}
+.sync-bar{display:grid;gap:8px;margin:6px 0 4px}
+.sync-stamp{min-height:52px;font-size:.95rem}
+.sync-row{display:flex;flex-wrap:wrap;gap:8px}
+.sync-row .study-button{flex:1 1 140px}
+.sync-row [aria-pressed=true]{background:var(--peacock-deep);color:#fff;border-color:var(--peacock-deep)}
+.sync-follow{display:flex;align-items:center;gap:8px;min-height:40px;font-size:.88rem;font-weight:600}
+.sync-follow input{width:20px;height:20px;accent-color:var(--peacock-deep)}
+.sync-info{margin:0}
+.sync-adjust>summary{min-height:40px;display:flex;align-items:center;font-size:.85rem;font-weight:700;color:var(--peacock-deep);cursor:pointer}
+.sync-adjust .sync-row .study-button{flex:1 1 100px;font-size:.8rem}
+/* 聴く画面：前後の行のボタンを画面の下に留め、片手で進められるようにする */
+body[data-study-mode=listen] .line-controls{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:6;padding:8px;margin-inline:-8px;border-radius:14px;background:rgba(250,247,238,.94);box-shadow:0 4px 18px #0000001f;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
