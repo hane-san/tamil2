@@ -11,7 +11,7 @@
   "googleFont": "Noto+Sans+Tamil",
   "themeColor": "#6b1d2e",
   "storagePrefix": "tate:",
-  "dataVersion": "20261214-01",
+  "dataVersion": "20261214-02",
   "launcherVersion": "20261129-01",
   "manifest": "manifest-v50.webmanifest?v=20261129-01",
   "voice": {
