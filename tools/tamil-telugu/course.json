@@ -1,0 +1,40 @@
+{
+  "code": "ta",
+  "short": "タ",
+  "launch": "tt",
+  "label": "タミル語",
+  "subtitle": "×テルグ語　ならべて学ぶ{N}組",
+  "title": "タミル語×テルグ語 ならべて学ぶ{N}組",
+  "outDir": "tamil-telugu",
+  "scriptName": "タミル文字",
+  "scriptRegex": "[\\u0B80-\\u0BFF]",
+  "googleFont": "Noto+Sans+Tamil",
+  "themeColor": "#6b1d2e",
+  "storagePrefix": "tate:",
+  "dataVersion": "20261214-01",
+  "launcherVersion": "20261129-01",
+  "manifest": "manifest-v50.webmanifest?v=20261129-01",
+  "voice": {
+    "codes": [
+      "ta-in"
+    ],
+    "prefix": "ta",
+    "nameRe": "tamil|தமிழ்|valluvar|pallavi"
+  },
+  "pair": {
+    "label": "テルグ語",
+    "short": "テ",
+    "code": "te",
+    "scriptName": "テルグ文字",
+    "scriptRegex": "[\\u0C00-\\u0C7F\\u200C]",
+    "googleFont": "Noto+Sans+Telugu",
+    "voice": {
+      "codes": [
+        "te-in"
+      ],
+      "prefix": "te",
+      "nameRe": "telugu|తెలుగు",
+      "hint": "端末の設定の「テキスト読み上げ（音声合成）」で、テルグ語の音声データを足すと読めますの。"
+    }
+  }
+}

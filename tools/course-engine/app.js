@@ -14,10 +14,12 @@ let hiFallback = store.get('hiFallback', !!(FB && FB.defaultOn));
 let done = store.get('done', {});
 let pos = store.get('pos', {});
 // A neighbouring language shown beside each sentence (course.json "alt"), read with its own voice.
-const A = C.alt || null, AV = A ? A.voice : null;
+// A pair course (course.json "pair") shows a second language just as fully (script, romanisation, kana) and reads it with its own voice.
+const PAIR = !!C.pair;
+const A = C.alt || C.pair || null, AV = A ? A.voice : null;
 // The alt line is read only in its own voice unless the learner turns the fallback on (off by default, 2026-12-05).
 let voice2 = null, altFb = store.get('altFb', false);
-try{ localStorage.setItem('tamil2-launcher-last-v1', C.code); }catch(e){}
+try{ localStorage.setItem('tamil2-launcher-last-v1', C.launch || C.code); }catch(e){}
 
 // A voice belongs to a language by its language code (ms-MY, id-ID ...). The name is used only for a voice that
 // reports no code, so a Malayalam voice ("ml-IN", "...Malayalam...") is never taken for Malay.
@@ -48,7 +50,7 @@ function status(){
   s.textContent = !voice ? 'この端末では' + C.label + 'の音声が見つかりませんでしたの。カードは読めますけれど、読み上げはできませんわ。' + (V.hint || '')
     : isOwnVoice(voice) ? '音声：' + voice.name
     : C.label + 'の声がないので、' + (FB ? FB.label : '') + 'の声（' + voice.name + '）で代わりに読んでいますの。文字は同じですけれど、発音は近似ですわ。';
-  if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + 'の行は読み上げません）。' + (AV.hint || '') : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
+  if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + (PAIR ? 'の段' : 'の行') + 'は読み上げません）。' + (AV.hint || '') : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
   s.classList.toggle('warn', !voice || !isOwnVoice(voice) || (!!A && (!voice2 || !isAltVoice(voice2))));
 }
 function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); status(); }
@@ -60,7 +62,7 @@ if('speechSynthesis' in window){
 let utter = null;  // the utterance being read; kept so the browser does not drop it before it ends
 let lastCut = 0;   // when a playing voice was last interrupted
 function busy(){ try{ return speechSynthesis.speaking || speechSynthesis.pending; }catch(e){ return false; } }
-// Read `text` in the voice for `which` ('main' = the course language, 'alt' = the neighbouring language).
+// Read `text` in the voice for `which` ('main' = the course language, 'alt' = the neighbouring or paired language).
 // A new tap always wins: whatever is playing stops first. On PC (Chrome, Edge) speaking right after cancel()
 // can lose the new utterance or let the old voice go on, so the next one starts 150 ms after the last interruption
 // (however quickly the taps come; only the last tap is read).
@@ -102,18 +104,33 @@ function stop(){
   try{ if('speechSynthesis' in window && busy()){ lastCut = Date.now(); utter = null; speechSynthesis.cancel(); } }catch(e){}
   unmark();
 }
+// which: 'main', 'alt', or 'both' (a pair course: the course sentence, then the paired one when the first has ended).
 async function one(el, which){
   // Recall mode: the first tap reveals the sentence (and reads it), like turning a flashcard.
-  if(document.body.classList.contains('recall') && !el.classList.contains('open')){ el.classList.add('open'); which = 'main'; }
-  if(which === 'alt' && !el.dataset.a) which = 'main';
-  const p = speak(which === 'alt' ? el.dataset.a : el.dataset.t, which);  // stops what is playing first
-  const t = token;
-  el.classList.add('on'); el.classList.toggle('alt-on', which === 'alt');  // shows which line is being read
-  await p;
+  if(document.body.classList.contains('recall') && !el.classList.contains('open')){ el.classList.add('open'); which = PAIR ? 'both' : 'main'; }
+  if(which !== 'main' && !el.dataset.a) which = 'main';
+  if(which === 'both' && document.body.classList.contains('hpb')) which = 'main';  // the paired language is hidden
+  const first = which === 'alt' ? 'alt' : 'main';
+  const p = speak(first === 'alt' ? el.dataset.a : el.dataset.t, first);  // stops what is playing first
+  let t = token;
+  el.classList.add('on'); el.classList.toggle('alt-on', first === 'alt');  // shows which line is being read
+  const ok = await p;
+  if(which === 'both' && ok && t === token){
+    const p2 = speak(el.dataset.a, 'alt');
+    t = token;
+    el.classList.add('on', 'alt-on');
+    await p2;
+  }
   if(t === token) el.classList.remove('on', 'alt-on');
 }
 // Which part of a card was tapped or clicked: the neighbouring-language line, or anything else (the course sentence).
-const partOf = node => (node && node.closest && node.closest('.alt')) ? 'alt' : 'main';
+// In a pair course: the block of either language, or anything else (both, one after the other).
+function partOf(node){
+  const at = s => node && node.closest && node.closest(s);
+  if(at('.alt') || at('.pb')) return 'alt';
+  if(PAIR) return at('.pa') ? 'main' : 'both';
+  return 'main';
+}
 function add(el, cls, text, lang, dir){
   const div = document.createElement('div');
   div.className = cls; div.textContent = text;
@@ -156,6 +173,24 @@ function altLine(t, a){
   div.appendChild(tx);
   return div;
 }
+// One language of a pair card: badge, script, romanisation and kana, tappable on its own.
+function block(cls, short, label, t, r, k, lang){
+  const div = document.createElement('div'); div.className = 'lb ' + cls;
+  div.setAttribute('role', 'button'); div.tabIndex = 0; div.setAttribute('aria-label', label + 'で読み上げる');
+  const bd = document.createElement('span'); bd.className = 'bd'; bd.textContent = short; div.appendChild(bd);
+  const body = document.createElement('div'); body.className = 'lbb';
+  add(body, 'tx', t, lang);
+  if(r) add(body, 'ro', r, lang + '-Latn');
+  add(body, 'ka', k);
+  div.appendChild(body);
+  return div;
+}
+function glossLine(short, g){
+  const div = document.createElement('div'); div.className = 'gl';
+  const bd = document.createElement('span'); bd.className = 'gb'; bd.textContent = short;
+  div.append(bd, g);
+  return div;
+}
 function renderCards(L){
   const sec = $('l' + L); if(!sec || !DATA.length) return;
   const les = M.lessons[L];
@@ -177,23 +212,30 @@ function renderCards(L){
     }
     lastS = d.s || '';
     const el = document.createElement('article');
-    el.className = 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
+    el.className = PAIR && d.pt ? 'cd2 cp' : 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
     el.dataset.t = d.t; el.dataset.id = d.id; el.setAttribute('aria-label', d.id + 'を読み上げる');
     add(el, 'no', d.id);
-    add(el, 'tx', d.t, C.code, C.dir);
-    if(d.r) add(el, 'ro', d.r, C.code + '-Latn');
-    add(el, 'ka', d.k);
-    if(d.a && A){ el.dataset.a = d.a; el.appendChild(altLine(d.t, d.a)); }
+    if(PAIR && d.pt){
+      el.dataset.a = d.pt;
+      el.appendChild(block('pa', C.short, C.label, d.t, d.r, d.k, C.code));
+      el.appendChild(block('pb', A.short, A.label, d.pt, d.pr, d.pk, A.code));
+    }else{
+      add(el, 'tx', d.t, C.code, C.dir);
+      if(d.r) add(el, 'ro', d.r, C.code + '-Latn');
+      add(el, 'ka', d.k);
+      if(d.a && A){ el.dataset.a = d.a; el.appendChild(altLine(d.t, d.a)); }
+    }
     add(el, 'ja', d.j);
     if(d.m) el.appendChild(chips(d.m));
-    add(el, 'gl', d.g);
+    if(PAIR && d.pt){ el.appendChild(glossLine(C.short, d.g)); const g2 = glossLine(A.short, d.pg); g2.classList.add('gl2'); el.appendChild(g2); }
+    else add(el, 'gl', d.g);
     el.addEventListener('click', e => {
       // Selecting text with the mouse (PC) is not a request to read aloud.
       const sel = window.getSelection ? window.getSelection() : null;
       if(sel && !sel.isCollapsed && String(sel).trim() && el.contains(sel.anchorNode)) return;
       one(el, partOf(e.target));
     });
-    // Keyboard: Enter / Space on the card reads the course sentence; on the alt line (Tab to it) reads the alt line.
+    // Keyboard: Enter / Space on the card reads the course sentence (a pair course: both); on the alt line or a language block (Tab to it) reads that one.
     el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el, partOf(e.target)); } });
     list.appendChild(el);
   }
@@ -215,10 +257,19 @@ const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ё
 const PUNCT = /^[()（）]+|[()（）।?,.!？、。！]+$/gu;
 function buildIndex(){
   const words = new Map(), sents = [];
-  const latin = /[A-Za-zÀ-ɏḀ-ỿʹʺ]/u, japanese = /[ぁ-んァ-ヶ一-龯〈〉]/u;
   for(const c of DATA){
+    addWords(words, c, c.t, c.r, c.g, 'main');
+    if(PAIR && c.pt) addWords(words, c, c.pt, c.pr, c.pg, 'alt');
+    sents.push({ c, f: fold(c.t + ' ' + c.r + ' ' + (c.a || '') + ' ' + (c.pr || '')) + ' ' + c.j });
+  }
+  INDEX = { words: [...words.values()], sents };
+}
+// The words of one sentence (script, romanisation, gloss) into the word book. `which` is the voice that reads them.
+function addWords(words, c, text, roman, gl, which){
+  const latin = /[A-Za-zÀ-ɏḀ-ỿʹʺ]/u, japanese = /[ぁ-んァ-ヶ一-龯〈〉]/u;
+  {
     const meaning = {};
-    for(let seg of c.g.split(/[｜〕→]/u)){
+    for(let seg of gl.split(/[｜〕→]/u)){
       seg = seg.split('※')[0].replace(/〔/gu, ' ').trim();
       const toks = seg.split(/\s+/u).filter(Boolean); let i = 0; const lat = [];
       while(i < toks.length && latin.test(toks[i]) && !japanese.test(toks[i])) lat.push(toks[i++]);
@@ -227,7 +278,7 @@ function buildIndex(){
       const keys = [lat.join('')].concat(lat.length > 1 ? lat : []);
       for(const k of keys){ const key = k.replace(/[＋+]/gu, '').replace(PUNCT, '').normalize('NFC').toLowerCase(); if(!(key in meaning)) meaning[key] = rest; }
     }
-    const t = c.t.split(/\s+/u).map(w => w.replace(PUNCT, '')), r = c.r.split(/\s+/u).map(w => w.replace(PUNCT, ''));
+    const t = text.split(/\s+/u).map(w => w.replace(PUNCT, '')), r = roman.split(/\s+/u).map(w => w.replace(PUNCT, ''));
     t.forEach((w, i) => {
       if(!w) return;
       const key = w.toLowerCase();
@@ -235,11 +286,9 @@ function buildIndex(){
       const m = meaning[(rr || w).normalize('NFC').toLowerCase()] || '';
       const e = words.get(key);
       if(e){ e.n++; if(!e.m && m) e.m = m; }
-      else words.set(key, { t: w, r: rr, m, L: c.L, id: c.id, n: 1, f: fold(w + ' ' + rr) + ' ' + m });
+      else words.set(key, { t: w, r: rr, m, L: c.L, id: c.id, n: 1, which, f: fold(w + ' ' + rr) + ' ' + m });
     });
-    sents.push({ c, f: fold(c.t + ' ' + c.r + ' ' + (c.a || '')) + ' ' + c.j });
   }
-  INDEX = { words: [...words.values()], sents };
 }
 function renderFind(){
   if(!INDEX){ if(DATA.length) buildIndex(); else { $('fsum').textContent = '読み込み中ですの…'; return; } }
@@ -250,13 +299,14 @@ function renderFind(){
   const wl = $('fwords'); wl.replaceChildren();
   for(const w of ws.slice(0, q || L !== '' ? 300 : 120)){
     const b = document.createElement('button'); b.type = 'button'; b.className = 'fw';
-    const s1 = document.createElement('span'); s1.className = 'fwt'; s1.lang = C.code; if(C.dir) s1.dir = C.dir; s1.textContent = w.t;
-    const s2 = document.createElement('span'); s2.className = 'fwr'; s2.lang = C.code + '-Latn'; s2.textContent = w.r;
+    const lg = w.which === 'alt' ? A.code : C.code;
+    const s1 = document.createElement('span'); s1.className = 'fwt'; s1.lang = lg; if(C.dir && w.which !== 'alt') s1.dir = C.dir; s1.textContent = w.t;
+    const s2 = document.createElement('span'); s2.className = 'fwr'; s2.lang = lg + '-Latn'; s2.textContent = w.r;
     const s3 = document.createElement('span'); s3.className = 'fwm'; s3.textContent = w.m;
-    const s4 = document.createElement('span'); s4.className = 'fwl'; s4.textContent = '第' + w.L + '課' + (w.n > 1 ? '・' + w.n + '回' : '');
+    const s4 = document.createElement('span'); s4.className = 'fwl'; s4.textContent = (PAIR ? (w.which === 'alt' ? A.short : C.short) + '・' : '') + '第' + w.L + '課' + (w.n > 1 ? '・' + w.n + '回' : '');
     b.append(s1, s2, s4, s3);
     b.setAttribute('aria-label', w.t + 'を読み上げる');
-    b.addEventListener('click', () => { speak(w.t, 'main'); });
+    b.addEventListener('click', () => { speak(w.t, w.which || 'main'); });
     wl.appendChild(b);
   }
   if(!q && L === '' && ws.length > 120){ const p = document.createElement('p'); p.className = 'fmore'; p.textContent = '先頭の120語を表示中。言葉を入れるか課を選ぶと、全部から探しますわ。'; wl.appendChild(p); }
@@ -266,7 +316,9 @@ function renderFind(){
     const n = document.createElement('span'); n.className = 'fsn'; n.textContent = s.c.id;
     const t = document.createElement('span'); t.className = 'fst'; t.lang = C.code; if(C.dir) t.dir = C.dir; t.textContent = s.c.t;
     const j = document.createElement('span'); j.className = 'fsj'; j.textContent = s.c.j;
-    a.append(n, t, j);
+    a.append(n, t);
+    if(PAIR && s.c.pt){ const t2 = document.createElement('span'); t2.className = 'fst'; t2.lang = A.code; t2.textContent = s.c.pt; a.append(t2); }
+    a.append(j);
     a.addEventListener('click', () => { pendingFocus = s.c.id; });
     sl.appendChild(a);
   }
@@ -356,7 +408,7 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
   if(done[L]) delete done[L]; else done[L] = 1;
   store.set('done', done); refreshToc();
 }));
-[['optJa', 'hja'], ['optGl', 'hgl'], ['optKa', 'hka'], ['optRo', 'hro'], ['optMc', 'hmc'], ['optAlt', 'halt']].forEach(([id, cls]) => {
+[['optJa', 'hja'], ['optGl', 'hgl'], ['optKa', 'hka'], ['optRo', 'hro'], ['optMc', 'hmc'], ['optAlt', 'halt'], ['optPb', 'hpb']].forEach(([id, cls]) => {
   const box = $(id); if(!box) return;
   box.checked = store.get(id, true);
   document.body.classList.toggle(cls, !box.checked);

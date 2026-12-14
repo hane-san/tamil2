@@ -1,0 +1,274 @@
+[
+ {
+  "set": 1,
+  "setTitle": "行き先「〜へ」：名詞＋-க்கு／-కి",
+  "target": "வீட்டுக்கு போறேன்.",
+  "roman": "vīṭṭukku pōrēn.",
+  "structuredRoman": "vīṭṭ-ukku pōṟ-ēṉ.",
+  "katakana": "ヴィーットゥック ポーレーン。",
+  "gloss": "vīṭṭu＋kku 家＋へ〈与格〉※vīḍu→vīṭṭu-｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "家へ行きます。",
+  "pair": {
+   "target": "ఇంటికి వెళ్తాను.",
+   "roman": "iṇṭiki veḷtānu.",
+   "katakana": "インティキ ヴェルターヌ。",
+   "gloss": "iṇṭi＋ki 家＋へ〈与格〉※illu→iṇṭi-｜veḷtānu 行きます〈私・非過去〉※動詞は第11課"
+  }
+ },
+ {
+  "set": 1,
+  "setTitle": "行き先「〜へ」：名詞＋-க்கு／-కి",
+  "target": "நான் கடைக்கு போறேன்.",
+  "roman": "nān kaḍaikku pōrēn.",
+  "structuredRoman": "nāṉ kaṭai-kku pōṟ-ēṉ.",
+  "katakana": "ナーン カダイック ポーレーン。",
+  "gloss": "nān 私｜kaḍai＋kku 店＋へ〈与格〉｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "私は店へ行きます。",
+  "pair": {
+   "target": "నేను దుకాణానికి వెళ్తాను.",
+   "roman": "nēnu dukāṇāniki veḷtānu.",
+   "katakana": "ネーヌ ドゥカーナーニキ ヴェルターヌ。",
+   "gloss": "nēnu 私｜dukāṇāni＋ki 店＋へ〈与格〉※-aṁ→-āni-｜veḷtānu 行きます〈私・非過去〉※動詞は第11課"
+  }
+ },
+ {
+  "set": 1,
+  "setTitle": "行き先「〜へ」：名詞＋-க்கு／-కి",
+  "target": "சென்னைக்கு போறேன்.",
+  "roman": "sennaikku pōrēn.",
+  "structuredRoman": "ceṉṉai-kku pōṟ-ēṉ.",
+  "katakana": "センナイック ポーレーン。",
+  "gloss": "sennai＋kku チェンナイ＋へ〈与格〉｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "チェンナイへ行きます。",
+  "pair": {
+   "target": "చెన్నైకి వెళ్తాను.",
+   "roman": "cennaiki veḷtānu.",
+   "katakana": "チェンナイキ ヴェルターヌ。",
+   "gloss": "cennai＋ki チェンナイ＋へ〈与格〉｜veḷtānu 行きます〈私・非過去〉※動詞は第11課"
+  }
+ },
+ {
+  "set": 1,
+  "setTitle": "行き先「〜へ」：名詞＋-க்கு／-కి",
+  "target": "நான் ஹோட்டலுக்கு போறேன்.",
+  "roman": "nān hōṭṭalukku pōrēn.",
+  "structuredRoman": "nāṉ hōṭṭal-ukku pōṟ-ēṉ.",
+  "katakana": "ナーン ホーッタルック ポーレーン。",
+  "gloss": "nān 私｜hōṭṭal＋ukku ホテル＋へ〈与格〉※子音で終わる語は -ukku｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "私はホテルへ行きます。",
+  "pair": {
+   "target": "నేను హోటల్‌కి వెళ్తాను.",
+   "roman": "nēnu hōṭalki veḷtānu.",
+   "katakana": "ネーヌ ホータルキ ヴェルターヌ。",
+   "gloss": "nēnu 私｜hōṭal＋ki ホテル＋へ〈与格〉｜veḷtānu 行きます〈私・非過去〉※動詞は第11課"
+  }
+ },
+ {
+  "set": 1,
+  "setTitle": "行き先「〜へ」：名詞＋-க்கு／-కి",
+  "target": "கோவிலுக்கு போறேன்.",
+  "roman": "kōvilukku pōrēn.",
+  "structuredRoman": "kōvil-ukku pōṟ-ēṉ.",
+  "katakana": "コーヴィルック ポーレーン。",
+  "gloss": "kōvil＋ukku 寺院＋へ〈与格〉｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "寺院へ行きます。",
+  "pair": {
+   "target": "గుడికి వెళ్తాను.",
+   "roman": "guḍiki veḷtānu.",
+   "katakana": "グディキ ヴェルターヌ。",
+   "gloss": "guḍi＋ki 寺院＋へ〈与格〉｜veḷtānu 行きます〈私・非過去〉※動詞は第11課"
+  }
+ },
+ {
+  "set": 1,
+  "setTitle": "行き先「〜へ」：名詞＋-க்கு／-కి",
+  "target": "நான் ரூமுக்கு போறேன்.",
+  "roman": "nān rūmukku pōrēn.",
+  "structuredRoman": "nāṉ rūm-ukku pōṟ-ēṉ.",
+  "katakana": "ナーン ルームック ポーレーン。",
+  "gloss": "nān 私｜rūm＋ukku 部屋＋へ〈与格〉｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "私は部屋へ行きます。",
+  "pair": {
+   "target": "నేను గదికి వెళ్తాను.",
+   "roman": "nēnu gadiki veḷtānu.",
+   "katakana": "ネーヌ ガディキ ヴェルターヌ。",
+   "gloss": "nēnu 私｜gadi＋ki 部屋＋へ〈与格〉｜veḷtānu 行きます〈私・非過去〉※動詞は第11課"
+  }
+ },
+ {
+  "set": 1,
+  "setTitle": "行き先「〜へ」：名詞＋-க்கு／-కి",
+  "target": "எங்கே போறீங்க?",
+  "roman": "engē pōrīnga?",
+  "structuredRoman": "eṅkē pōṟ-īṅka?",
+  "katakana": "エンゲー ポーリーンガ？",
+  "gloss": "engē どこ（に）｜pōrīnga 行かれます〈あなた・現在〉",
+  "ja": "どちらへ行かれますか。",
+  "pair": {
+   "target": "ఎక్కడికి వెళ్తున్నారు?",
+   "roman": "ekkaḍiki veḷtunnāru?",
+   "katakana": "エッカディキ ヴェルトゥンナール？",
+   "gloss": "ekkaḍi＋ki どこ＋へ〈与格〉｜veḷtunnāru 行かれるところです〈あなた・進行〉"
+  }
+ },
+ {
+  "set": 2,
+  "setTitle": "時の「〜に」：明日・今日・〜時",
+  "target": "நாளைக்கு சென்னைக்கு போறேன்.",
+  "roman": "nāḷaikku sennaikku pōrēn.",
+  "structuredRoman": "nāḷai-kku ceṉṉai-kku pōṟ-ēṉ.",
+  "katakana": "ナーライック センナイック ポーレーン。",
+  "gloss": "nāḷai＋kku 明日＋に〈与格〉※時も与格｜sennai＋kku チェンナイ＋へ〈与格〉｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "明日、チェンナイへ行きます。",
+  "pair": {
+   "target": "రేపు చెన్నైకి వెళ్తాను.",
+   "roman": "rēpu cennaiki veḷtānu.",
+   "katakana": "レープ チェンナイキ ヴェルターヌ。",
+   "gloss": "rēpu 明日〈格なし〉｜cennai＋ki チェンナイ＋へ〈与格〉｜veḷtānu 行きます〈私・非過去〉※動詞は第11課"
+  }
+ },
+ {
+  "set": 2,
+  "setTitle": "時の「〜に」：明日・今日・〜時",
+  "target": "இன்னிக்கு கடைக்கு போறேன்.",
+  "roman": "innikku kaḍaikku pōrēn.",
+  "structuredRoman": "iṉṉikku kaṭai-kku pōṟ-ēṉ.",
+  "katakana": "インニック カダイック ポーレーン。",
+  "gloss": "innikku 今日〈与格の形〉｜kaḍai＋kku 店＋へ〈与格〉｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "今日、店へ行きます。",
+  "pair": {
+   "target": "ఈరోజు దుకాణానికి వెళ్తాను.",
+   "roman": "īrōju dukāṇāniki veḷtānu.",
+   "katakana": "イーロージュ ドゥカーナーニキ ヴェルターヌ。",
+   "gloss": "īrōju 今日｜dukāṇāni＋ki 店＋へ〈与格〉※-aṁ→-āni-｜veḷtānu 行きます〈私・非過去〉※動詞は第11課"
+  }
+ },
+ {
+  "set": 2,
+  "setTitle": "時の「〜に」：明日・今日・〜時",
+  "target": "அஞ்சு மணிக்கு வர்றேன்.",
+  "roman": "anju maṇikku varrēn.",
+  "structuredRoman": "añcu maṇi-kku varṟ-ēṉ.",
+  "katakana": "アンジュ マニック ヴァッレーン。",
+  "gloss": "anju 五｜maṇi＋kku 時＋に〈与格〉｜varrēn 来ます〈私・現在〉",
+  "ja": "五時に来ます。",
+  "pair": {
+   "target": "ఐదు గంటలకి వస్తాను.",
+   "roman": "aidu gaṇṭalaki vastānu.",
+   "katakana": "アイドゥ ガンタラキ ヴァスターヌ。",
+   "gloss": "aidu 五｜gaṇṭala＋ki 時＋に〈与格〉※gaṇṭa（時・時間）の複数 gaṇṭalu→gaṇṭala-｜vastānu 来ます〈私・非過去〉"
+  }
+ },
+ {
+  "set": 2,
+  "setTitle": "時の「〜に」：明日・今日・〜時",
+  "target": "நாளைக்கு வீட்டுக்கு வர்றேன்.",
+  "roman": "nāḷaikku vīṭṭukku varrēn.",
+  "structuredRoman": "nāḷai-kku vīṭṭ-ukku varṟ-ēṉ.",
+  "katakana": "ナーライック ヴィーットゥック ヴァッレーン。",
+  "gloss": "nāḷai＋kku 明日＋に〈与格〉※時も与格｜vīṭṭu＋kku 家＋へ〈与格〉※vīḍu→vīṭṭu-｜varrēn 来ます〈私・現在〉",
+  "ja": "明日、お宅に伺います。",
+  "pair": {
+   "target": "రేపు ఇంటికి వస్తాను.",
+   "roman": "rēpu iṇṭiki vastānu.",
+   "katakana": "レープ インティキ ヴァスターヌ。",
+   "gloss": "rēpu 明日〈格なし〉｜iṇṭi＋ki 家＋へ〈与格〉※illu→iṇṭi-｜vastānu 来ます〈私・非過去〉"
+  }
+ },
+ {
+  "set": 3,
+  "setTitle": "人の「〜に」：受け取る人・感じる人",
+  "target": "எனக்கு தண்ணி வேணும்.",
+  "roman": "enakku taṇṇi vēṇum.",
+  "structuredRoman": "eṉ-akku taṇṇi vēṇum.",
+  "katakana": "エナック タンニ ヴェーヌム。",
+  "gloss": "enakku 私に〈私・与格〉※nān→ena-｜taṇṇi 水｜vēṇum 欲しい・要る",
+  "ja": "私は水が欲しいです。",
+  "pair": {
+   "target": "నాకు నీళ్ళు కావాలి.",
+   "roman": "nāku nīḷḷu kāvāli.",
+   "katakana": "ナーク ニーッル カーヴァーリ。",
+   "gloss": "nāku 私に〈私・与格〉※nēnu→nā-｜nīḷḷu 水〈いつも複数形〉｜kāvāli 欲しい・要る"
+  }
+ },
+ {
+  "set": 3,
+  "setTitle": "人の「〜に」：受け取る人・感じる人",
+  "target": "எனக்கு டிக்கெட் வேணும்.",
+  "roman": "enakku ṭikkeṭ vēṇum.",
+  "structuredRoman": "eṉ-akku ṭikkeṭ vēṇum.",
+  "katakana": "エナック ティッケトゥ ヴェーヌム。",
+  "gloss": "enakku 私に〈私・与格〉※nān→ena-｜ṭikkeṭ 切符｜vēṇum 欲しい・要る",
+  "ja": "私は切符が要ります。",
+  "pair": {
+   "target": "నాకు టికెట్ కావాలి.",
+   "roman": "nāku ṭikeṭ kāvāli.",
+   "katakana": "ナーク ティケト カーヴァーリ。",
+   "gloss": "nāku 私に〈私・与格〉※nēnu→nā-｜ṭikeṭ 切符｜kāvāli 欲しい・要る"
+  }
+ },
+ {
+  "set": 3,
+  "setTitle": "人の「〜に」：受け取る人・感じる人",
+  "target": "உங்களுக்கு காபி வேணுமா?",
+  "roman": "ungaḷukku kābi vēṇumā?",
+  "structuredRoman": "uṅkaḷ-ukku kāpi vēṇum-ā?",
+  "katakana": "ウンガルック カービ ヴェーヌマー？",
+  "gloss": "ungaḷ＋ukku あなた＋に〈与格・丁寧〉｜kābi コーヒー｜vēṇum＋ā 要る＋か〈疑問〉",
+  "ja": "コーヒーは要りますか。",
+  "pair": {
+   "target": "మీకు కాఫీ కావాలా?",
+   "roman": "mīku kāphī kāvālā?",
+   "katakana": "ミーク カーフィー カーヴァーラー？",
+   "gloss": "mī＋ku あなた＋に〈与格・丁寧〉｜kāphī コーヒー｜kāvāl＋ā 要る＋か〈疑問〉"
+  }
+ },
+ {
+  "set": 3,
+  "setTitle": "人の「〜に」：受け取る人・感じる人",
+  "target": "எனக்கு தமிழ் தெரியும்.",
+  "roman": "enakku tamiḻ teriyum.",
+  "structuredRoman": "eṉ-akku tamiḻ teriyum.",
+  "katakana": "エナック タミル テリユム。",
+  "gloss": "enakku 私に〈私・与格〉※nān→ena-｜tamiḻ タミル語｜teriyum 分かる・知っている",
+  "ja": "私はタミル語が分かります。",
+  "pair": {
+   "target": "నాకు తమిళం తెలుసు.",
+   "roman": "nāku tamiḷaṁ telusu.",
+   "katakana": "ナーク タミラム テルス。",
+   "gloss": "nāku 私に〈私・与格〉※nēnu→nā-｜tamiḷaṁ タミル語｜telusu 分かる・知っている"
+  }
+ },
+ {
+  "set": 3,
+  "setTitle": "人の「〜に」：受け取る人・感じる人",
+  "target": "அவருக்கு தமிழ் தெரியும்.",
+  "roman": "avarukku tamiḻ teriyum.",
+  "structuredRoman": "avar-ukku tamiḻ teriyum.",
+  "katakana": "アヴァルック タミル テリユム。",
+  "gloss": "avar＋ukku その方＋に〈与格〉｜tamiḻ タミル語｜teriyum 分かる・知っている",
+  "ja": "その方はタミル語が分かります。",
+  "pair": {
+   "target": "ఆయనకి తమిళం తెలుసు.",
+   "roman": "āyanaki tamiḷaṁ telusu.",
+   "katakana": "アーヤナキ タミラム テルス。",
+   "gloss": "āyana＋ki その方＋に〈与格〉｜tamiḷaṁ タミル語｜telusu 分かる・知っている"
+  }
+ },
+ {
+  "set": 3,
+  "setTitle": "人の「〜に」：受け取る人・感じる人",
+  "target": "நண்பருக்கு ஒரு புத்தகம் வாங்கினேன்.",
+  "roman": "naṇbarukku oru puttagam vānginēn.",
+  "structuredRoman": "naṇpar-ukku oru puttakam vāṅkiṉ-ēṉ.",
+  "katakana": "ナンバルック オル プッタガム ヴァーンギネーン。",
+  "gloss": "naṇbar＋ukku 友達＋に〈与格〉｜oru 一つの｜puttagam 本｜vānginēn 買いました〈私・過去〉",
+  "ja": "友達に本を一冊買いました。",
+  "pair": {
+   "target": "స్నేహితుడికి ఒక పుస్తకం కొన్నాను.",
+   "roman": "snēhituḍiki oka pustakaṁ konnānu.",
+   "katakana": "スネーヒトゥディキ オカ プスタカム コンナーヌ。",
+   "gloss": "snēhituḍi＋ki 友達＋に〈与格〉※-uḍu→-uḍi-｜oka 一つの｜pustakaṁ 本｜konnānu 買いました〈私・過去〉"
+  }
+ }
+]

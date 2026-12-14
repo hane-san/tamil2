@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>タミル語×テルグ語 ならべて学ぶ17組｜tamil2</title>
+<meta name="theme-color" content="#6b1d2e">
+<link rel="icon" type="image/png" href="../app-icon.png">
+<link rel="apple-touch-icon" href="../app-icon.png">
+<link rel="manifest" href="../manifest-v50.webmanifest?v=20261129-01">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
+<style>:root{--sf:"Noto Sans Tamil"}
+:root{--sf2:"Noto Sans Telugu"}
+.cd2 .tx[lang="te"],.db0[lang="te"],.ed[lang="te"],.fwt[lang="te"],.fst[lang="te"],.chip [lang="te"]{font-family:var(--sf2),sans-serif}
+/* VOICE: お嬢様の家庭教師がまとめた、品のよい文法ノート。理屈は図、語りはやわらかく
+IDEA: カトマンズの書店の紺表紙ノートに、紅のしおりと手書きの芯メモ
+PICTURE: 冒頭に日本語とネパール語の語順をそろえた図。全デーヴァナーガリーの下にローマ字のルビ
+COLOUR and TYPE: 白地、紺 #1d3a8a、紅 #c8102e、薄紅のマーカー。見出し Zen Maru Gothic、本文 Noto Sans JP／現地文字（--sf、course.json の googleFont）
+LAYOUT: 1段組 760px。章ピル、目次グリッド、章頭に芯、図は縦積み */
+:root{color-scheme:light dark;--bg:light-dark(#fcf7ef,#121417);--ink:light-dark(#1b1d22,#eceef2);--mu:light-dark(#5d626c,#a7adb8);--ln:light-dark(#eadfd2,#2c3038);--navy:light-dark(#003893,#9db8ff);--navyb:light-dark(#e9eefa,#1a2645);--red:light-dark(#dc143c,#ff8a9a);--redb:light-dark(#fdecef,#3a1820);--grn:light-dark(#1f6b4f,#7fd8b2);--grnb:light-dark(#e8f5ef,#14302a);--gry:light-dark(#f5f3f1,#1d2026);--mark:light-dark(#ffdfe7,#552030);--rt:light-dark(#3d5bb0,#a9c0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Noto Sans JP",var(--sf),system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:light-dark(#fff,#0d1530);padding:clamp(28px,6vw,60px) max(5vw,16px) 40px;border-bottom:6px solid var(--red)}
+.hw{max-width:760px;margin:0 auto}
+.kick{margin:0;font-size:14px;opacity:.85;letter-spacing:.04em}
+header h1{margin:2px 0 8px;font:500 clamp(32px,7vw,48px)/1.1 "Zen Maru Gothic","Noto Sans JP",sans-serif;text-wrap:balance}
+.sub{margin:0;max-width:620px;opacity:.92;font-size:15px}
+.hero{max-width:760px;margin:-22px auto 0;padding:0 max(4vw,14px)}
+.hero .al{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:14px;margin:0}
+nav{display:flex;gap:6px;overflow-x:auto;padding:14px max(4vw,14px) 10px;max-width:760px;margin:0 auto;scroll-snap-type:x proximity}
+nav a{flex:none;scroll-snap-align:start;color:var(--navy);text-decoration:none;border:1px solid var(--ln);border-radius:999px;padding:4px 12px 4px 4px;font-size:13px;min-height:40px;display:flex;align-items:center;gap:6px;background:var(--bg)}
+nav a b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:light-dark(#fff,#0d1530);font-weight:500;font-size:12px}
+nav a .rt{display:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:3;background:var(--bg)}}
+main{max-width:760px;margin:0 auto;padding:0 max(4vw,14px) 72px}
+section{padding:30px 0 18px;border-top:1px solid var(--ln)}
+h2{font:500 clamp(21px,4.4vw,26px)/1.45 "Zen Maru Gothic","Noto Sans JP",sans-serif;margin:0 0 12px;color:var(--navy)}
+h3{font:500 17px/1.5 "Zen Maru Gothic","Noto Sans JP",sans-serif;margin:24px 0 8px;padding-left:10px;border-left:4px solid var(--red);border-radius:0}
+p{margin:8px 0}.lead{font-size:17px}
+mark{background:linear-gradient(transparent 45%,var(--mark) 45%);color:inherit;padding:0 1px}
+span.dv{display:inline-flex;flex-direction:column;align-items:center;line-height:1.25;margin:0 2px;padding-bottom:2px}
+.db0{font-family:var(--sf),sans-serif;font-weight:500;white-space:nowrap}
+.rt{font-family:"Noto Sans JP",sans-serif;font-weight:400;font-size:.66em;color:var(--rt);white-space:nowrap;line-height:1.15}
+h2 .rt,h3 .rt{font-size:.52em}
+p,li,.note,.ct,td,.pi span{line-height:2.05}
+.core{display:flex;gap:10px;align-items:flex-start;background:var(--redb);border-radius:14px;padding:12px 14px;margin:4px 0 16px}
+.cl{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:light-dark(#fff,#2a0b12);font:500 15px "Zen Maru Gothic",sans-serif}
+.ct{font-size:16px;font-weight:500;line-height:1.9}
+.toc .tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin:10px 0}
+.toc .tl a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.6;min-height:44px}
+.toc .tl a span{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--navyb);color:var(--navy);font-weight:500;font-size:13px}
+.top{display:block;text-align:right;font-size:13px;color:var(--mu);text-decoration:none;margin-top:14px}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th{text-align:left;font-weight:500;color:var(--mu);border-bottom:2px solid var(--navy);padding:7px 8px;white-space:nowrap}
+td{border-bottom:1px solid var(--ln);padding:8px 8px;vertical-align:middle}
+tbody tr:nth-child(even) td{background:light-dark(#fbf8f6,#16191d)}
+table.wide td,table.wide th{white-space:nowrap}
+.pts{padding-left:1.1em;margin:12px 0}.pts li{margin:8px 0}
+.note{background:var(--gry);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px}
+.ex{border-left:3px solid var(--red);border-radius:0;padding:6px 0 6px 12px;margin:14px 0}
+.ed{font-family:var(--sf),sans-serif;font-size:21px;font-weight:500;line-height:1.5}
+.er{font-size:15px;color:var(--navy);font-weight:500}
+.ek{color:var(--mu);font-size:13px}
+.ej{font-size:15px}.en{font-size:13px;color:var(--red);margin-top:2px}
+.al{margin:14px 0}
+.alr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:center;margin:8px 0}
+.all{font-size:12px;color:var(--mu)}
+.alc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.ab{border-radius:10px;padding:8px 4px;text-align:center;font-size:14px;line-height:1.35;border:1px solid transparent}
+.am{display:block;font-weight:500}.as{display:block;font-size:11px;opacity:.85;margin-top:3px}
+.ab .rt{display:none}
+.k1{background:var(--navyb);color:var(--navy);border-color:light-dark(#cfd9f6,#2a3b6b)}
+.k2{background:var(--redb);color:var(--red);border-color:light-dark(#f5c7cf,#5a2430)}
+.k3{background:var(--gry);color:var(--ink);border-color:var(--ln)}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mu);margin-top:8px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid var(--ln)}
+.lg i.k1{background:var(--navyb)}.lg i.k2{background:var(--redb)}.lg i.k3{background:var(--gry)}
+.fl{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin:16px auto;max-width:440px}
+.fb{border-radius:12px;padding:10px 14px;text-align:center;border:1px solid var(--ln);background:var(--gry)}
+.fb b{display:block;font-weight:500}.fb span{display:block;font-size:13px;color:var(--mu)}
+.fb.c1{background:var(--navyb);border-color:light-dark(#cfd9f6,#2a3b6b)}.fb.c2{background:var(--redb);border-color:light-dark(#f5c7cf,#5a2430)}.fb.c3{background:var(--grnb);border-color:light-dark(#c3e5d6,#24493f)}
+.fa{text-align:center;color:var(--red);font-size:18px;line-height:1.2}
+.dc{border:1px solid var(--ln);border-radius:14px;padding:12px;margin:14px 0}
+.dh{text-align:center;font-weight:500;margin-bottom:10px}
+.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.db{border-radius:12px;padding:10px;text-align:center}.db.c1{background:var(--navyb)}.db.c2{background:var(--redb)}
+.dq{font-size:14px;font-weight:500}.dr{font-size:15px;margin-top:4px;line-height:2}
+.cm{display:flex;flex-direction:column;gap:14px;margin:14px 0}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ch{grid-column:1/-1;font-size:14px;font-weight:500;border-radius:8px;padding:4px 10px;justify-self:start}
+.ch.c1{background:var(--navyb);color:var(--navy)}.ch.c2{background:var(--redb);color:var(--red)}.ch.c3{background:var(--grnb);color:var(--grn)}
+.cc{border:1px solid var(--ln);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.5}
+.cc b{display:block;font-size:17px;font-weight:500}.cc span{display:block;color:var(--mu);font-size:13px}.cc em{display:block;font-style:normal;font-size:13px;margin-top:4px}
+.pl{display:grid;gap:10px;margin:14px 0}
+.pi{border-radius:14px;padding:12px 14px}.pi b{display:block;font-weight:500;margin-bottom:2px}.pi span{font-size:15px}
+.pi.c1{background:var(--navyb)}.pi.c2{background:var(--redb)}.pi.c3{background:var(--grnb)}.pi.c4{background:var(--gry)}
+@media(max-width:600px){table{font-size:13px}.alr{grid-template-columns:1fr}.all{margin-bottom:-4px}.ab{font-size:13px;padding:7px 2px}}
+.pdg td,.pdg th{vertical-align:top}
+.pdg .end{color:var(--mu)}
+.pdg td.hot{background:var(--redb)}
+.pdg td.hot .end{color:var(--red)}
+
+header{padding-bottom:28px}
+nav.lessons{position:relative!important;top:auto;z-index:1;max-width:none;margin:0;padding:8px max(3vw,10px);background:var(--bg);border-bottom:1px solid var(--ln);gap:6px}
+nav.lessons a{min-height:40px;padding:4px 12px 4px 4px;font-size:13px}
+nav.lessons a.cur{background:var(--navy);color:light-dark(#fff,#0d1530);border-color:var(--navy)}
+nav.lessons a.cur b{background:light-dark(#fff,#0d1530);color:var(--navy)}
+nav.lessons a.done b{background:var(--red)}
+nav.lessons a .rt{display:none}
+.toc{border:0;padding:0}
+.tw{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.tw .hero{padding:0;margin:0 0 16px}
+.next a{display:grid;gap:2px;text-decoration:none;color:light-dark(#fff,#2a0b12);background:var(--red);border-radius:16px;padding:14px 16px;margin:0 0 18px}
+.next .nk{font-size:13px;opacity:.9}.next .nt{font:500 19px/1.5 "Zen Maru Gothic","Noto Sans JP",var(--sf),sans-serif}.next .nm{font-size:13px;opacity:.9}
+.toc .tl{grid-template-columns:1fr}
+.ti{display:grid!important;grid-template-columns:32px minmax(0,1fr) 22px;align-items:center}
+.ti .tn{width:30px;height:30px;border-radius:9px;background:var(--navyb);color:var(--navy);display:grid;place-items:center;font-weight:500;font-size:14px}
+.ti .tt{display:block;line-height:1.7}.ti small{display:block;color:var(--mu);font-size:12px}
+.ti .tc{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ln)}
+.ti.done .tc{background:var(--red);border-color:var(--red)}
+.ti.done .tn{background:var(--redb);color:var(--red)}
+.opts label{display:inline-flex;align-items:center;gap:4px;margin:4px 12px 4px 0;min-height:32px}
+.opts input{width:18px;height:18px;accent-color:var(--red)}
+.st{display:block;font-size:12px;color:var(--mu);margin-top:4px}.st.warn{color:var(--red)}
+main#main{max-width:none;padding:0}
+.lesson{border:0;padding:0}
+.lhead{max-width:1240px;margin:0 auto;padding:16px max(3vw,12px) 10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center}
+.lnum{grid-row:span 2;background:var(--navy);color:light-dark(#fff,#0d1530);border-radius:12px;padding:8px 10px;font:500 15px "Zen Maru Gothic",sans-serif;text-align:center}
+.lhead h2{margin:0;font-size:clamp(18px,4vw,24px)}
+.lmeta{font-size:12px;color:var(--mu)}
+.mode{grid-column:1/-1;display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden;margin-top:8px;max-width:420px}
+.mode button{flex:1;appearance:none;border:0;background:var(--bg);color:var(--mu);font:14px "Noto Sans JP",sans-serif;min-height:40px;cursor:pointer}
+.mode button.on{background:var(--navyb);color:var(--navy);font-weight:500}
+.panes{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 24px}
+.pane{min-width:0}
+.exp section{border:0;padding:0}
+.exp h3:first-child{margin-top:0}
+body[data-mode=read] .prc,body[data-mode=cards] .exp{display:none}
+body[data-mode=read] .exp,body[data-mode=cards] .prc{max-width:760px;margin:0 auto}
+body[data-mode=split] .panes{display:grid;grid-template-rows:minmax(0,1.25fr) minmax(0,.75fr);gap:8px;height:calc(100dvh - 16px);min-height:560px}
+body[data-mode=split] .pane{overflow:auto;border:1px solid var(--ln);border-radius:14px;padding:12px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+@media(min-width:980px){
+ body[data-mode=split] .panes{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);height:calc(100dvh - 24px)}
+}
+.pbar{display:grid;gap:8px;background:var(--bg);padding-bottom:8px;border-bottom:1px solid var(--ln);margin-bottom:10px}
+body[data-mode=split] .pbar{position:sticky;top:-12px;z-index:2;padding-top:12px;margin-top:-12px}
+body[data-mode=cards] .pbar{position:sticky;top:0;z-index:2;padding-top:8px}
+.pcore .core{margin:0;padding:8px 10px;border-radius:12px}
+.pcore .cl{width:26px;height:26px;font-size:13px}
+.pcore .ct{font-size:13.5px;line-height:1.8}
+.prow{display:flex;gap:8px;flex-wrap:wrap}
+.parts{display:flex;gap:6px;overflow-x:auto}
+.parts button{flex:none;appearance:none;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 14px;min-height:36px;font:13px "Noto Sans JP",sans-serif;cursor:pointer}
+.parts button.on{border-color:var(--red);color:var(--red);font-weight:500;background:var(--redb)}
+.ptitle{font-size:12.5px;color:var(--mu);line-height:1.6}.ptitle.warn{color:var(--red)}
+.list{display:grid;gap:10px}
+.phd{font:500 14px/1.6 "Zen Maru Gothic","Noto Sans JP",var(--sf),sans-serif;color:var(--navy);margin:8px 0 0;padding-left:8px;border-left:4px solid var(--red);border-radius:0}
+.cd2{position:relative;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--bg);cursor:pointer;transition:background .2s}
+.cd2:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.cd2.on{background:var(--mark);border-color:var(--red)}
+.cd2 .no{position:absolute;top:10px;right:12px;font-size:11px;color:var(--mu)}
+.cd2 .tx{font-family:var(--sf),sans-serif;font-size:22px;font-weight:500;line-height:1.5;padding-right:40px}
+.cd2 .ro{font-size:15px;color:var(--navy);font-weight:500}
+.cd2 .ka{font-size:13px;color:var(--mu)}
+.cd2 .ja{font-size:15px;margin-top:4px}
+.cd2 .gl{font-size:12.5px;line-height:1.65;color:var(--mu);border-left:3px solid var(--navyb);border-radius:0;padding-left:8px;margin-top:6px}
+body.hja .cd2 .ja,body.hgl .cd2 .gl,body.hka .cd2 .ka,body.hro .cd2 .ro,body.hmc .cd2 .mc{display:none}
+body.recall .cd2:not(.open) :is(.tx,.ro,.ka,.gl,.mc){display:none}
+body.recall .cd2:not(.open) .ja{display:block;font-size:17px;margin-top:0;padding-right:40px}
+body.recall .cd2:not(.open)::after{content:"タップで答え";display:block;font-size:12px;color:var(--mu);margin-top:4px}
+.opts label.rv{display:flex;margin-top:4px}
+.mc{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
+.chip{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:3px;row-gap:0;max-width:100%;font-size:12.5px;line-height:1.5;border:1px solid var(--ln);border-radius:14px;padding:1px 9px;color:var(--mu)}
+.chip .lm,.chip .fm{font-family:var(--sf),sans-serif;flex:none;white-space:nowrap}
+.chip .fm{color:var(--ink);font-weight:500}
+.chip .end{color:var(--mu);font-weight:600}
+.chip.new{border-color:var(--red)}
+.chip.new .end{color:var(--red)}
+.chip.vary .fm{text-decoration:underline dotted;text-underline-offset:3px}
+.chip .tg{font-size:11.5px;margin-left:2px;min-width:0;overflow-wrap:anywhere}
+.swh{font-size:12px;color:var(--mu);margin:2px 0 -4px;padding-left:10px}
+.done-wrap{text-align:center;margin:24px 0 8px}
+.done{appearance:none;border:1.5px solid var(--red);background:var(--bg);color:var(--red);border-radius:999px;padding:10px 22px;min-height:46px;font:500 15px "Zen Maru Gothic","Noto Sans JP",sans-serif;cursor:pointer}
+.done.on{background:var(--red);color:light-dark(#fff,#2a0b12)}
+@media(prefers-reduced-motion:reduce){.cd2{transition:none}}
+
+body.inlesson header{display:none}
+@media(max-width:979px){body[data-mode=split] .pcore{display:none}.lhead{padding-top:10px}.mode{margin-top:6px}body[data-mode=split] .pane{padding:10px}}
+.toc .tl a.ti span.tt{display:block;width:auto;height:auto;background:none;color:var(--ink);font-weight:400;font-size:14px;border-radius:0}
+.toc .tl a.ti span.tc{display:block;width:20px;height:20px;border-radius:50%;background:none;border:1.5px solid var(--ln)}
+.toc .tl a.ti.done span.tc{background:var(--red);border-color:var(--red)}
+.toc .tl a.ti span.tt .rt{font-size:.6em}
+.toc .tl a.ti span.tt{text-align:left}
+.toc .tl a.ti span.tt span.dv{display:inline-flex;width:auto;height:auto;background:none;border-radius:0;color:inherit}
+.toc .tl a.ti span.tt span.db0,.toc .tl a.ti span.tt span.rt{display:block;width:auto;height:auto;background:none;border-radius:0}
+.toc .tl a.ti span.tt span.rt{color:var(--rt)}
+.toc .tl a.ti span.tt small{display:block;text-align:left;width:auto;justify-self:start}
+
+body{--k:1}
+body[data-fs=s]{--k:.88}body[data-fs=l]{--k:1.14}body[data-fs=xl]{--k:1.3}
+.exp{font-size:calc(16px*var(--k))}
+.exp .ed{font-size:calc(21px*var(--k))}.exp .er,.exp .ej,.exp .note{font-size:calc(15px*var(--k))}.exp .ek,.exp .en{font-size:calc(13px*var(--k))}
+.exp table{font-size:calc(14px*var(--k))}.exp .lead{font-size:calc(17px*var(--k))}.exp .ct{font-size:calc(16px*var(--k))}
+.exp p,.exp li{font-size:inherit}
+.ctl{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ctl .mode{margin-top:0;flex:1 1 240px}
+.fs{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.fs button{appearance:none;border:0;background:var(--bg);color:var(--mu);font:14px "Noto Sans JP",sans-serif;min-width:40px;min-height:40px;cursor:pointer}
+.fs button.on{background:var(--navyb);color:var(--navy);font-weight:500}
+.fs button:nth-child(1){font-size:12px}.fs button:nth-child(3){font-size:16px}.fs button:nth-child(4){font-size:18px}
+.ctl .mode{flex:1 1 190px}
+.fs button{min-width:34px}
+@media(max-width:979px){
+ body[data-mode=split] .pbar{gap:6px;padding-bottom:6px;margin-bottom:8px}
+ body[data-mode=split] .ptitle{display:none}
+ body[data-mode=split] .parts button{min-height:32px;padding:2px 12px}
+ body[data-mode=split] .cd2{padding:10px 12px}
+}
+
+.prc .ptitle{font-size:13px;margin-bottom:8px}
+.prc .list .phd:first-child{margin-top:0}
+
+body[data-mode=split] .prc{order:-1}
+.opts .hi{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;line-height:1.6}
+.opts .hi input{flex:none;margin-top:4px}
+
+/* 課の終わりの前後リンク・単語と例文の検索 */
+.lnav{display:flex;gap:10px;margin:14px 0 6px}
+.lnav a{flex:1 1 0;min-width:0;display:grid;gap:2px;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5}
+.lnav a small{color:var(--mu);font-size:12px}
+.lnav a.ln{text-align:right;border-color:var(--navy);background:var(--navyb);color:var(--navy);font-weight:500}
+.lnav a .rt{display:none}
+.list .lnav{margin-top:6px}
+.lmeta a{color:var(--navy)}
+.findlink{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:0 0 18px;background:var(--bg)}
+.findlink b{color:var(--navy);font-weight:500}.findlink span{font-size:13px;color:var(--mu)}
+.prog{font-size:14px;color:var(--mu);font-weight:400}
+.find{padding:0}
+.find h2{margin:6px 0 10px}.find h3{font-size:15px;margin:18px 0 6px;color:var(--navy)}
+.fbar{display:flex;flex-wrap:wrap;gap:8px}
+.fbar input{flex:1 1 220px;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink)}
+.fbar select{min-height:44px;font-size:15px;padding:0 10px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink)}
+.fsum{font-size:13px;color:var(--mu);margin:8px 0 0}
+.flist{display:grid;gap:6px}
+.fw{appearance:none;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;column-gap:10px;align-items:baseline;text-align:left;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 12px;min-height:44px;cursor:pointer;font:inherit}
+.fw:active,.fw:focus-visible{border-color:var(--navy)}
+.fwt{font-family:var(--sf),sans-serif;font-size:19px;font-weight:500}
+.fwr{color:var(--navy);font-size:14px}
+.fwl{font-size:12px;color:var(--mu);white-space:nowrap}
+.fwm{grid-column:1/-1;font-size:13px;color:var(--mu);line-height:1.5}
+.fs2{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;background:var(--bg)}
+.fsn{font-size:11px;color:var(--mu)}.fst{font-family:var(--sf),sans-serif;font-size:17px}.fsj{font-size:13px;color:var(--mu)}
+.fnote,.fmore{font-size:12.5px;color:var(--mu)}
+.cd2.flash{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.cd2.flash{transition:outline-color .6s}}
+
+/* 並べて示す近い言語の行（例：インドネシア語コースのマレー語）。違う語に印。タップでその言語の声で読む */
+.cd2 .alt{display:flex;gap:6px;align-items:baseline;font-size:15px;line-height:1.55;margin:4px -6px 2px;padding:3px 6px 1px;border-radius:0 0 8px 8px;border-top:1px dashed var(--ln);color:var(--ink);cursor:pointer}
+/* Which line is being read: the alt line alone is marked while it plays. On PC the alt line shows where its click area is. */
+.cd2.on.alt-on{background:var(--bg)}
+.cd2.on.alt-on .alt{background:var(--mark)}
+@media (hover:hover){.cd2 .alt:hover{background:var(--grnb)}}
+.cd2 .alt:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.cd2 .alt .bd,.ex .ea .bd{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:6px;background:var(--grnb);color:var(--grn);padding:1px 6px}
+.cd2 .alt mark.df{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+body.halt .cd2 .alt{display:none}
+body.recall .cd2:not(.open) .alt{display:none}
+.ex .ea{display:flex;gap:6px;align-items:baseline;font-size:14px;margin-top:2px}
+.chip .end.pre{margin-right:0}
+.dvl .db0{font-weight:500}
+/* A pair course (course.json "pair"): two languages on one card, each in its own tappable block with its own voice */
+.cd2 .lb{display:flex;gap:8px;align-items:flex-start;margin:0 -6px;padding:3px 6px 4px;border-radius:10px;cursor:pointer}
+.cd2 .lb+.lb{margin-top:4px;border-top:1px dashed var(--ln);border-radius:0 0 10px 10px}
+.cd2 .lbb{flex:1;min-width:0}
+.cd2 .lb .tx{font-size:21px}
+.cd2 .lb .bd,.cd2 .gl .gb,.ex .ep .bd{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:6px;padding:1px 6px;background:var(--navyb);color:var(--navy)}
+.cd2 .lb .bd{margin-top:8px}
+.cd2 .pb .bd,.cd2 .gl2 .gb,.ex .ep2 .bd{background:var(--grnb);color:var(--grn)}
+.cd2 .gl .gb{margin-right:6px}
+.cd2 .gl2{margin-top:3px;border-left-color:var(--grnb)}
+.cd2.cp.on{background:var(--bg)}
+.cd2.cp.on:not(.alt-on) .pa,.cd2.cp.on.alt-on .pb{background:var(--mark)}
+@media (hover:hover){.cd2 .lb:hover{background:var(--gry)}}
+.cd2 .lb:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+body.hpb .cd2 .pb,body.hpb .cd2 .gl2{display:none}
+body.recall .cd2:not(.open) .lb{display:none}
+.ex .ep{display:flex;gap:8px;align-items:flex-start}
+.ex .ep .bd{margin-top:7px}
+.ex .ep2{margin-top:4px;padding-top:4px;border-top:1px dashed var(--ln)}
+/* タミル×テルグ：カーンチープラムの絹の深紅と、寺院の金（ターメリック）。生成りの地。見出しにコーラムと蓮の線 */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#151112);--ink:light-dark(#1f1a17,#efe9e6);--mu:light-dark(#5f5750,#b0a8a4);--ln:light-dark(#eadbc6,#33292b);--navy:light-dark(#6b1d2e,#f2a7b8);--navyb:light-dark(#f6e9ea,#3a1d24);--red:light-dark(#b8860b,#f0c75e);--redb:light-dark(#fbf1d9,#3a2f12);--grn:light-dark(#0b6f68,#7fd6cc);--grnb:light-dark(#e6f2ef,#14302c);--gry:light-dark(#f6efe4,#1f1a1b);--mark:light-dark(#f8e2a8,#4d3b14);--rt:light-dark(#7a2a3c,#f0b4c2)}
+header{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23ffffff' fill-opacity='.26'%3E%3Ccircle cx='15' cy='15' r='1.8'/%3E%3Ccircle cx='45' cy='15' r='1.8'/%3E%3Ccircle cx='15' cy='45' r='1.8'/%3E%3Ccircle cx='45' cy='45' r='1.8'/%3E%3Ccircle cx='30' cy='30' r='1.8'/%3E%3C/g%3E%3Cpath d='M30 8 C38 18 38 30 30 38 C22 30 22 18 30 8 Z M30 38 C36 32 46 32 52 36 C44 42 36 42 30 38 Z M30 38 C24 32 14 32 8 36 C16 42 24 42 30 38 Z' fill='none' stroke='%23ffffff' stroke-opacity='.14' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:repeat;background-size:60px 60px}
+</style></head><body id="top">
+<header><div class="hw"><p class="kick"><a href="../?v=20261129-01" style="color:inherit">← 言語を選ぶ</a>　歌と文法で学ぶ語学</p><h1>タミル語<br>×テルグ語　ならべて学ぶ17組</h1><p class="sub">全1課。1課ずつ、解説を読みながら同じ画面で例文を聴いて口に出す。わたくしが毎日ご一緒いたしますわ。</p></div></header>
+<nav class="lessons scroll" aria-label="課"><a class="home" href="../?v=20261129-01"><b>⇄</b>言語</a><a href="#toc" data-l="toc"><b>目</b>目次</a><a href="#find" data-l="find"><b>探</b>単語・例文</a><a href="#l0" data-l="0"><b>0</b>へ・に</a></nav>
+<section class="toc" id="toc" hidden><div class="tw">
+<div class="hero"><div class="al"><div class="alr"><div class="all">日本語</div><div class="alc"><div class="ab k1"><span class="am">友達に</span></div><div class="ab k1"><span class="am">一冊の</span></div><div class="ab k2"><span class="am">本を</span></div><div class="ab k3"><span class="am">買いました</span></div></div></div><div class="alr"><div class="all">タミル語</div><div class="alc"><div class="ab k1"><span class="am"><span class="dv"><span class="db0" lang="ta">நண்பருக்கு</span><span class="rt" lang="ta-Latn">naṇbarukku</span></span></span><span class="as">naṇbar＋ukku</span></div><div class="ab k1"><span class="am"><span class="dv"><span class="db0" lang="ta">ஒரு</span><span class="rt" lang="ta-Latn">oru</span></span></span><span class="as">oru</span></div><div class="ab k2"><span class="am"><span class="dv"><span class="db0" lang="ta">புத்தகம்</span><span class="rt" lang="ta-Latn">puttagam</span></span></span><span class="as">puttagam</span></div><div class="ab k3"><span class="am"><span class="dv"><span class="db0" lang="ta">வாங்கினேன்</span><span class="rt" lang="ta-Latn">vānginēn</span></span></span><span class="as">vānginēn</span></div></div></div><div class="alr"><div class="all">テルグ語</div><div class="alc"><div class="ab k1"><span class="am"><span class="dv"><span class="db0" lang="te">స్నేహితుడికి</span><span class="rt" lang="te-Latn">snēhituḍiki</span></span></span><span class="as">snēhituḍi＋ki</span></div><div class="ab k1"><span class="am"><span class="dv"><span class="db0" lang="te">ఒక</span><span class="rt" lang="te-Latn">oka</span></span></span><span class="as">oka</span></div><div class="ab k2"><span class="am"><span class="dv"><span class="db0" lang="te">పుస్తకం</span><span class="rt" lang="te-Latn">pustakaṁ</span></span></span><span class="as">pustakaṁ</span></div><div class="ab k3"><span class="am"><span class="dv"><span class="db0" lang="te">కొన్నాను</span><span class="rt" lang="te-Latn">konnānu</span></span></span><span class="as">konnānu</span></div></div></div><div class="lg"><span><i class="k1"></i>修飾・節</span><span><i class="k2"></i>中心の名詞</span><span><i class="k3"></i>述語</span></div></div></div>
+<div class="next" id="nextBox"></div>
+<a class="findlink" href="#find"><b>単語・例文を探す</b><span>この講座の全単語の一覧と、例文の検索。単語をタップすると読み上げますの。</span></a>
+<h2>全1課 <span class="prog" id="prog"></span></h2><div class="tl"><a class="ti" href="#l0" data-l="0"><span class="tn">0</span><span class="tt">「〜へ・〜に」：一つの語尾が三役ですの<small>17文</small></span><span class="tc" aria-hidden="true"></span></a></div>
+<div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。タミル文字とテルグ文字にはすべて下にローマ字。例文は タミル語（①文字 ②ローマ字 ③カナ）とテルグ語（同じ三段）を並べ、④訳 ⑤分解。タミル語の段をタップするとタミル語の声、テルグ語の段をタップするとテルグ語の声で読み、訳や分解をタップすると二つを続けて読みますの。課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>
+<div class="note opts"><b>例文の表示</b>：
+<label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label><label><input type="checkbox" id="optRo" checked>ローマ字</label><label><input type="checkbox" id="optPb" checked>テルグ語</label>
+<label class="rv"><input type="checkbox" id="optRv">訳から思い出す（カードは訳だけを見せ、タップでタミル語とテルグ語を出して読み上げる）</label>
+
+<span class="st" id="status" aria-live="polite"></span></div>
+</div></section>
+<section class="find" id="find" hidden><div class="tw">
+<h2>単語・例文を探す</h2>
+<div class="fbar"><input type="search" id="fq" placeholder="単語・ローマ字・意味で探す" autocomplete="off" aria-label="探す言葉"><select id="fl" aria-label="課で絞る"><option value="">全課の単語</option><option value="0">第0課の新出語</option></select></div>
+<p class="fsum" id="fsum" aria-live="polite"></p>
+<h3>単語</h3><div class="flist" id="fwords"></div>
+<h3>例文</h3><div class="flist" id="fsents"></div>
+<p class="fnote">単語は例文に出てくる形のまま、初めて出てくる課の順に並べています。意味は分解訳から取っていますの。ローマ字は強勢記号や長音符を付けずに入力しても見つかりますわ。</p>
+</div></section>
+<main id="main"><section class="lesson" id="l0" data-l="0" hidden>
+<div class="lhead"><div class="lnum">第0課</div><h2>「〜へ・〜に」：一つの語尾が三役ですの</h2>
+<div class="lmeta">例文 17文・目安 1日・<a href="#find-l0">この課の単語</a></div>
+<div class="ctl"><div class="mode" role="group" aria-label="表示"><button type="button" data-mode="split">並べる</button><button type="button" data-mode="read">解説</button><button type="button" data-mode="cards">例文</button></div><div class="fs" role="group" aria-label="解説の文字の大きさ"><button type="button" data-fs="s" aria-label="文字 小">あ</button><button type="button" data-fs="m" aria-label="文字 中">あ</button><button type="button" data-fs="l" aria-label="文字 大">あ</button><button type="button" data-fs="xl" aria-label="文字 特大">あ</button></div></div></div>
+<div class="panes">
+<div class="pane exp" aria-label="解説">
+<div class="core"><span class="cl">芯</span><span class="ct">「〜へ・〜に」は、名詞の右端にタミル語 <span class="dv"><span class="db0" lang="ta">-க்கு</span><span class="rt" lang="ta-Latn">-kku</span></span>、テルグ語 <span class="dv"><span class="db0" lang="te">-కి</span><span class="rt" lang="te-Latn">-ki</span></span>／<span class="dv"><span class="db0" lang="te">-కు</span><span class="rt" lang="te-Latn">-ku</span></span> を付けるだけ。行き先・時刻・人の三つを、この一つの語尾でまかないますの。</span></div>
+<p class="lead">この講座は、文の組み立てを一から積むかわりに、<mark>名詞に付く「〜へ・〜で・〜から」から</mark>始めますわ。旅先で口から出る言葉の多くは「どこへ」「誰に」で決まりますもの。タミル語とテルグ語は同じドラヴィダ語族の親戚で、語順は日本語とほぼ同じ。英語なら前に置く to や at を、<mark>二つとも名詞の右端に付けます</mark>の。</p>
+<div class="al"><div class="alr"><div class="all">日本語</div><div class="alc"><div class="ab k1"><span class="am">家へ</span></div><div class="ab k3"><span class="am">行きます</span></div></div></div><div class="alr"><div class="all">タミル語</div><div class="alc"><div class="ab k1"><span class="am"><span class="dv"><span class="db0" lang="ta">வீட்டுக்கு</span><span class="rt" lang="ta-Latn">vīṭṭukku</span></span></span><span class="as">vīṭṭu＋kku</span></div><div class="ab k3"><span class="am"><span class="dv"><span class="db0" lang="ta">போறேன்</span><span class="rt" lang="ta-Latn">pōrēn</span></span></span><span class="as">pōrēn</span></div></div></div><div class="alr"><div class="all">テルグ語</div><div class="alc"><div class="ab k1"><span class="am"><span class="dv"><span class="db0" lang="te">ఇంటికి</span><span class="rt" lang="te-Latn">iṇṭiki</span></span></span><span class="as">iṇṭi＋ki</span></div><div class="ab k3"><span class="am"><span class="dv"><span class="db0" lang="te">వెళ్తాను</span><span class="rt" lang="te-Latn">veḷtānu</span></span></span><span class="as">veḷtānu</span></div></div></div></div>
+<ul class="pts">
+<li><b>右端＝役割</b>：<span class="dv"><span class="db0" lang="ta">வீட்டுக்கு</span><span class="rt" lang="ta-Latn">vīṭṭukku</span></span>＝家＋へ、<span class="dv"><span class="db0" lang="te">ఇంటికి</span><span class="rt" lang="te-Latn">iṇṭiki</span></span>＝家＋へ。日本語の「へ」の位置に、語尾が一語になってくっつきますの。</li>
+<li><b>動詞は文末</b>：二つとも日本語と同じ SOV。<span class="dv"><span class="db0" lang="ta">போறேன்</span><span class="rt" lang="ta-Latn">pōrēn</span></span>・<span class="dv"><span class="db0" lang="te">వెళ్తాను</span><span class="rt" lang="te-Latn">veḷtānu</span></span> の右端の <span class="dv"><span class="db0" lang="ta">-ேன்</span><span class="rt" lang="ta-Latn">-ēn</span></span>・<span class="dv"><span class="db0" lang="te">-ను</span><span class="rt" lang="te-Latn">-nu</span></span> が「私が」を表すので、主語は言わなくても通じますわ。</li>
+<li><b>動詞は先取り</b>：この課の動詞は「行きます」「来ます」のかたまりとして耳に入れるだけ。しくみは第11課から。分解訳の ※動詞は第11課 が先取りの印ですの。</li>
+</ul>
+
+<h3>語尾の形をくらべる</h3>
+<div class="scroll"><table class=""><thead><tr><th>名詞の終わり</th><th>タミル語</th><th>テルグ語</th></tr></thead><tbody><tr><td>母音</td><td><span class="dv"><span class="db0" lang="ta">-க்கு</span><span class="rt" lang="ta-Latn">-kku</span></span>：<span class="dv"><span class="db0" lang="ta">கடைக்கு</span><span class="rt" lang="ta-Latn">kaḍaikku</span></span>（店へ）</td><td><span class="dv"><span class="db0" lang="te">-కి</span><span class="rt" lang="te-Latn">-ki</span></span>：<span class="dv"><span class="db0" lang="te">గుడికి</span><span class="rt" lang="te-Latn">guḍiki</span></span>（寺院へ）・<span class="dv"><span class="db0" lang="te">గదికి</span><span class="rt" lang="te-Latn">gadiki</span></span>（部屋へ）</td></tr><tr><td>子音（英語由来の語など）</td><td><span class="dv"><span class="db0" lang="ta">-உக்கு</span><span class="rt" lang="ta-Latn">-ukku</span></span>：<span class="dv"><span class="db0" lang="ta">ஹோட்டலுக்கு</span><span class="rt" lang="ta-Latn">hōṭṭalukku</span></span>・<span class="dv"><span class="db0" lang="ta">ரூமுக்கு</span><span class="rt" lang="ta-Latn">rūmukku</span></span></td><td>見えない区切り＋<span class="dv"><span class="db0" lang="te">-కి</span><span class="rt" lang="te-Latn">-ki</span></span>：<span class="dv"><span class="db0" lang="te">హోటల్‌కి</span><span class="rt" lang="te-Latn">hōṭalki</span></span></td></tr><tr><td>-m・-ṁ で終わる語</td><td><span class="dv"><span class="db0" lang="ta">மரம்</span><span class="rt" lang="ta-Latn">maram</span></span> → <span class="dv"><span class="db0" lang="ta">மரத்துக்கு</span><span class="rt" lang="ta-Latn">marattukku</span></span>（木の方へ）</td><td><span class="dv"><span class="db0" lang="te">దుకాణం</span><span class="rt" lang="te-Latn">dukāṇaṁ</span></span> → <span class="dv"><span class="db0" lang="te">దుకాణానికి</span><span class="rt" lang="te-Latn">dukāṇāniki</span></span>（店へ）</td></tr><tr><td>形が変わる語</td><td><span class="dv"><span class="db0" lang="ta">வீடு</span><span class="rt" lang="ta-Latn">vīḍu</span></span> → <span class="dv"><span class="db0" lang="ta">வீட்டுக்கு</span><span class="rt" lang="ta-Latn">vīṭṭukku</span></span></td><td><span class="dv"><span class="db0" lang="te">ఇల్లు</span><span class="rt" lang="te-Latn">illu</span></span> → <span class="dv"><span class="db0" lang="te">ఇంటికి</span><span class="rt" lang="te-Latn">iṇṭiki</span></span></td></tr></tbody></table></div>
+<p>読み方は二つとも同じ手順ですわ。<mark>① 右端の語尾を見つける → ② 左に残った「つなぎの形」→ ③ 辞書の形に戻す</mark>。<span class="dv"><span class="db0" lang="ta">வீட்டுக்கு</span><span class="rt" lang="ta-Latn">vīṭṭukku</span></span> は <span class="dv"><span class="db0" lang="ta">-க்கு</span><span class="rt" lang="ta-Latn">-kku</span></span>（へ）＋ vīṭṭu-（<span class="dv"><span class="db0" lang="ta">வீடு</span><span class="rt" lang="ta-Latn">vīḍu</span></span> 家のつなぎの形）、<span class="dv"><span class="db0" lang="te">ఇంటికి</span><span class="rt" lang="te-Latn">iṇṭiki</span></span> は <span class="dv"><span class="db0" lang="te">-కి</span><span class="rt" lang="te-Latn">-ki</span></span>（へ）＋ iṇṭi-（<span class="dv"><span class="db0" lang="te">ఇల్లు</span><span class="rt" lang="te-Latn">illu</span></span> 家のつなぎの形）。「家」は二つの言語とも、語尾の前で姿を変える語ですの。変わり方は語ごとに決まっているので、<mark>規則で作らず、出会った完成形で覚える</mark>のが安全ですわ。</p>
+<p>テルグ語では、子音で終わる英語由来の語に語尾を付けるとき、あいだに<mark>目に見えない区切りの文字</mark>を入れて書くことがありますの（<span class="dv"><span class="db0" lang="te">హోటల్‌కి</span><span class="rt" lang="te-Latn">hōṭalki</span></span>）。区切りは音になりません。読みは hōṭalki ですわ。この講座は参照ノートの書き方（スクールへ＝skūlki）にそろえていますの。</p>
+<h3>テルグ語の -ku と -ki</h3>
+<p>テルグ語の「〜に」には <span class="dv"><span class="db0" lang="te">-కు</span><span class="rt" lang="te-Latn">-ku</span></span> -ku と <span class="dv"><span class="db0" lang="te">-కి</span><span class="rt" lang="te-Latn">-ki</span></span> -ki の二つの形がありますわ。<span class="dv"><span class="db0" lang="te">నాకు</span><span class="rt" lang="te-Latn">nāku</span></span>・<span class="dv"><span class="db0" lang="te">మీకు</span><span class="rt" lang="te-Latn">mīku</span></span>（私に・あなたに）や、u で終わる <span class="dv"><span class="db0" lang="te">చెట్టు</span><span class="rt" lang="te-Latn">ceṭṭu</span></span>（木）の <span class="dv"><span class="db0" lang="te">చెట్టుకు</span><span class="rt" lang="te-Latn">ceṭṭuku</span></span> は -ku。<span class="dv"><span class="db0" lang="te">ఇంటికి</span><span class="rt" lang="te-Latn">iṇṭiki</span></span>・<span class="dv"><span class="db0" lang="te">గదికి</span><span class="rt" lang="te-Latn">gadiki</span></span> のように i で終わるつなぎの形の後は -ki。そのほかの語は両方の書き方があって、<span class="dv"><span class="db0" lang="te">ఆయనకి</span><span class="rt" lang="te-Latn">āyanaki</span></span>・<span class="dv"><span class="db0" lang="te">ఆయనకు</span><span class="rt" lang="te-Latn">āyanaku</span></span>（その方に）のどちらも見かけますの。この講座の例文は話し言葉でよく聞く -ki にそろえていますわ。</p>
+<div class="note"><b>親戚の目印</b>：タミル語の -kku とテルグ語の -ku・-ki は、同じ祖先の言語の「〜に」の語尾にさかのぼると考えられていますの。音が似ているのは偶然ではありませんわ。</div>
+<div class="ex exp2"><div class="ep"><span class="bd">タ</span><div><div class="ed" lang="ta">வீட்டுக்கு போறேன்.</div><div class="er">vīṭṭukku pōrēn.</div><div class="ek">ヴィーットゥック ポーレーン。</div></div></div><div class="ep ep2"><span class="bd">テ</span><div><div class="ed" lang="te">ఇంటికి వెళ్తాను.</div><div class="er">iṇṭiki veḷtānu.</div><div class="ek">インティキ ヴェルターヌ。</div></div></div><div class="ej">家へ行きます。</div></div><div class="ex exp2"><div class="ep"><span class="bd">タ</span><div><div class="ed" lang="ta">நான் ஹோட்டலுக்கு போறேன்.</div><div class="er">nān hōṭṭalukku pōrēn.</div><div class="ek">ナーン ホーッタルック ポーレーン。</div></div></div><div class="ep ep2"><span class="bd">テ</span><div><div class="ed" lang="te">నేను హోటల్‌కి వెళ్తాను.</div><div class="er">nēnu hōṭalki veḷtānu.</div><div class="ek">ネーヌ ホータルキ ヴェルターヌ。</div></div></div><div class="ej">私はホテルへ行きます。</div></div>
+
+<h3>一つの語尾が三役</h3>
+<div class="scroll"><table class=""><thead><tr><th>役割</th><th>タミル語</th><th>テルグ語</th></tr></thead><tbody><tr><td>行き先（〜へ）</td><td><span class="dv"><span class="db0" lang="ta">சென்னைக்கு</span><span class="rt" lang="ta-Latn">sennaikku</span></span>（チェンナイへ）</td><td><span class="dv"><span class="db0" lang="te">చెన్నైకి</span><span class="rt" lang="te-Latn">cennaiki</span></span></td></tr><tr><td>時刻（〜時に）</td><td><span class="dv"><span class="db0" lang="ta">அஞ்சு</span><span class="rt" lang="ta-Latn">anju</span></span> <span class="dv"><span class="db0" lang="ta">மணிக்கு</span><span class="rt" lang="ta-Latn">maṇikku</span></span>（五時に）</td><td><span class="dv"><span class="db0" lang="te">ఐదు</span><span class="rt" lang="te-Latn">aidu</span></span> <span class="dv"><span class="db0" lang="te">గంటలకి</span><span class="rt" lang="te-Latn">gaṇṭalaki</span></span></td></tr><tr><td>人（〜に・〜には）</td><td><span class="dv"><span class="db0" lang="ta">எனக்கு</span><span class="rt" lang="ta-Latn">enakku</span></span>（私に）</td><td><span class="dv"><span class="db0" lang="te">నాకు</span><span class="rt" lang="te-Latn">nāku</span></span></td></tr></tbody></table></div>
+<p>日本語でも「チェンナイ<b>に</b>行く」「五時<b>に</b>来る」「私<b>に</b>は分かる」と、同じ「に」を使い回しますわね。二つの言語も同じ発想で、<mark>届く先・時刻・受け取る人</mark>をまとめて <span class="dv"><span class="db0" lang="ta">-க்கு</span><span class="rt" lang="ta-Latn">-kku</span></span>・<span class="dv"><span class="db0" lang="te">-కి</span><span class="rt" lang="te-Latn">-ki</span></span> で表しますの。</p>
+<p>「五時」は、タミル語は <span class="dv"><span class="db0" lang="ta">மணி</span><span class="rt" lang="ta-Latn">maṇi</span></span>（時）、テルグ語は gaṇṭa（時・時間）の複数の形 gaṇṭalu を使い、語尾の前で gaṇṭala- になりますわ（<span class="dv"><span class="db0" lang="te">గంటలకి</span><span class="rt" lang="te-Latn">gaṇṭalaki</span></span>）。</p>
+<div class="dc"><div class="dh">「明日」「今日」にも語尾を付ける？</div><div class="dg"><div class="db k1"><div class="dq">タミル語：付ける</div><div class="dr"><span class="dv"><span class="db0" lang="ta">நாளைக்கு</span><span class="rt" lang="ta-Latn">nāḷaikku</span></span>（明日）・<span class="dv"><span class="db0" lang="ta">இன்னிக்கு</span><span class="rt" lang="ta-Latn">innikku</span></span>（今日）。nāḷai（明日）に -kku が付いた形が、ふだんの言い方ですの</div></div><div class="db k3"><div class="dq">テルグ語：付けない</div><div class="dr"><span class="dv"><span class="db0" lang="te">రేపు</span><span class="rt" lang="te-Latn">rēpu</span></span>（明日）・<span class="dv"><span class="db0" lang="te">ఈరోజు</span><span class="rt" lang="te-Latn">īrōju</span></span>（今日）のまま。時刻（<span class="dv"><span class="db0" lang="te">గంటలకి</span><span class="rt" lang="te-Latn">gaṇṭalaki</span></span>）にだけ -ki ですわ</div></div></div></div>
+<div class="ex exp2"><div class="ep"><span class="bd">タ</span><div><div class="ed" lang="ta">நாளைக்கு சென்னைக்கு போறேன்.</div><div class="er">nāḷaikku sennaikku pōrēn.</div><div class="ek">ナーライック センナイック ポーレーン。</div></div></div><div class="ep ep2"><span class="bd">テ</span><div><div class="ed" lang="te">రేపు చెన్నైకి వెళ్తాను.</div><div class="er">rēpu cennaiki veḷtānu.</div><div class="ek">レープ チェンナイキ ヴェルターヌ。</div></div></div><div class="ej">明日、チェンナイへ行きます。</div></div><div class="ex exp2"><div class="ep"><span class="bd">タ</span><div><div class="ed" lang="ta">இன்னிக்கு கடைக்கு போறேன்.</div><div class="er">innikku kaḍaikku pōrēn.</div><div class="ek">インニック カダイック ポーレーン。</div></div></div><div class="ep ep2"><span class="bd">テ</span><div><div class="ed" lang="te">ఈరోజు దుకాణానికి వెళ్తాను.</div><div class="er">īrōju dukāṇāniki veḷtānu.</div><div class="ek">イーロージュ ドゥカーナーニキ ヴェルターヌ。</div></div></div><div class="ej">今日、店へ行きます。</div></div><div class="ex exp2"><div class="ep"><span class="bd">タ</span><div><div class="ed" lang="ta">அஞ்சு மணிக்கு வர்றேன்.</div><div class="er">anju maṇikku varrēn.</div><div class="ek">アンジュ マニック ヴァッレーン。</div></div></div><div class="ep ep2"><span class="bd">テ</span><div><div class="ed" lang="te">ఐదు గంటలకి వస్తాను.</div><div class="er">aidu gaṇṭalaki vastānu.</div><div class="ek">アイドゥ ガンタラキ ヴァスターヌ。</div></div></div><div class="ej">五時に来ます。</div></div>
+
+<h3>人の「に」：感じる人も「〜に」で置く</h3>
+<p>「私は水が欲しい」を、二つの言語は<mark>「私に　水が　要る」</mark>と組み立てますわ。欲しい・要る・分かるのように、<mark>自分の意志でするのではなく、心や状況に起きること</mark>は、感じる人を「〜に」の形で置きますの。しかも二つの言語で、組み立てが一語ずつぴったり同じ。</p>
+<div class="al"><div class="alr"><div class="all">日本語</div><div class="alc"><div class="ab k1"><span class="am">私に</span></div><div class="ab k2"><span class="am">水が</span></div><div class="ab k3"><span class="am">要る</span></div></div></div><div class="alr"><div class="all">タミル語</div><div class="alc"><div class="ab k1"><span class="am"><span class="dv"><span class="db0" lang="ta">எனக்கு</span><span class="rt" lang="ta-Latn">enakku</span></span></span><span class="as">enakku</span></div><div class="ab k2"><span class="am"><span class="dv"><span class="db0" lang="ta">தண்ணி</span><span class="rt" lang="ta-Latn">taṇṇi</span></span></span><span class="as">taṇṇi</span></div><div class="ab k3"><span class="am"><span class="dv"><span class="db0" lang="ta">வேணும்</span><span class="rt" lang="ta-Latn">vēṇum</span></span></span><span class="as">vēṇum</span></div></div></div><div class="alr"><div class="all">テルグ語</div><div class="alc"><div class="ab k1"><span class="am"><span class="dv"><span class="db0" lang="te">నాకు</span><span class="rt" lang="te-Latn">nāku</span></span></span><span class="as">nāku</span></div><div class="ab k2"><span class="am"><span class="dv"><span class="db0" lang="te">నీళ్ళు</span><span class="rt" lang="te-Latn">nīḷḷu</span></span></span><span class="as">nīḷḷu</span></div><div class="ab k3"><span class="am"><span class="dv"><span class="db0" lang="te">కావాలి</span><span class="rt" lang="te-Latn">kāvāli</span></span></span><span class="as">kāvāli</span></div></div></div></div>
+<div class="scroll"><table class=""><thead><tr><th></th><th>〜が</th><th>〜に</th></tr></thead><tbody><tr><td>私（タ）</td><td><span class="dv"><span class="db0" lang="ta">நான்</span><span class="rt" lang="ta-Latn">nān</span></span></td><td><span class="dv"><span class="db0" lang="ta">எனக்கு</span><span class="rt" lang="ta-Latn">enakku</span></span></td></tr><tr><td>私（テ）</td><td><span class="dv"><span class="db0" lang="te">నేను</span><span class="rt" lang="te-Latn">nēnu</span></span></td><td><span class="dv"><span class="db0" lang="te">నాకు</span><span class="rt" lang="te-Latn">nāku</span></span></td></tr><tr><td>あなた・丁寧（タ）</td><td><span class="dv"><span class="db0" lang="ta">நீங்க</span><span class="rt" lang="ta-Latn">nīnga</span></span></td><td><span class="dv"><span class="db0" lang="ta">உங்களுக்கு</span><span class="rt" lang="ta-Latn">ungaḷukku</span></span></td></tr><tr><td>あなた・丁寧（テ）</td><td><span class="dv"><span class="db0" lang="te">మీరు</span><span class="rt" lang="te-Latn">mīru</span></span></td><td><span class="dv"><span class="db0" lang="te">మీకు</span><span class="rt" lang="te-Latn">mīku</span></span></td></tr><tr><td>その方（タ）</td><td><span class="dv"><span class="db0" lang="ta">அவர்</span><span class="rt" lang="ta-Latn">avar</span></span></td><td><span class="dv"><span class="db0" lang="ta">அவருக்கு</span><span class="rt" lang="ta-Latn">avarukku</span></span></td></tr><tr><td>その方（テ）</td><td><span class="dv"><span class="db0" lang="te">ఆయన</span><span class="rt" lang="te-Latn">āyana</span></span></td><td><span class="dv"><span class="db0" lang="te">ఆయనకి</span><span class="rt" lang="te-Latn">āyanaki</span></span></td></tr></tbody></table></div>
+<p>「私」と「あなた」は、<mark>根元から形が変わります</mark>わ（nān → enakku、nēnu → nāku、mīru → mīku）。<span class="dv"><span class="db0" lang="ta">நான்</span><span class="rt" lang="ta-Latn">nān</span></span> に <span class="dv"><span class="db0" lang="ta">-க்கு</span><span class="rt" lang="ta-Latn">-kku</span></span> を貼って作ろうとせず、<span class="dv"><span class="db0" lang="ta">எனக்கு</span><span class="rt" lang="ta-Latn">enakku</span></span>・<span class="dv"><span class="db0" lang="te">నాకు</span><span class="rt" lang="te-Latn">nāku</span></span> の完成形で覚えてくださいませ。代名詞の形は第8課でまとめますの。</p>
+<div class="ex exp2"><div class="ep"><span class="bd">タ</span><div><div class="ed" lang="ta">எனக்கு தண்ணி வேணும்.</div><div class="er">enakku taṇṇi vēṇum.</div><div class="ek">エナック タンニ ヴェーヌム。</div></div></div><div class="ep ep2"><span class="bd">テ</span><div><div class="ed" lang="te">నాకు నీళ్ళు కావాలి.</div><div class="er">nāku nīḷḷu kāvāli.</div><div class="ek">ナーク ニーッル カーヴァーリ。</div></div></div><div class="ej">私は水が欲しいです。</div></div><div class="ex exp2"><div class="ep"><span class="bd">タ</span><div><div class="ed" lang="ta">எனக்கு தமிழ் தெரியும்.</div><div class="er">enakku tamiḻ teriyum.</div><div class="ek">エナック タミル テリユム。</div></div></div><div class="ep ep2"><span class="bd">テ</span><div><div class="ed" lang="te">నాకు తమిళం తెలుసు.</div><div class="er">nāku tamiḷaṁ telusu.</div><div class="ek">ナーク タミラム テルス。</div></div></div><div class="ej">私はタミル語が分かります。</div></div>
+<div class="ex exp2"><div class="ep"><span class="bd">タ</span><div><div class="ed" lang="ta">உங்களுக்கு காபி வேணுமா?</div><div class="er">ungaḷukku kābi vēṇumā?</div><div class="ek">ウンガルック カービ ヴェーヌマー？</div></div></div><div class="ep ep2"><span class="bd">テ</span><div><div class="ed" lang="te">మీకు కాఫీ కావాలా?</div><div class="er">mīku kāphī kāvālā?</div><div class="ek">ミーク カーフィー カーヴァーラー？</div></div></div><div class="ej">コーヒーは要りますか。</div><div class="en">文末の <span class="dv"><span class="db0" lang="ta">-ஆ</span><span class="rt" lang="ta-Latn">-ā</span></span>・<span class="dv"><span class="db0" lang="te">-ఆ</span><span class="rt" lang="te-Latn">-ā</span></span> -ā は「はい・いいえ」で答える疑問のしるし。ここも二つの言語で同じですわ（<span class="dv"><span class="db0" lang="ta">வேணுமா</span><span class="rt" lang="ta-Latn">vēṇumā</span></span>・<span class="dv"><span class="db0" lang="te">కావాలా</span><span class="rt" lang="te-Latn">kāvālā</span></span>）。</div></div>
+<div class="ex exp2"><div class="ep"><span class="bd">タ</span><div><div class="ed" lang="ta">நண்பருக்கு ஒரு புத்தகம் வாங்கினேன்.</div><div class="er">naṇbarukku oru puttagam vānginēn.</div><div class="ek">ナンバルック オル プッタガム ヴァーンギネーン。</div></div></div><div class="ep ep2"><span class="bd">テ</span><div><div class="ed" lang="te">స్నేహితుడికి ఒక పుస్తకం కొన్నాను.</div><div class="er">snēhituḍiki oka pustakaṁ konnānu.</div><div class="ek">スネーヒトゥディキ オカ プスタカム コンナーヌ。</div></div></div><div class="ej">友達に本を一冊買いました。</div><div class="en">「友達のために買って、友達に渡す」の「に」も同じ語尾。<span class="dv"><span class="db0" lang="ta">ஒரு</span><span class="rt" lang="ta-Latn">oru</span></span>・<span class="dv"><span class="db0" lang="te">ఒక</span><span class="rt" lang="te-Latn">oka</span></span>（一つの）も親戚の語ですの。</div></div>
+
+<h3>ここで迷いますの</h3>
+<div class="note"><b>ここが違う</b>：「どこへ」。テルグ語は「どこ」にも語尾を付けて <span class="dv"><span class="db0" lang="te">ఎక్కడికి</span><span class="rt" lang="te-Latn">ekkaḍiki</span></span>（どこへ）と言いますが、タミル語は <span class="dv"><span class="db0" lang="ta">எங்கே</span><span class="rt" lang="ta-Latn">engē</span></span>（どこ）のままで「どこへ」にも使いますわ。</div>
+<div class="ex exp2"><div class="ep"><span class="bd">タ</span><div><div class="ed" lang="ta">எங்கே போறீங்க?</div><div class="er">engē pōrīnga?</div><div class="ek">エンゲー ポーリーンガ？</div></div></div><div class="ep ep2"><span class="bd">テ</span><div><div class="ed" lang="te">ఎక్కడికి వెళ్తున్నారు?</div><div class="er">ekkaḍiki veḷtunnāru?</div><div class="ek">エッカディキ ヴェルトゥンナール？</div></div></div><div class="ej">どちらへ行かれますか。</div><div class="en">相手に向けた丁寧な形。タミル語 <span class="dv"><span class="db0" lang="ta">போறீங்க</span><span class="rt" lang="ta-Latn">pōrīnga</span></span> は「行かれる」、テルグ語 <span class="dv"><span class="db0" lang="te">వెళ్తున్నారు</span><span class="rt" lang="te-Latn">veḷtunnāru</span></span> は「行かれるところ」。時の形の違いは第11課で。</div></div>
+<div class="note"><b>ここが違う</b>：「水」。テルグ語の <span class="dv"><span class="db0" lang="te">నీళ్ళు</span><span class="rt" lang="te-Latn">nīḷḷu</span></span> はいつも複数の形、タミル語の <span class="dv"><span class="db0" lang="ta">தண்ணி</span><span class="rt" lang="ta-Latn">taṇṇi</span></span> は一つの形。「水がある」と言うとき、動詞の形に響いてきますの（第1課）。</div>
+<div class="note"><b>ここが違う</b>：「行く」の時。タミル語の <span class="dv"><span class="db0" lang="ta">போறேன்</span><span class="rt" lang="ta-Latn">pōrēn</span></span> は「いま行く」「これから行く」の両方。テルグ語は <span class="dv"><span class="db0" lang="te">వెళ్తాను</span><span class="rt" lang="te-Latn">veḷtānu</span></span>（これから・いつも）と <span class="dv"><span class="db0" lang="te">వెళ్తున్నారు</span><span class="rt" lang="te-Latn">veḷtunnāru</span></span>（いま〜しているところ）を分けますの。</div>
+<div class="ex exp2"><div class="ep"><span class="bd">タ</span><div><div class="ed" lang="ta">நாளைக்கு வீட்டுக்கு வர்றேன்.</div><div class="er">nāḷaikku vīṭṭukku varrēn.</div><div class="ek">ナーライック ヴィーットゥック ヴァッレーン。</div></div></div><div class="ep ep2"><span class="bd">テ</span><div><div class="ed" lang="te">రేపు ఇంటికి వస్తాను.</div><div class="er">rēpu iṇṭiki vastānu.</div><div class="ek">レープ インティキ ヴァスターヌ。</div></div></div><div class="ej">明日、お宅に伺います。</div><div class="en">直訳は「明日、家に来ます」。話す相手のいる所へ向かうときは、二つの言語とも「来る」を使いますの。家で待つ家族に言えば「明日、帰るね」ですわ。</div></div>
+<div class="note"><b>カードの見方</b>：上の段がタミル語（タ）、下の段がテルグ語（テ）。それぞれ ①文字 ②ローマ字 ③カナ。段をタップするとその言語の声、訳や分解をタップすると二つを続けて読みますわ。タミル語のローマ字は実際の発音（綴りと音がずれる言語なので）、テルグ語のローマ字は文字どおりの翻字（ほぼ綴りどおりに読む言語なので）。テルグ語のカナは暫定の規則で作っていて、ネイティブ確認待ちですの。</div>
+<div class="done-wrap"><button type="button" class="done" data-l="0">この課を終えましたわ</button></div><nav class="lnav" aria-label="前後の課"><a class="lp" href="#toc"><small>戻る</small>目次</a><a class="ln" href="#toc"><small>おしまい</small>目次へ</a></nav></div>
+<div class="pane prc" aria-label="例文"><div class="ptitle" hidden></div><div class="list"></div></div>
+</div></section></main>
+<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "へ・に", "title": "「〜へ・〜に」：一つの語尾が三役ですの", "parts": [{"p": 1, "title": "行き先「〜へ」：名詞＋-க்கு／-కి", "count": 7}, {"p": 2, "title": "時の「〜に」：明日・今日・〜時", "count": 4}, {"p": 3, "title": "人の「〜に」：受け取る人・感じる人", "count": 6}], "count": 17}], "cfg": {"code": "ta", "label": "タミル語", "short": "タ", "launch": "tt", "storagePrefix": "tate:", "voice": {"codes": ["ta-in"], "prefix": "ta", "nameRe": "tamil|தமிழ்|valluvar|pallavi"}, "dir": null, "latin": null, "alt": null, "pair": {"label": "テルグ語", "short": "テ", "code": "te", "voice": {"codes": ["te-in"], "prefix": "te", "nameRe": "telugu|తెలుగు", "hint": "端末の設定の「テキスト読み上げ（音声合成）」で、テルグ語の音声データを足すと読めますの。"}}}};</script>
+<script>{
+const M = window.META;
+const DATA_VERSION = '20261214-01';
+const C = M.cfg, V = C.voice, FB = V.fallback || null;
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(C.storagePrefix + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(C.storagePrefix + k, JSON.stringify(v)); }catch(e){} }
+};
+let DATA = [], cur = null, token = 0, voice = null, pendingFocus = null, INDEX = null;
+let mode = store.get('mode', 'split');
+let fs = store.get('fs2', 's');
+let hiFallback = store.get('hiFallback', !!(FB && FB.defaultOn));
+let done = store.get('done', {});
+let pos = store.get('pos', {});
+// A neighbouring language shown beside each sentence (course.json "alt"), read with its own voice.
+// A pair course (course.json "pair") shows a second language just as fully (script, romanisation, kana) and reads it with its own voice.
+const PAIR = !!C.pair;
+const A = C.alt || C.pair || null, AV = A ? A.voice : null;
+// The alt line is read only in its own voice unless the learner turns the fallback on (off by default, 2026-12-05).
+let voice2 = null, altFb = store.get('altFb', false);
+try{ localStorage.setItem('tamil2-launcher-last-v1', C.launch || C.code); }catch(e){}
+
+// A voice belongs to a language by its language code (ms-MY, id-ID ...). The name is used only for a voice that
+// reports no code, so a Malayalam voice ("ml-IN", "...Malayalam...") is never taken for Malay.
+const langOf = v => (v && v.lang || '').toLowerCase().replace(/_/g, '-');
+function speaks(v, cfg){
+  if(!v || !cfg) return false;
+  const l = langOf(v);
+  if(l) return cfg.codes.includes(l) || l === cfg.prefix || l.startsWith(cfg.prefix + '-');
+  return !!cfg.nameRe && new RegExp(cfg.nameRe, 'i').test(v.name || '');
+}
+function findVoice(cfg){
+  const vs = speechSynthesis.getVoices() || [];
+  return vs.find(v => cfg.codes.includes(langOf(v))) || vs.find(v => speaks(v, cfg)) || null;
+}
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return null;
+  return findVoice(V) || (FB && hiFallback ? findVoice(FB) : null);
+}
+function pickAlt(){
+  if(!AV || !('speechSynthesis' in window)) return null;
+  // The alt line falls back to the course voice only when the learner turned that on.
+  return findVoice(AV) || (altFb && isOwnVoice(voice) ? voice : null);
+}
+function isAltVoice(v){ return !!AV && speaks(v, AV); }
+function isOwnVoice(v){ return speaks(v, V); }
+function status(){
+  const s = $('status');
+  s.textContent = !voice ? 'この端末では' + C.label + 'の音声が見つかりませんでしたの。カードは読めますけれど、読み上げはできませんわ。' + (V.hint || '')
+    : isOwnVoice(voice) ? '音声：' + voice.name
+    : C.label + 'の声がないので、' + (FB ? FB.label : '') + 'の声（' + voice.name + '）で代わりに読んでいますの。文字は同じですけれど、発音は近似ですわ。';
+  if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + (PAIR ? 'の段' : 'の行') + 'は読み上げません）。' + (AV.hint || '') : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
+  s.classList.toggle('warn', !voice || !isOwnVoice(voice) || (!!A && (!voice2 || !isAltVoice(voice2))));
+}
+function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); status(); }
+if('speechSynthesis' in window){
+  updVoice();
+  try{ speechSynthesis.addEventListener('voiceschanged', updVoice); }catch(e){ speechSynthesis.onvoiceschanged = updVoice; }
+}else{ status(); }
+
+let utter = null;  // the utterance being read; kept so the browser does not drop it before it ends
+let lastCut = 0;   // when a playing voice was last interrupted
+function busy(){ try{ return speechSynthesis.speaking || speechSynthesis.pending; }catch(e){ return false; } }
+// Read `text` in the voice for `which` ('main' = the course language, 'alt' = the neighbouring or paired language).
+// A new tap always wins: whatever is playing stops first. On PC (Chrome, Edge) speaking right after cancel()
+// can lose the new utterance or let the old voice go on, so the next one starts 150 ms after the last interruption
+// (however quickly the taps come; only the last tap is read).
+function speak(text, which){
+  const synth = 'speechSynthesis' in window ? speechSynthesis : null;
+  stop(); const t = token;
+  return new Promise(res => {
+    if(!synth){ res(false); return; }
+    updVoice();  // fresh voice objects: voices can arrive or change after the page opens
+    const use = which === 'alt' ? voice2 : voice;
+    if(!use){ flashWarn(which); res(false); return; }
+    const go = () => {
+      if(t !== token){ res(false); return; }  // another tap came in meanwhile
+      try{
+        const u = new SpeechSynthesisUtterance(text.replace(/\u0301/g, ''));
+        u.voice = use; u.lang = use.lang;
+        u.onend = () => { if(utter === u) utter = null; res(true); };
+        u.onerror = () => { if(utter === u) utter = null; res(false); };
+        utter = u;
+        if(synth.paused && synth.resume) synth.resume();
+        synth.speak(u);
+      }catch(e){ res(false); }
+    };
+    const wait = lastCut ? lastCut + 150 - Date.now() : 0;
+    if(wait > 0) setTimeout(go, wait); else go();
+  });
+}
+function flashWarn(which){
+  const sec = cur === null ? null : $('l' + cur);
+  if(!sec) return;
+  const t = sec.querySelector('.ptitle');
+  t.textContent = 'この端末では' + (which === 'alt' && A ? A.label : C.label) + 'の音声が見つかりませんでしたの（目次ページに詳細）。';
+  t.hidden = false; t.classList.add('warn');
+}
+function unmark(){ document.querySelectorAll('.cd2.on').forEach(e => e.classList.remove('on', 'alt-on')); }
+function stop(){
+  token++;
+  // Interrupt only when something plays: a needless cancel() right before speak() can make PC browsers drop the next utterance.
+  try{ if('speechSynthesis' in window && busy()){ lastCut = Date.now(); utter = null; speechSynthesis.cancel(); } }catch(e){}
+  unmark();
+}
+// which: 'main', 'alt', or 'both' (a pair course: the course sentence, then the paired one when the first has ended).
+async function one(el, which){
+  // Recall mode: the first tap reveals the sentence (and reads it), like turning a flashcard.
+  if(document.body.classList.contains('recall') && !el.classList.contains('open')){ el.classList.add('open'); which = PAIR ? 'both' : 'main'; }
+  if(which !== 'main' && !el.dataset.a) which = 'main';
+  if(which === 'both' && document.body.classList.contains('hpb')) which = 'main';  // the paired language is hidden
+  const first = which === 'alt' ? 'alt' : 'main';
+  const p = speak(first === 'alt' ? el.dataset.a : el.dataset.t, first);  // stops what is playing first
+  let t = token;
+  el.classList.add('on'); el.classList.toggle('alt-on', first === 'alt');  // shows which line is being read
+  const ok = await p;
+  if(which === 'both' && ok && t === token){
+    const p2 = speak(el.dataset.a, 'alt');
+    t = token;
+    el.classList.add('on', 'alt-on');
+    await p2;
+  }
+  if(t === token) el.classList.remove('on', 'alt-on');
+}
+// Which part of a card was tapped or clicked: the neighbouring-language line, or anything else (the course sentence).
+// In a pair course: the block of either language, or anything else (both, one after the other).
+function partOf(node){
+  const at = s => node && node.closest && node.closest(s);
+  if(at('.alt') || at('.pb')) return 'alt';
+  if(PAIR) return at('.pa') ? 'main' : 'both';
+  return 'main';
+}
+function add(el, cls, text, lang, dir){
+  const div = document.createElement('div');
+  div.className = cls; div.textContent = text;
+  if(lang) div.lang = lang;
+  if(dir) div.dir = dir;
+  el.appendChild(div);
+}
+// Inflection chips: "lemma → stem+ending (tag)". Endings learnt in this lesson are red, known ones grey.
+function chips(m){
+  const box = document.createElement('div'); box.className = 'mc';
+  for(const c of m){
+    const s = document.createElement('span');
+    s.className = 'chip' + (c.new ? ' new' : '') + (c.alt ? ' vary' : '');  // not 'alt': that class is the neighbouring language's line
+    const lemma = document.createElement('span'); lemma.className = 'lm'; lemma.lang = C.code; lemma.textContent = c.lemma;
+    const form = document.createElement('span'); form.className = 'fm'; form.lang = C.code;
+    if(C.dir) form.dir = C.dir;
+    if(c.pre){ const p = document.createElement('b'); p.className = 'end pre'; p.textContent = c.pre; form.appendChild(p); }
+    form.append(c.stem);
+    const end = document.createElement('b'); end.className = 'end'; end.textContent = c.end;
+    form.appendChild(end);
+    const tag = document.createElement('span'); tag.className = 'tg'; tag.textContent = c.tag + (c.alt ? '・語幹変化' : '');
+    s.append(lemma, ' → ', form, tag);
+    box.appendChild(s);
+  }
+  return box;
+}
+// The neighbouring language's line: words that differ from the main sentence are marked. Tapping it reads it in its own voice.
+function altLine(t, a){
+  const P = /^[()（）"“”']+|[()（）"“”'।?,.!？、。！]+$/gu;
+  const seen = new Set(t.split(/\s+/u).map(w => w.replace(P, '').toLowerCase()));
+  const div = document.createElement('div'); div.className = 'alt'; div.setAttribute('role', 'button'); div.tabIndex = 0;
+  div.setAttribute('aria-label', A.label + 'で読み上げる');
+  const bd = document.createElement('span'); bd.className = 'bd'; bd.textContent = A.short; div.appendChild(bd);
+  const tx = document.createElement('span'); tx.className = 'at'; tx.lang = A.code;
+  a.split(/(\s+)/u).forEach(part => {
+    if(!part.trim()){ tx.append(part); return; }
+    if(seen.has(part.replace(P, '').toLowerCase())) tx.append(part);
+    else { const m = document.createElement('mark'); m.className = 'df'; m.textContent = part; tx.appendChild(m); }
+  });
+  div.appendChild(tx);
+  return div;
+}
+// One language of a pair card: badge, script, romanisation and kana, tappable on its own.
+function block(cls, short, label, t, r, k, lang){
+  const div = document.createElement('div'); div.className = 'lb ' + cls;
+  div.setAttribute('role', 'button'); div.tabIndex = 0; div.setAttribute('aria-label', label + 'で読み上げる');
+  const bd = document.createElement('span'); bd.className = 'bd'; bd.textContent = short; div.appendChild(bd);
+  const body = document.createElement('div'); body.className = 'lbb';
+  add(body, 'tx', t, lang);
+  if(r) add(body, 'ro', r, lang + '-Latn');
+  add(body, 'ka', k);
+  div.appendChild(body);
+  return div;
+}
+function glossLine(short, g){
+  const div = document.createElement('div'); div.className = 'gl';
+  const bd = document.createElement('span'); bd.className = 'gb'; bd.textContent = short;
+  div.append(bd, g);
+  return div;
+}
+function renderCards(L){
+  const sec = $('l' + L); if(!sec || !DATA.length) return;
+  const les = M.lessons[L];
+  const t = sec.querySelector('.ptitle'); t.hidden = true; t.classList.remove('warn');
+  const list = sec.querySelector('.list'); list.replaceChildren();
+  let lastP = 0, lastS = '';
+  for(const d of DATA.filter(x => x.L === L)){
+    if(d.p !== lastP){
+      lastP = d.p;
+      const h = document.createElement('div'); h.className = 'phd';
+      h.textContent = '練習' + d.p + '｜' + les.parts[d.p - 1].title;
+      list.appendChild(h);
+      lastS = '';
+    }
+    if(d.s && d.s !== lastS){
+      const h = document.createElement('div'); h.className = 'swh';
+      h.textContent = '入れ替え｜' + d.s;
+      list.appendChild(h);
+    }
+    lastS = d.s || '';
+    const el = document.createElement('article');
+    el.className = PAIR && d.pt ? 'cd2 cp' : 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
+    el.dataset.t = d.t; el.dataset.id = d.id; el.setAttribute('aria-label', d.id + 'を読み上げる');
+    add(el, 'no', d.id);
+    if(PAIR && d.pt){
+      el.dataset.a = d.pt;
+      el.appendChild(block('pa', C.short, C.label, d.t, d.r, d.k, C.code));
+      el.appendChild(block('pb', A.short, A.label, d.pt, d.pr, d.pk, A.code));
+    }else{
+      add(el, 'tx', d.t, C.code, C.dir);
+      if(d.r) add(el, 'ro', d.r, C.code + '-Latn');
+      add(el, 'ka', d.k);
+      if(d.a && A){ el.dataset.a = d.a; el.appendChild(altLine(d.t, d.a)); }
+    }
+    add(el, 'ja', d.j);
+    if(d.m) el.appendChild(chips(d.m));
+    if(PAIR && d.pt){ el.appendChild(glossLine(C.short, d.g)); const g2 = glossLine(A.short, d.pg); g2.classList.add('gl2'); el.appendChild(g2); }
+    else add(el, 'gl', d.g);
+    el.addEventListener('click', e => {
+      // Selecting text with the mouse (PC) is not a request to read aloud.
+      const sel = window.getSelection ? window.getSelection() : null;
+      if(sel && !sel.isCollapsed && String(sel).trim() && el.contains(sel.anchorNode)) return;
+      one(el, partOf(e.target));
+    });
+    // Keyboard: Enter / Space on the card reads the course sentence (a pair course: both); on the alt line or a language block (Tab to it) reads that one.
+    el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el, partOf(e.target)); } });
+    list.appendChild(el);
+  }
+  // The end of the cards: go on to the next lesson without scrolling back to the top.
+  const nav = sec.querySelector('.exp .lnav');
+  if(nav) list.appendChild(nav.cloneNode(true));
+  if(pendingFocus){
+    const el = list.querySelector('[data-id="' + pendingFocus + '"]');
+    pendingFocus = null;
+    if(el){
+      if(mode === 'read'){ mode = 'split'; applyMode(); }
+      el.scrollIntoView({ block: 'center' });
+      el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600);
+    }
+  }
+}
+// ---- Word book and search (built from cards.json: forms, romanisation, and the gloss meanings) ----
+const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ё/g, 'е').toLowerCase();
+const PUNCT = /^[()（）]+|[()（）।?,.!？、。！]+$/gu;
+function buildIndex(){
+  const words = new Map(), sents = [];
+  for(const c of DATA){
+    addWords(words, c, c.t, c.r, c.g, 'main');
+    if(PAIR && c.pt) addWords(words, c, c.pt, c.pr, c.pg, 'alt');
+    sents.push({ c, f: fold(c.t + ' ' + c.r + ' ' + (c.a || '') + ' ' + (c.pr || '')) + ' ' + c.j });
+  }
+  INDEX = { words: [...words.values()], sents };
+}
+// The words of one sentence (script, romanisation, gloss) into the word book. `which` is the voice that reads them.
+function addWords(words, c, text, roman, gl, which){
+  const latin = /[A-Za-zÀ-ɏḀ-ỿʹʺ]/u, japanese = /[ぁ-んァ-ヶ一-龯〈〉]/u;
+  {
+    const meaning = {};
+    for(let seg of gl.split(/[｜〕→]/u)){
+      seg = seg.split('※')[0].replace(/〔/gu, ' ').trim();
+      const toks = seg.split(/\s+/u).filter(Boolean); let i = 0; const lat = [];
+      while(i < toks.length && latin.test(toks[i]) && !japanese.test(toks[i])) lat.push(toks[i++]);
+      const rest = toks.slice(i).join(' ').trim();
+      if(!lat.length || !rest) continue;
+      const keys = [lat.join('')].concat(lat.length > 1 ? lat : []);
+      for(const k of keys){ const key = k.replace(/[＋+]/gu, '').replace(PUNCT, '').normalize('NFC').toLowerCase(); if(!(key in meaning)) meaning[key] = rest; }
+    }
+    const t = text.split(/\s+/u).map(w => w.replace(PUNCT, '')), r = roman.split(/\s+/u).map(w => w.replace(PUNCT, ''));
+    t.forEach((w, i) => {
+      if(!w) return;
+      const key = w.toLowerCase();
+      const rr = r[i] || '';
+      const m = meaning[(rr || w).normalize('NFC').toLowerCase()] || '';
+      const e = words.get(key);
+      if(e){ e.n++; if(!e.m && m) e.m = m; }
+      else words.set(key, { t: w, r: rr, m, L: c.L, id: c.id, n: 1, which, f: fold(w + ' ' + rr) + ' ' + m });
+    });
+  }
+}
+function renderFind(){
+  if(!INDEX){ if(DATA.length) buildIndex(); else { $('fsum').textContent = '読み込み中ですの…'; return; } }
+  const q = fold($('fq').value.trim()), L = $('fl').value;
+  let ws = INDEX.words.filter(w => (L === '' || String(w.L) === L) && (!q || w.f.includes(q)));
+  const ss = q ? INDEX.sents.filter(s => (L === '' || String(s.c.L) === L) && s.f.includes(q)) : [];
+  $('fsum').textContent = (L === '' ? '全課' : '第' + L + '課の新出語') + '：単語 ' + ws.length + '語' + (q ? '・例文 ' + ss.length + '文' : '（例文は言葉を入れると探しますの）');
+  const wl = $('fwords'); wl.replaceChildren();
+  for(const w of ws.slice(0, q || L !== '' ? 300 : 120)){
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'fw';
+    const lg = w.which === 'alt' ? A.code : C.code;
+    const s1 = document.createElement('span'); s1.className = 'fwt'; s1.lang = lg; if(C.dir && w.which !== 'alt') s1.dir = C.dir; s1.textContent = w.t;
+    const s2 = document.createElement('span'); s2.className = 'fwr'; s2.lang = lg + '-Latn'; s2.textContent = w.r;
+    const s3 = document.createElement('span'); s3.className = 'fwm'; s3.textContent = w.m;
+    const s4 = document.createElement('span'); s4.className = 'fwl'; s4.textContent = (PAIR ? (w.which === 'alt' ? A.short : C.short) + '・' : '') + '第' + w.L + '課' + (w.n > 1 ? '・' + w.n + '回' : '');
+    b.append(s1, s2, s4, s3);
+    b.setAttribute('aria-label', w.t + 'を読み上げる');
+    b.addEventListener('click', () => { speak(w.t, w.which || 'main'); });
+    wl.appendChild(b);
+  }
+  if(!q && L === '' && ws.length > 120){ const p = document.createElement('p'); p.className = 'fmore'; p.textContent = '先頭の120語を表示中。言葉を入れるか課を選ぶと、全部から探しますわ。'; wl.appendChild(p); }
+  const sl = $('fsents'); sl.replaceChildren();
+  for(const s of ss.slice(0, 60)){
+    const a = document.createElement('a'); a.className = 'fs2'; a.href = '#l' + s.c.L;
+    const n = document.createElement('span'); n.className = 'fsn'; n.textContent = s.c.id;
+    const t = document.createElement('span'); t.className = 'fst'; t.lang = C.code; if(C.dir) t.dir = C.dir; t.textContent = s.c.t;
+    const j = document.createElement('span'); j.className = 'fsj'; j.textContent = s.c.j;
+    a.append(n, t);
+    if(PAIR && s.c.pt){ const t2 = document.createElement('span'); t2.className = 'fst'; t2.lang = A.code; t2.textContent = s.c.pt; a.append(t2); }
+    a.append(j);
+    a.addEventListener('click', () => { pendingFocus = s.c.id; });
+    sl.appendChild(a);
+  }
+}
+function applyMode(){
+  document.body.dataset.mode = mode;
+  document.body.dataset.fs = fs;
+  document.querySelectorAll('.fs button').forEach(b => b.classList.toggle('on', b.dataset.fs === fs));
+  document.querySelectorAll('.mode button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+}
+function refreshToc(){
+  document.querySelectorAll('.ti').forEach(a => a.classList.toggle('done', !!done[a.dataset.l]));
+  document.querySelectorAll('.done').forEach(b => {
+    const on = !!done[b.dataset.l];
+    b.classList.toggle('on', on);
+    b.textContent = on ? '終えましたわ ✓（押すと取り消し）' : 'この課を終えましたわ';
+  });
+  document.querySelectorAll('nav.lessons a').forEach(a => a.classList.toggle('done', !!done[a.dataset.l]));
+  $('prog').textContent = '（完了 ' + M.lessons.filter(l => done[l.L]).length + '／' + M.lessons.length + '）';
+  const next = M.lessons.find(l => !done[l.L]);
+  const box = $('nextBox'); box.replaceChildren();
+  const a = document.createElement('a');
+  if(next){
+    a.href = '#l' + next.L;
+    a.innerHTML = '<span class="nk">今日の課</span>';
+    const s = document.createElement('span'); s.className = 'nt';
+    s.textContent = '第' + next.L + '課　' + next.title.replace(/<[^>]+>/g, '');
+    a.appendChild(s);
+    const n = document.createElement('span'); n.className = 'nm';
+    n.textContent = '例文' + next.count + '文　→';
+    a.appendChild(n);
+  }else{
+    a.href = '#l' + M.lessons[M.lessons.length - 1].L; a.textContent = '全' + M.lessons.length + '課を終えましたわ。おめでとうございます！ 好きな課から復習いたしましょう。';
+  }
+  box.appendChild(a);
+}
+function route(){
+  writePos();
+  const h = location.hash.slice(1);
+  stop();
+  let target = 'toc';
+  const m = /^l(\d+)$/.exec(h);
+  if(m && $('l' + m[1])) target = Number(m[1]);
+  const f = /^find(?:-l(\d+))?$/.exec(h);
+  if(f){ target = 'find'; if(f[1] !== undefined){ $('fl').value = f[1]; $('fq').value = ''; } }
+  cur = typeof target === 'number' ? target : null;
+  $('toc').hidden = target !== 'toc';
+  $('find').hidden = target !== 'find';
+  if(target === 'find') renderFind();
+  document.querySelectorAll('.lesson').forEach(s => s.hidden = String(s.dataset.l) !== String(target));
+  document.querySelectorAll('nav.lessons a').forEach(a => a.classList.toggle('cur', a.dataset.l === String(target)));
+  const pill = document.querySelector('nav.lessons a.cur');
+  const nav = document.querySelector('nav.lessons');
+  if(pill && nav) nav.scrollLeft = pill.offsetLeft - nav.clientWidth / 2 + pill.offsetWidth / 2;
+  document.body.classList.toggle('inlesson', typeof target === 'number');
+  if(cur !== null){ renderCards(cur); store.set('last', cur); }
+  restorePos();
+}
+// Where the learner was in each lesson: both panes (split view) and the page (read/cards view).
+function restorePos(){
+  const sec = cur === null ? null : $('l' + cur);
+  const p = (cur !== null && pos[cur]) || {};
+  if(sec){
+    sec.querySelector('.exp').scrollTop = p.e || 0;
+    sec.querySelector('.prc').scrollTop = p.c || 0;
+  }
+  window.scrollTo(0, p.w || 0);
+}
+let saveTimer = 0;
+function writePos(){
+  clearTimeout(saveTimer);
+  const sec = cur === null ? null : $('l' + cur);
+  if(!sec || sec.hidden) return;
+  pos[cur] = { e: Math.round(sec.querySelector('.exp').scrollTop), c: Math.round(sec.querySelector('.prc').scrollTop), w: Math.round(window.scrollY) };
+  store.set('pos', pos);
+}
+function savePos(){ clearTimeout(saveTimer); saveTimer = setTimeout(writePos, 250); }
+document.querySelectorAll('.pane').forEach(p => p.addEventListener('scroll', savePos, { passive: true }));
+window.addEventListener('scroll', savePos, { passive: true });
+window.addEventListener('pagehide', writePos);
+document.querySelectorAll('.lesson').forEach(sec => {
+  sec.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; store.set('mode', mode); applyMode(); }));
+  sec.querySelectorAll('.fs button').forEach(b => b.addEventListener('click', () => { fs = b.dataset.fs; store.set('fs2', fs); applyMode(); }));
+});
+document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () => {
+  const L = b.dataset.l;
+  if(done[L]) delete done[L]; else done[L] = 1;
+  store.set('done', done); refreshToc();
+}));
+[['optJa', 'hja'], ['optGl', 'hgl'], ['optKa', 'hka'], ['optRo', 'hro'], ['optMc', 'hmc'], ['optAlt', 'halt'], ['optPb', 'hpb']].forEach(([id, cls]) => {
+  const box = $(id); if(!box) return;
+  box.checked = store.get(id, true);
+  document.body.classList.toggle(cls, !box.checked);
+  box.addEventListener('change', () => { document.body.classList.toggle(cls, !box.checked); store.set(id, box.checked); });
+});
+{
+  const rv = $('optRv');
+  rv.checked = store.get('optRv', false);
+  document.body.classList.toggle('recall', rv.checked);
+  rv.addEventListener('change', () => {
+    document.body.classList.toggle('recall', rv.checked); store.set('optRv', rv.checked);
+    document.querySelectorAll('.cd2.open').forEach(e => e.classList.remove('open'));
+  });
+}
+{
+  const ab = $('optAltFb');
+  if(ab){ ab.checked = altFb; ab.addEventListener('change', () => { altFb = ab.checked; store.set('altFb', altFb); updVoice(); }); }
+}
+{
+  const hb = $('optHi');
+  if(hb){ hb.checked = hiFallback; hb.addEventListener('change', () => { hiFallback = hb.checked; store.set('hiFallback', hiFallback); updVoice(); }); }
+}
+$('fq').addEventListener('input', renderFind);
+$('fl').addEventListener('change', renderFind);
+// PC: ← → move between lessons (not while typing).
+document.addEventListener('keydown', e => {
+  if(cur === null || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test((e.target.tagName || ''))) return;
+  if(e.key === 'ArrowRight' && $('l' + (cur + 1))) location.hash = '#l' + (cur + 1);
+  if(e.key === 'ArrowLeft' && cur > 0) location.hash = '#l' + (cur - 1);
+});
+window.addEventListener('hashchange', route);
+{
+  // Opening the course without a lesson in the address resumes the last lesson.
+  const last = store.get('last', null);
+  if(!location.hash && last !== null && $('l' + last)) history.replaceState(null, '', '#l' + last);
+}
+applyMode(); refreshToc(); route();
+fetch('cards.json?v=' + DATA_VERSION).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { DATA = d; INDEX = null; if(cur !== null){ renderCards(cur); restorePos(); } if(!$('find').hidden) renderFind(); })
+  .catch(() => { document.querySelectorAll('.list').forEach(l => { l.textContent = '例文を読み込めませんでしたの。ページを開き直してくださいませ。'; }); });
+}
+</script>
+</body></html>
