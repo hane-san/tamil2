@@ -248,6 +248,7 @@ body[data-mode=split] .prc{order:-1}
 .fwt{font-family:var(--sf),sans-serif;font-size:19px;font-weight:500}
 .fwr{color:var(--navy);font-size:14px}
 .fwl{font-size:12px;color:var(--mu);white-space:nowrap}
+.fwl[data-k]::before{content:attr(data-k) "・";font-weight:700}
 .fwm{grid-column:1/-1;font-size:13px;color:var(--mu);line-height:1.5}
 .fs2{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;background:var(--bg)}
 .fsn{font-size:11px;color:var(--mu)}.fst{font-family:var(--sf),sans-serif;font-size:17px}.fsj{font-size:13px;color:var(--mu)}
@@ -269,6 +270,25 @@ body.recall .cd2:not(.open) .alt{display:none}
 .ex .ea{display:flex;gap:6px;align-items:baseline;font-size:14px;margin-top:2px}
 .chip .end.pre{margin-right:0}
 .dvl .db0{font-weight:500}
+/* A pair course (course.json "pair"): two languages on one card, each in its own tappable block with its own voice */
+.cd2 .lb{display:flex;gap:8px;align-items:flex-start;margin:0 -6px;padding:3px 6px 4px;border-radius:10px;cursor:pointer}
+.cd2 .lb+.lb{margin-top:4px;border-top:1px dashed var(--ln);border-radius:0 0 10px 10px}
+.cd2 .lbb{flex:1;min-width:0}
+.cd2 .lb .tx{font-size:21px}
+.cd2 .lb .bd,.cd2 .gl .gb,.ex .ep .bd{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:6px;padding:1px 6px;background:var(--navyb);color:var(--navy)}
+.cd2 .lb .bd{margin-top:8px}
+.cd2 .pb .bd,.cd2 .gl2 .gb,.ex .ep2 .bd{background:var(--grnb);color:var(--grn)}
+.cd2 .gl .gb{margin-right:6px}
+.cd2 .gl2{margin-top:3px;border-left-color:var(--grnb)}
+.cd2.cp.on{background:var(--bg)}
+.cd2.cp.on:not(.alt-on) .pa,.cd2.cp.on.alt-on .pb{background:var(--mark)}
+@media (hover:hover){.cd2 .lb:hover{background:var(--gry)}}
+.cd2 .lb:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+body.hpb .cd2 .pb,body.hpb .cd2 .gl2{display:none}
+body.recall .cd2:not(.open) .lb{display:none}
+.ex .ep{display:flex;gap:8px;align-items:flex-start}
+.ex .ep .bd{margin-top:7px}
+.ex .ep2{margin-top:4px;padding-top:4px;border-top:1px dashed var(--ln)}
 /* インドネシア・マレー：バティックのソガ（茶）と赤、生成りの綿の地。見出しにカウン文様。どちらの国旗も使わない */
 :root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#141210);--ink:light-dark(#1f1a16,#efebe6);--mu:light-dark(#6a5f55,#b3a99f);--ln:light-dark(#eadfd0,#302a24);--navy:light-dark(#7a3b1f,#f0b48f);--navyb:light-dark(#f6ebe1,#2e1e15);--red:light-dark(#b3261e,#ff8f86);--redb:light-dark(#fcebe8,#3a1a17);--grn:light-dark(#1f6b4f,#7fd8b2);--grnb:light-dark(#e8f5ef,#14302a);--gry:light-dark(#f5f1ea,#1e1b18);--mark:light-dark(#f8e3c6,#4a3221);--rt:light-dark(#8a4a2a,#f0b48f)}
 header{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='%23ffffff' fill-opacity='.11'%3E%3Cellipse cx='24' cy='11' rx='7' ry='10'/%3E%3Cellipse cx='24' cy='37' rx='7' ry='10'/%3E%3Cellipse cx='11' cy='24' rx='10' ry='7'/%3E%3Cellipse cx='37' cy='24' rx='10' ry='7'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='2.5' fill='%23ffffff' fill-opacity='.3'/%3E%3C/svg%3E");background-repeat:repeat;background-size:48px 48px}
@@ -587,7 +607,7 @@ header{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 <div class="done-wrap"><button type="button" class="done" data-l="15">この課を終えましたわ</button></div><nav class="lnav" aria-label="前後の課"><a class="lp" href="#l14"><small>前の課</small>第14課　yang・接続詞</a><a class="ln" href="#toc"><small>おしまい</small>目次へ</a></nav></div>
 <div class="pane prc" aria-label="例文"><div class="ptitle" hidden></div><div class="list"></div></div>
 </div></section></main>
-<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "発音", "title": "発音とあいさつ・「これ」「それ」", "parts": [{"p": 1, "title": "発音とあいさつ", "count": 20}, {"p": 2, "title": "これ・それ（ini・itu）", "count": 20}], "count": 40}, {"L": 1, "sid": "s1", "short": "名詞文", "title": "「AはBです」と人を指すことば", "parts": [{"p": 1, "title": "「〜は…です」：adalah・bukan と名詞の修飾", "count": 20}, {"p": 2, "title": "人称代名詞と呼びかけ", "count": 20}], "count": 40}, {"L": 2, "sid": "s2", "short": "動詞文", "title": "持ち主の言い方と動詞の文", "parts": [{"p": 1, "title": "持ち主：名詞＋代名詞・-ku・-mu・-nya", "count": 20}, {"p": 2, "title": "動詞の文（語順は「主語＋動詞＋目的語」）", "count": 20}], "count": 40}, {"L": 3, "sid": "s3", "short": "否定・疑問", "title": "否定（tidak と bukan）と疑問詞 apa・siapa・mana", "parts": [{"p": 1, "title": "否定：tidak（動詞・形容詞）と bukan（名詞）", "count": 20}, {"p": 2, "title": "疑問詞：apa・siapa・mana", "count": 20}], "count": 40}, {"L": 4, "sid": "s4", "short": "疑問詞・場所", "title": "いつ・いくら・どう・なぜ と場所の前置詞", "parts": [{"p": 1, "title": "疑問詞：kapan・berapa・bagaimana・mengapa", "count": 20}, {"p": 2, "title": "場所：di・ke・dari", "count": 20}], "count": 40}, {"L": 5, "sid": "s5", "short": "ada・数", "title": "ada（ある・いる）と数・値段", "parts": [{"p": 1, "title": "ada（ある・いる）と位置の言葉", "count": 20}, {"p": 2, "title": "数と値段", "count": 20}], "count": 40}, {"L": 6, "sid": "s6", "short": "時刻・時", "title": "時刻・曜日と sudah・belum・sedang", "parts": [{"p": 1, "title": "時刻・曜日・月", "count": 20}, {"p": 2, "title": "時を表す語：sudah・belum・sedang", "count": 20}], "count": 40}, {"L": 7, "sid": "s7", "short": "時の語・形容詞", "title": "akan・pernah・masih と形容詞・比べ方", "parts": [{"p": 1, "title": "時を表す語：akan・pernah・masih・baru", "count": 20}, {"p": 2, "title": "形容詞と比べ方", "count": 20}, {"p": 3, "title": "よく使う副詞（いつも・だけ・たぶん・すぐに）", "count": 20}], "count": 60}, {"L": 8, "sid": "s8", "short": "したい・お願い", "title": "〜したい・できる・しなければ と、お願い・誘い・禁止", "parts": [{"p": 1, "title": "〜したい・〜できる・〜しなければ", "count": 20}, {"p": 2, "title": "お願い・誘い・禁止（D級の総まとめ）", "count": 20}], "count": 40}, {"L": 9, "sid": "s9", "short": "ber-", "title": "ber- の動詞：自分でする・〜を持つ", "parts": [{"p": 1, "title": "ber- の動詞", "count": 20}, {"p": 2, "title": "ber-＋名詞・数と ber-…-an（互いに）", "count": 20}], "count": 40}, {"L": 10, "sid": "s10", "short": "meN-", "title": "meN- の動詞と音の変化", "parts": [{"p": 1, "title": "meN- の動詞と音の変化", "count": 20}, {"p": 2, "title": "meN- の動詞（日常）", "count": 20}, {"p": 3, "title": "よく使う meN- の動詞（なる・試す・感じる）", "count": 20}], "count": 60}, {"L": 11, "sid": "s11", "short": "-kan・-i", "title": "-kan と -i：動詞の向きを変える", "parts": [{"p": 1, "title": "-kan（〜させる・〜してあげる）", "count": 20}, {"p": 2, "title": "-i（〜に対して）", "count": 20}], "count": 40}, {"L": 12, "sid": "s12", "short": "受け身", "title": "受け身：di- と「私が〜した」型、状態の ter-", "parts": [{"p": 1, "title": "di- の受け身", "count": 20}, {"p": 2, "title": "「私が〜した」型の受け身と ter-", "count": 20}, {"p": 3, "title": "よく使う -kan・-i・ter- の語", "count": 20}], "count": 60}, {"L": 13, "sid": "s13", "short": "名詞を作る", "title": "名詞を作る：peN-・-an・pe-…-an・ke-…-an と -nya", "parts": [{"p": 1, "title": "人・物・ことを表す peN-・-an・pe-…-an", "count": 20}, {"p": 2, "title": "ke-…-an・ke-（〜番目）・-nya のいろいろ", "count": 20}, {"p": 3, "title": "「みんな・いくつか・ひとつ」と社会の言葉", "count": 20}], "count": 60}, {"L": 14, "sid": "s14", "short": "yang・接続詞", "title": "yang と文をつなぐことば", "parts": [{"p": 1, "title": "yang（後ろから名詞を説明する）", "count": 20}, {"p": 2, "title": "文をつなぐ（接続詞）", "count": 20}, {"p": 3, "title": "文をつなぐ言葉と前置詞（しかし・もし・〜によると）", "count": 20}], "count": 60}, {"L": 15, "sid": "s15", "short": "掲示・まとめ", "title": "掲示を読む・総まとめの会話", "parts": [{"p": 1, "title": "掲示・案内を読む", "count": 20}, {"p": 2, "title": "総まとめの会話（ホテル・病院・電話・道案内）", "count": 20}], "count": 40}], "cfg": {"code": "id", "label": "インドネシア語", "storagePrefix": "idms:", "voice": {"codes": ["id-id", "in-id"], "prefix": "id", "nameRe": "indonesia|damayanti", "hint": "iPhone なら「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「インドネシア語」で声を足せますわ。"}, "dir": null, "latin": true, "alt": {"label": "マレー語", "short": "MY", "code": "ms", "voice": {"codes": ["ms-my"], "prefix": "ms", "nameRe": "malay(?!alam)|melayu|amira", "hint": "iPhone なら「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「マレー語」で声を足せますわ。"}}}};</script>
+<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "発音", "title": "発音とあいさつ・「これ」「それ」", "parts": [{"p": 1, "title": "発音とあいさつ", "count": 20}, {"p": 2, "title": "これ・それ（ini・itu）", "count": 20}], "count": 40}, {"L": 1, "sid": "s1", "short": "名詞文", "title": "「AはBです」と人を指すことば", "parts": [{"p": 1, "title": "「〜は…です」：adalah・bukan と名詞の修飾", "count": 20}, {"p": 2, "title": "人称代名詞と呼びかけ", "count": 20}], "count": 40}, {"L": 2, "sid": "s2", "short": "動詞文", "title": "持ち主の言い方と動詞の文", "parts": [{"p": 1, "title": "持ち主：名詞＋代名詞・-ku・-mu・-nya", "count": 20}, {"p": 2, "title": "動詞の文（語順は「主語＋動詞＋目的語」）", "count": 20}], "count": 40}, {"L": 3, "sid": "s3", "short": "否定・疑問", "title": "否定（tidak と bukan）と疑問詞 apa・siapa・mana", "parts": [{"p": 1, "title": "否定：tidak（動詞・形容詞）と bukan（名詞）", "count": 20}, {"p": 2, "title": "疑問詞：apa・siapa・mana", "count": 20}], "count": 40}, {"L": 4, "sid": "s4", "short": "疑問詞・場所", "title": "いつ・いくら・どう・なぜ と場所の前置詞", "parts": [{"p": 1, "title": "疑問詞：kapan・berapa・bagaimana・mengapa", "count": 20}, {"p": 2, "title": "場所：di・ke・dari", "count": 20}], "count": 40}, {"L": 5, "sid": "s5", "short": "ada・数", "title": "ada（ある・いる）と数・値段", "parts": [{"p": 1, "title": "ada（ある・いる）と位置の言葉", "count": 20}, {"p": 2, "title": "数と値段", "count": 20}], "count": 40}, {"L": 6, "sid": "s6", "short": "時刻・時", "title": "時刻・曜日と sudah・belum・sedang", "parts": [{"p": 1, "title": "時刻・曜日・月", "count": 20}, {"p": 2, "title": "時を表す語：sudah・belum・sedang", "count": 20}], "count": 40}, {"L": 7, "sid": "s7", "short": "時の語・形容詞", "title": "akan・pernah・masih と形容詞・比べ方", "parts": [{"p": 1, "title": "時を表す語：akan・pernah・masih・baru", "count": 20}, {"p": 2, "title": "形容詞と比べ方", "count": 20}, {"p": 3, "title": "よく使う副詞（いつも・だけ・たぶん・すぐに）", "count": 20}], "count": 60}, {"L": 8, "sid": "s8", "short": "したい・お願い", "title": "〜したい・できる・しなければ と、お願い・誘い・禁止", "parts": [{"p": 1, "title": "〜したい・〜できる・〜しなければ", "count": 20}, {"p": 2, "title": "お願い・誘い・禁止（D級の総まとめ）", "count": 20}], "count": 40}, {"L": 9, "sid": "s9", "short": "ber-", "title": "ber- の動詞：自分でする・〜を持つ", "parts": [{"p": 1, "title": "ber- の動詞", "count": 20}, {"p": 2, "title": "ber-＋名詞・数と ber-…-an（互いに）", "count": 20}], "count": 40}, {"L": 10, "sid": "s10", "short": "meN-", "title": "meN- の動詞と音の変化", "parts": [{"p": 1, "title": "meN- の動詞と音の変化", "count": 20}, {"p": 2, "title": "meN- の動詞（日常）", "count": 20}, {"p": 3, "title": "よく使う meN- の動詞（なる・試す・感じる）", "count": 20}], "count": 60}, {"L": 11, "sid": "s11", "short": "-kan・-i", "title": "-kan と -i：動詞の向きを変える", "parts": [{"p": 1, "title": "-kan（〜させる・〜してあげる）", "count": 20}, {"p": 2, "title": "-i（〜に対して）", "count": 20}], "count": 40}, {"L": 12, "sid": "s12", "short": "受け身", "title": "受け身：di- と「私が〜した」型、状態の ter-", "parts": [{"p": 1, "title": "di- の受け身", "count": 20}, {"p": 2, "title": "「私が〜した」型の受け身と ter-", "count": 20}, {"p": 3, "title": "よく使う -kan・-i・ter- の語", "count": 20}], "count": 60}, {"L": 13, "sid": "s13", "short": "名詞を作る", "title": "名詞を作る：peN-・-an・pe-…-an・ke-…-an と -nya", "parts": [{"p": 1, "title": "人・物・ことを表す peN-・-an・pe-…-an", "count": 20}, {"p": 2, "title": "ke-…-an・ke-（〜番目）・-nya のいろいろ", "count": 20}, {"p": 3, "title": "「みんな・いくつか・ひとつ」と社会の言葉", "count": 20}], "count": 60}, {"L": 14, "sid": "s14", "short": "yang・接続詞", "title": "yang と文をつなぐことば", "parts": [{"p": 1, "title": "yang（後ろから名詞を説明する）", "count": 20}, {"p": 2, "title": "文をつなぐ（接続詞）", "count": 20}, {"p": 3, "title": "文をつなぐ言葉と前置詞（しかし・もし・〜によると）", "count": 20}], "count": 60}, {"L": 15, "sid": "s15", "short": "掲示・まとめ", "title": "掲示を読む・総まとめの会話", "parts": [{"p": 1, "title": "掲示・案内を読む", "count": 20}, {"p": 2, "title": "総まとめの会話（ホテル・病院・電話・道案内）", "count": 20}], "count": 40}], "cfg": {"code": "id", "label": "インドネシア語", "short": null, "launch": null, "storagePrefix": "idms:", "voice": {"codes": ["id-id", "in-id"], "prefix": "id", "nameRe": "indonesia|damayanti", "hint": "iPhone なら「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「インドネシア語」で声を足せますわ。"}, "dir": null, "latin": true, "alt": {"label": "マレー語", "short": "MY", "code": "ms", "voice": {"codes": ["ms-my"], "prefix": "ms", "nameRe": "malay(?!alam)|melayu|amira", "hint": "iPhone なら「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「マレー語」で声を足せますわ。"}}, "pair": null}};</script>
 <script>{
 const M = window.META;
 const DATA_VERSION = '20261205-01';
@@ -604,10 +624,12 @@ let hiFallback = store.get('hiFallback', !!(FB && FB.defaultOn));
 let done = store.get('done', {});
 let pos = store.get('pos', {});
 // A neighbouring language shown beside each sentence (course.json "alt"), read with its own voice.
-const A = C.alt || null, AV = A ? A.voice : null;
+// A pair course (course.json "pair") shows a second language just as fully (script, romanisation, kana) and reads it with its own voice.
+const PAIR = !!C.pair;
+const A = C.alt || C.pair || null, AV = A ? A.voice : null;
 // The alt line is read only in its own voice unless the learner turns the fallback on (off by default, 2026-12-05).
 let voice2 = null, altFb = store.get('altFb', false);
-try{ localStorage.setItem('tamil2-launcher-last-v1', C.code); }catch(e){}
+try{ localStorage.setItem('tamil2-launcher-last-v1', C.launch || C.code); }catch(e){}
 
 // A voice belongs to a language by its language code (ms-MY, id-ID ...). The name is used only for a voice that
 // reports no code, so a Malayalam voice ("ml-IN", "...Malayalam...") is never taken for Malay.
@@ -638,7 +660,7 @@ function status(){
   s.textContent = !voice ? 'この端末では' + C.label + 'の音声が見つかりませんでしたの。カードは読めますけれど、読み上げはできませんわ。' + (V.hint || '')
     : isOwnVoice(voice) ? '音声：' + voice.name
     : C.label + 'の声がないので、' + (FB ? FB.label : '') + 'の声（' + voice.name + '）で代わりに読んでいますの。文字は同じですけれど、発音は近似ですわ。';
-  if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + 'の行は読み上げません）。' + (AV.hint || '') : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
+  if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + (PAIR ? 'の段' : 'の行') + 'は読み上げません）。' + (AV.hint || '') : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
   s.classList.toggle('warn', !voice || !isOwnVoice(voice) || (!!A && (!voice2 || !isAltVoice(voice2))));
 }
 function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); status(); }
@@ -650,7 +672,7 @@ if('speechSynthesis' in window){
 let utter = null;  // the utterance being read; kept so the browser does not drop it before it ends
 let lastCut = 0;   // when a playing voice was last interrupted
 function busy(){ try{ return speechSynthesis.speaking || speechSynthesis.pending; }catch(e){ return false; } }
-// Read `text` in the voice for `which` ('main' = the course language, 'alt' = the neighbouring language).
+// Read `text` in the voice for `which` ('main' = the course language, 'alt' = the neighbouring or paired language).
 // A new tap always wins: whatever is playing stops first. On PC (Chrome, Edge) speaking right after cancel()
 // can lose the new utterance or let the old voice go on, so the next one starts 150 ms after the last interruption
 // (however quickly the taps come; only the last tap is read).
@@ -692,18 +714,33 @@ function stop(){
   try{ if('speechSynthesis' in window && busy()){ lastCut = Date.now(); utter = null; speechSynthesis.cancel(); } }catch(e){}
   unmark();
 }
+// which: 'main', 'alt', or 'both' (a pair course: the course sentence, then the paired one when the first has ended).
 async function one(el, which){
   // Recall mode: the first tap reveals the sentence (and reads it), like turning a flashcard.
-  if(document.body.classList.contains('recall') && !el.classList.contains('open')){ el.classList.add('open'); which = 'main'; }
-  if(which === 'alt' && !el.dataset.a) which = 'main';
-  const p = speak(which === 'alt' ? el.dataset.a : el.dataset.t, which);  // stops what is playing first
-  const t = token;
-  el.classList.add('on'); el.classList.toggle('alt-on', which === 'alt');  // shows which line is being read
-  await p;
+  if(document.body.classList.contains('recall') && !el.classList.contains('open')){ el.classList.add('open'); which = PAIR ? 'both' : 'main'; }
+  if(which !== 'main' && !el.dataset.a) which = 'main';
+  if(which === 'both' && document.body.classList.contains('hpb')) which = 'main';  // the paired language is hidden
+  const first = which === 'alt' ? 'alt' : 'main';
+  const p = speak(first === 'alt' ? el.dataset.a : el.dataset.t, first);  // stops what is playing first
+  let t = token;
+  el.classList.add('on'); el.classList.toggle('alt-on', first === 'alt');  // shows which line is being read
+  const ok = await p;
+  if(which === 'both' && ok && t === token){
+    const p2 = speak(el.dataset.a, 'alt');
+    t = token;
+    el.classList.add('on', 'alt-on');
+    await p2;
+  }
   if(t === token) el.classList.remove('on', 'alt-on');
 }
 // Which part of a card was tapped or clicked: the neighbouring-language line, or anything else (the course sentence).
-const partOf = node => (node && node.closest && node.closest('.alt')) ? 'alt' : 'main';
+// In a pair course: the block of either language, or anything else (both, one after the other).
+function partOf(node){
+  const at = s => node && node.closest && node.closest(s);
+  if(at('.alt') || at('.pb')) return 'alt';
+  if(PAIR) return at('.pa') ? 'main' : 'both';
+  return 'main';
+}
 function add(el, cls, text, lang, dir){
   const div = document.createElement('div');
   div.className = cls; div.textContent = text;
@@ -746,6 +783,24 @@ function altLine(t, a){
   div.appendChild(tx);
   return div;
 }
+// One language of a pair card: badge, script, romanisation and kana, tappable on its own.
+function block(cls, short, label, t, r, k, lang){
+  const div = document.createElement('div'); div.className = 'lb ' + cls;
+  div.setAttribute('role', 'button'); div.tabIndex = 0; div.setAttribute('aria-label', label + 'で読み上げる');
+  const bd = document.createElement('span'); bd.className = 'bd'; bd.textContent = short; div.appendChild(bd);
+  const body = document.createElement('div'); body.className = 'lbb';
+  add(body, 'tx', t, lang);
+  if(r) add(body, 'ro', r, lang + '-Latn');
+  add(body, 'ka', k);
+  div.appendChild(body);
+  return div;
+}
+function glossLine(short, g){
+  const div = document.createElement('div'); div.className = 'gl';
+  const bd = document.createElement('span'); bd.className = 'gb'; bd.textContent = short;
+  div.append(bd, g);
+  return div;
+}
 function renderCards(L){
   const sec = $('l' + L); if(!sec || !DATA.length) return;
   const les = M.lessons[L];
@@ -767,23 +822,30 @@ function renderCards(L){
     }
     lastS = d.s || '';
     const el = document.createElement('article');
-    el.className = 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
+    el.className = PAIR && d.pt ? 'cd2 cp' : 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
     el.dataset.t = d.t; el.dataset.id = d.id; el.setAttribute('aria-label', d.id + 'を読み上げる');
     add(el, 'no', d.id);
-    add(el, 'tx', d.t, C.code, C.dir);
-    if(d.r) add(el, 'ro', d.r, C.code + '-Latn');
-    add(el, 'ka', d.k);
-    if(d.a && A){ el.dataset.a = d.a; el.appendChild(altLine(d.t, d.a)); }
+    if(PAIR && d.pt){
+      el.dataset.a = d.pt;
+      el.appendChild(block('pa', C.short, C.label, d.t, d.r, d.k, C.code));
+      el.appendChild(block('pb', A.short, A.label, d.pt, d.pr, d.pk, A.code));
+    }else{
+      add(el, 'tx', d.t, C.code, C.dir);
+      if(d.r) add(el, 'ro', d.r, C.code + '-Latn');
+      add(el, 'ka', d.k);
+      if(d.a && A){ el.dataset.a = d.a; el.appendChild(altLine(d.t, d.a)); }
+    }
     add(el, 'ja', d.j);
     if(d.m) el.appendChild(chips(d.m));
-    add(el, 'gl', d.g);
+    if(PAIR && d.pt){ el.appendChild(glossLine(C.short, d.g)); const g2 = glossLine(A.short, d.pg); g2.classList.add('gl2'); el.appendChild(g2); }
+    else add(el, 'gl', d.g);
     el.addEventListener('click', e => {
       // Selecting text with the mouse (PC) is not a request to read aloud.
       const sel = window.getSelection ? window.getSelection() : null;
       if(sel && !sel.isCollapsed && String(sel).trim() && el.contains(sel.anchorNode)) return;
       one(el, partOf(e.target));
     });
-    // Keyboard: Enter / Space on the card reads the course sentence; on the alt line (Tab to it) reads the alt line.
+    // Keyboard: Enter / Space on the card reads the course sentence (a pair course: both); on the alt line or a language block (Tab to it) reads that one.
     el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el, partOf(e.target)); } });
     list.appendChild(el);
   }
@@ -805,10 +867,19 @@ const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ё
 const PUNCT = /^[()（）]+|[()（）।?,.!？、。！]+$/gu;
 function buildIndex(){
   const words = new Map(), sents = [];
-  const latin = /[A-Za-zÀ-ɏḀ-ỿʹʺ]/u, japanese = /[ぁ-んァ-ヶ一-龯〈〉]/u;
   for(const c of DATA){
+    addWords(words, c, c.t, c.r, c.g, 'main');
+    if(PAIR && c.pt) addWords(words, c, c.pt, c.pr, c.pg, 'alt');
+    sents.push({ c, f: fold(c.t + ' ' + c.r + ' ' + (c.a || '') + ' ' + (c.pr || '')) + ' ' + c.j });
+  }
+  INDEX = { words: [...words.values()], sents };
+}
+// The words of one sentence (script, romanisation, gloss) into the word book. `which` is the voice that reads them.
+function addWords(words, c, text, roman, gl, which){
+  const latin = /[A-Za-zÀ-ɏḀ-ỿʹʺ]/u, japanese = /[ぁ-んァ-ヶ一-龯〈〉]/u;
+  {
     const meaning = {};
-    for(let seg of c.g.split(/[｜〕→]/u)){
+    for(let seg of gl.split(/[｜〕→]/u)){
       seg = seg.split('※')[0].replace(/〔/gu, ' ').trim();
       const toks = seg.split(/\s+/u).filter(Boolean); let i = 0; const lat = [];
       while(i < toks.length && latin.test(toks[i]) && !japanese.test(toks[i])) lat.push(toks[i++]);
@@ -817,7 +888,7 @@ function buildIndex(){
       const keys = [lat.join('')].concat(lat.length > 1 ? lat : []);
       for(const k of keys){ const key = k.replace(/[＋+]/gu, '').replace(PUNCT, '').normalize('NFC').toLowerCase(); if(!(key in meaning)) meaning[key] = rest; }
     }
-    const t = c.t.split(/\s+/u).map(w => w.replace(PUNCT, '')), r = c.r.split(/\s+/u).map(w => w.replace(PUNCT, ''));
+    const t = text.split(/\s+/u).map(w => w.replace(PUNCT, '')), r = roman.split(/\s+/u).map(w => w.replace(PUNCT, ''));
     t.forEach((w, i) => {
       if(!w) return;
       const key = w.toLowerCase();
@@ -825,11 +896,9 @@ function buildIndex(){
       const m = meaning[(rr || w).normalize('NFC').toLowerCase()] || '';
       const e = words.get(key);
       if(e){ e.n++; if(!e.m && m) e.m = m; }
-      else words.set(key, { t: w, r: rr, m, L: c.L, id: c.id, n: 1, f: fold(w + ' ' + rr) + ' ' + m });
+      else words.set(key, { t: w, r: rr, m, L: c.L, id: c.id, n: 1, which, f: fold(w + ' ' + rr) + ' ' + m });
     });
-    sents.push({ c, f: fold(c.t + ' ' + c.r + ' ' + (c.a || '')) + ' ' + c.j });
   }
-  INDEX = { words: [...words.values()], sents };
 }
 function renderFind(){
   if(!INDEX){ if(DATA.length) buildIndex(); else { $('fsum').textContent = '読み込み中ですの…'; return; } }
@@ -840,13 +909,15 @@ function renderFind(){
   const wl = $('fwords'); wl.replaceChildren();
   for(const w of ws.slice(0, q || L !== '' ? 300 : 120)){
     const b = document.createElement('button'); b.type = 'button'; b.className = 'fw';
-    const s1 = document.createElement('span'); s1.className = 'fwt'; s1.lang = C.code; if(C.dir) s1.dir = C.dir; s1.textContent = w.t;
-    const s2 = document.createElement('span'); s2.className = 'fwr'; s2.lang = C.code + '-Latn'; s2.textContent = w.r;
+    const lg = w.which === 'alt' ? A.code : C.code;
+    const s1 = document.createElement('span'); s1.className = 'fwt'; s1.lang = lg; if(C.dir && w.which !== 'alt') s1.dir = C.dir; s1.textContent = w.t;
+    const s2 = document.createElement('span'); s2.className = 'fwr'; s2.lang = lg + '-Latn'; s2.textContent = w.r;
     const s3 = document.createElement('span'); s3.className = 'fwm'; s3.textContent = w.m;
     const s4 = document.createElement('span'); s4.className = 'fwl'; s4.textContent = '第' + w.L + '課' + (w.n > 1 ? '・' + w.n + '回' : '');
+    if(PAIR) s4.dataset.k = w.which === 'alt' ? A.short : C.short; // shown by CSS before the lesson: タ・第1課
     b.append(s1, s2, s4, s3);
     b.setAttribute('aria-label', w.t + 'を読み上げる');
-    b.addEventListener('click', () => { speak(w.t, 'main'); });
+    b.addEventListener('click', () => { speak(w.t, w.which || 'main'); });
     wl.appendChild(b);
   }
   if(!q && L === '' && ws.length > 120){ const p = document.createElement('p'); p.className = 'fmore'; p.textContent = '先頭の120語を表示中。言葉を入れるか課を選ぶと、全部から探しますわ。'; wl.appendChild(p); }
@@ -856,7 +927,9 @@ function renderFind(){
     const n = document.createElement('span'); n.className = 'fsn'; n.textContent = s.c.id;
     const t = document.createElement('span'); t.className = 'fst'; t.lang = C.code; if(C.dir) t.dir = C.dir; t.textContent = s.c.t;
     const j = document.createElement('span'); j.className = 'fsj'; j.textContent = s.c.j;
-    a.append(n, t, j);
+    a.append(n, t);
+    if(PAIR && s.c.pt){ const t2 = document.createElement('span'); t2.className = 'fst'; t2.lang = A.code; t2.textContent = s.c.pt; a.append(t2); }
+    a.append(j);
     a.addEventListener('click', () => { pendingFocus = s.c.id; });
     sl.appendChild(a);
   }
@@ -946,7 +1019,7 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
   if(done[L]) delete done[L]; else done[L] = 1;
   store.set('done', done); refreshToc();
 }));
-[['optJa', 'hja'], ['optGl', 'hgl'], ['optKa', 'hka'], ['optRo', 'hro'], ['optMc', 'hmc'], ['optAlt', 'halt']].forEach(([id, cls]) => {
+[['optJa', 'hja'], ['optGl', 'hgl'], ['optKa', 'hka'], ['optRo', 'hro'], ['optMc', 'hmc'], ['optAlt', 'halt'], ['optPb', 'hpb']].forEach(([id, cls]) => {
   const box = $(id); if(!box) return;
   box.checked = store.get(id, true);
   document.body.classList.toggle(cls, !box.checked);

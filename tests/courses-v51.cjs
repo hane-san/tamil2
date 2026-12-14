@@ -228,7 +228,7 @@ function boot(html, cards, storage, voices) {
       await wait(50);
       const sec = d.getElementById(`l${last}`);
       assert(w.location.hash === `#l${last}` && sec && !sec.hidden, `${tag} opening without a hash must resume the last lesson`);
-      assert(w.localStorage.getItem("tamil2-launcher-last-v1") === cfg.code, `${tag} opening a course must mark it as the launcher's last choice`);
+      assert(w.localStorage.getItem("tamil2-launcher-last-v1") === (cfg.launch || cfg.code), `${tag} opening a course must mark it as the launcher's last choice`);
       assert(sec.querySelector(".exp").scrollTop === 120 && sec.querySelector(".prc").scrollTop === 340, `${tag} the last lesson must restore its pane scroll positions`);
       sec.querySelector(".exp").scrollTop = 500;
       w.location.hash = "#toc";
@@ -247,6 +247,85 @@ function boot(html, cards, storage, voices) {
       assert(w.__spoken.length === 0, `${tag} with the stand-in off, another language's voice must never read the course`);
       assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
     }
+  }
+
+  // Pair courses (course.json "pair"): every card carries a second language in its own layers,
+  // one form of that language has one reading, and taps read the right language in the right voice.
+  for (const { name, cfg } of courses.filter(c => c.cfg.pair)) {
+    const tag = `[${name} pair]`;
+    const P = cfg.pair;
+    for (const k of ["label", "short", "code", "scriptName", "scriptRegex", "voice"]) assert(P[k] !== undefined && P[k] !== "", `${tag} pair must define ${k}`);
+    assert(cfg.short && cfg.launch, `${tag} a pair course needs a short mark and its own launcher key`);
+    const out = cfg.outDir;
+    const cards = JSON.parse(read(`${out}/cards.json`));
+    const html = read(`${out}/index.html`);
+    const mainScript = new RegExp(cfg.scriptRegex, "u");
+    const pairScript = new RegExp(P.scriptRegex, "u");
+    const pairOnly = new RegExp(`^(?:${P.scriptRegex}|[\\s.,?!…;:()'’])+$`, "u");
+    const punctRe = new RegExp(`[${punctOf(cfg).map(escapeRe).join("")}]`, "gu");
+    const strip = s => s.replace(punctRe, "").split(/\s+/u).filter(Boolean);
+    const romanOf = new Map(), kanaOf = new Map();
+    for (const c of cards) {
+      for (const k of ["pt", "pr", "pk", "pg"]) assert(typeof c[k] === "string" && c[k].trim(), `${tag} ${c.id}: field ${k} must be present`);
+      if (!c.pt) continue;
+      assert(pairOnly.test(c.pt) && !mainScript.test(c.pt), `${tag} ${c.id}: the paired sentence must be in ${P.scriptName} only`);
+      assert(!pairScript.test(c.pr) && !mainScript.test(c.pr), `${tag} ${c.id}: the paired romanisation must be Latin`);
+      assert(/[ァ-ヶー]/u.test(c.pk) && !pairScript.test(c.pk), `${tag} ${c.id}: the paired kana must be katakana`);
+      const t = strip(c.pt), r = strip(c.pr), k = strip(c.pk);
+      assert(t.length === r.length && t.length === k.length, `${tag} ${c.id}: paired word counts must align across layers`);
+      t.forEach((w, i) => {
+        if (romanOf.has(w)) assert(romanOf.get(w) === r[i], `${tag} ${w}: one form must have one romanisation (${romanOf.get(w)} / ${r[i]})`);
+        else romanOf.set(w, r[i]);
+        if (kanaOf.has(w)) assert(kanaOf.get(w) === k[i], `${tag} ${w}: one form must have one kana reading (${kanaOf.get(w)} / ${k[i]})`);
+        else kanaOf.set(w, k[i]);
+      });
+      const cov = new Set();
+      for (const seg of c.pg.split("｜")) {
+        const head = seg.split(/\s+/u)[0];
+        cov.add(head.replace(/[＋+]/gu, "").toLowerCase());
+      }
+      for (const w of r) assert(cov.has(w.toLowerCase()), `${tag} ${c.id}: the paired gloss must cover the word "${w}"`);
+    }
+    assert(html.includes('id="optPb"'), `${tag} the options must let the learner hide the paired language`);
+    assert(html.includes(`"launch":"${cfg.launch}"`) || html.includes(`"launch": "${cfg.launch}"`), `${tag} the page must carry its launcher key`);
+
+    // Taps: the course block reads the course sentence, the paired block the paired one,
+    // anywhere else both in turn; each in its own voice. Hiding the paired language reads only the course sentence.
+    const voices = [{ lang: cfg.voice.codes[0], name: "own" }, { lang: P.voice.codes[0], name: "pair" }];
+    const { dom, errors } = boot(html, cards, {}, voices);
+    const w = dom.window, d = w.document;
+    let cur = null; const said = [];
+    w.speechSynthesis = { getVoices: () => voices, addEventListener() {}, paused: false, get pending() { return false; }, get speaking() { return !!cur; },
+      cancel() { if (cur) { const u = cur; cur = null; setTimeout(() => u.onerror && u.onerror({ error: "interrupted" }), 5); } },
+      speak(u) { said.push(u); cur = u; setTimeout(() => { if (cur === u) { cur = null; u.onend && u.onend(); } }, 20); } };
+    w.speechSynthesis.getVoices();
+    w.location.hash = "#l1"; await wait(60);
+    const card = d.querySelector("#l1 .cd2.cp");
+    assert(card && card.querySelector(".pa") && card.querySelector(".pb"), `${tag} a card shows a block for each language`);
+    if (card) {
+      const c = cards.find(x => x.id === card.dataset.id);
+      assert(card.querySelector(`.pb [lang="${P.code}"]`) && card.querySelector(`.pa [lang="${cfg.code}"]`), `${tag} each block marks its language`);
+      card.querySelector(".pb").click(); await wait(60);
+      assert(said.length === 1 && said[0].text === c.pt && said[0].lang.toLowerCase().startsWith(P.code), `${tag} tapping the paired block reads only the paired sentence in its voice`);
+      card.querySelector(".pa").click(); await wait(60);
+      assert(said.length === 2 && said[1].text === c.t && said[1].lang.toLowerCase().startsWith(cfg.code), `${tag} tapping the course block reads only the course sentence in its voice`);
+      card.querySelector(".ja").click(); await wait(120);
+      assert(said.length === 4 && said[2].text === c.t && said[3].text === c.pt && said[3].lang.toLowerCase().startsWith(P.code), `${tag} tapping elsewhere reads the course sentence, then the paired one (got ${said.slice(2).map(u => u.lang).join(",")})`);
+      const pb = d.getElementById("optPb");
+      pb.checked = false; pb.dispatchEvent(new w.Event("change"));
+      assert(d.body.classList.contains("hpb"), `${tag} switching the paired language off hides it`);
+      card.querySelector(".ja").click(); await wait(120);
+      assert(said.length === 5 && said[4].text === c.t, `${tag} with the paired language hidden, a tap reads only the course sentence`);
+      pb.checked = true; pb.dispatchEvent(new w.Event("change"));
+    }
+    w.location.hash = "#find"; await wait(30);
+    const q = d.getElementById("fq");
+    const probe = strip(cards.find(c => c.pt).pt)[0];
+    q.value = probe; q.dispatchEvent(new w.Event("input"));
+    const row = [...d.querySelectorAll("#fwords .fw")].find(b => b.querySelector(".fwt").textContent === probe);
+    assert(row && row.querySelector(".fwt").lang === P.code && row.querySelector(".fwl").dataset.k === P.short, `${tag} the word book lists the paired language's words with its mark`);
+    if (row) { const n = said.length; row.click(); await wait(40); assert(said.length === n + 1 && said[n].lang.toLowerCase().startsWith(P.code), `${tag} a paired word is read in the paired voice`); }
+    assert(errors.length === 0, `${tag} page must boot without errors: ${errors.join(" | ")}`);
   }
 
   // Latin-script course with a parallel neighbouring-language line (fixture course-latin).

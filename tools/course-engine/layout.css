@@ -147,6 +147,7 @@ body[data-mode=split] .prc{order:-1}
 .fwt{font-family:var(--sf),sans-serif;font-size:19px;font-weight:500}
 .fwr{color:var(--navy);font-size:14px}
 .fwl{font-size:12px;color:var(--mu);white-space:nowrap}
+.fwl[data-k]::before{content:attr(data-k) "・";font-weight:700}
 .fwm{grid-column:1/-1;font-size:13px;color:var(--mu);line-height:1.5}
 .fs2{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;background:var(--bg)}
 .fsn{font-size:11px;color:var(--mu)}.fst{font-family:var(--sf),sans-serif;font-size:17px}.fsj{font-size:13px;color:var(--mu)}
@@ -168,3 +169,22 @@ body.recall .cd2:not(.open) .alt{display:none}
 .ex .ea{display:flex;gap:6px;align-items:baseline;font-size:14px;margin-top:2px}
 .chip .end.pre{margin-right:0}
 .dvl .db0{font-weight:500}
+/* A pair course (course.json "pair"): two languages on one card, each in its own tappable block with its own voice */
+.cd2 .lb{display:flex;gap:8px;align-items:flex-start;margin:0 -6px;padding:3px 6px 4px;border-radius:10px;cursor:pointer}
+.cd2 .lb+.lb{margin-top:4px;border-top:1px dashed var(--ln);border-radius:0 0 10px 10px}
+.cd2 .lbb{flex:1;min-width:0}
+.cd2 .lb .tx{font-size:21px}
+.cd2 .lb .bd,.cd2 .gl .gb,.ex .ep .bd{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:6px;padding:1px 6px;background:var(--navyb);color:var(--navy)}
+.cd2 .lb .bd{margin-top:8px}
+.cd2 .pb .bd,.cd2 .gl2 .gb,.ex .ep2 .bd{background:var(--grnb);color:var(--grn)}
+.cd2 .gl .gb{margin-right:6px}
+.cd2 .gl2{margin-top:3px;border-left-color:var(--grnb)}
+.cd2.cp.on{background:var(--bg)}
+.cd2.cp.on:not(.alt-on) .pa,.cd2.cp.on.alt-on .pb{background:var(--mark)}
+@media (hover:hover){.cd2 .lb:hover{background:var(--gry)}}
+.cd2 .lb:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+body.hpb .cd2 .pb,body.hpb .cd2 .gl2{display:none}
+body.recall .cd2:not(.open) .lb{display:none}
+.ex .ep{display:flex;gap:8px;align-items:flex-start}
+.ex .ep .bd{margin-top:7px}
+.ex .ep2{margin-top:4px;padding-top:4px;border-top:1px dashed var(--ln)}

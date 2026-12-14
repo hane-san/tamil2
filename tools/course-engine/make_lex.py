@@ -15,10 +15,12 @@ cfg = load_cfg(course)
 table = punct(cfg)
 items = json.load(open(os.path.join(course, "items.json"), encoding="utf-8"))
 lex, bad = {}, []
-for it in ([] if cfg.get("latin") else items):  # ラテン文字の言語はローマ字の表を持たない（lex.json は空）
-    t, r = words(it["target"], table), words(it["roman"], table)
+# pair（並べるもう一つの言語）の文も同じ表に入れる。文字が違うので、二つの言語の語がぶつかることはない
+rows = [] if cfg.get("latin") else [(it["target"], it["roman"]) for it in items] + [(it["pair"]["target"], it["pair"]["roman"]) for it in items if it.get("pair")]
+for target, roman in rows:  # ラテン文字の言語はローマ字の表を持たない（lex.json は空）
+    t, r = words(target, table), words(roman, table)
     if len(t) != len(r):
-        bad.append(f"語数が合わない: {it['target']}")
+        bad.append(f"語数が合わない: {target}")
         continue
     for a, b in zip(t, r):
         if a in lex and lex[a] != b:

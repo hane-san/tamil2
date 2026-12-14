@@ -39,7 +39,7 @@ LANGS: dict[str, Lang] = {
                fonts='"Noto Sans Tamil","Tamil Sangam MN","Nirmala UI",Latha,sans-serif',
                complex_script=True, docx_font="Latha", voice_name="tamil", title_base="口語タミル語 読解",
                expects=("roman", "pronunciation", "katakana")),
-    "te": Lang("te", "テルグ語", "te-IN", "\u0C00-\u0C7F",
+    "te": Lang("te", "テルグ語", "te-IN", "\u0C00-\u0C7F\u200C",  # ZWNJ：英語由来の語の末の半子音を保つ（హోటల్‌కి）
                fonts='"Noto Sans Telugu","Telugu Sangam MN","Nirmala UI",Gautami,sans-serif',
                complex_script=True, docx_font="Gautami", voice_name="telugu", title_base="テルグ語 読解"),
     "ne": Lang("ne", "ネパール語", "ne-NP", "\u0900-\u097F\uA8E0-\uA8FF", punct=".,?!…;:()'’\"“”-\u0964\u0965",

@@ -12,6 +12,10 @@
                       title・subtitle（任意で {N} を含める。例文の数に置き換わる。例 "文法と例文{N}"）
                       latin（true：現地文字がラテン文字の言語。ローマ字の列を持たず、解説の語は D() で示したものだけを現地語として扱う）
                       alt（並べて示す近い言語。{"label","short","code","voice":{...}}。例文の "alt" を別の声で読める）
+                      pair（もう一つの言語を同じ重さで並べる。{"label","short","code","scriptName","scriptRegex","googleFont","voice":{...}}。
+                            例文の "pair"（target・roman・katakana・gloss）を文字・ローマ字・カナの段としてカードに並べ、その言語の声で読む）
+                      short（pair を使うコースの主の言語の略号。例 "タ"）
+                      launch（選択画面の「前回はこちら」の印。既定は code。選択画面の data-lang と同じにする）
   content.py    解説本文 sec(...)、課の割り当て ORDER、ローマ字の補助表 MAN、目次の図 HERO
   items.json    例文（set・setTitle・target・roman・katakana・ja・gloss）
   lex.json      語→ローマ字の対応（解説中の自動ローマ字に使う）
@@ -38,9 +42,17 @@ ROMAN = None
 MISSING = set()
 PUNCT = punct(CFG)
 STRIP = "".join(PUNCT)
-SCRIPT = re.compile(CFG["scriptRegex"])
+PAIR = CFG.get("pair")
+# 現地文字（pair のあるコースは二つの言語の文字）
+SCRIPT_RE = "(?:" + CFG["scriptRegex"] + ("|" + PAIR["scriptRegex"] if PAIR else "") + ")"
+SCRIPT = re.compile(SCRIPT_RE)
+PAIR_SCRIPT = re.compile(PAIR["scriptRegex"]) if PAIR else None
 # 現地文字の語。強勢記号などの結合記号（U+0300–036F）は現地文字の直後なら語の一部とみなす。
-TOK = re.compile("-?" + CFG["scriptRegex"] + "(?:" + CFG["scriptRegex"] + "|[̀-ͯ])*")
+TOK = re.compile("-?" + SCRIPT_RE + "(?:" + SCRIPT_RE + "|[̀-ͯ])*")
+
+def lang_of(tok):
+    """語の言語コード（pair の文字なら pair の言語）。"""
+    return PAIR["code"] if PAIR_SCRIPT and PAIR_SCRIPT.search(tok) else LANG
 
 def rom(tok):
     core = tok.strip(STRIP)
@@ -48,7 +60,9 @@ def rom(tok):
     tail = "".join(PUNCT.get(ch, ch) for ch in tail)
     if core in MAN: return MAN[core] + tail
     if core in LEX: return LEX[core] + tail
-    if ROMAN: return ROMAN(core) + tail  # 規則で決まる翻字（content.py で ROMAN を定義したコース）
+    if ROMAN:  # 規則で決まる翻字（content.py で ROMAN を定義したコース。決められない語は None）
+        r = ROMAN(core)
+        if r is not None: return r + tail
     MISSING.add(core); return "??"
 
 def rb(text):
@@ -58,7 +72,8 @@ def rb(text):
         if LATIN:
             out.append(f'<span class="dv dvl"><span class="db0" lang="{LANG}"{DIR}>{E(tok)}</span></span>')  # ラテン文字の言語はローマ字を添えない
         elif SCRIPT.search(tok) or tok.startswith("-"):
-            out.append(f'<span class="dv"><span class="db0" lang="{LANG}"{DIR}>{E(tok)}</span><span class="rt" lang="{LANG}-Latn">{E(rom(tok))}</span></span>')
+            lg = lang_of(tok)
+            out.append(f'<span class="dv"><span class="db0" lang="{lg}"{DIR}>{E(tok)}</span><span class="rt" lang="{lg}-Latn">{E(rom(tok))}</span></span>')
         else:
             out.append(E(tok))
     return " ".join(out)
@@ -73,13 +88,21 @@ def fix(s):
     return re.sub(r"§P(\d+)§", lambda m: PROT[int(m.group(1))], s)
 
 PROT = []
-def ex(d, r, k, j, note="", alt=""):
-    """解説の中の例文。alt は並べて示す近い言語の文（course.json の alt）。"""
+def ex(d, r, k, j, note="", alt="", pair=None):
+    """解説の中の例文。alt は並べて示す近い言語の文（course.json の alt）。
+    pair は course.json の pair の言語の同じ意味の文 (文字, ローマ字, カナ)。二つの言語を同じ形の段で並べる。"""
     EXAMPLES.append({"target": d, "roman": r, "katakana": k, "ja": j})
     n = f'<div class="en">{note}</div>' if note else ""
-    PROT.append(f'<div class="ed" lang="{LANG}"{DIR}>{E(d)}</div>')
     a = f'<div class="ea"><span class="bd">{E(CFG["alt"]["short"])}</span><span lang="{CFG["alt"]["code"]}">{E(alt)}</span></div>' if alt and CFG.get("alt") else ""
     er = f'<div class="er">{E(r)}</div>' if r else ""
+    if pair and PAIR:
+        pd, pr, pk = pair
+        PROT.append(f'<div class="ed" lang="{LANG}"{DIR}>{E(d)}</div>')
+        main = f'<div class="ep"><span class="bd">{E(CFG["short"])}</span><div>§P{len(PROT)-1}§{er}<div class="ek">{E(k)}</div></div></div>'
+        PROT.append(f'<div class="ed" lang="{PAIR["code"]}">{E(pd)}</div>')
+        other = f'<div class="ep ep2"><span class="bd">{E(PAIR["short"])}</span><div>§P{len(PROT)-1}§<div class="er">{E(pr)}</div><div class="ek">{E(pk)}</div></div></div>'
+        return f'<div class="ex exp2">{main}{other}<div class="ej">{E(j)}</div>{n}</div>'
+    PROT.append(f'<div class="ed" lang="{LANG}"{DIR}>{E(d)}</div>')
     return f'<div class="ex">§P{len(PROT)-1}§{er}<div class="ek">{E(k)}</div><div class="ej">{E(j)}</div>{a}{n}</div>'
 def tbl(head, rows, cls=""):
     h = "".join(f"<th>{c}</th>" for c in head)
@@ -185,6 +208,9 @@ for L, (sid, sets) in enumerate(ORDER):
             card = {"id": f"{L}-{n:02d}", "L": L, "p": P, "t": it["target"], "r": "" if LATIN else it["roman"], "k": it["katakana"], "j": it["ja"], "g": it["gloss"]}
             if it.get("alt"):
                 card["a"] = it["alt"]
+            if PAIR and it.get("pair"):
+                pr = it["pair"]
+                card.update({"pt": pr["target"], "pr": pr["roman"], "pk": pr["katakana"], "pg": pr["gloss"]})
             if it.get("m"):
                 card["m"] = [check_chip(it, c) for c in it["m"]]
             if it.get("swap"):
@@ -222,7 +248,12 @@ hero = align(HERO)
 fb = CFG['voice'].get('fallback')
 ALT = CFG.get("alt") if any("a" in c for c in cards) else None
 ALT_HTML = (f'<label class="hi"><input type="checkbox" id="optAltFb">{ALT["label"]}の声がない端末では、{CFG["label"]}の声で{ALT["label"]}の行を読む（発音は近似）</label>') if ALT else ''
-if LATIN:  # ラテン文字の言語：ローマ字の層がない。並べる言語があればその行も
+if PAIR:  # 二つの言語を同じ重さで並べる。文字が違うので、もう一方の言語の声で代わりに読むことはしない
+    assert all("pt" in c for c in cards), "a pair course needs the pair sentence on every card"
+    HOWTO = (f"{CFG['scriptName']}と{PAIR['scriptName']}にはすべて下にローマ字。例文は {CFG['label']}（①文字 ②ローマ字 ③カナ）と"
+             f"{PAIR['label']}（同じ三段）を並べ、④訳 ⑤分解。{CFG['label']}の段をタップすると{CFG['label']}の声、{PAIR['label']}の段をタップすると{PAIR['label']}の声で読み、"
+             f"訳や分解をタップすると二つを続けて読みますの。")
+elif LATIN:  # ラテン文字の言語：ローマ字の層がない。並べる言語があればその行も
     HOWTO = (f"例文は ①{CFG['label']} ②カナ ③訳 ④分解" + (f" ⑤{ALT['label']}（{CFG['label']}と違う語に印）" if ALT else "") + "。"
              + (f"カードをタップすると{CFG['label']}を読み上げ、{ALT['label']}の行をタップしたときだけ{ALT['label']}の声で読みますの。" if ALT
                 else f"カードはどこをタップしても{CFG['label']}だけを読み上げますの。"))
@@ -237,8 +268,8 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <h2>全{len(lessons)}課 <span class="prog" id="prog"></span></h2><div class="tl">{toc}</div>
 <div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{HOWTO}課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>
 <div class="note opts"><b>例文の表示</b>：
-<label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label>{'' if LATIN else '<label><input type="checkbox" id="optRo" checked>ローマ字</label>'}{'<label><input type="checkbox" id="optMc" checked>変化</label>' if any("m" in c for c in cards) else ''}{f'<label><input type="checkbox" id="optAlt" checked>{ALT["label"]}</label>' if ALT else ''}
-<label class="rv"><input type="checkbox" id="optRv">訳から思い出す（カードは訳だけを見せ、タップで{CFG['label']}を出して読み上げる）</label>
+<label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label>{'' if LATIN else '<label><input type="checkbox" id="optRo" checked>ローマ字</label>'}{'<label><input type="checkbox" id="optMc" checked>変化</label>' if any("m" in c for c in cards) else ''}{f'<label><input type="checkbox" id="optAlt" checked>{ALT["label"]}</label>' if ALT else ''}{f'<label><input type="checkbox" id="optPb" checked>{PAIR["label"]}</label>' if PAIR else ''}
+<label class="rv"><input type="checkbox" id="optRv">訳から思い出す（カードは訳だけを見せ、タップで{CFG['label'] + ("と" + PAIR["label"] if PAIR else "")}を出して読み上げる）</label>
 {FALLBACK_HTML}
 <span class="st" id="status" aria-live="polite"></span></div>
 </div></section>
@@ -253,11 +284,18 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <main id="main">{''.join(lesson_html)}</main>""")
 
 FONT = CFG["googleFont"].replace("+", " ")
+# pair の言語の文字は、その言語のフォントで描く（カード・解説・単語帳・チップ）
+PAIR_CSS = ""
+if PAIR:
+    pl = PAIR["code"]
+    PAIR_CSS = (f':root{{--sf2:"{PAIR["googleFont"].replace("+", " ")}"}}\n'
+                f'.cd2 .tx[lang="{pl}"],.db0[lang="{pl}"],.ed[lang="{pl}"],.fwt[lang="{pl}"],.fst[lang="{pl}"],.chip [lang="{pl}"]{{font-family:var(--sf2),sans-serif}}\n')
 # 任意の romanFont：ローマ字の層（カードのローマ字・解説のローマ字・分解訳）を、重ねた発音記号を正しく描けるフォントで描く
 ROMAN_CSS = (f'.cd2 .ro,.rt,.cd2 .gl,.chip .tg{{font-family:"{CFG["romanFont"]}","Noto Sans JP",sans-serif}}\n') if CFG.get("romanFont") else ""
-CSS = f':root{{--sf:"{FONT}"}}\n' + ROMAN_CSS + "".join(open(f, encoding="utf-8").read() for f in (os.path.join(HERE, "base.css"), os.path.join(HERE, "layout.css"), os.path.join(COURSE, "theme.css")))
+CSS = f':root{{--sf:"{FONT}"}}\n' + ROMAN_CSS + PAIR_CSS + "".join(open(f, encoding="utf-8").read() for f in (os.path.join(HERE, "base.css"), os.path.join(HERE, "layout.css"), os.path.join(COURSE, "theme.css")))
 JS = open(os.path.join(HERE, "app.js"), encoding="utf-8").read().replace("__DATA_VERSION__", CFG["dataVersion"])
-meta = {"lessons": lessons, "cfg": {**{k: CFG.get(k) for k in ("code", "label", "storagePrefix", "voice", "dir", "latin")}, "alt": ALT}}
+meta = {"lessons": lessons, "cfg": {**{k: CFG.get(k) for k in ("code", "label", "short", "launch", "storagePrefix", "voice", "dir", "latin")}, "alt": ALT,
+                                    "pair": {k: PAIR.get(k) for k in ("label", "short", "code", "voice")} if PAIR else None}}
 page = f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{CFG['title'].replace('{N}', str(len(cards)))}｜tamil2</title>
@@ -266,7 +304,7 @@ page = f"""<!DOCTYPE html>
 <link rel="apple-touch-icon" href="../app-icon.png">
 <link rel="manifest" href="../{CFG['manifest']}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family={CFG['googleFont']}:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family={CFG['googleFont']}:wght@400;500{f"&family={PAIR['googleFont']}:wght@400;500" if PAIR else ""}&family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body id="top">
 <header><div class="hw"><p class="kick"><a href="../?v={CFG['launcherVersion']}" style="color:inherit">← 言語を選ぶ</a>　歌と文法で学ぶ語学</p><h1>{CFG['label']}<br>{CFG['subtitle'].replace('{N}', str(len(cards)))}</h1><p class="sub">全{len(lessons)}課。1課ずつ、解説を読みながら同じ画面で例文を聴いて口に出す。わたくしが毎日ご一緒いたしますわ。</p></div></header>
 {READ}
