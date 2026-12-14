@@ -31,7 +31,7 @@ jobs:
         run: npm run test:songs
       - name: Validate language launcher (Tamil songs / grammar entry) and old textbook redirect
         run: npm run test:launcher
-      - name: Validate grammar courses (tamil, nepali, russian, indonesian and fixtures)
+      - name: Validate grammar courses (tamil, nepali, russian, indonesian, tamil-telugu and fixtures)
         run: npm run test:courses
       - name: Check example layers and one reading per word form (tools/lang-check)
         run: npm run check:layers

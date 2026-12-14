@@ -7,6 +7,7 @@
   タミル語：文を語に分け、各語を tools/tamil/items.json（監査済み427文。source.json から生成）の登録と照合する。
             登録にない語形があれば止める。ローマ字（発音）・構造ローマ字・カナは登録の読みをそのまま並べる。
             分解訳は ta_words.tsv（この講座のラベル）。分解訳のローマ字は登録の読みと一致しなければ止める。
+            427文にない語形は、ta_words.tsv に「Q・ローマ字・カナ・メモ・構造ローマ字」を付けて登録したものだけ使える（確認一覧に載る。2026-12-14 利用者の了承）。
   テルグ語：各語が te_words.tsv に登録されていること（出典 N:… か確認待ち Q）。ローマ字とカナは tephon.py が
             文字から決定論的に作る。分解訳のローマ字がその翻字と一致しなければ止める。
   そのほか：同じ文の重複、使われていない登録（ta_words・te_words）、語数の食い違いで止める。
@@ -99,10 +100,18 @@ for n, line in enumerate(open(os.path.join(HERE, "pairs.txt"), encoding="utf-8")
     # タミル語
     r, s, k, g = [], [], [], []
     for w in words(ta):
-        if w not in TA:
-            errors.append(f"{where}: タミル語の語形 {w} は監査済みの427文にありません（語形は作らない）")
+        if w in TA:
+            wr, ws, wk = TA[w]
+        elif w in TA_GLOSS and len(TA_GLOSS[w]) >= 4 and TA_GLOSS[w][1].strip() == "Q":
+            # 427文にない語形（確認待ち）。読みは ta_words.tsv に手で登録し、確認一覧に載せる
+            # 構造ローマ字（6列目）は厳密転写をハイフンで区切ったもの。layers_check.py が現地文字と突き合わせる
+            wr, wk = TA_GLOSS[w][2].strip(), TA_GLOSS[w][3].strip()
+            ws = TA_GLOSS[w][5].strip() if len(TA_GLOSS[w]) > 5 else ""
+            if not ws:
+                errors.append(f"{where}: ta_words.tsv の確認待ちの語形 {w} に構造ローマ字（6列目）がありません")
+        else:
+            errors.append(f"{where}: タミル語の語形 {w} は監査済みの427文になく、ta_words.tsv に確認待ち（Q・ローマ字・カナ）の登録もありません")
             continue
-        wr, ws, wk = TA[w]
         r.append(wr); s.append(ws); k.append(wk)
         if w not in TA_GLOSS:
             errors.append(f"{where}: ta_words.tsv に {w}（{wr}）の分解訳がありません")
@@ -114,6 +123,7 @@ for n, line in enumerate(open(os.path.join(HERE, "pairs.txt"), encoding="utf-8")
         g.append(seg)
     end = tail(ta)
     ta_item = {"roman": " ".join(r) + end, "structuredRoman": " ".join(s) + end,
+               "pronunciationRoman": " ".join(r) + end,  # 427文でも発音の層はローマ字と同じ
                "katakana": " ".join(k) + "".join(KANA_PUNCT.get(c, c) for c in end), "gloss": "｜".join(g)}
 
     # テルグ語
@@ -143,6 +153,8 @@ for n, line in enumerate(open(os.path.join(HERE, "pairs.txt"), encoding="utf-8")
 
 for w in TA_GLOSS:
     if w not in used_ta: errors.append(f"ta_words.tsv の {w} はどの文にも使われていません")
+    if w in TA and len(TA_GLOSS[w]) > 1 and TA_GLOSS[w][1].strip():
+        errors.append(f"ta_words.tsv の {w} は427文にある語形なので、出典の列（Q）を付けません")
 for w in TE_WORDS:
     if w not in used_te: errors.append(f"te_words.tsv の {w} はどの文にも使われていません")
 if errors:
@@ -153,18 +165,25 @@ qs = [(w, c) for w, c in TE_WORDS.items() if len(c) > 1 and c[1].strip() == "Q"]
 ns = [w for w, c in TE_WORDS.items() if len(c) > 1 and c[1].strip().startswith("N:")]
 review = ["# ネイティブ確認の一覧：タミル語×テルグ語（テルグ語の側）", "",
           "生成：`python3 tools/tamil-telugu/make_items.py`（手で直さない。語の登録は `tools/tamil-telugu/te_words.tsv`）。",
-          "状態はすべて「機械検査済み・ネイティブ確認待ち」。タミル語の語形は監査済みの427文にあるものだけ。"
-          "ただし427文にない組み合わせの文（語形は既存、並べ方が新しい）は、文として自然かの確認が要るので末尾に載せる。",
+          "状態はすべて「機械検査済み・ネイティブ確認待ち」。タミル語の語形は監査済みの427文にあるものが基本で、"
+          "427文にない語形（確認待ち）と、427文にない組み合わせの文は、末尾の二つの表に載せる。",
           f"テルグ語の語形 {len(TE_WORDS)} 語のうち、利用者の参照ノート（N）に同じ形があるもの {len(ns)} 語、参照ノートにないもの（Q）{len(qs)} 語。"
           "N も参照ノート自体がネイティブ確認前なので、確認の対象に含む。下の表は Q の語と、その語を使う例文。", "",
           "| 語 | ローマ字 | 分解訳 | メモ | 例文 |", "|---|---|---|---|---|"]
 for w, c in qs:
     ex = [i["pair"]["target"] for i in items if w in words(i["pair"]["target"])]
     review.append(f"| {w} | {te_roman(w)} | {c[0].strip()} | {(c[2].strip() if len(c) > 2 else '')} | {' / '.join(ex)} |")
+ta_q = [(w, c) for w, c in TA_GLOSS.items() if w not in TA]
+review += ["", "## タミル語：427文にない語形（確認待ち）", "",
+           f"{len(ta_q)} 語。読み（ローマ字・カナ）は既存の語形の読み方にならって手で登録したもの。", "",
+           "| 語 | ローマ字 | カナ | 分解訳 | メモ | 例文 |", "|---|---|---|---|---|---|"]
+for w, c in ta_q:
+    ex = [i["target"] for i in items if w in words(i["target"])]
+    review.append(f"| {w} | {c[2].strip()} | {c[3].strip()} | {c[0].strip()} | {(c[4].strip() if len(c) > 4 else '')} | {' / '.join(ex)} |")
 TA_SENTS = {i["target"] for i in TA_ITEMS}
 fresh = [i for i in items if i["target"] not in TA_SENTS]
 review += ["", "## タミル語：427文にない組み合わせの文", "",
-           f"{len(items)} 組のうち {len(fresh)} 文。語形はすべて監査済みの登録にあり、読みも登録のまま。確認するのは語の組み合わせと語順の自然さ。", "",
+           f"{len(items)} 組のうち {len(fresh)} 文。確認待ちの語形（上の表）を含む文のほかは、語形も読みも監査済みの登録のまま。確認するのは語の組み合わせと語順の自然さ。", "",
            "| タミル語 | ローマ字 | 訳 |", "|---|---|---|"]
 review += [f"| {i['target']} | {i['roman']} | {i['ja']} |" for i in fresh]
 review_text = "\n".join(review) + "\n"

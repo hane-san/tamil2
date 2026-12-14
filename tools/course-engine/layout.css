@@ -147,6 +147,7 @@ body[data-mode=split] .prc{order:-1}
 .fwt{font-family:var(--sf),sans-serif;font-size:19px;font-weight:500}
 .fwr{color:var(--navy);font-size:14px}
 .fwl{font-size:12px;color:var(--mu);white-space:nowrap}
+.fwl[data-k]::before{content:attr(data-k) "・";font-weight:700}
 .fwm{grid-column:1/-1;font-size:13px;color:var(--mu);line-height:1.5}
 .fs2{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;background:var(--bg)}
 .fsn{font-size:11px;color:var(--mu)}.fst{font-family:var(--sf),sans-serif;font-size:17px}.fsj{font-size:13px;color:var(--mu)}

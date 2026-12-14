@@ -303,7 +303,8 @@ function renderFind(){
     const s1 = document.createElement('span'); s1.className = 'fwt'; s1.lang = lg; if(C.dir && w.which !== 'alt') s1.dir = C.dir; s1.textContent = w.t;
     const s2 = document.createElement('span'); s2.className = 'fwr'; s2.lang = lg + '-Latn'; s2.textContent = w.r;
     const s3 = document.createElement('span'); s3.className = 'fwm'; s3.textContent = w.m;
-    const s4 = document.createElement('span'); s4.className = 'fwl'; s4.textContent = (PAIR ? (w.which === 'alt' ? A.short : C.short) + '・' : '') + '第' + w.L + '課' + (w.n > 1 ? '・' + w.n + '回' : '');
+    const s4 = document.createElement('span'); s4.className = 'fwl'; s4.textContent = '第' + w.L + '課' + (w.n > 1 ? '・' + w.n + '回' : '');
+    if(PAIR) s4.dataset.k = w.which === 'alt' ? A.short : C.short; // shown by CSS before the lesson: タ・第1課
     b.append(s1, s2, s4, s3);
     b.setAttribute('aria-label', w.t + 'を読み上げる');
     b.addEventListener('click', () => { speak(w.t, w.which || 'main'); });
