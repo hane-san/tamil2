@@ -119,6 +119,23 @@
   }
  },
  {
+  "set": 1,
+  "setTitle": "行き先「〜へ」：名詞＋-க்கு／-కి",
+  "target": "நான் கடற்கரைக்கு போறேன்.",
+  "roman": "nān kaḍarkaraikku pōrēn.",
+  "structuredRoman": "nāṉ kaṭaṟkarai-kku pōṟ-ēṉ.",
+  "pronunciationRoman": "nān kaḍarkaraikku pōrēn.",
+  "katakana": "ナーン カダルカライック ポーレーン。",
+  "gloss": "nān 私｜kaḍarkarai＋kku 海岸＋へ〈与格〉｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "私は海岸へ行きます。",
+  "pair": {
+   "target": "నేను బీచ్‌కి వెళ్తాను.",
+   "roman": "nēnu bīcki veḷtānu.",
+   "katakana": "ネーヌ ビーチキ ヴェルターヌ。",
+   "gloss": "nēnu 私｜bīc＋ki 海岸＋へ〈与格〉｜veḷtānu 行きます〈私・非過去〉※動詞は第11課"
+  }
+ },
+ {
   "set": 2,
   "setTitle": "時の「〜に」：明日・今日・〜時",
   "target": "நாளைக்கு சென்னைக்கு போறேன்.",
@@ -184,6 +201,23 @@
    "roman": "rēpu iṇṭiki vastānu.",
    "katakana": "レープ インティキ ヴァスターヌ。",
    "gloss": "rēpu 明日〈格なし〉｜iṇṭi＋ki 家＋へ〈与格〉※illu→iṇṭi-｜vastānu 来ます〈私・非過去〉"
+  }
+ },
+ {
+  "set": 2,
+  "setTitle": "時の「〜に」：明日・今日・〜時",
+  "target": "நான் இன்னிக்கு சென்னைக்கு போறேன்.",
+  "roman": "nān innikku sennaikku pōrēn.",
+  "structuredRoman": "nāṉ iṉṉikku ceṉṉai-kku pōṟ-ēṉ.",
+  "pronunciationRoman": "nān innikku sennaikku pōrēn.",
+  "katakana": "ナーン インニック センナイック ポーレーン。",
+  "gloss": "nān 私｜innikku 今日〈与格の形〉｜sennai＋kku チェンナイ＋へ〈与格〉｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "私は今日チェンナイへ行きます。",
+  "pair": {
+   "target": "నేను ఈరోజు చెన్నైకి వెళ్తాను.",
+   "roman": "nēnu īrōju cennaiki veḷtānu.",
+   "katakana": "ネーヌ イーロージュ チェンナイキ ヴェルターヌ。",
+   "gloss": "nēnu 私｜īrōju 今日｜cennai＋ki チェンナイ＋へ〈与格〉｜veḷtānu 行きます〈私・非過去〉※動詞は第11課"
   }
  },
  {
@@ -286,6 +320,57 @@
    "roman": "snēhituḍiki oka pustakaṁ konnānu.",
    "katakana": "スネーヒトゥディキ オカ プスタカム コンナーヌ。",
    "gloss": "snēhituḍi＋ki 友達＋に〈与格〉※-uḍu→-uḍi-｜oka 一つの｜pustakaṁ 本｜konnānu 買いました〈私・過去〉"
+  }
+ },
+ {
+  "set": 3,
+  "setTitle": "人の「〜に」：受け取る人・感じる人",
+  "target": "எனக்கு சாப்பாடு வேணும்.",
+  "roman": "enakku sāppāḍu vēṇum.",
+  "structuredRoman": "eṉ-akku cāppāṭu vēṇum.",
+  "pronunciationRoman": "enakku sāppāḍu vēṇum.",
+  "katakana": "エナック サーッパードゥ ヴェーヌム。",
+  "gloss": "enakku 私に〈私・与格〉※nān→ena-｜sāppāḍu 食事・ご飯｜vēṇum 欲しい・要る",
+  "ja": "食事がしたいです（食事をください）。",
+  "pair": {
+   "target": "నాకు భోజనం కావాలి.",
+   "roman": "nāku bhōjanaṁ kāvāli.",
+   "katakana": "ナーク ボージャナム カーヴァーリ。",
+   "gloss": "nāku 私に〈私・与格〉※nēnu→nā-｜bhōjanaṁ 食事｜kāvāli 欲しい・要る"
+  }
+ },
+ {
+  "set": 3,
+  "setTitle": "人の「〜に」：受け取る人・感じる人",
+  "target": "எனக்கு டீ வேணும்.",
+  "roman": "enakku ṭī vēṇum.",
+  "structuredRoman": "eṉ-akku ṭī vēṇum.",
+  "pronunciationRoman": "enakku ṭī vēṇum.",
+  "katakana": "エナック ティー ヴェーヌム。",
+  "gloss": "enakku 私に〈私・与格〉※nān→ena-｜ṭī お茶（チャイ）｜vēṇum 欲しい・要る",
+  "ja": "お茶（チャイ）をください。",
+  "pair": {
+   "target": "నాకు టీ కావాలి.",
+   "roman": "nāku ṭī kāvāli.",
+   "katakana": "ナーク ティー カーヴァーリ。",
+   "gloss": "nāku 私に〈私・与格〉※nēnu→nā-｜ṭī お茶（チャイ）｜kāvāli 欲しい・要る"
+  }
+ },
+ {
+  "set": 3,
+  "setTitle": "人の「〜に」：受け取る人・感じる人",
+  "target": "எனக்கு ரெண்டு டிக்கெட் வேணும்.",
+  "roman": "enakku reṇḍu ṭikkeṭ vēṇum.",
+  "structuredRoman": "eṉ-akku reṇṭu ṭikkeṭ vēṇum.",
+  "pronunciationRoman": "enakku reṇḍu ṭikkeṭ vēṇum.",
+  "katakana": "エナック レンドゥ ティッケトゥ ヴェーヌム。",
+  "gloss": "enakku 私に〈私・与格〉※nān→ena-｜reṇḍu 二つ｜ṭikkeṭ 切符｜vēṇum 欲しい・要る",
+  "ja": "切符が2枚欲しいです。",
+  "pair": {
+   "target": "నాకు రెండు టికెట్లు కావాలి.",
+   "roman": "nāku reṇḍu ṭikeṭlu kāvāli.",
+   "katakana": "ナーク レンドゥ ティケトル カーヴァーリ。",
+   "gloss": "nāku 私に〈私・与格〉※nēnu→nā-｜reṇḍu 二つ｜ṭikeṭlu 切符〈複数〉｜kāvāli 欲しい・要る"
   }
  },
  {
@@ -442,6 +527,57 @@
   }
  },
  {
+  "set": 11,
+  "setTitle": "場所の「〜で・〜に」：-ல／-లో",
+  "target": "அப்பா வீட்டுல இருக்கார்.",
+  "roman": "appā vīṭṭula irukkār.",
+  "structuredRoman": "appā vīṭṭ-ula irukk-ār.",
+  "pronunciationRoman": "appā vīṭṭula irukkār.",
+  "katakana": "アッパー ヴィーットゥラ イルッカール。",
+  "gloss": "appā 父｜vīṭṭu＋la 家＋で〈所格〉※vīḍu→vīṭṭu-｜irukkār いらっしゃいます〈いる・敬意〉",
+  "ja": "父は家にいます。",
+  "pair": {
+   "target": "నాన్న ఇంట్లో ఉన్నారు.",
+   "roman": "nānna iṇṭlō unnāru.",
+   "katakana": "ナーンナ イントロー ウンナール。",
+   "gloss": "nānna 父｜iṇṭ＋lō 家＋で〈所格〉※illu→iṇṭi-、-i は -lō の前で落ちる｜unnāru いらっしゃいます〈敬意・複数〉"
+  }
+ },
+ {
+  "set": 11,
+  "setTitle": "場所の「〜で・〜に」：-ல／-లో",
+  "target": "கடைல பழம் இருக்கு.",
+  "roman": "kaḍaila paḻam irukku.",
+  "structuredRoman": "kaṭai-la paḻam irukku.",
+  "pronunciationRoman": "kaḍaila paḻam irukku.",
+  "katakana": "カダイラ パラム イルック。",
+  "gloss": "kaḍai＋la 店＋で〈所格〉｜paḻam 果物｜irukku ある",
+  "ja": "店に果物があります。",
+  "pair": {
+   "target": "దుకాణంలో పండ్లు ఉన్నాయి.",
+   "roman": "dukāṇaṁlō paṇḍlu unnāyi.",
+   "katakana": "ドゥカーナンロー パンドル ウンナーイ。",
+   "gloss": "dukāṇaṁ＋lō 店＋で〈所格〉｜paṇḍlu 果物〈複数〉｜unnāyi ある〈複数・物〉"
+  }
+ },
+ {
+  "set": 11,
+  "setTitle": "場所の「〜で・〜に」：-ல／-లో",
+  "target": "அவர் ஹோட்டல்ல இருக்கார்.",
+  "roman": "avar hōṭṭalla irukkār.",
+  "structuredRoman": "avar hōṭṭal-la irukk-ār.",
+  "pronunciationRoman": "avar hōṭṭalla irukkār.",
+  "katakana": "アヴァル ホーッタッラ イルッカール。",
+  "gloss": "avar その方｜hōṭṭal＋la ホテル＋で〈所格〉｜irukkār いらっしゃいます〈いる・敬意〉",
+  "ja": "その方はホテルにいます。",
+  "pair": {
+   "target": "ఆయన హోటల్‌లో ఉన్నారు.",
+   "roman": "āyana hōṭallō unnāru.",
+   "katakana": "アーヤナ ホータッロー ウンナール。",
+   "gloss": "āyana その方〈敬意〉｜hōṭal＋lō ホテル＋で〈所格〉｜unnāru いらっしゃいます〈敬意・複数〉"
+  }
+ },
+ {
   "set": 12,
   "setTitle": "ある・いる・ない",
   "target": "தண்ணி இருக்கு.",
@@ -558,6 +694,57 @@
    "roman": "gadilō evarū lēru.",
    "katakana": "ガディロー エヴァルー レール。",
    "gloss": "gadi＋lō 部屋＋で〈所格〉｜evarū 誰も〈否定と〉｜lēru いない〈人・複数〉"
+  }
+ },
+ {
+  "set": 12,
+  "setTitle": "ある・いる・ない",
+  "target": "ரெண்டு புத்தகம் இருக்கு.",
+  "roman": "reṇḍu puttagam irukku.",
+  "structuredRoman": "reṇṭu puttakam irukku.",
+  "pronunciationRoman": "reṇḍu puttagam irukku.",
+  "katakana": "レンドゥ プッタガム イルック。",
+  "gloss": "reṇḍu 二つ｜puttagam 本｜irukku ある",
+  "ja": "本が2冊あります。",
+  "pair": {
+   "target": "రెండు పుస్తకాలు ఉన్నాయి.",
+   "roman": "reṇḍu pustakālu unnāyi.",
+   "katakana": "レンドゥ プスタカール ウンナーイ。",
+   "gloss": "reṇḍu 二つ｜pustakālu 本〈複数〉｜unnāyi ある〈複数・物〉"
+  }
+ },
+ {
+  "set": 12,
+  "setTitle": "ある・いる・ない",
+  "target": "பால் இருக்கா?",
+  "roman": "pāl irukkā?",
+  "structuredRoman": "pāl irukk-ā?",
+  "pronunciationRoman": "pāl irukkā?",
+  "katakana": "パール イルッカー？",
+  "gloss": "pāl 牛乳｜irukkā ありますか〈ある・か〉",
+  "ja": "牛乳はありますか。",
+  "pair": {
+   "target": "పాలు ఉన్నాయా?",
+   "roman": "pālu unnāyā?",
+   "katakana": "パール ウンナーヤー？",
+   "gloss": "pālu 牛乳｜unnāyā ありますか〈複数・疑問〉"
+  }
+ },
+ {
+  "set": 12,
+  "setTitle": "ある・いる・ない",
+  "target": "ஏதோ பிரச்சனை இருக்கு.",
+  "roman": "ēdō piraccanai irukku.",
+  "structuredRoman": "ēt-ō piraccaṉai irukku.",
+  "pronunciationRoman": "ēdō piraccanai irukku.",
+  "katakana": "エードー ピラッチャナイ イルック。",
+  "gloss": "ēdō 何か｜piraccanai 問題｜irukku ある",
+  "ja": "何か問題があります。",
+  "pair": {
+   "target": "ఏదో సమస్య ఉంది.",
+   "roman": "ēdō samasya undi.",
+   "katakana": "エードー サマシヤ ウンディ。",
+   "gloss": "ēdō 何か｜samasya 問題｜undi ある〈一つ・物〉"
   }
  },
  {
@@ -731,6 +918,74 @@
   }
  },
  {
+  "set": 21,
+  "setTitle": "「〜から・〜まで」",
+  "target": "நான் ஹோட்டல்லேருந்து வர்றேன்.",
+  "roman": "nān hōṭṭallērundu varrēn.",
+  "structuredRoman": "nāṉ hōṭṭal-lēruntu varṟ-ēṉ.",
+  "pronunciationRoman": "nān hōṭṭallērundu varrēn.",
+  "katakana": "ナーン ホーッタッレールンドゥ ヴァッレーン。",
+  "gloss": "nān 私｜hōṭṭal＋lērundu ホテル＋から〈奪格〉｜varrēn 来ます〈私・現在〉",
+  "ja": "私はホテルから来ています。",
+  "pair": {
+   "target": "నేను హోటల్ నుంచి వస్తున్నాను.",
+   "roman": "nēnu hōṭal nuñci vastunnānu.",
+   "katakana": "ネーヌ ホータル ヌンチ ヴァストゥンナーヌ。",
+   "gloss": "nēnu 私｜hōṭal ホテル｜nuñci 〜から〈後置詞〉｜vastunnānu 来ています〈私・進行〉"
+  }
+ },
+ {
+  "set": 21,
+  "setTitle": "「〜から・〜まで」",
+  "target": "கடற்கரைலேருந்து ஹோட்டலுக்கு நடக்கலாம்.",
+  "roman": "kaḍarkarailērundu hōṭṭalukku naḍakkalām.",
+  "structuredRoman": "kaṭaṟkarai-lēruntu hōṭṭal-ukku naṭakkalām.",
+  "pronunciationRoman": "kaḍarkarailērundu hōṭṭalukku naḍakkalām.",
+  "katakana": "カダルカライレールンドゥ ホーッタルック ナダッカラーム。",
+  "gloss": "kaḍarkarai＋lērundu 海岸＋から〈奪格〉｜hōṭṭal＋ukku ホテル＋へ〈与格〉※子音で終わる語は -ukku｜naḍakkalām 歩きましょう",
+  "ja": "海岸からホテルへ歩きましょう。",
+  "pair": {
+   "target": "బీచ్ నుంచి హోటల్‌కి నడుద్దాం.",
+   "roman": "bīc nuñci hōṭalki naḍuddāṁ.",
+   "katakana": "ビーチ ヌンチ ホータルキ ナドゥッダーム。",
+   "gloss": "bīc 海岸｜nuñci 〜から〈後置詞〉｜hōṭal＋ki ホテル＋へ〈与格〉｜naḍuddāṁ 歩きましょう〈勧誘〉"
+  }
+ },
+ {
+  "set": 21,
+  "setTitle": "「〜から・〜まで」",
+  "target": "ஹோட்டல் வரை சுமார் பத்து நிமிஷம் ஆகும்.",
+  "roman": "hōṭṭal varai sumār pattu nimisham āgum.",
+  "structuredRoman": "hōṭṭal varai cumār pattu nimiṣam āk-um.",
+  "pronunciationRoman": "hōṭṭal varai sumār pattu nimisham āgum.",
+  "katakana": "ホーッタル ヴァライ スマール パットゥ ニミシャム アーグム。",
+  "gloss": "hōṭṭal ホテル｜varai 〜まで／終点｜sumār 約・およそ｜pattu 十｜nimisham 分（時間の長さ）｜āgum かかります〈なる・未来／一般〉",
+  "ja": "ホテルまで約10分かかります。",
+  "pair": {
+   "target": "హోటల్ వరకు సుమారు పది నిమిషాలు పడుతుంది.",
+   "roman": "hōṭal varaku sumāru padi nimiṣālu paḍutundi.",
+   "katakana": "ホータル ヴァラク スマール パディ ニミシャール パドゥトゥンディ。",
+   "gloss": "hōṭal ホテル｜varaku 〜まで〈後置詞〉｜sumāru 約・およそ｜padi 十｜nimiṣālu 分〈複数〉｜paḍutundi かかります〈人以外・非過去〉"
+  }
+ },
+ {
+  "set": 21,
+  "setTitle": "「〜から・〜まで」",
+  "target": "கோவில் வரை ரெண்டு மணி நேரம் ஆகும்.",
+  "roman": "kōvil varai reṇḍu maṇi nēram āgum.",
+  "structuredRoman": "kōvil varai reṇṭu maṇi nēram āk-um.",
+  "pronunciationRoman": "kōvil varai reṇḍu maṇi nēram āgum.",
+  "katakana": "コーヴィル ヴァライ レンドゥ マニ ネーラム アーグム。",
+  "gloss": "kōvil 寺院｜varai 〜まで／終点｜reṇḍu 二つ｜maṇi 時｜nēram 時間｜āgum かかります〈なる・未来／一般〉",
+  "ja": "寺院まで2時間かかります。",
+  "pair": {
+   "target": "గుడి వరకు రెండు గంటలు పడుతుంది.",
+   "roman": "guḍi varaku reṇḍu gaṇṭalu paḍutundi.",
+   "katakana": "グディ ヴァラク レンドゥ ガンタル パドゥトゥンディ。",
+   "gloss": "guḍi 寺院｜varaku 〜まで〈後置詞〉｜reṇḍu 二つ｜gaṇṭalu 時間（長さ）〈複数〉｜paḍutundi かかります〈人以外・非過去〉"
+  }
+ },
+ {
   "set": 31,
   "setTitle": "人のところ「〜の手元に」：கிட்ட／దగ్గర",
   "target": "ரவிக்கிட்ட டிக்கெட் இருக்கு.",
@@ -830,6 +1085,23 @@
    "roman": "ravini aḍigānu.",
    "katakana": "ラヴィニ アディガーヌ。",
    "gloss": "ravi＋ni ラヴィ＋を〈対格〉※「尋ねる」の相手は対格｜aḍigānu 尋ねました〈私・過去〉"
+  }
+ },
+ {
+  "set": 31,
+  "setTitle": "人のところ「〜の手元に」：கிட்ட／దగ్గర",
+  "target": "உங்ககிட்ட பணம் இருக்கா?",
+  "roman": "ungagiṭṭa paṇam irukkā?",
+  "structuredRoman": "uṅka-kiṭṭa paṇam irukk-ā?",
+  "pronunciationRoman": "ungagiṭṭa paṇam irukkā?",
+  "katakana": "ウンガギッタ パナム イルッカー？",
+  "gloss": "unga＋giṭṭa あなた＋の所〈人の所・丁寧〉｜paṇam お金｜irukkā ありますか〈ある・か〉",
+  "ja": "お金をお持ちですか。",
+  "pair": {
+   "target": "మీ దగ్గర డబ్బులు ఉన్నాయా?",
+   "roman": "mī daggara ḍabbulu unnāyā?",
+   "katakana": "ミー ダッガラ ダッブル ウンナーヤー？",
+   "gloss": "mī あなたの〈つなぎの形・丁寧〉｜daggara 〜の所・近く〈後置詞〉｜ḍabbulu お金〈いつも複数形〉｜unnāyā ありますか〈複数・疑問〉"
   }
  },
  {
@@ -949,6 +1221,23 @@
    "roman": "ceṭṭu mīda pakṣi undi.",
    "katakana": "チェットゥ ミーダ パクシ ウンディ。",
    "gloss": "ceṭṭu 木｜mīda 〜の上〈後置詞〉｜pakṣi 鳥｜undi ある〈一つ・物〉"
+  }
+ },
+ {
+  "set": 32,
+  "setTitle": "位置：近く・上",
+  "target": "ஹோட்டல் பக்கத்துல காபி கடை இருக்கு.",
+  "roman": "hōṭṭal pakkattula kābi kaḍai irukku.",
+  "structuredRoman": "hōṭṭal pakkatt-ula kāpi kaṭai irukku.",
+  "pronunciationRoman": "hōṭṭal pakkattula kābi kaḍai irukku.",
+  "katakana": "ホーッタル パッカットゥラ カービ カダイ イルック。",
+  "gloss": "hōṭṭal ホテル｜pakkattula 近くに〈近く・場所〉｜kābi コーヒー｜kaḍai 店｜irukku ある",
+  "ja": "ホテルの近くにコーヒー店があります。",
+  "pair": {
+   "target": "హోటల్ పక్కన కాఫీ దుకాణం ఉంది.",
+   "roman": "hōṭal pakkana kāphī dukāṇaṁ undi.",
+   "katakana": "ホータル パッカナ カーフィー ドゥカーナム ウンディ。",
+   "gloss": "hōṭal ホテル｜pakkana 〜のそば〈後置詞〉｜kāphī コーヒー｜dukāṇaṁ 店｜undi ある〈一つ・物〉"
   }
  },
  {
@@ -1122,6 +1411,74 @@
   }
  },
  {
+  "set": 41,
+  "setTitle": "「〜の」：持ち主を前に",
+  "target": "இது என் போன்.",
+  "roman": "idu en pōn.",
+  "structuredRoman": "itu eṉ pōṉ.",
+  "pronunciationRoman": "idu en pōn.",
+  "katakana": "イドゥ エン ポーン。",
+  "gloss": "idu これ｜en 私の｜pōn 電話",
+  "ja": "これは私の電話です。",
+  "pair": {
+   "target": "ఇది నా ఫోన్.",
+   "roman": "idi nā phōn.",
+   "katakana": "イディ ナー フォーン。",
+   "gloss": "idi これ｜nā 私の〈つなぎの形〉｜phōn 電話"
+  }
+ },
+ {
+  "set": 41,
+  "setTitle": "「〜の」：持ち主を前に",
+  "target": "இது ரவியோட பை.",
+  "roman": "idu raviyōḍa pai.",
+  "structuredRoman": "itu ravi-y-ōṭa pai.",
+  "pronunciationRoman": "idu raviyōḍa pai.",
+  "katakana": "イドゥ ラヴィヨーダ パイ。",
+  "gloss": "idu これ｜ravi＋yōḍa ラヴィ＋の・と〈属格・共格〉｜pai かばん",
+  "ja": "これはラヴィのかばんです。",
+  "pair": {
+   "target": "ఇది రవి బ్యాగ్.",
+   "roman": "idi ravi byāg.",
+   "katakana": "イディ ラヴィ ビヤーグ。",
+   "gloss": "idi これ｜ravi ラヴィ〈人名〉｜byāg かばん"
+  }
+ },
+ {
+  "set": 41,
+  "setTitle": "「〜の」：持ち主を前に",
+  "target": "என்னோட சின்ன பை இங்கே இருக்கு.",
+  "roman": "ennōḍa sinna pai ingē irukku.",
+  "structuredRoman": "eṉṉ-ōṭa ciṉṉa pai iṅkē irukku.",
+  "pronunciationRoman": "ennōḍa sinna pai ingē irukku.",
+  "katakana": "エンノーダ シンナ パイ インゲー イルック。",
+  "gloss": "ennōḍa 私の・私と〈属格・共格〉｜sinna 小さい｜pai かばん｜ingē ここ｜irukku ある",
+  "ja": "私の小さいかばんはここにあります。",
+  "pair": {
+   "target": "నా చిన్న బ్యాగ్ ఇక్కడ ఉంది.",
+   "roman": "nā cinna byāg ikkaḍa undi.",
+   "katakana": "ナー チンナ ビヤーグ イッカダ ウンディ。",
+   "gloss": "nā 私の〈つなぎの形〉｜cinna 小さい｜byāg かばん｜ikkaḍa ここ（で）｜undi ある〈一つ・物〉"
+  }
+ },
+ {
+  "set": 41,
+  "setTitle": "「〜の」：持ち主を前に",
+  "target": "என் பேக் காணாம போயிடுச்சு.",
+  "roman": "en bēg kāṇāma pōyiḍuccu.",
+  "structuredRoman": "eṉ pēk kāṇ-āma pōy-iṭuccu.",
+  "pronunciationRoman": "en bēg kāṇāma pōyiḍuccu.",
+  "katakana": "エン ベーグ カーナーマ ポーイデゥッチュ。",
+  "gloss": "en 私の｜bēg バッグ｜kāṇāma 見えなく〈→ なくなる〉｜pōyiḍuccu なくなってしまいました〈行く・〜てしまった・人以外〉",
+  "ja": "私のバッグがなくなってしまいました。",
+  "pair": {
+   "target": "నా బ్యాగ్ పోయింది.",
+   "roman": "nā byāg pōyindi.",
+   "katakana": "ナー ビヤーグ ポーインディ。",
+   "gloss": "nā 私の〈つなぎの形〉｜byāg かばん｜pōyindi なくなりました〈人以外・過去〉"
+  }
+ },
+ {
   "set": 51,
   "setTitle": "「〜を」：人とはっきり指す物に付ける",
   "target": "ரவியை பாத்தேன்.",
@@ -1292,6 +1649,74 @@
   }
  },
  {
+  "set": 51,
+  "setTitle": "「〜を」：人とはっきり指す物に付ける",
+  "target": "அவர் பஸ்ஸை நிறுத்தினாரு.",
+  "roman": "avar basse niruttināru.",
+  "structuredRoman": "avar pass-ai niṟuttiṉ-āru.",
+  "pronunciationRoman": "avar basse niruttināru.",
+  "katakana": "アヴァル バッセ ニルッティナール。",
+  "gloss": "avar その方｜bass＋e バス＋を〈対格〉｜niruttināru 止めました〈過去・敬意〉",
+  "ja": "その方はバスを止めました。",
+  "pair": {
+   "target": "ఆయన బస్సుని ఆపారు.",
+   "roman": "āyana bassuni āpāru.",
+   "katakana": "アーヤナ バッスニ アーパール。",
+   "gloss": "āyana その方〈敬意〉｜bassu＋ni バス＋を〈対格〉｜āpāru 止めました〈敬意・過去〉"
+  }
+ },
+ {
+  "set": 51,
+  "setTitle": "「〜を」：人とはっきり指す物に付ける",
+  "target": "அவங்க ரயில் நேரத்தை மாத்தினாங்க.",
+  "roman": "avanga rayil nēratte māttinānga.",
+  "structuredRoman": "avaṅka rayil nērat-t-ai māttiṉ-āṅka.",
+  "pronunciationRoman": "avanga rayil nēratte māttinānga.",
+  "katakana": "アヴァンガ ライル ネーラッテ マーッティナーンガ。",
+  "gloss": "avanga その人たち／その方｜rayil 列車｜nēratt＋e 時刻＋を〈対格〉｜māttinānga 変えました〈過去・人の複数／敬意〉",
+  "ja": "その人たちは列車の時刻を変えました。",
+  "pair": {
+   "target": "వాళ్ళు రైలు సమయం మార్చారు.",
+   "roman": "vāḷḷu railu samayaṁ mārcāru.",
+   "katakana": "ヴァーッル ライル サマヤム マールチャール。",
+   "gloss": "vāḷḷu その人たち｜railu 列車｜samayaṁ 時間｜mārcāru 変えました〈人の複数／敬意・過去〉"
+  }
+ },
+ {
+  "set": 51,
+  "setTitle": "「〜を」：人とはっきり指す物に付ける",
+  "target": "யாரோ கதவைத் திறந்தாங்க.",
+  "roman": "yārō kadave tirandānga.",
+  "structuredRoman": "yār-ō katav-ai-t tiṟant-āṅka.",
+  "pronunciationRoman": "yārō kadave tirandānga.",
+  "katakana": "ヤーロー カダヴェ ティランダーンガ。",
+  "gloss": "yārō 誰か｜kadav＋e ドア＋を〈対格〉※次の t と続けて書く｜tirandānga 開けました〈過去・人の複数／敬意〉",
+  "ja": "誰かがドアを開けました。",
+  "pair": {
+   "target": "ఎవరో తలుపు తెరిచారు.",
+   "roman": "evarō talupu tericāru.",
+   "katakana": "エヴァロー タルプ テリチャール。",
+   "gloss": "evarō 誰か｜talupu ドア｜tericāru 開けました〈人の複数／敬意・過去〉"
+  }
+ },
+ {
+  "set": 51,
+  "setTitle": "「〜を」：人とはっきり指す物に付ける",
+  "target": "இந்த டிக்கெட்டை வாங்கிக்கோங்க.",
+  "roman": "inda ṭikkeṭṭe vāngikkōnga.",
+  "structuredRoman": "inta ṭikkeṭṭ-ai vāṅki-kkōṅka.",
+  "pronunciationRoman": "inda ṭikkeṭṭe vāngikkōnga.",
+  "katakana": "インダ ティッケッテ ヴァーンギッコーンガ。",
+  "gloss": "inda この｜ṭikkeṭṭ＋e 切符＋を〈対格〉｜vāngikkōnga 買っておいてください〈自分のために・丁寧な命令〉",
+  "ja": "この切符を（ご自分用に）買っておいてください。",
+  "pair": {
+   "target": "ఈ టికెట్ కొనుక్కోండి.",
+   "roman": "ī ṭikeṭ konukkōṇḍi.",
+   "katakana": "イー ティケト コヌッコーンディ。",
+   "gloss": "ī この｜ṭikeṭ 切符｜konukkōṇḍi 買っておいてください〈自分のために・丁寧な命令〉"
+  }
+ },
+ {
   "set": 61,
   "setTitle": "道具・同伴・乗り物",
   "target": "நான் கையால சாப்பிடுறேன்.",
@@ -1445,6 +1870,74 @@
   }
  },
  {
+  "set": 61,
+  "setTitle": "道具・同伴・乗り物",
+  "target": "நான் நாளைக்கு ஆட்டோல போவேன்.",
+  "roman": "nān nāḷaikku āṭṭōla pōvēn.",
+  "structuredRoman": "nāṉ nāḷai-kku āṭṭō-la pōv-ēṉ.",
+  "pronunciationRoman": "nān nāḷaikku āṭṭōla pōvēn.",
+  "katakana": "ナーン ナーライック アーットーラ ポーヴェーン。",
+  "gloss": "nān 私｜nāḷai＋kku 明日＋に〈与格〉※時も与格｜āṭṭō＋la オート＋で〈所格〉｜pōvēn 行くつもりです・私〈行く・未来／意志・私〉",
+  "ja": "私は明日オートで行きます。",
+  "pair": {
+   "target": "నేను రేపు ఆటోలో వెళ్తాను.",
+   "roman": "nēnu rēpu āṭōlō veḷtānu.",
+   "katakana": "ネーヌ レープ アートーロー ヴェルターヌ。",
+   "gloss": "nēnu 私｜rēpu 明日〈格なし〉｜āṭō＋lō オート＋で〈所格〉｜veḷtānu 行きます〈私・非過去〉※動詞は第11課"
+  }
+ },
+ {
+  "set": 61,
+  "setTitle": "道具・同伴・乗り物",
+  "target": "பஸ்ல ஏறி சென்னைக்கு போனேன்.",
+  "roman": "basla ēri sennaikku pōnēn.",
+  "structuredRoman": "pas-la ēṟi ceṉṉai-kku pōṉ-ēṉ.",
+  "pronunciationRoman": "basla ēri sennaikku pōnēn.",
+  "katakana": "バスラ エーリ センナイック ポーネーン。",
+  "gloss": "bas＋la バス＋で〈所格〉※乗り物も -la｜ēri 乗って〈つなぎの形〉※第15課｜sennai＋kku チェンナイ＋へ〈与格〉｜pōnēn 行きました・私〈行く・過去・私〉",
+  "ja": "バスに乗ってチェンナイへ行きました。",
+  "pair": {
+   "target": "బస్ ఎక్కి చెన్నైకి వెళ్ళాను.",
+   "roman": "bas ekki cennaiki veḷḷānu.",
+   "katakana": "バス エッキ チェンナイキ ヴェッラーヌ。",
+   "gloss": "bas バス｜ekki 乗って〈つなぎの形〉※乗り物は -lō を付けず目的語｜cennai＋ki チェンナイ＋へ〈与格〉｜veḷḷānu 行きました〈私・過去〉"
+  }
+ },
+ {
+  "set": 61,
+  "setTitle": "道具・同伴・乗り物",
+  "target": "பஸ்ல ஏறி உட்கார்ந்தேன்.",
+  "roman": "basla ēri ukkāndēn.",
+  "structuredRoman": "pas-la ēṟi uṭkārnt-ēṉ.",
+  "pronunciationRoman": "basla ēri ukkāndēn.",
+  "katakana": "バスラ エーリ ウッカーンデーン。",
+  "gloss": "bas＋la バス＋で〈所格〉※乗り物も -la｜ēri 乗って〈つなぎの形〉※第15課｜ukkāndēn 座りました〈私・過去〉",
+  "ja": "バスに乗って座りました。",
+  "pair": {
+   "target": "బస్ ఎక్కి కూర్చున్నాను.",
+   "roman": "bas ekki kūrcunnānu.",
+   "katakana": "バス エッキ クールチュンナーヌ。",
+   "gloss": "bas バス｜ekki 乗って〈つなぎの形〉※乗り物は -lō を付けず目的語｜kūrcunnānu 座りました〈私・過去〉"
+  }
+ },
+ {
+  "set": 61,
+  "setTitle": "道具・同伴・乗り物",
+  "target": "நான் இன்னிக்கு அவரோட பேசினேன்.",
+  "roman": "nān innikku avarōḍa pēsinēn.",
+  "structuredRoman": "nāṉ iṉṉikku avar-ōṭa pēciṉ-ēṉ.",
+  "pronunciationRoman": "nān innikku avarōḍa pēsinēn.",
+  "katakana": "ナーン インニック アヴァローダ ペーシネーン。",
+  "gloss": "nān 私｜innikku 今日〈与格の形〉｜avar＋ōḍa その方＋の・と〈属格・共格〉｜pēsinēn 話しました・私〈話した・私〉",
+  "ja": "私は今日その方と話しました。",
+  "pair": {
+   "target": "నేను ఈరోజు ఆయనతో మాట్లాడాను.",
+   "roman": "nēnu īrōju āyanatō māṭlāḍānu.",
+   "katakana": "ネーヌ イーロージュ アーヤナトー マートラーダーヌ。",
+   "gloss": "nēnu 私｜īrōju 今日｜āyana＋tō その方＋と〈共格〉｜māṭlāḍānu 話しました〈私・過去〉"
+  }
+ },
+ {
   "set": 71,
   "setTitle": "「〜より」「〜のために」",
   "target": "இந்த படம் அந்த படத்தைவிட நல்லா இருக்கு.",
@@ -1564,6 +2057,57 @@
   }
  },
  {
+  "set": 71,
+  "setTitle": "「〜より」「〜のために」",
+  "target": "இந்த வழி அந்த வழியைவிட சுலபம்.",
+  "roman": "inda vaḻi anda vaḻiyeviḍa sulabam.",
+  "structuredRoman": "inta vaḻi anta vaḻi-y-ai-viṭa culapam.",
+  "pronunciationRoman": "inda vaḻi anda vaḻiyeviḍa sulabam.",
+  "katakana": "インダ ヴァリ アンダ ヴァリエヴィダ スラバム。",
+  "gloss": "inda この｜vaḻi 道｜anda その｜vaḻiye＋viḍa 道を＋より〈対格＋比較〉｜sulabam 簡単です",
+  "ja": "この道はあの道より簡単です。",
+  "pair": {
+   "target": "ఈ దారి ఆ దారి కంటే సులభం.",
+   "roman": "ī dāri ā dāri kaṇṭē sulabhaṁ.",
+   "katakana": "イー ダーリ アー ダーリ カンテー スラバム。",
+   "gloss": "ī この｜dāri 道｜ā その・あの｜dāri 道｜kaṇṭē 〜より〈後置詞〉｜sulabhaṁ 簡単"
+  }
+ },
+ {
+  "set": 71,
+  "setTitle": "「〜より」「〜のために」",
+  "target": "இந்த பை அந்த பையைவிட மலிவா இருக்கு.",
+  "roman": "inda pai anda paiyeviḍa malivā irukku.",
+  "structuredRoman": "inta pai anta pai-y-ai-viṭa maliv-ā irukku.",
+  "pronunciationRoman": "inda pai anda paiyeviḍa malivā irukku.",
+  "katakana": "インダ パイ アンダ パイイェヴィダ マリヴァー イルック。",
+  "gloss": "inda この｜pai かばん｜anda その｜paiye＋viḍa かばんを＋より〈対格＋比較〉｜malivā 安く｜irukku ある",
+  "ja": "このかばんはあのかばんより安いです。",
+  "pair": {
+   "target": "ఈ బ్యాగ్ ఆ బ్యాగ్ కంటే చౌకగా ఉంది.",
+   "roman": "ī byāg ā byāg kaṇṭē caukagā undi.",
+   "katakana": "イー ビヤーグ アー ビヤーグ カンテー チャウカガー ウンディ。",
+   "gloss": "ī この｜byāg かばん｜ā その・あの｜byāg かばん｜kaṇṭē 〜より〈後置詞〉｜cauka＋gā 安い＋く〈副詞形〉｜undi ある〈一つ・物〉"
+  }
+ },
+ {
+  "set": 71,
+  "setTitle": "「〜より」「〜のために」",
+  "target": "நேத்தவிட இன்னைக்கு உடம்பு நல்லா இருக்கு.",
+  "roman": "nēttaviḍa innaikku uḍambu nallā irukku.",
+  "structuredRoman": "nētta-viṭa iṉṉaikku uṭampu nall-ā irukku.",
+  "pronunciationRoman": "nēttaviḍa innaikku uḍambu nallā irukku.",
+  "katakana": "ネーッタヴィダ インネック ウダンブ ナッラー イルック。",
+  "gloss": "nētta＋viḍa 昨日＋より〈比較〉｜innaikku 今日（இன்னிக்கு と同じ語）｜uḍambu 体・体調｜nallā 良く｜irukku ある",
+  "ja": "昨日より今日は体調が良いです。",
+  "pair": {
+   "target": "నిన్నటి కంటే ఈరోజు ఒంట్లో బాగుంది.",
+   "roman": "ninnaṭi kaṇṭē īrōju oṇṭlō bāgundi.",
+   "katakana": "ニンナティ カンテー イーロージュ オントロー バーグンディ。",
+   "gloss": "ninnaṭi 昨日の〈つなぎの形〉｜kaṇṭē 〜より〈後置詞〉｜īrōju 今日｜oṇṭlō 体に・体調が〈所格〉｜bāgundi 良い〈状態〉"
+  }
+ },
+ {
   "set": 72,
   "setTitle": "「〜について」「〜のせいで」「〜以外」",
   "target": "இந்த படம் பற்றி பேசலாம்.",
@@ -1646,6 +2190,40 @@
    "roman": "ravi tappa andarū vastunnāru.",
    "katakana": "ラヴィ タッパ アンダルー ヴァストゥンナール。",
    "gloss": "ravi ラヴィ〈人名〉｜tappa 〜以外〈後置詞〉｜andarū みんな｜vastunnāru 来ています〈あなた・複数・進行〉"
+  }
+ },
+ {
+  "set": 72,
+  "setTitle": "「〜について」「〜のせいで」「〜以外」",
+  "target": "இந்த டிக்கெட் தவிர வேற டிக்கெட் இல்லை.",
+  "roman": "inda ṭikkeṭ tavira vēra ṭikkeṭ illai.",
+  "structuredRoman": "inta ṭikkeṭ tavira vēṟa ṭikkeṭ illai.",
+  "pronunciationRoman": "inda ṭikkeṭ tavira vēra ṭikkeṭ illai.",
+  "katakana": "インダ ティッケトゥ タヴィラ ヴェーラ ティッケトゥ イッライ。",
+  "gloss": "inda この｜ṭikkeṭ 切符｜tavira 〜以外／除いて｜vēra 別の｜ṭikkeṭ 切符｜illai ない",
+  "ja": "この切符以外に別の切符はありません。",
+  "pair": {
+   "target": "ఈ టికెట్ తప్ప వేరే టికెట్ లేదు.",
+   "roman": "ī ṭikeṭ tappa vērē ṭikeṭ lēdu.",
+   "katakana": "イー ティケト タッパ ヴェーレー ティケト レードゥ。",
+   "gloss": "ī この｜ṭikeṭ 切符｜tappa 〜以外〈後置詞〉｜vērē 別の｜ṭikeṭ 切符｜lēdu ありません〈単数・否定〉"
+  }
+ },
+ {
+  "set": 72,
+  "setTitle": "「〜について」「〜のせいで」「〜以外」",
+  "target": "இந்த கோவில் பற்றி வழிகாட்டி பேசறார்.",
+  "roman": "inda kōvil patti vaḻigāṭṭi pēsarār.",
+  "structuredRoman": "inta kōvil paṟṟi vaḻikāṭṭi pēcaṟ-ār.",
+  "pronunciationRoman": "inda kōvil patti vaḻigāṭṭi pēsarār.",
+  "katakana": "インダ コーヴィル パッティ ヴァリガーッティ ペーサラール。",
+  "gloss": "inda この｜kōvil 寺院｜patti 〜について／話題｜vaḻigāṭṭi ガイド｜pēsarār 話しています〈現在・敬意〉",
+  "ja": "ガイドがこの寺院について話しています。",
+  "pair": {
+   "target": "ఈ గుడి గురించి గైడ్ మాట్లాడుతున్నారు.",
+   "roman": "ī guḍi guriñci gaiḍ māṭlāḍutunnāru.",
+   "katakana": "イー グディ グリンチ ガイド マートラードゥトゥンナール。",
+   "gloss": "ī この｜guḍi 寺院｜guriñci 〜について〈後置詞〉｜gaiḍ ガイド｜māṭlāḍutunnāru 話しています〈敬意・進行〉"
   }
  },
  {
@@ -1867,6 +2445,40 @@
    "roman": "vāḷḷu veḷtunnāru.",
    "katakana": "ヴァーッル ヴェルトゥンナール。",
    "gloss": "vāḷḷu その人たち｜veḷtunnāru 行かれるところです〈あなた・進行〉"
+  }
+ },
+ {
+  "set": 81,
+  "setTitle": "代名詞：私・あなた・その方・私たち",
+  "target": "நானும் வர்றேன்.",
+  "roman": "nānum varrēn.",
+  "structuredRoman": "nāṉ-um varṟ-ēṉ.",
+  "pronunciationRoman": "nānum varrēn.",
+  "katakana": "ナーヌム ヴァッレーン。",
+  "gloss": "nān＋um 私＋も｜varrēn 来ます〈私・現在〉",
+  "ja": "私も来ます（行きます）。",
+  "pair": {
+   "target": "నేను కూడా వస్తాను.",
+   "roman": "nēnu kūḍā vastānu.",
+   "katakana": "ネーヌ クーダー ヴァスターヌ。",
+   "gloss": "nēnu 私｜kūḍā 〜も｜vastānu 来ます〈私・非過去〉"
+  }
+ },
+ {
+  "set": 81,
+  "setTitle": "代名詞：私・あなた・その方・私たち",
+  "target": "நாம நாளைக்கு சென்னைக்கு போவோம்.",
+  "roman": "nāma nāḷaikku sennaikku pōvōm.",
+  "structuredRoman": "nāma nāḷai-kku ceṉṉai-kku pōv-ōm.",
+  "pronunciationRoman": "nāma nāḷaikku sennaikku pōvōm.",
+  "katakana": "ナーマ ナーライック センナイック ポーヴォーム。",
+  "gloss": "nāma 私たち（包括）｜nāḷai＋kku 明日＋に〈与格〉※時も与格｜sennai＋kku チェンナイ＋へ〈与格〉｜pōvōm 行きます〈未来・私たち〉",
+  "ja": "私たちは明日チェンナイへ行きます（聞き手を含む）。",
+  "pair": {
+   "target": "మనం రేపు చెన్నైకి వెళ్తాం.",
+   "roman": "manaṁ rēpu cennaiki veḷtāṁ.",
+   "katakana": "マナム レープ チェンナイキ ヴェルターム。",
+   "gloss": "manaṁ 私たち〈聞き手を含む〉｜rēpu 明日〈格なし〉｜cennai＋ki チェンナイ＋へ〈与格〉｜veḷtāṁ 行きます〈私たち・非過去〉"
   }
  },
  {
@@ -2159,6 +2771,40 @@
   }
  },
  {
+  "set": 92,
+  "setTitle": "疑問詞：何・いくら・どれ・どこ・いつ・どう",
+  "target": "முதல் பஸ் எவ்வளவு?",
+  "roman": "mudal bas evvaḷavu?",
+  "structuredRoman": "mutal pas evvaḷavu?",
+  "pronunciationRoman": "mudal bas evvaḷavu?",
+  "katakana": "ムダル バス エッヴァラヴ？",
+  "gloss": "mudal 最初の｜bas バス・非人間｜evvaḷavu どれくらい／いくら",
+  "ja": "始発のバスはいくらですか。",
+  "pair": {
+   "target": "మొదటి బస్ ఎంత?",
+   "roman": "modaṭi bas enta?",
+   "katakana": "モダティ バス エンタ？",
+   "gloss": "modaṭi 最初の｜bas バス｜enta いくら・どれだけ"
+  }
+ },
+ {
+  "set": 92,
+  "setTitle": "疑問詞：何・いくら・どれ・どこ・いつ・どう",
+  "target": "ரயில் எங்கே நிக்கும்?",
+  "roman": "rayil engē nikkum?",
+  "structuredRoman": "rayil eṅkē nikk-um?",
+  "pronunciationRoman": "rayil engē nikkum?",
+  "katakana": "ライル エンゲー ニックム？",
+  "gloss": "rayil 列車｜engē どこ（に）｜nikkum 止まります〈未来／一般〉",
+  "ja": "列車はどこに止まりますか。",
+  "pair": {
+   "target": "రైలు ఎక్కడ ఆగుతుంది?",
+   "roman": "railu ekkaḍa āgutundi?",
+   "katakana": "ライル エッカダ アーグトゥンディ？",
+   "gloss": "railu 列車｜ekkaḍa どこ（で）｜āgutundi 止まります〈人以外・非過去〉"
+  }
+ },
+ {
   "set": 101,
   "setTitle": "好き・欲しい・分かる：感じる人は「〜に」",
   "target": "எனக்கு தமிழ் படம் பிடிக்கும்.",
@@ -2329,6 +2975,57 @@
   }
  },
  {
+  "set": 101,
+  "setTitle": "好き・欲しい・分かる：感じる人は「〜に」",
+  "target": "எனக்கு டீ பிடிக்கும்.",
+  "roman": "enakku ṭī piḍikkum.",
+  "structuredRoman": "eṉ-akku ṭī piṭikkum.",
+  "pronunciationRoman": "enakku ṭī piḍikkum.",
+  "katakana": "エナック ティー ピディックム。",
+  "gloss": "enakku 私に〈私・与格〉※nān→ena-｜ṭī お茶（チャイ）｜piḍikkum 好ましく感じる",
+  "ja": "私はお茶（チャイ）が好きです。",
+  "pair": {
+   "target": "నాకు టీ ఇష్టం.",
+   "roman": "nāku ṭī iṣṭaṁ.",
+   "katakana": "ナーク ティー イシュタム。",
+   "gloss": "nāku 私に〈私・与格〉※nēnu→nā-｜ṭī お茶（チャイ）｜iṣṭaṁ 好き〈名詞〉"
+  }
+ },
+ {
+  "set": 101,
+  "setTitle": "好き・欲しい・分かる：感じる人は「〜に」",
+  "target": "எனக்கு மீன் பிடிக்கும்.",
+  "roman": "enakku mīn piḍikkum.",
+  "structuredRoman": "eṉ-akku mīṉ piṭikkum.",
+  "pronunciationRoman": "enakku mīn piḍikkum.",
+  "katakana": "エナック ミーン ピディックム。",
+  "gloss": "enakku 私に〈私・与格〉※nān→ena-｜mīn 魚｜piḍikkum 好ましく感じる",
+  "ja": "私は魚が好きです。",
+  "pair": {
+   "target": "నాకు చేపలు ఇష్టం.",
+   "roman": "nāku cēpalu iṣṭaṁ.",
+   "katakana": "ナーク チェーパル イシュタム。",
+   "gloss": "nāku 私に〈私・与格〉※nēnu→nā-｜cēpalu 魚〈複数〉｜iṣṭaṁ 好き〈名詞〉"
+  }
+ },
+ {
+  "set": 101,
+  "setTitle": "好き・欲しい・分かる：感じる人は「〜に」",
+  "target": "எனக்கு இந்த வழி புரியல.",
+  "roman": "enakku inda vaḻi puriyala.",
+  "structuredRoman": "eṉ-akku inta vaḻi puriyala.",
+  "pronunciationRoman": "enakku inda vaḻi puriyala.",
+  "katakana": "エナック インダ ヴァリ プリヤラ。",
+  "gloss": "enakku 私に〈私・与格〉※nān→ena-｜inda この｜vaḻi 道｜puriyala 分からない",
+  "ja": "私はこの道が分かりません。",
+  "pair": {
+   "target": "నాకు ఈ దారి అర్థం కావట్లేదు.",
+   "roman": "nāku ī dāri arthaṁ kāvaṭlēdu.",
+   "katakana": "ナーク イー ダーリ アルタム カーヴァトレードゥ。",
+   "gloss": "nāku 私に〈私・与格〉※nēnu→nā-｜ī この｜dāri 道｜arthaṁ 意味・理解｜kāvaṭlēdu ならない〈進行の否定〉"
+  }
+ },
+ {
   "set": 102,
   "setTitle": "できる・したい",
   "target": "என்னால தமிழ் பேச முடியும்.",
@@ -2411,6 +3108,23 @@
    "roman": "nāku tamiḷaṁ māṭlāḍālani undi.",
    "katakana": "ナーク タミラム マートラーダーラニ ウンディ。",
    "gloss": "nāku 私に〈私・与格〉※nēnu→nā-｜tamiḷaṁ タミル語｜māṭlāḍāl＋ani 話さなければ＋と〈義務＋引用〉｜undi ある〈一つ・物〉"
+  }
+ },
+ {
+  "set": 102,
+  "setTitle": "できる・したい",
+  "target": "என்னால வேகமா நடக்க முடியாது.",
+  "roman": "ennāla vēgamā naḍakka muḍiyādu.",
+  "structuredRoman": "eṉṉ-āla vēkamā naṭakka muṭiyātu.",
+  "pronunciationRoman": "ennāla vēgamā naḍakka muḍiyādu.",
+  "katakana": "エンナーラ ヴェーガマー ナダッカ ムディヤードゥ。",
+  "gloss": "ennāla 私によって〈具格〉※「できる・できない」の主｜vēgamā 速く｜naḍakka 歩く〈不定詞〉｜muḍiyādu できない",
+  "ja": "私は速く歩けません。",
+  "pair": {
+   "target": "నేను వేగంగా నడవలేను.",
+   "roman": "nēnu vēgaṅgā naḍavalēnu.",
+   "katakana": "ネーヌ ヴェーガンガー ナダヴァレーヌ。",
+   "gloss": "nēnu 私｜vēgaṅgā 速く｜naḍavalēnu 歩けません〈私・不可能〉"
   }
  },
  {
@@ -2567,6 +3281,57 @@
   }
  },
  {
+  "set": 111,
+  "setTitle": "いま・いつも：タミル語の現在、テルグ語の非過去",
+  "target": "அம்மா கடைக்கு போறாங்க.",
+  "roman": "ammā kaḍaikku pōrānga.",
+  "structuredRoman": "ammā kaṭai-kku pōṟ-āṅka.",
+  "pronunciationRoman": "ammā kaḍaikku pōrānga.",
+  "katakana": "アンマー カダイック ポーラーンガ。",
+  "gloss": "ammā 母親・使役者｜kaḍai＋kku 店＋へ〈与格〉｜pōrānga 行きます・人間複数／会話的敬意〈行く・現在・複数／敬意〉",
+  "ja": "母は店へ行きます。",
+  "pair": {
+   "target": "అమ్మ దుకాణానికి వెళ్తోంది.",
+   "roman": "amma dukāṇāniki veḷtōndi.",
+   "katakana": "アンマ ドゥカーナーニキ ヴェルトーンディ。",
+   "gloss": "amma 母｜dukāṇāni＋ki 店＋へ〈与格〉※-aṁ→-āni-｜veḷtōndi 行くところです〈女性・物・進行〉"
+  }
+ },
+ {
+  "set": 111,
+  "setTitle": "いま・いつも：タミル語の現在、テルグ語の非過去",
+  "target": "பஸ் கடற்கரைக்கு போகுது.",
+  "roman": "bas kaḍarkaraikku pōgudu.",
+  "structuredRoman": "pas kaṭaṟkarai-kku pōku-tu.",
+  "pronunciationRoman": "bas kaḍarkaraikku pōgudu.",
+  "katakana": "バス カダルカライック ポーグドゥ。",
+  "gloss": "bas バス・非人間｜kaḍarkarai＋kku 海岸＋へ〈与格〉｜pōgudu 行きます・非人間〈行く・非人間〉",
+  "ja": "バスは海岸へ行きます。",
+  "pair": {
+   "target": "బస్ బీచ్‌కి వెళ్తోంది.",
+   "roman": "bas bīcki veḷtōndi.",
+   "katakana": "バス ビーチキ ヴェルトーンディ。",
+   "gloss": "bas バス｜bīc＋ki 海岸＋へ〈与格〉｜veḷtōndi 行くところです〈女性・物・進行〉"
+  }
+ },
+ {
+  "set": 111,
+  "setTitle": "いま・いつも：タミル語の現在、テルグ語の非過去",
+  "target": "நண்பர்கள் நாளைக்கு வர்றாங்க.",
+  "roman": "naṇbargaḷ nāḷaikku varrānga.",
+  "structuredRoman": "naṇparkaḷ nāḷai-kku varṟ-āṅka.",
+  "pronunciationRoman": "naṇbargaḷ nāḷaikku varrānga.",
+  "katakana": "ナンバルガル ナーライック ヴァッラーンガ。",
+  "gloss": "naṇbargaḷ 友達たち・人間複数〈友達・複数〉｜nāḷai＋kku 明日＋に〈与格〉※時も与格｜varrānga 来ます〈来る・複数〉",
+  "ja": "友達たちは明日来ます。",
+  "pair": {
+   "target": "స్నేహితులు రేపు వస్తున్నారు.",
+   "roman": "snēhitulu rēpu vastunnāru.",
+   "katakana": "スネーヒトゥル レープ ヴァストゥンナール。",
+   "gloss": "snēhitulu 友達たち〈複数〉｜rēpu 明日〈格なし〉｜vastunnāru 来ています〈あなた・複数・進行〉"
+  }
+ },
+ {
   "set": 112,
   "setTitle": "〜しているところ",
   "target": "நான் இப்போ படம் பாத்துக்கிட்டு இருக்கேன்.",
@@ -2632,6 +3397,23 @@
    "roman": "nēnu iṅkā tiṇṭunnānu.",
    "katakana": "ネーヌ インカー ティントゥンナーヌ。",
    "gloss": "nēnu 私｜iṅkā まだ｜tiṇṭunnānu 食べています〈私・進行〉"
+  }
+ },
+ {
+  "set": 112,
+  "setTitle": "〜しているところ",
+  "target": "குழந்தை வேகமா ஓடுது.",
+  "roman": "kuḻandai vēgamā ōḍudu.",
+  "structuredRoman": "kuḻantai vēkamā ōṭu-tu.",
+  "pronunciationRoman": "kuḻandai vēgamā ōḍudu.",
+  "katakana": "クランダイ ヴェーガマー オードゥドゥ。",
+  "gloss": "kuḻandai 子ども｜vēgamā 速く｜ōḍudu 走っています〈現在・人以外／子ども〉",
+  "ja": "子どもが速く走っています。",
+  "pair": {
+   "target": "పిల్ల వేగంగా పరిగెడుతోంది.",
+   "roman": "pilla vēgaṅgā parigeḍutōndi.",
+   "katakana": "ピッラ ヴェーガンガー パリゲドゥトーンディ。",
+   "gloss": "pilla 子ども｜vēgaṅgā 速く｜parigeḍutōndi 走っています〈人以外／女性・進行〉"
   }
  },
  {
@@ -2822,6 +3604,108 @@
   }
  },
  {
+  "set": 121,
+  "setTitle": "過去：〜しました",
+  "target": "நான் சாதம் சாப்பிட்டேன்.",
+  "roman": "nān sādam sāppiṭṭēn.",
+  "structuredRoman": "nāṉ cātam cāppiṭṭ-ēṉ.",
+  "pronunciationRoman": "nān sādam sāppiṭṭēn.",
+  "katakana": "ナーン サーダム サーッピッテーン。",
+  "gloss": "nān 私｜sādam ご飯（炊いた米）｜sāppiṭṭēn 食べました・私〈食べた・私〉",
+  "ja": "私はご飯を食べました。",
+  "pair": {
+   "target": "నేను అన్నం తిన్నాను.",
+   "roman": "nēnu annaṁ tinnānu.",
+   "katakana": "ネーヌ アンナム ティンナーヌ。",
+   "gloss": "nēnu 私｜annaṁ ご飯（炊いた米）｜tinnānu 食べました〈私・過去〉"
+  }
+ },
+ {
+  "set": 121,
+  "setTitle": "過去：〜しました",
+  "target": "நான் நேத்து பழம் வாங்கினேன்.",
+  "roman": "nān nēttu paḻam vānginēn.",
+  "structuredRoman": "nāṉ nēttu paḻam vāṅkiṉ-ēṉ.",
+  "pronunciationRoman": "nān nēttu paḻam vānginēn.",
+  "katakana": "ナーン ネーットゥ パラム ヴァーンギネーン。",
+  "gloss": "nān 私｜nēttu 昨日｜paḻam 果物｜vānginēn 買いました〈私・過去〉",
+  "ja": "私は昨日果物を買いました。",
+  "pair": {
+   "target": "నేను నిన్న పండ్లు కొన్నాను.",
+   "roman": "nēnu ninna paṇḍlu konnānu.",
+   "katakana": "ネーヌ ニンナ パンドル コンナーヌ。",
+   "gloss": "nēnu 私｜ninna 昨日｜paṇḍlu 果物〈複数〉｜konnānu 買いました〈私・過去〉"
+  }
+ },
+ {
+  "set": 121,
+  "setTitle": "過去：〜しました",
+  "target": "நான் ரூம்ல பை வெச்சேன்.",
+  "roman": "nān rūmla pai veccēn.",
+  "structuredRoman": "nāṉ rūm-la pai vecc-ēṉ.",
+  "pronunciationRoman": "nān rūmla pai veccēn.",
+  "katakana": "ナーン ルームラ パイ ヴェッチェーン。",
+  "gloss": "nān 私｜rūm＋la 部屋＋で〈所格〉｜pai かばん｜veccēn 置きました・〜しておきました〈私・過去〉",
+  "ja": "私は部屋にかばんを置きました。",
+  "pair": {
+   "target": "నేను గదిలో బ్యాగ్ పెట్టాను.",
+   "roman": "nēnu gadilō byāg peṭṭānu.",
+   "katakana": "ネーヌ ガディロー ビヤーグ ペッターヌ。",
+   "gloss": "nēnu 私｜gadi＋lō 部屋＋で〈所格〉｜byāg かばん｜peṭṭānu 置きました〈私・過去〉"
+  }
+ },
+ {
+  "set": 121,
+  "setTitle": "過去：〜しました",
+  "target": "அவங்க நேத்து சென்னைக்கு போனாங்க.",
+  "roman": "avanga nēttu sennaikku pōnānga.",
+  "structuredRoman": "avaṅka nēttu ceṉṉai-kku pōṉ-āṅka.",
+  "pronunciationRoman": "avanga nēttu sennaikku pōnānga.",
+  "katakana": "アヴァンガ ネーットゥ センナイック ポーナーンガ。",
+  "gloss": "avanga その人たち／その方｜nēttu 昨日｜sennai＋kku チェンナイ＋へ〈与格〉｜pōnānga 行きました〈過去・人の複数／敬意〉",
+  "ja": "その人たちは昨日チェンナイへ行きました。",
+  "pair": {
+   "target": "వాళ్ళు నిన్న చెన్నైకి వెళ్ళారు.",
+   "roman": "vāḷḷu ninna cennaiki veḷḷāru.",
+   "katakana": "ヴァーッル ニンナ チェンナイキ ヴェッラール。",
+   "gloss": "vāḷḷu その人たち｜ninna 昨日｜cennai＋ki チェンナイ＋へ〈与格〉｜veḷḷāru 行きました〈敬意・複数・過去〉"
+  }
+ },
+ {
+  "set": 121,
+  "setTitle": "過去：〜しました",
+  "target": "கதவு திறந்தது.",
+  "roman": "kadavu tirandadu.",
+  "structuredRoman": "katavu tiṟant-atu.",
+  "pronunciationRoman": "kadavu tirandadu.",
+  "katakana": "カダヴ ティランダドゥ。",
+  "gloss": "kadavu ドア｜tirandadu 開きました〈過去・人以外〉",
+  "ja": "ドアが開きました。",
+  "pair": {
+   "target": "తలుపు తెరుచుకుంది.",
+   "roman": "talupu terucukundi.",
+   "katakana": "タルプ テルチュクンディ。",
+   "gloss": "talupu ドア｜terucukundi 開きました〈ひとりでに・人以外・過去〉"
+  }
+ },
+ {
+  "set": 121,
+  "setTitle": "過去：〜しました",
+  "target": "குழந்தை எழுந்தது.",
+  "roman": "kuḻandai eḻundadu.",
+  "structuredRoman": "kuḻantai eḻunt-atu.",
+  "pronunciationRoman": "kuḻandai eḻundadu.",
+  "katakana": "クランダイ エルンダドゥ。",
+  "gloss": "kuḻandai 子ども｜eḻundadu 起きました〈過去・人以外／子ども〉",
+  "ja": "子どもが起きました。",
+  "pair": {
+   "target": "పిల్ల లేచింది.",
+   "roman": "pilla lēcindi.",
+   "katakana": "ピッラ レーチンディ。",
+   "gloss": "pilla 子ども｜lēcindi 起きました〈人以外／女性・過去〉"
+  }
+ },
+ {
   "set": 131,
   "setTitle": "これから・つもり",
   "target": "நான் நாளைக்கு படம் பாப்பேன்.",
@@ -2924,6 +3808,74 @@
   }
  },
  {
+  "set": 131,
+  "setTitle": "これから・つもり",
+  "target": "நான் நாளைக்கு கோவிலுக்கு போவேன்.",
+  "roman": "nān nāḷaikku kōvilukku pōvēn.",
+  "structuredRoman": "nāṉ nāḷai-kku kōvil-ukku pōv-ēṉ.",
+  "pronunciationRoman": "nān nāḷaikku kōvilukku pōvēn.",
+  "katakana": "ナーン ナーライック コーヴィルック ポーヴェーン。",
+  "gloss": "nān 私｜nāḷai＋kku 明日＋に〈与格〉※時も与格｜kōvil＋ukku 寺院＋へ〈与格〉｜pōvēn 行くつもりです・私〈行く・未来／意志・私〉",
+  "ja": "私は明日、寺院へ行くつもりです。",
+  "pair": {
+   "target": "నేను రేపు గుడికి వెళ్తాను.",
+   "roman": "nēnu rēpu guḍiki veḷtānu.",
+   "katakana": "ネーヌ レープ グディキ ヴェルターヌ。",
+   "gloss": "nēnu 私｜rēpu 明日〈格なし〉｜guḍi＋ki 寺院＋へ〈与格〉｜veḷtānu 行きます〈私・非過去〉※動詞は第11課"
+  }
+ },
+ {
+  "set": 131,
+  "setTitle": "これから・つもり",
+  "target": "நீங்க நாளைக்கு சென்னைக்கு போவீங்க.",
+  "roman": "nīnga nāḷaikku sennaikku pōvīnga.",
+  "structuredRoman": "nīṅka nāḷai-kku ceṉṉai-kku pōv-īṅka.",
+  "pronunciationRoman": "nīnga nāḷaikku sennaikku pōvīnga.",
+  "katakana": "ニーンガ ナーライック センナイック ポーヴィーンガ。",
+  "gloss": "nīnga あなた（敬意）／あなたたち〈あなた・敬意／複数〉｜nāḷai＋kku 明日＋に〈与格〉※時も与格｜sennai＋kku チェンナイ＋へ〈与格〉｜pōvīnga 行きます〈未来・あなた〉",
+  "ja": "あなたは明日チェンナイへ行きます。",
+  "pair": {
+   "target": "మీరు రేపు చెన్నైకి వెళ్తారు.",
+   "roman": "mīru rēpu cennaiki veḷtāru.",
+   "katakana": "ミール レープ チェンナイキ ヴェルタール。",
+   "gloss": "mīru あなた〈丁寧・複数〉｜rēpu 明日〈格なし〉｜cennai＋ki チェンナイ＋へ〈与格〉｜veḷtāru 行きます〈敬意・複数・非過去〉"
+  }
+ },
+ {
+  "set": 131,
+  "setTitle": "これから・つもり",
+  "target": "அவங்க நாளைக்கு சென்னைக்கு போவாங்க.",
+  "roman": "avanga nāḷaikku sennaikku pōvānga.",
+  "structuredRoman": "avaṅka nāḷai-kku ceṉṉai-kku pōv-āṅka.",
+  "pronunciationRoman": "avanga nāḷaikku sennaikku pōvānga.",
+  "katakana": "アヴァンガ ナーライック センナイック ポーヴァーンガ。",
+  "gloss": "avanga その人たち／その方｜nāḷai＋kku 明日＋に〈与格〉※時も与格｜sennai＋kku チェンナイ＋へ〈与格〉｜pōvānga 行きます〈未来・人の複数／敬意〉",
+  "ja": "その人たちは明日チェンナイへ行きます。",
+  "pair": {
+   "target": "వాళ్ళు రేపు చెన్నైకి వెళ్తారు.",
+   "roman": "vāḷḷu rēpu cennaiki veḷtāru.",
+   "katakana": "ヴァーッル レープ チェンナイキ ヴェルタール。",
+   "gloss": "vāḷḷu その人たち｜rēpu 明日〈格なし〉｜cennai＋ki チェンナイ＋へ〈与格〉｜veḷtāru 行きます〈敬意・複数・非過去〉"
+  }
+ },
+ {
+  "set": 131,
+  "setTitle": "これから・つもり",
+  "target": "நான் இன்னிக்கு டிக்கெட் வாங்கப் போறேன்.",
+  "roman": "nān innikku ṭikkeṭ vāngap pōrēn.",
+  "structuredRoman": "nāṉ iṉṉikku ṭikkeṭ vāṅka-p pōṟ-ēṉ.",
+  "pronunciationRoman": "nān innikku ṭikkeṭ vāngap pōrēn.",
+  "katakana": "ナーン インニック ティッケトゥ ヴァーンガッ ポーレーン。",
+  "gloss": "nān 私｜innikku 今日〈与格の形〉｜ṭikkeṭ 切符｜vāngap 買う〈不定詞〉※போ が続くと「〜するつもり」｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "私は今日、切符を買うつもりです。",
+  "pair": {
+   "target": "నేను ఈరోజు టికెట్ కొనబోతున్నాను.",
+   "roman": "nēnu īrōju ṭikeṭ konabōtunnānu.",
+   "katakana": "ネーヌ イーロージュ ティケト コナボートゥンナーヌ。",
+   "gloss": "nēnu 私｜īrōju 今日｜ṭikeṭ 切符｜konabōtunnānu 買うつもりです〈私・〜しようとしている〉"
+  }
+ },
+ {
   "set": 132,
   "setTitle": "〜しましょう・〜してもいい？",
   "target": "நாம நாளைக்கு படம் பாப்போம்.",
@@ -3006,6 +3958,40 @@
    "roman": "nēnu ikkaḍa kūrcōvaccā?",
    "katakana": "ネーヌ イッカダ クールチョーヴァッチャー？",
    "gloss": "nēnu 私｜ikkaḍa ここ（で）｜kūrcōvacc＋ā 座ってよい＋か〈許可・疑問〉"
+  }
+ },
+ {
+  "set": 132,
+  "setTitle": "〜しましょう・〜してもいい？",
+  "target": "நாம படம் பாக்கலாம்.",
+  "roman": "nāma paḍam pākkalām.",
+  "structuredRoman": "nāma paṭam pākka-lām.",
+  "pronunciationRoman": "nāma paḍam pākkalām.",
+  "katakana": "ナーマ パダム パーッカラーム。",
+  "gloss": "nāma 私たち（包括）｜paḍam 映画｜pākkalām 見ましょう",
+  "ja": "私たち、映画を見ましょう。",
+  "pair": {
+   "target": "మనం సినిమా చూద్దాం.",
+   "roman": "manaṁ sinimā cūddāṁ.",
+   "katakana": "マナム シニマー チューッダーム。",
+   "gloss": "manaṁ 私たち〈聞き手を含む〉｜sinimā 映画｜cūddāṁ 見ましょう〈勧誘〉"
+  }
+ },
+ {
+  "set": 132,
+  "setTitle": "〜しましょう・〜してもいい？",
+  "target": "சாப்பிடலாம்.",
+  "roman": "sāppiḍalām.",
+  "structuredRoman": "cāppiṭa-lām.",
+  "pronunciationRoman": "sāppiḍalām.",
+  "katakana": "サーッピダラーム。",
+  "gloss": "sāppiḍalām 食べましょう",
+  "ja": "食べましょう。",
+  "pair": {
+   "target": "తిందాం.",
+   "roman": "tindāṁ.",
+   "katakana": "ティンダーム。",
+   "gloss": "tindāṁ 食べましょう〈勧誘〉"
   }
  },
  {
@@ -3108,6 +4094,57 @@
    "roman": "nēnu īrōju tinanu.",
    "katakana": "ネーヌ イーロージュ ティナヌ。",
    "gloss": "nēnu 私｜īrōju 今日｜tinanu 食べません〈私・否定〉"
+  }
+ },
+ {
+  "set": 141,
+  "setTitle": "〜しない・〜しなかった",
+  "target": "நான் இப்போ காபி குடிக்கல.",
+  "roman": "nān ippō kābi kuḍikkala.",
+  "structuredRoman": "nāṉ ippō kāpi kuṭikka-la.",
+  "pronunciationRoman": "nān ippō kābi kuḍikkala.",
+  "katakana": "ナーン イッポー カービ クディッカラ。",
+  "gloss": "nān 私｜ippō 今｜kābi コーヒー｜kuḍikkala 飲んでいない〈否定〉",
+  "ja": "私は今、コーヒーを飲んでいません。",
+  "pair": {
+   "target": "నేను ఇప్పుడు కాఫీ తాగట్లేదు.",
+   "roman": "nēnu ippuḍu kāphī tāgaṭlēdu.",
+   "katakana": "ネーヌ イップドゥ カーフィー ターガトレードゥ。",
+   "gloss": "nēnu 私｜ippuḍu 今｜kāphī コーヒー｜tāgaṭlēdu 飲んでいない〈進行の否定〉"
+  }
+ },
+ {
+  "set": 141,
+  "setTitle": "〜しない・〜しなかった",
+  "target": "நான் நாளைக்கு வர மாட்டேன்.",
+  "roman": "nān nāḷaikku vara māṭṭēn.",
+  "structuredRoman": "nāṉ nāḷai-kku vara māṭṭ-ēṉ.",
+  "pronunciationRoman": "nān nāḷaikku vara māṭṭēn.",
+  "katakana": "ナーン ナーライック ヴァラ マーッテーン。",
+  "gloss": "nān 私｜nāḷai＋kku 明日＋に〈与格〉※時も与格｜vara 来る・後続へ渡す形｜māṭṭēn しない／するつもりがない・私",
+  "ja": "私は明日は来ません。",
+  "pair": {
+   "target": "నేను రేపు రాను.",
+   "roman": "nēnu rēpu rānu.",
+   "katakana": "ネーヌ レープ ラーヌ。",
+   "gloss": "nēnu 私｜rēpu 明日〈格なし〉｜rānu 来ません〈私・否定〉"
+  }
+ },
+ {
+  "set": 141,
+  "setTitle": "〜しない・〜しなかった",
+  "target": "நான் மீன் சாப்பிட மாட்டேன்.",
+  "roman": "nān mīn sāppiḍa māṭṭēn.",
+  "structuredRoman": "nāṉ mīṉ cāppiṭa māṭṭ-ēṉ.",
+  "pronunciationRoman": "nān mīn sāppiḍa māṭṭēn.",
+  "katakana": "ナーン ミーン サーッピダ マーッテーン。",
+  "gloss": "nān 私｜mīn 魚｜sāppiḍa 食べる・後続へ渡す形｜māṭṭēn しない／するつもりがない・私",
+  "ja": "私は魚を食べません。",
+  "pair": {
+   "target": "నేను చేపలు తినను.",
+   "roman": "nēnu cēpalu tinanu.",
+   "katakana": "ネーヌ チェーパル ティナヌ。",
+   "gloss": "nēnu 私｜cēpalu 魚〈複数〉｜tinanu 食べません〈私・否定〉"
   }
  },
  {
@@ -3264,6 +4301,40 @@
   }
  },
  {
+  "set": 142,
+  "setTitle": "〜して・〜しないで・〜してはいけない",
+  "target": "இங்கே போகாதீங்க.",
+  "roman": "ingē pōgādīnga.",
+  "structuredRoman": "iṅkē pōk-ātīṅka.",
+  "pronunciationRoman": "ingē pōgādīnga.",
+  "katakana": "インゲー ポーガーディーンガ。",
+  "gloss": "ingē ここ｜pōgādīnga 行かないでください",
+  "ja": "ここへは行かないでください。",
+  "pair": {
+   "target": "ఇక్కడికి వెళ్ళకండి.",
+   "roman": "ikkaḍiki veḷḷakaṇḍi.",
+   "katakana": "イッカディキ ヴェッラカンディ。",
+   "gloss": "ikkaḍi＋ki ここ＋へ〈与格〉｜veḷḷa＋kaṇḍi 行か＋ないでください〈丁寧な禁止〉"
+  }
+ },
+ {
+  "set": 142,
+  "setTitle": "〜して・〜しないで・〜してはいけない",
+  "target": "உடம்பைப் பாத்துக்கோங்க.",
+  "roman": "uḍambe pāttukkōnga.",
+  "structuredRoman": "uṭamp-ai-p pāttu-kkōṅka.",
+  "pronunciationRoman": "uḍambe pāttukkōnga.",
+  "katakana": "ウダンベ パーットゥッコーンガ。",
+  "gloss": "uḍambe 体を〈対格〉※書くときは次の ப の前で ப் が重なる｜pāttukkōnga 気をつけてください〈見る・自分のために・丁寧な命令〉",
+  "ja": "お体に気をつけてください。",
+  "pair": {
+   "target": "జాగ్రత్తగా ఉండండి.",
+   "roman": "jāgrattagā uṇḍaṇḍi.",
+   "katakana": "ジャーグラッタガー ウンダンディ。",
+   "gloss": "jāgrattagā 気をつけて｜uṇḍaṇḍi いてください〈丁寧な命令〉"
+  }
+ },
+ {
   "set": 151,
   "setTitle": "〜して、〜しに",
   "target": "கடைக்கு போய் தண்ணி வாங்கினேன்.",
@@ -3417,6 +4488,57 @@
   }
  },
  {
+  "set": 151,
+  "setTitle": "〜して、〜しに",
+  "target": "நான் டிக்கெட் வாங்க கடைக்கு போறேன்.",
+  "roman": "nān ṭikkeṭ vānga kaḍaikku pōrēn.",
+  "structuredRoman": "nāṉ ṭikkeṭ vāṅka kaṭai-kku pōṟ-ēṉ.",
+  "pronunciationRoman": "nān ṭikkeṭ vānga kaḍaikku pōrēn.",
+  "katakana": "ナーン ティッケトゥ ヴァーンガ カダイック ポーレーン。",
+  "gloss": "nān 私｜ṭikkeṭ 切符｜vānga 来てください｜kaḍai＋kku 店＋へ〈与格〉｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "私は切符を買いに店へ行きます。",
+  "pair": {
+   "target": "నేను టికెట్ కొనడానికి దుకాణానికి వెళ్తున్నాను.",
+   "roman": "nēnu ṭikeṭ konaḍāniki dukāṇāniki veḷtunnānu.",
+   "katakana": "ネーヌ ティケト コナダーニキ ドゥカーナーニキ ヴェルトゥンナーヌ。",
+   "gloss": "nēnu 私｜ṭikeṭ 切符｜konaḍāni＋ki 買う＋ために〈目的〉｜dukāṇāni＋ki 店＋へ〈与格〉※-aṁ→-āni-｜veḷtunnānu 行くところです〈私・進行〉"
+  }
+ },
+ {
+  "set": 151,
+  "setTitle": "〜して、〜しに",
+  "target": "நான் படம் பாக்க தியேட்டருக்கு போறேன்.",
+  "roman": "nān paḍam pākka tiyēṭṭarukku pōrēn.",
+  "structuredRoman": "nāṉ paṭam pākka tiyēṭṭar-ukku pōṟ-ēṉ.",
+  "pronunciationRoman": "nān paḍam pākka tiyēṭṭarukku pōrēn.",
+  "katakana": "ナーン パダム パーッカ ティエーッタルック ポーレーン。",
+  "gloss": "nān 私｜paḍam 映画｜pākka 見に〈不定詞〉｜tiyēṭṭar＋ukku 映画館＋へ〈与格〉｜pōrēn 行きます〈私・現在〉※動詞は第11課",
+  "ja": "私は映画を見に映画館へ行きます。",
+  "pair": {
+   "target": "నేను సినిమా చూడటానికి థియేటర్‌కి వెళ్తున్నాను.",
+   "roman": "nēnu sinimā cūḍaṭāniki thiyēṭarki veḷtunnānu.",
+   "katakana": "ネーヌ シニマー チューダターニキ ティイェータルキ ヴェルトゥンナーヌ。",
+   "gloss": "nēnu 私｜sinimā 映画｜cūḍaṭāniki 見に〈〜するために〉｜thiyēṭar＋ki 映画館＋へ〈与格〉｜veḷtunnānu 行くところです〈私・進行〉"
+  }
+ },
+ {
+  "set": 151,
+  "setTitle": "〜して、〜しに",
+  "target": "டிக்கெட் வாங்கி உள்ளே போனேன்.",
+  "roman": "ṭikkeṭ vāngi uḷḷē pōnēn.",
+  "structuredRoman": "ṭikkeṭ vāṅki uḷḷē pōṉ-ēṉ.",
+  "pronunciationRoman": "ṭikkeṭ vāngi uḷḷē pōnēn.",
+  "katakana": "ティッケトゥ ヴァーンギ ウッレー ポーネーン。",
+  "gloss": "ṭikkeṭ 切符｜vāngi 買って｜uḷḷē 中へ｜pōnēn 行きました・私〈行く・過去・私〉",
+  "ja": "切符を買って中へ入りました。",
+  "pair": {
+   "target": "టికెట్ కొని లోపలికి వెళ్ళాను.",
+   "roman": "ṭikeṭ koni lōpaliki veḷḷānu.",
+   "katakana": "ティケト コニ ローパリキ ヴェッラーヌ。",
+   "gloss": "ṭikeṭ 切符｜koni 買って〈つなぎの形〉｜lōpaliki 中へ｜veḷḷānu 行きました〈私・過去〉"
+  }
+ },
+ {
   "set": 152,
   "setTitle": "〜しなければ・〜してしまった",
   "target": "இன்னிக்கு டிக்கெட் வாங்கணும்.",
@@ -3516,6 +4638,23 @@
    "roman": "nēnu tinēśānu.",
    "katakana": "ネーヌ ティネーシャーヌ。",
    "gloss": "nēnu 私｜tinēśānu もう食べました〈私・過去・完了〉"
+  }
+ },
+ {
+  "set": 152,
+  "setTitle": "〜しなければ・〜してしまった",
+  "target": "நான் டிக்கெட் வாங்கி வெச்சேன்.",
+  "roman": "nān ṭikkeṭ vāngi veccēn.",
+  "structuredRoman": "nāṉ ṭikkeṭ vāṅki vecc-ēṉ.",
+  "pronunciationRoman": "nān ṭikkeṭ vāngi veccēn.",
+  "katakana": "ナーン ティッケトゥ ヴァーンギ ヴェッチェーン。",
+  "gloss": "nān 私｜ṭikkeṭ 切符｜vāngi 買って｜veccēn 置きました・〜しておきました〈私・過去〉",
+  "ja": "私は切符を買っておきました。",
+  "pair": {
+   "target": "నేను టికెట్ కొని పెట్టాను.",
+   "roman": "nēnu ṭikeṭ koni peṭṭānu.",
+   "katakana": "ネーヌ ティケト コニ ペッターヌ。",
+   "gloss": "nēnu 私｜ṭikeṭ 切符｜koni 買って〈つなぎの形〉｜peṭṭānu 置きました〈私・過去〉"
   }
  },
  {
@@ -3638,6 +4777,91 @@
   }
  },
  {
+  "set": 161,
+  "setTitle": "名詞を修飾する文",
+  "target": "இங்கே நிக்கற பஸ் அடையாறுக்கு போகுது.",
+  "roman": "ingē nikkara bas aḍaiyārukku pōgudu.",
+  "structuredRoman": "iṅkē nikkaṟa pas aṭaiyāṟ-ukku pōku-tu.",
+  "pronunciationRoman": "ingē nikkara bas aḍaiyārukku pōgudu.",
+  "katakana": "インゲー ニッカラ バス アダイヤールック ポーグドゥ。",
+  "gloss": "ingē ここ｜nikkara 止まっている〈連体形〉｜bas バス・非人間｜aḍaiyāru＋kku アダイヤール＋へ〈与格〉※チェンナイの地区名｜pōgudu 行きます・非人間〈行く・非人間〉",
+  "ja": "ここに止まっているバスはアダイヤールへ行きます。",
+  "pair": {
+   "target": "ఇక్కడ ఆగి ఉన్న బస్ అడయార్‌కి వెళ్తుంది.",
+   "roman": "ikkaḍa āgi unna bas aḍayārki veḷtundi.",
+   "katakana": "イッカダ アーギ ウンナ バス アダヤールキ ヴェルトゥンディ。",
+   "gloss": "ikkaḍa ここ（で）｜āgi 止まって〈つなぎの形〉｜unna いる・ある〈連体形〉｜bas バス｜aḍayār＋ki アダイヤール＋へ〈与格〉｜veḷtundi 行きます〈人以外・非過去〉"
+  }
+ },
+ {
+  "set": 161,
+  "setTitle": "名詞を修飾する文",
+  "target": "நாளைக்கு வர்ற நண்பருக்கு ஒரு ரூம் வேணும்.",
+  "roman": "nāḷaikku varra naṇbarukku oru rūm vēṇum.",
+  "structuredRoman": "nāḷai-kku varṟa naṇpar-ukku oru rūm vēṇum.",
+  "pronunciationRoman": "nāḷaikku varra naṇbarukku oru rūm vēṇum.",
+  "katakana": "ナーライック ヴァッラ ナンバルック オル ルーム ヴェーヌム。",
+  "gloss": "nāḷai＋kku 明日＋に〈与格〉※時も与格｜varra 来る・連体形｜naṇbar＋ukku 友達＋に〈与格〉｜oru 一つの｜rūm 部屋・中心名詞｜vēṇum 欲しい・要る",
+  "ja": "明日来る友達には部屋が一つ必要です。",
+  "pair": {
+   "target": "రేపు వచ్చే స్నేహితుడికి ఒక గది కావాలి.",
+   "roman": "rēpu vaccē snēhituḍiki oka gadi kāvāli.",
+   "katakana": "レープ ヴァッチェー スネーヒトゥディキ オカ ガディ カーヴァーリ。",
+   "gloss": "rēpu 明日〈格なし〉｜vaccē 来る〈非過去連体形〉｜snēhituḍi＋ki 友達＋に〈与格〉※-uḍu→-uḍi-｜oka 一つの｜gadi 部屋｜kāvāli 欲しい・要る"
+  }
+ },
+ {
+  "set": 161,
+  "setTitle": "名詞を修飾する文",
+  "target": "நான் தேடற புத்தகம் இங்கே இருக்கு.",
+  "roman": "nān tēḍara puttagam ingē irukku.",
+  "structuredRoman": "nāṉ tēṭaṟa puttakam iṅkē irukku.",
+  "pronunciationRoman": "nān tēḍara puttagam ingē irukku.",
+  "katakana": "ナーン テーダラ プッタガム インゲー イルック。",
+  "gloss": "nān 私｜tēḍara 探している〈連体形〉｜puttagam 本｜ingē ここ｜irukku ある",
+  "ja": "私が探している本はここにあります。",
+  "pair": {
+   "target": "నేను వెతుకుతున్న పుస్తకం ఇక్కడ ఉంది.",
+   "roman": "nēnu vetukutunna pustakaṁ ikkaḍa undi.",
+   "katakana": "ネーヌ ヴェトゥクトゥンナ プスタカム イッカダ ウンディ。",
+   "gloss": "nēnu 私｜vetukutunna 探している〈連体形〉｜pustakaṁ 本｜ikkaḍa ここ（で）｜undi ある〈一つ・物〉"
+  }
+ },
+ {
+  "set": 161,
+  "setTitle": "名詞を修飾する文",
+  "target": "முதல் படம் ரொம்ப நல்லா இருக்கு.",
+  "roman": "mudal paḍam romba nallā irukku.",
+  "structuredRoman": "mutal paṭam rompa nall-ā irukku.",
+  "pronunciationRoman": "mudal paḍam romba nallā irukku.",
+  "katakana": "ムダル パダム ロンバ ナッラー イルック。",
+  "gloss": "mudal 最初の｜paḍam 映画｜romba とても｜nallā 良く｜irukku ある",
+  "ja": "最初の映画はとても良いです。",
+  "pair": {
+   "target": "మొదటి సినిమా చాలా బాగుంది.",
+   "roman": "modaṭi sinimā cālā bāgundi.",
+   "katakana": "モダティ シニマー チャーラー バーグンディ。",
+   "gloss": "modaṭi 最初の｜sinimā 映画｜cālā とても｜bāgundi 良い〈状態〉"
+  }
+ },
+ {
+  "set": 161,
+  "setTitle": "名詞を修飾する文",
+  "target": "எனக்கு ஒரு சூடான காபி வேணும்.",
+  "roman": "enakku oru sūḍāna kābi vēṇum.",
+  "structuredRoman": "eṉ-akku oru cūṭ-āṉa kāpi vēṇum.",
+  "pronunciationRoman": "enakku oru sūḍāna kābi vēṇum.",
+  "katakana": "エナック オル スーダーナ カービ ヴェーヌム。",
+  "gloss": "enakku 私に〈私・与格〉※nān→ena-｜oru 一つの｜sūḍāna 熱い・温かい〈名詞の前の形〉｜kābi コーヒー｜vēṇum 欲しい・要る",
+  "ja": "温かいコーヒーを一つください。",
+  "pair": {
+   "target": "నాకు ఒక వేడి కాఫీ కావాలి.",
+   "roman": "nāku oka vēḍi kāphī kāvāli.",
+   "katakana": "ナーク オカ ヴェーディ カーフィー カーヴァーリ。",
+   "gloss": "nāku 私に〈私・与格〉※nēnu→nā-｜oka 一つの｜vēḍi 熱い・温かい｜kāphī コーヒー｜kāvāli 欲しい・要る"
+  }
+ },
+ {
   "set": 162,
   "setTitle": "「〜すること」",
   "target": "எனக்கு காபி குடிக்கறது பிடிக்கும்.",
@@ -3703,6 +4927,23 @@
    "roman": "āyana ceppindi nāku arthaṁ kālēdu.",
    "katakana": "アーヤナ チェッピンディ ナーク アルタム カーレードゥ。",
    "gloss": "āyana その方〈敬意〉｜ceppindi 言ったこと〈過去・名詞化〉｜nāku 私に〈私・与格〉※nēnu→nā-｜arthaṁ 意味・理解｜kālēdu ならなかった〈過去の否定〉"
+  }
+ },
+ {
+  "set": 162,
+  "setTitle": "「〜すること」",
+  "target": "தமிழ் படிக்கறது சுவாரஸ்யம்.",
+  "roman": "tamiḻ paḍikkaradu suvārasiyam.",
+  "structuredRoman": "tamiḻ paṭikkaṟa-tu cuvārasyam.",
+  "pronunciationRoman": "tamiḻ paḍikkaradu suvārasiyam.",
+  "katakana": "タミル パディッカラドゥ スヴァーラシヤム。",
+  "gloss": "tamiḻ タミル語｜paḍikkaradu 学ぶこと〈名詞化〉｜suvārasiyam 面白いこと",
+  "ja": "タミル語を学ぶことは面白いです。",
+  "pair": {
+   "target": "తమిళం నేర్చుకోవడం ఆసక్తికరం.",
+   "roman": "tamiḷaṁ nērcukōvaḍaṁ āsaktikaraṁ.",
+   "katakana": "タミラム ネールチュコーヴァダム アーサクティカラム。",
+   "gloss": "tamiḷaṁ タミル語｜nērcukōvaḍaṁ 学ぶこと〈名詞化〉｜āsaktikaraṁ 面白い"
   }
  },
  {
@@ -3808,6 +5049,40 @@
   }
  },
  {
+  "set": 171,
+  "setTitle": "「〜なら」「〜でも」「〜ので」「〜の後・前」",
+  "target": "நேரம் இருந்தா கடற்கரைக்கு போகலாம்.",
+  "roman": "nēram irundā kaḍarkaraikku pōgalām.",
+  "structuredRoman": "nēram irunt-ā kaṭaṟkarai-kku pōka-lām.",
+  "pronunciationRoman": "nēram irundā kaḍarkaraikku pōgalām.",
+  "katakana": "ネーラム イルンダー カダルカライック ポーガラーム。",
+  "gloss": "nēram 時間｜irundā あれば・条件｜kaḍarkarai＋kku 海岸＋へ〈与格〉｜pōgalām 行きましょう",
+  "ja": "時間があれば海岸へ行きましょう。",
+  "pair": {
+   "target": "సమయం ఉంటే బీచ్‌కి వెళ్దాం.",
+   "roman": "samayaṁ uṇṭē bīcki veḷdāṁ.",
+   "katakana": "サマヤム ウンテー ビーチキ ヴェルダーム。",
+   "gloss": "samayaṁ 時間｜uṇṭē あれば〈条件〉｜bīc＋ki 海岸＋へ〈与格〉｜veḷdāṁ 行きましょう〈勧誘〉"
+  }
+ },
+ {
+  "set": 171,
+  "setTitle": "「〜なら」「〜でも」「〜ので」「〜の後・前」",
+  "target": "மழை பெய்தா ஹோட்டல்ல இருக்கலாம்.",
+  "roman": "maḻai peidā hōṭṭalla irukkalām.",
+  "structuredRoman": "maḻai peyt-ā hōṭṭal-la irukka-lām.",
+  "pronunciationRoman": "maḻai peidā hōṭṭalla irukkalām.",
+  "katakana": "マライ ペイダー ホーッタッラ イルッカラーム。",
+  "gloss": "maḻai 雨｜peidā 降ったら〈条件〉｜hōṭṭal＋la ホテル＋で〈所格〉｜irukkalām いましょう〈いる・勧め〉",
+  "ja": "雨が降ったらホテルにいましょう。",
+  "pair": {
+   "target": "వర్షం పడితే హోటల్‌లో ఉందాం.",
+   "roman": "varṣaṁ paḍitē hōṭallō undāṁ.",
+   "katakana": "ヴァルシャム パディテー ホータッロー ウンダーム。",
+   "gloss": "varṣaṁ 雨｜paḍitē 降ったら〈条件〉｜hōṭal＋lō ホテル＋で〈所格〉｜undāṁ いましょう〈勧め〉"
+  }
+ },
+ {
   "set": 172,
   "setTitle": "「〜と言った・〜と思う」",
   "target": "அவர் நாளைக்கு வர்றேன்னு சொன்னார்.",
@@ -3907,6 +5182,40 @@
    "roman": "ī hōṭal mañcidani vinnānu.",
    "katakana": "イー ホータル マンチダニ ヴィンナーヌ。",
    "gloss": "ī この｜hōṭal ホテル｜mañcid＋ani 良いもの＋と〈引用〉｜vinnānu 聞きました〈私・過去〉"
+  }
+ },
+ {
+  "set": 172,
+  "setTitle": "「〜と言った・〜と思う」",
+  "target": "அவர் எங்கே போறார்னு கேட்டேன்.",
+  "roman": "avar engē pōrārnu kēṭṭēn.",
+  "structuredRoman": "avar eṅkē pōṟ-ār-ṉu kēṭṭ-ēṉ.",
+  "pronunciationRoman": "avar engē pōrārnu kēṭṭēn.",
+  "katakana": "アヴァル エンゲー ポーラールヌ ケーッテーン。",
+  "gloss": "avar その方｜engē どこ（に）｜pōrār＋nu 行かれる＋と〈現在・敬意＋引用〉｜kēṭṭēn 尋ねました〈尋ねた・私〉",
+  "ja": "その方がどこへ行くのか尋ねました。",
+  "pair": {
+   "target": "ఆయన ఎక్కడికి వెళ్తున్నారని అడిగాను.",
+   "roman": "āyana ekkaḍiki veḷtunnārani aḍigānu.",
+   "katakana": "アーヤナ エッカディキ ヴェルトゥンナーラニ アディガーヌ。",
+   "gloss": "āyana その方〈敬意〉｜ekkaḍi＋ki どこ＋へ〈与格〉｜veḷtunnār＋ani 行かれる＋と〈敬意・進行＋引用〉｜aḍigānu 尋ねました〈私・過去〉"
+  }
+ },
+ {
+  "set": 172,
+  "setTitle": "「〜と言った・〜と思う」",
+  "target": "கடை நாளைக்கு திறக்கும்னு கேள்விப்பட்டேன்.",
+  "roman": "kaḍai nāḷaikku tirakkumnu kēḷvippaṭṭēn.",
+  "structuredRoman": "kaṭai nāḷai-kku tiṟakkum-ṉu kēḷvippaṭṭ-ēṉ.",
+  "pronunciationRoman": "kaḍai nāḷaikku tirakkumnu kēḷvippaṭṭēn.",
+  "katakana": "カダイ ナーライック ティラックムヌ ケールヴィッパッテーン。",
+  "gloss": "kaḍai 店｜nāḷai＋kku 明日＋に〈与格〉※時も与格｜tirakkum＋nu 開く＋と〈未来／一般＋引用〉｜kēḷvippaṭṭēn 聞きました／伝聞で知りました",
+  "ja": "店は明日開くと聞きました。",
+  "pair": {
+   "target": "దుకాణం రేపు తెరుస్తారని విన్నాను.",
+   "roman": "dukāṇaṁ rēpu terustārani vinnānu.",
+   "katakana": "ドゥカーナム レープ テルスターラニ ヴィンナーヌ。",
+   "gloss": "dukāṇaṁ 店｜rēpu 明日〈格なし〉｜terustār＋ani 開ける＋と〈非過去・人の複数＋引用〉｜vinnānu 聞きました〈私・過去〉"
   }
  }
 ]

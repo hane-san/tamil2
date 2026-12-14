@@ -32,4 +32,4 @@
 
 - 端末にテルグ語の声があるか（iPhone・PC ごとに違う。確かめていない）。
 - カナの口語の実際の音とのずれ（`kana-te.md` §4）。
-- Q の語 212 語と、N の語 55 語の形・自然さ（`review-tamil-telugu.md`）。
+- Q の語 276 語と、N の語 56 語の形・自然さ（`review-tamil-telugu.md`、v5.17.1 時点）。
