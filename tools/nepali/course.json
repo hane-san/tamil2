@@ -11,8 +11,8 @@
   },
   "googleFont": "Noto+Sans+Devanagari",
   "themeColor": "#003893",
-  "storagePrefix": "ne600:",
-  "dataVersion": "20261205-01",
+  "storagePrefix": "ne2:",
+  "dataVersion": "20261219-01",
   "launcherVersion": "20261129-01",
   "manifest": "manifest-v50.webmanifest?v=20261129-01",
   "voice": {
@@ -30,6 +30,8 @@
       "defaultOn": true
     }
   },
+  "migrate": "migrate.json",
+  "about": "例文は標準的なネパール語の日常の言い方で、機械の検査を通したものですの。ネイティブの確認はまだですわ。",
   "glossAlias": {
     "maile": "ma＋le"
   }

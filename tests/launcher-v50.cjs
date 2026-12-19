@@ -6,8 +6,8 @@ const root = path.resolve(__dirname, "..");
 const failures = [];
 let assertions = 0;
 const VERSION = "20261129-01";
-const NE_VERSION = "20261205-01"; // Nepali cards.json data version
-const CACHE_VERSION = "20261219-03"; // bump with every runtime change, even when no data changes
+const NE_VERSION = "20261219-01"; // Nepali cards.json data version
+const CACHE_VERSION = "20261219-04"; // bump with every runtime change, even when no data changes
 function assert(condition, message) { assertions += 1; if (!condition) failures.push(message); }
 const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
 
@@ -16,7 +16,7 @@ const launcher = read("index.html");
 assert(launcher.includes('href="songs/?v=20261017-01"'), "launcher must link to the Tamil song library");
 assert(launcher.includes(`href="tamil/?v=${VERSION}"`) && launcher.includes('data-course="tagr2:"'), "launcher must link to the Tamil grammar course");
 assert(!launcher.includes('href="textbook.html"'), "the former textbook is reached through the grammar course, not a separate link");
-assert(launcher.includes(`href="nepali/?v=${VERSION}"`), "launcher must link to the Nepali course");
+assert(launcher.includes(`href="nepali/?v=${VERSION}"`) && launcher.includes('data-course="ne2:"'), "launcher must link to the Nepali course");
 assert(!/http-equiv="refresh"/i.test(launcher), "launcher must not auto-redirect with meta refresh");
 assert(!/location\.replace/.test(launcher), "launcher must not auto-redirect with location.replace");
 assert(launcher.includes(`manifest-v50.webmanifest?v=${VERSION}`), "launcher must use manifest v50");
@@ -31,7 +31,7 @@ assert(launcher.includes(`manifest-v50.webmanifest?v=${VERSION}`), "launcher mus
   };
   let w = bootLauncher({});
   assert(w.document.getElementById("cont").hidden, "continue button must stay hidden before any choice");
-  w = bootLauncher({ "tamil2-launcher-last-v1": "ne", "ne600:last": "3" });
+  w = bootLauncher({ "tamil2-launcher-last-v1": "ne", "ne2:last": "3" });
   let cont = w.document.getElementById("cont");
   assert(!cont.hidden && cont.getAttribute("href") === `nepali/?v=${VERSION}#l3` && cont.textContent.includes("ネパール語") && cont.textContent.includes("第3課"), "continue button must open the last Nepali lesson");
   assert(w.location.href === "https://tamil2.local/", "launcher must not navigate by itself");
@@ -121,7 +121,8 @@ for (const f of ["./manifest-v50.webmanifest", "./nepali/", "./nepali/index.html
 
 // 3. Nepali data layer.
 const cards = JSON.parse(read("nepali/cards.json"));
-assert(cards.length === 600, `Nepali course must contain 600 sentences; got ${cards.length}`);
+// Rebuilt into 16 lessons (NEPALI_COURSE_AUDIT.md): the 600 sentences in lessons 1–15 and 13 word cards in lesson 0.
+assert(cards.filter(c => c.L > 0).length === 600 && cards.filter(c => c.L === 0).length === 13, `Nepali course must contain 600 sentences and 13 word cards; got ${cards.length}`);
 const ids = new Set();
 const deva = /[ऀ-ॿ]/u;
 for (const c of cards) {
@@ -130,7 +131,7 @@ for (const c of cards) {
   assert(deva.test(c.t) && !/[A-Za-z]/.test(c.t), `${c.id}: script layer must be Devanagari only`);
   assert(!deva.test(c.r), `${c.id}: romanisation must not contain Devanagari`);
   assert(/[ァ-ヶー]/u.test(c.k) && !deva.test(c.k), `${c.id}: kana layer must be katakana`);
-  assert(Number.isInteger(c.L) && c.L >= 0 && c.L <= 14, `${c.id}: lesson index out of range`);
+  assert(Number.isInteger(c.L) && c.L >= 0 && c.L <= 15, `${c.id}: lesson index out of range`);
   assert(c.id.startsWith(`${c.L}-`), `${c.id}: id must start with its lesson number`);
 }
 assert(ids.size === cards.length, "Nepali sentence ids must be unique");
@@ -176,7 +177,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const a = boot({});
   let w = a.dom.window, d = w.document;
   await wait(50);
-  assert(d.querySelectorAll(".lesson").length === 15, "Nepali page must have 15 lessons");
+  assert(d.querySelectorAll(".lesson").length === 16, "Nepali page must have 16 lessons");
   const l4 = d.getElementById("l4");
   assert(l4 && !l4.hidden, "#l4 must open lesson 4");
   const shown = l4.querySelectorAll(".cd2").length;
@@ -195,7 +196,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   assert(!d.getElementById("toc").hidden, "#toc must show the table of contents");
   assert(a.errors.length === 0, `Nepali page must boot without errors: ${a.errors.join(" | ")}`);
   // Stand-in switched off: never read Nepali with another language's voice.
-  const b = boot({ "ne600:hiFallback": false });
+  const b = boot({ "ne2:hiFallback": false });
   w = b.dom.window; d = w.document;
   await wait(50);
   d.getElementById("l4").querySelector(".cd2").click();
