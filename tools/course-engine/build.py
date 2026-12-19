@@ -16,7 +16,8 @@
                             例文の "pair"（target・roman・katakana・gloss）を文字・ローマ字・カナの段としてカードに並べ、その言語の声で読む）
                       short（pair を使うコースの主の言語の略号。例 "タ"）
                       launch（選択画面の「前回はこちら」の印。既定は code。選択画面の data-lang と同じにする）
-                      extra（解説のおまけの箱「〜だと」だけに出す別の言語。{"label","short","code","scriptName","scriptRegex","googleFont","boxTitle","state","voice":{...}}。
+                      about（目次に一度だけ置く「この講座の文について」。確認の状態などはここに書き、解説の各所には書かない）
+                      extra（解説のおまけの箱「〜だと」だけに出す別の言語。{"label","short","code","scriptName","scriptRegex","googleFont","boxTitle","voice":{...}}。
                              カードには出さない。箱の中のその言語の行だけを、その言語の声で読む（代わりの声では読まない）。content.py の xbox() で作る）
                       migrate（学習記録の移行表のファイル名。課を組み替えたコースで、前の保存キーの記録を一度だけ写す。
                                {"from": 前の保存キー, "lessons": [新しい課ごとに {旧課: 文の数}], "last": {旧課: 新しい課}}）
@@ -123,7 +124,7 @@ def xbox(rows, note="", link=""):
         body.append(f'<div class="xp">{main_html}<div class="xte" role="button" tabindex="0"><span class="bd">{E(EXTRA["short"])}</span>'
                     f'<div>§P{len(PROT)-1}§<div class="er">{E(r)}</div><div class="ek">{E(k)}</div></div></div></div>')
     n = f'<div class="xn">{note}</div>' if note else ""
-    st = f'<p class="xst">{E(EXTRA["state"])}{link}</p>' if EXTRA.get("state") or link else ""
+    st = f'<p class="xst">{link}</p>' if link else ""
     return f'<details class="xb"><summary>{E(EXTRA["boxTitle"])}</summary>{"".join(body)}{n}{st}<p class="xs" aria-live="polite" hidden></p></details>'
 
 def tbl(head, rows, cls=""):
@@ -289,6 +290,8 @@ elif LATIN:  # ラテン文字の言語：ローマ字の層がない。並べ�
                 else f"カードはどこをタップしても{CFG['label']}だけを読み上げますの。"))
 else:
     HOWTO = f"{CFG['scriptName']}にはすべて下にローマ字、例文は ①文字 ②ローマ字 ③カナ ④訳 ⑤分解。カードはどこをタップしても{CFG['label']}だけを読み上げますの。"
+# 目次に一度だけ置く「この講座の文について」（例文やおまけの確認の状態など）。解説の各所には書かない。
+ABOUT_HTML = f'<div class="note about"><b>この講座の文について</b>：{E(CFG["about"])}</div>' if CFG.get("about") else ""
 FALLBACK_HTML = ALT_HTML + ((f'<label class="hi"><input type="checkbox" id="optHi" checked>{CFG["label"]}の声がない端末では、{fb["label"]}の声で代わりに読む（発音は近似）</label>') if fb else '')
 READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <section class="toc" id="toc" hidden><div class="tw">
@@ -296,7 +299,7 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <div class="next" id="nextBox"></div>
 <a class="findlink" href="#find"><b>単語・例文を探す</b><span>この講座の全単語の一覧と、例文の検索。単語をタップすると読み上げますの。</span></a>
 <h2>全{len(lessons)}課 <span class="prog" id="prog"></span></h2><div class="tl">{toc}</div>
-<div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{HOWTO}課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>
+<div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{HOWTO}課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>{ABOUT_HTML}
 <div class="note opts"><b>例文の表示</b>：
 <label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label>{'' if LATIN else '<label><input type="checkbox" id="optRo" checked>ローマ字</label>'}{'<label><input type="checkbox" id="optMc" checked>変化</label>' if any("m" in c for c in cards) else ''}{f'<label><input type="checkbox" id="optAlt" checked>{ALT["label"]}</label>' if ALT else ''}{f'<label><input type="checkbox" id="optPb" checked>{PAIR["label"]}</label>' if PAIR else ''}
 <label class="rv"><input type="checkbox" id="optRv">訳から思い出す（カードは訳だけを見せ、タップで{CFG['label'] + ("と" + PAIR["label"] if PAIR else "")}を出して読み上げる）</label>
