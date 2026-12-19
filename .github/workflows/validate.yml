@@ -33,5 +33,7 @@ jobs:
         run: npm run test:launcher
       - name: Validate grammar courses (tamil, nepali, russian, indonesian, tamil-telugu and fixtures)
         run: npm run test:courses
+      - name: Validate the Tamil 16-lesson order, quoted sentences, person tables and record migration (tests/tamil-rebuild.cjs)
+        run: npm run test:tamil
       - name: Check example layers and one reading per word form (tools/lang-check)
         run: npm run check:layers

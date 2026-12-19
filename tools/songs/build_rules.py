@@ -187,7 +187,7 @@ def resolve(num, word, lines, rows):
 def chapters(ch):
     """Grammar-course lessons (tamil/#lN) as a list (the first is the main one)."""
     out = [] if ch is None else [ch] if isinstance(ch, int) else list(ch)
-    assert all(isinstance(c, int) and 0 <= c <= 18 for c in out), f"grammar lesson out of range: {ch}"
+    assert all(isinstance(c, int) and 0 <= c <= 15 for c in out), f"grammar lesson out of range: {ch}"
     return out
 
 

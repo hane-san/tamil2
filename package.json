@@ -1,13 +1,14 @@
 {
   "name": "spoken-tamil-textbook",
-  "version": "5.17.1-preview",
+  "version": "5.18.0-preview",
   "private": true,
   "scripts": {
-    "test": "npm run test:songs && npm run test:launcher && npm run test:courses && npm run check:layers",
+    "test": "npm run test:songs && npm run test:launcher && npm run test:courses && npm run test:tamil && npm run check:layers",
     "build:song-rules": "python3 tools/songs/build_rules.py",
     "test:songs": "node tests/validate-songs.mjs && node tests/validate-song-reader.cjs && node tests/song-study.cjs && node tests/song-rules.cjs && node tests/song-sync.cjs && node tests/song-worker.cjs",
     "test:launcher": "node tests/launcher-v50.cjs",
     "test:courses": "node tests/courses-v51.cjs",
+    "test:tamil": "node tests/tamil-rebuild.cjs",
     "build:nepali": "python3 tools/course-engine/build.py --course nepali",
     "build:tamil": "python3 tools/tamil/make_items.py && python3 tools/course-engine/make_lex.py --course tamil && python3 tools/course-engine/build.py --course tamil",
     "build:russian": "python3 tools/russian/make_items.py && python3 tools/course-engine/make_lex.py --course russian && python3 tools/course-engine/build.py --course russian",

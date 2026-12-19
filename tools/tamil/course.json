@@ -9,8 +9,8 @@
   "scriptRegex": "[\\u0B80-\\u0BFF]",
   "googleFont": "Noto+Sans+Tamil",
   "themeColor": "#0f5d5a",
-  "storagePrefix": "tagr:",
-  "dataVersion": "20261205-01",
+  "storagePrefix": "tagr2:",
+  "dataVersion": "20261219-01",
   "launcherVersion": "20261129-01",
   "manifest": "manifest-v50.webmanifest?v=20261129-01",
   "voice": {
@@ -19,5 +19,6 @@
     ],
     "prefix": "ta",
     "nameRe": "tamil|தமிழ்|valluvar|pallavi"
-  }
+  },
+  "migrate": "migrate.json"
 }

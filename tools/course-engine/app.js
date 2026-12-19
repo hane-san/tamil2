@@ -7,6 +7,32 @@ const store = {
   get(k, d){ try{ const v = localStorage.getItem(C.storagePrefix + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(C.storagePrefix + k, JSON.stringify(v)); }catch(e){} }
 };
+// A course whose lessons were rebuilt (course.json "migrate") copies the learning record once from its former
+// storage prefix: a new lesson counts as done when at least two thirds of its sentences come from lessons done
+// before, the last lesson maps to the new lesson that took most of its sentences, and preferences carry over.
+// The former keys are never changed or deleted.
+if(C.migrate){
+  try{
+    if(localStorage.getItem(C.storagePrefix + 'migrated') === null){
+      const MG = C.migrate;
+      const oldGet = k => { const v = localStorage.getItem(MG.from + k); return v === null ? null : JSON.parse(v); };
+      ['mode', 'fs2', 'hiFallback', 'altFb', 'optJa', 'optGl', 'optKa', 'optRo', 'optMc', 'optAlt', 'optPb', 'optRv'].forEach(k => {
+        const v = localStorage.getItem(MG.from + k);
+        if(v !== null && localStorage.getItem(C.storagePrefix + k) === null) localStorage.setItem(C.storagePrefix + k, v);
+      });
+      const od = oldGet('done') || {}, nd = store.get('done', {});
+      MG.lessons.forEach((src, L) => {
+        let all = 0, got = 0;
+        Object.keys(src).forEach(o => { all += src[o]; if(od[o]) got += src[o]; });
+        if(all && got * 3 >= all * 2) nd[L] = 1;
+      });
+      if(Object.keys(nd).length) store.set('done', nd);
+      const ol = oldGet('last');
+      if(ol !== null && store.get('last', null) === null && Object.prototype.hasOwnProperty.call(MG.last, String(ol))) store.set('last', MG.last[String(ol)]);
+      localStorage.setItem(C.storagePrefix + 'migrated', '1');
+    }
+  }catch(e){}
+}
 let DATA = [], cur = null, token = 0, voice = null, pendingFocus = null, INDEX = null;
 let mode = store.get('mode', 'split');
 let fs = store.get('fs2', 's');

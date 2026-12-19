@@ -35,10 +35,10 @@
 |---|---|
 | `index.html` | 言語の選択画面（前回の選択に印、「続きから」でワンタップ再開。自動では開かない） |
 | `songs/` | 歌で学ぶタミル語（全10曲）。`songs/README.md`。「形から聴く」`rules.html` の実例 `rules-data.js` は生成物（`tools/songs/rules_spec.py` → `npm run build:song-rules`、手で直さない） |
-| `textbook.html` | 旧タミル語文法教科書の住所。`#ch=N`・`#supp=X` を「文法から学ぶ」の該当の課へ転送するだけ（対応表は `tools/tamil/make_items.py` の `LESSONS`、テストが照合）。教科書の本体は v5.16 で外した（`TAMIL_COURSE_AUDIT.md`）。古い `sw-v24〜28.js` は端末に登録が残りうるので消さない。オフライン用の `sw.js` は選択画面が登録する |
+| `textbook.html` | 旧タミル語文法教科書の住所。`#ch=N`・`#supp=X` を「文法から学ぶ」の該当の課へ転送するだけ（対応表は `python3 tools/tamil/make_items.py --chapters` の出力、テストが照合）。教科書の本体は v5.16 で外した（`TAMIL_COURSE_AUDIT.md`）。古い `sw-v24〜28.js` は端末に登録が残りうるので消さない。オフライン用の `sw.js` は選択画面が登録する |
 | `tools/course-engine/` | 文法コースの生成エンジン（`build.py`・`app.js`・`base.css`・`layout.css`・`make_lex.py`・共通部 `common.py`・既定値 `defaults.json`） |
 | `tools/<course>/` | コースの原稿（`course.json`・`content.py`・`items.json`・`lex.json`・`theme.css`） |
-| `tamil/`・`tamil-telugu/`・`nepali/`・`russian/`・`indonesian/` | 生成物（`index.html`・`cards.json`）。手で直さない。ロシア語は `tools/russian/sentences.txt` → `make_items.py`（ローマ字・カナは `ruphon.py`）→ `items.json` → エンジン（`npm run build:russian`）。インドネシア語も同じ型で、カナは `idphon.py`、分解訳は `vocab.tsv`（`npm run build:indonesian`）。タミル語は凍結した教科書データ `tools/tamil/source.json` → `make_items.py`（語形を作らず、課の割り当て・分解訳・層の検査だけ）→ `items.json` → エンジン（`npm run build:tamil`）。`source.json` の層の食い違いは `make_items.py` の `CORRECTIONS` で直し、監査記録に残す。タミル語×テルグ語は `pairs.txt`（タミル語は427文の語形、テルグ語は `te_words.tsv` の登録語）→ `make_items.py`（テルグ語の読みは `tephon.py`）→ エンジン（`npm run build:tamil-telugu`、`TAMIL_TELUGU_COURSE_AUDIT.md`） |
+| `tamil/`・`tamil-telugu/`・`nepali/`・`russian/`・`indonesian/` | 生成物（`index.html`・`cards.json`）。手で直さない。ロシア語は `tools/russian/sentences.txt` → `make_items.py`（ローマ字・カナは `ruphon.py`）→ `items.json` → エンジン（`npm run build:russian`）。インドネシア語も同じ型で、カナは `idphon.py`、分解訳は `vocab.tsv`（`npm run build:indonesian`）。タミル語は凍結した教科書データ `tools/tamil/source.json` → `make_items.py`（語形を作らず、課の割り当て・分解訳・層の検査だけ。全16課への割り当ては `grammar.py` が文の文法項目から先取りなしで決める）→ `items.json`・`migrate.json`（旧19課の学習記録の移し替え表）→ エンジン（`npm run build:tamil`）。`source.json` の層の食い違いは `make_items.py` の `CORRECTIONS` で直し、監査記録に残す。タミル語×テルグ語は `pairs.txt`（タミル語は427文の語形、テルグ語は `te_words.tsv` の登録語）→ `make_items.py`（テルグ語の読みは `tephon.py`）→ エンジン（`npm run build:tamil-telugu`、`TAMIL_TELUGU_COURSE_AUDIT.md`） |
 | `tools/lang-check/` | 層と一語形一読みの機械検査 `layers_check.py`（多言語対応の登録簿 `langs.py`） |
 | `tests/` | すべての検査。`courses-v51.cjs` は全コースと検査用の架空コース（`tests/fixtures/`）を自動で検査する |
 | `.claude/` | このリポジトリ用のスキル・コマンド・フック・権限 |
