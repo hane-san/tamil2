@@ -16,8 +16,10 @@
                             例文の "pair"（target・roman・katakana・gloss）を文字・ローマ字・カナの段としてカードに並べ、その言語の声で読む）
                       short（pair を使うコースの主の言語の略号。例 "タ"）
                       launch（選択画面の「前回はこちら」の印。既定は code。選択画面の data-lang と同じにする）
+                      migrate（学習記録の移行表のファイル名。課を組み替えたコースで、前の保存キーの記録を一度だけ写す。
+                               {"from": 前の保存キー, "lessons": [新しい課ごとに {旧課: 文の数}], "last": {旧課: 新しい課}}）
   content.py    解説本文 sec(...)、課の割り当て ORDER、ローマ字の補助表 MAN、目次の図 HERO
-  items.json    例文（set・setTitle・target・roman・katakana・ja・gloss）
+  items.json    例文（set・setTitle・target・roman・katakana・ja・gloss）。"word": 1 の項目は単語カード（例文の数に数えない）
   lex.json      語→ローマ字の対応（解説中の自動ローマ字に使う）
   theme.css     その国らしい配色（CSS 変数の上書きだけ）
 生成物（<出力先>/index.html・cards.json）は手で直さない。
@@ -148,6 +150,8 @@ def paradigm(head, rows, hot=()):
         for c, cell in enumerate(row[1:], 1):
             if not cell:
                 tds.append("<td></td>"); continue
+            if cell == "—":  # その形をまだ例文で確かめていない（語形を作らない）
+                tds.append('<td class="na">—</td>'); continue
             on = (r, c) in hot
             words = []
             for w in cell.split(" / "):
@@ -164,6 +168,11 @@ def paradigm(head, rows, hot=()):
     return f"§P{len(PROT)-1}§"
 
 def core(t): return f'<div class="core"><span class="cl">芯</span><span class="ct">{t}</span></div>'
+
+def keep(points):
+    """芯のすぐ下に置く「持ち帰る点」（課を閉じたあと手元に残す要点）。"""
+    lis = "".join(f"<li>{p}</li>" for p in points)
+    return f'<div class="keep"><div class="kl">持ち帰る{len(points)}点</div><ol>{lis}</ol></div>'
 
 S = []
 def sec(id_, short, title, body): S.append((id_, short, title, body))
@@ -200,11 +209,12 @@ for L, (sid, sets) in enumerate(ORDER):
     sh, t, b = SEC[sid]
     title = t.split("　", 1)[1]
     parts = []
-    n = 0
+    n = nw = 0
     for P, st in enumerate(sets, 1):
         parts.append({"p": P, "title": by_set[st][0]["setTitle"], "count": len(by_set[st])})
         for it in by_set[st]:
             n += 1
+            nw += 1 if it.get("word") else 0
             card = {"id": f"{L}-{n:02d}", "L": L, "p": P, "t": it["target"], "r": "" if LATIN else it["roman"], "k": it["katakana"], "j": it["ja"], "g": it["gloss"]}
             if it.get("alt"):
                 card["a"] = it["alt"]
@@ -216,7 +226,7 @@ for L, (sid, sets) in enumerate(ORDER):
             if it.get("swap"):
                 card["s"] = it["swap"]
             cards.append(card)
-    lessons.append({"L": L, "sid": sid, "short": sh, "title": title, "parts": parts, "count": n})
+    lessons.append({"L": L, "sid": sid, "short": sh, "title": title, "parts": parts, "count": n, "words": nw})
 json.dump(cards, open(os.path.join(OUT, "cards.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 core_re = re.compile(r'<div class="core">.*?</div></div>|<div class="core">.*?</span></div>', re.S)
@@ -234,14 +244,14 @@ for les in lessons:
     core_html = m.group(0) if m else ""
     lesson_html.append(f'''<section class="lesson" id="l{L}" data-l="{L}" hidden>
 <div class="lhead"><div class="lnum">第{L}課</div><h2>{les["title"]}</h2>
-<div class="lmeta">例文 {les["count"]}文・目安 {"1日" if les["count"] <= 20 else ("1〜2日" if les["count"] <= 60 else "2日")}・<a href="#find-l{L}">この課の単語</a></div>
+<div class="lmeta">{f'単語 {les["count"]}語' if les["words"] == les["count"] else f'例文 {les["count"]}文'}・目安 {"1日" if les["count"] <= 20 else ("1〜2日" if les["count"] <= 60 else "2日")}・<a href="#find-l{L}">この課の単語</a></div>
 <div class="ctl"><div class="mode" role="group" aria-label="表示"><button type="button" data-mode="split">並べる</button><button type="button" data-mode="read">解説</button><button type="button" data-mode="cards">例文</button></div><div class="fs" role="group" aria-label="解説の文字の大きさ"><button type="button" data-fs="s" aria-label="文字 小">あ</button><button type="button" data-fs="m" aria-label="文字 中">あ</button><button type="button" data-fs="l" aria-label="文字 大">あ</button><button type="button" data-fs="xl" aria-label="文字 特大">あ</button></div></div></div>
 <div class="panes">
 <div class="pane exp" aria-label="解説">{b}<div class="done-wrap"><button type="button" class="done" data-l="{L}">この課を終えましたわ</button></div>{lesson_nav(L)}</div>
 <div class="pane prc" aria-label="例文"><div class="ptitle" hidden></div><div class="list"></div></div>
 </div></section>''')
 
-toc = "".join(f'<a class="ti" href="#l{les["L"]}" data-l="{les["L"]}"><span class="tn">{les["L"]}</span><span class="tt">{les["title"]}<small>{les["count"]}文</small></span><span class="tc" aria-hidden="true"></span></a>' for les in lessons)
+toc = "".join(f'<a class="ti" href="#l{les["L"]}" data-l="{les["L"]}"><span class="tn">{les["L"]}</span><span class="tt">{les["title"]}<small>{les["count"]}{"語" if les["words"] == les["count"] else "文"}</small></span><span class="tc" aria-hidden="true"></span></a>' for les in lessons)
 pills = '<a class="home" href="../?v=' + CFG['launcherVersion'] + '"><b>⇄</b>言語</a><a href="#toc" data-l="toc"><b>目</b>目次</a><a href="#find" data-l="find"><b>探</b>単語・例文</a>' + "".join(f'<a href="#l{les["L"]}" data-l="{les["L"]}"><b>{les["L"]}</b>{les["short"]}</a>' for les in lessons)
 hero = align(HERO)
 
@@ -283,6 +293,7 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 </div></section>
 <main id="main">{''.join(lesson_html)}</main>""")
 
+NSENT = sum(1 for it in items if not it.get("word"))  # 題名の {N}：単語カードを除いた例文の数
 FONT = CFG["googleFont"].replace("+", " ")
 # pair の言語の文字は、その言語のフォントで描く（カード・解説・単語帳・チップ）
 PAIR_CSS = ""
@@ -294,11 +305,15 @@ if PAIR:
 ROMAN_CSS = (f'.cd2 .ro,.rt,.cd2 .gl,.chip .tg{{font-family:"{CFG["romanFont"]}","Noto Sans JP",sans-serif}}\n') if CFG.get("romanFont") else ""
 CSS = f':root{{--sf:"{FONT}"}}\n' + ROMAN_CSS + PAIR_CSS + "".join(open(f, encoding="utf-8").read() for f in (os.path.join(HERE, "base.css"), os.path.join(HERE, "layout.css"), os.path.join(COURSE, "theme.css")))
 JS = open(os.path.join(HERE, "app.js"), encoding="utf-8").read().replace("__DATA_VERSION__", CFG["dataVersion"])
-meta = {"lessons": lessons, "cfg": {**{k: CFG.get(k) for k in ("code", "label", "short", "launch", "storagePrefix", "voice", "dir", "latin")}, "alt": ALT,
+MIGRATE = json.load(open(os.path.join(COURSE, CFG["migrate"]), encoding="utf-8")) if CFG.get("migrate") else None
+if MIGRATE:
+    assert len(MIGRATE["lessons"]) == len(lessons), "the migration table needs one entry per lesson"
+    assert MIGRATE["from"] != CFG["storagePrefix"], "migration must come from a different storage prefix"
+meta = {"lessons": lessons, "cfg": {**{k: CFG.get(k) for k in ("code", "label", "short", "launch", "storagePrefix", "voice", "dir", "latin")}, "alt": ALT, "migrate": MIGRATE,
                                     "pair": {k: PAIR.get(k) for k in ("label", "short", "code", "voice")} if PAIR else None}}
 page = f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{CFG['title'].replace('{N}', str(len(cards)))}｜tamil2</title>
+<title>{CFG['title'].replace('{N}', str(NSENT))}｜tamil2</title>
 <meta name="theme-color" content="{CFG['themeColor']}">
 <link rel="icon" type="image/png" href="../app-icon.png">
 <link rel="apple-touch-icon" href="../app-icon.png">
@@ -306,7 +321,7 @@ page = f"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family={CFG['googleFont']}:wght@400;500{f"&family={PAIR['googleFont']}:wght@400;500" if PAIR else ""}&family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body id="top">
-<header><div class="hw"><p class="kick"><a href="../?v={CFG['launcherVersion']}" style="color:inherit">← 言語を選ぶ</a>　歌と文法で学ぶ語学</p><h1>{CFG['label']}<br>{CFG['subtitle'].replace('{N}', str(len(cards)))}</h1><p class="sub">全{len(lessons)}課。1課ずつ、解説を読みながら同じ画面で例文を聴いて口に出す。わたくしが毎日ご一緒いたしますわ。</p></div></header>
+<header><div class="hw"><p class="kick"><a href="../?v={CFG['launcherVersion']}" style="color:inherit">← 言語を選ぶ</a>　歌と文法で学ぶ語学</p><h1>{CFG['label']}<br>{CFG['subtitle'].replace('{N}', str(NSENT))}</h1><p class="sub">全{len(lessons)}課。1課ずつ、解説を読みながら同じ画面で例文を聴いて口に出す。わたくしが毎日ご一緒いたしますわ。</p></div></header>
 {READ}
 <script>window.META={json.dumps(meta, ensure_ascii=False)};</script>
 <script>{JS}</script>

@@ -7,14 +7,14 @@ const failures = [];
 let assertions = 0;
 const VERSION = "20261129-01";
 const NE_VERSION = "20261205-01"; // Nepali cards.json data version
-const CACHE_VERSION = "20261214-02"; // bump with every runtime change, even when no data changes
+const CACHE_VERSION = "20261219-01"; // bump with every runtime change, even when no data changes
 function assert(condition, message) { assertions += 1; if (!condition) failures.push(message); }
 const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
 
 // 1. Launcher: one tap to either language, no automatic redirect.
 const launcher = read("index.html");
 assert(launcher.includes('href="songs/?v=20261017-01"'), "launcher must link to the Tamil song library");
-assert(launcher.includes(`href="tamil/?v=${VERSION}"`) && launcher.includes('data-course="tagr:"'), "launcher must link to the Tamil grammar course");
+assert(launcher.includes(`href="tamil/?v=${VERSION}"`) && launcher.includes('data-course="tagr2:"'), "launcher must link to the Tamil grammar course");
 assert(!launcher.includes('href="textbook.html"'), "the former textbook is reached through the grammar course, not a separate link");
 assert(launcher.includes(`href="nepali/?v=${VERSION}"`), "launcher must link to the Nepali course");
 assert(!/http-equiv="refresh"/i.test(launcher), "launcher must not auto-redirect with meta refresh");
@@ -47,6 +47,10 @@ assert(launcher.includes(`manifest-v50.webmanifest?v=${VERSION}`), "launcher mus
   const ways = [...w.document.querySelectorAll('.lang.ta .way')].map(a => a.getAttribute("href"));
   assert(ways.join() === `songs/?v=20261017-01,tamil/?v=${VERSION}`, "the Tamil card must offer songs and grammar");
   w = bootLauncher({ "tamil2-launcher-last-v1": "tg", "tagr:last": "5" });
+  // A lesson number stored under the 19-lesson prefix (tagr:) points at a different lesson in the 16-lesson
+  // order, so the launcher does not reuse it; the course page migrates it on first open (tests/tamil-rebuild.cjs).
+  assert(w.document.getElementById("cont").getAttribute("href") === `tamil/?v=${VERSION}`, "an old-order Tamil lesson number must not be offered as the new lesson");
+  w = bootLauncher({ "tamil2-launcher-last-v1": "tg", "tagr2:last": "5" });
   cont = w.document.getElementById("cont");
   assert(!cont.hidden && cont.getAttribute("href") === `tamil/?v=${VERSION}#l5` && cont.textContent.includes("文法から学ぶ") && cont.textContent.includes("第5課"), "continue button must open the last Tamil grammar lesson");
   // Someone who last chose the former textbook continues in the grammar course.
@@ -77,10 +81,11 @@ assert(read("textbook.html").includes("manifest-v50.webmanifest"), "the former t
 // 2a. The former textbook address forwards each old chapter link to the lesson that now holds it.
 {
   const { spawnSync } = require("node:child_process");
-  const run = spawnSync("python3", ["-c", "import json,sys; sys.path.insert(0,'tools/tamil'); import make_items; print(json.dumps(make_items.LESSONS))"], { cwd: root, encoding: "utf8" });
-  assert(run.status === 0, `make_items.LESSONS must load: ${run.stderr}`);
-  const lessons = run.status === 0 ? JSON.parse(run.stdout) : [];
-  const lessonOf = key => lessons.findIndex(units => units.includes(key));
+  // Each old chapter opens the lesson that now holds most of its sentences (make_items.py --chapters).
+  const run = spawnSync("python3", ["tools/tamil/make_items.py", "--chapters"], { cwd: root, encoding: "utf8" });
+  assert(run.status === 0, `make_items.py --chapters must run: ${run.stderr}`);
+  const chapters = run.status === 0 ? JSON.parse(run.stdout) : {};
+  const lessonOf = key => (Object.prototype.hasOwnProperty.call(chapters, key) ? chapters[key] : -1);
   const forward = hash => {
     const vc = new VirtualConsole();
     const dom = new JSDOM(read("textbook.html"), { url: "https://tamil2.local/textbook.html" + hash, runScripts: "dangerously", virtualConsole: vc });

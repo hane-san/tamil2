@@ -35,6 +35,9 @@ p,li,.note,.ct,td,.pi span{line-height:2.05}
 .core{display:flex;gap:10px;align-items:flex-start;background:var(--redb);border-radius:14px;padding:12px 14px;margin:4px 0 16px}
 .cl{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:light-dark(#fff,#2a0b12);font:500 15px "Zen Maru Gothic",sans-serif}
 .ct{font-size:16px;font-weight:500;line-height:1.9}
+.keep{border:1.5px solid var(--red);border-radius:14px;padding:8px 14px 2px;margin:-6px 0 16px}
+.kl{font:500 14px "Zen Maru Gothic",sans-serif;color:var(--red)}
+.keep ol{padding-left:1.4em;margin:4px 0 6px}.keep li{margin:4px 0}
 .toc .tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin:10px 0}
 .toc .tl a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.6;min-height:44px}
 .toc .tl a span{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--navyb);color:var(--navy);font-weight:500;font-size:13px}
@@ -89,3 +92,4 @@ table.wide td,table.wide th{white-space:nowrap}
 .pdg .end{color:var(--mu)}
 .pdg td.hot{background:var(--redb)}
 .pdg td.hot .end{color:var(--red)}
+.pdg td.na{color:var(--mu);text-align:center}
