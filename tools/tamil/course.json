@@ -20,5 +20,23 @@
     "prefix": "ta",
     "nameRe": "tamil|தமிழ்|valluvar|pallavi"
   },
-  "migrate": "migrate.json"
+  "migrate": "migrate.json",
+  "extra": {
+    "label": "テルグ語",
+    "short": "テ",
+    "code": "te",
+    "scriptName": "テルグ文字",
+    "scriptRegex": "[\\u0C00-\\u0C7F\\u200C]",
+    "googleFont": "Noto+Sans+Telugu",
+    "boxTitle": "おまけ：テルグ語だと",
+    "state": "テルグ語の文は「タミル語×テルグ語」コースの組から引いています。機械検査済み・ネイティブ確認待ち。",
+    "voice": {
+      "codes": [
+        "te-in"
+      ],
+      "prefix": "te",
+      "nameRe": "telugu|తెలుగు",
+      "hint": "端末の設定の「テキスト読み上げ（音声合成）」で、テルグ語の音声データを足すと読めますの。"
+    }
+  }
 }

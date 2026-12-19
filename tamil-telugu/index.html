@@ -105,6 +105,17 @@ table.wide td,table.wide th{white-space:nowrap}
 .pdg td.hot{background:var(--redb)}
 .pdg td.hot .end{color:var(--red)}
 .pdg td.na{color:var(--mu);text-align:center}
+/* おまけの箱（course.json の extra）：閉じて置き、開くと主の言語の例文と extra の言語の行が並ぶ */
+.xb{border:1.5px dashed var(--ln);border-radius:14px;padding:6px 14px;margin:18px 0}
+.xb summary{cursor:pointer;font:500 15px "Zen Maru Gothic",sans-serif;color:var(--grn);padding:4px 0}
+.xb[open] summary{margin-bottom:4px}
+.xp{margin:10px 0 14px}.xp .ex{margin:6px 0}
+.xte{display:flex;gap:8px;align-items:flex-start;margin:2px 0 0 15px;padding:4px 8px;border-radius:10px;background:var(--grnb);cursor:pointer}
+.xte .bd{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:6px;padding:1px 6px;background:var(--bg);color:var(--grn);margin-top:7px}
+.xte .ed{font-family:var(--sf2),sans-serif}
+.xte.on{outline:2px solid var(--grn)}
+.xte:focus-visible{outline:2px solid var(--navy)}
+.xn{margin:8px 0}.xst{font-size:13px;color:var(--mu);margin:6px 0}.xs{font-size:13px;color:var(--red);margin:6px 0}
 
 header{padding-bottom:28px}
 nav.lessons{position:relative!important;top:auto;z-index:1;max-width:none;margin:0;padding:8px max(3vw,10px);background:var(--bg);border-bottom:1px solid var(--ln);gap:6px}
@@ -692,7 +703,7 @@ header{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 <div class="done-wrap"><button type="button" class="done" data-l="17">この課を終えましたわ</button></div><nav class="lnav" aria-label="前後の課"><a class="lp" href="#l16"><small>前の課</small>第16課　修飾・こと</a><a class="ln" href="#toc"><small>おしまい</small>目次へ</a></nav></div>
 <div class="pane prc" aria-label="例文"><div class="ptitle" hidden></div><div class="list"></div></div>
 </div></section></main>
-<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "へ・に", "title": "「〜へ・〜に」：一つの語尾が三役ですの", "parts": [{"p": 1, "title": "行き先「〜へ」：名詞＋-க்கு／-కి", "count": 8}, {"p": 2, "title": "時の「〜に」：明日・今日・〜時", "count": 5}, {"p": 3, "title": "人の「〜に」：受け取る人・感じる人", "count": 9}], "count": 22, "words": 0}, {"L": 1, "sid": "s1", "short": "で・ある", "title": "「〜で・〜にいる」：-la と -lō、そして「ある」ですの", "parts": [{"p": 1, "title": "場所の「〜で・〜に」：-ல／-లో", "count": 12}, {"p": 2, "title": "ある・いる・ない", "count": 10}], "count": 22, "words": 0}, {"L": 2, "sid": "s2", "short": "から・まで", "title": "「〜から・〜まで」：一語か、二語か", "parts": [{"p": 1, "title": "「〜から・〜まで」", "count": 14}], "count": 14, "words": 0}, {"L": 3, "sid": "s3", "short": "人の所・位置", "title": "人のところと位置：「持っている」は「手元にある」", "parts": [{"p": 1, "title": "人のところ「〜の手元に」：கிட்ட／దగ్గర", "count": 7}, {"p": 2, "title": "位置：近く・上", "count": 8}], "count": 15, "words": 0}, {"L": 4, "sid": "s4", "short": "の", "title": "「〜の」：テルグ語は「つなぎの形」がそのまま「の」", "parts": [{"p": 1, "title": "「〜の」：持ち主を前に", "count": 14}], "count": 14, "words": 0}, {"L": 5, "sid": "s5", "short": "を", "title": "「〜を」：人とはっきり指す物にだけ付けますの", "parts": [{"p": 1, "title": "「〜を」：人とはっきり指す物に付ける", "count": 14}], "count": 14, "words": 0}, {"L": 6, "sid": "s6", "short": "で・と・乗り物", "title": "道具・一緒に・乗り物：タミル語は二つ、テルグ語は一つ", "parts": [{"p": 1, "title": "道具・同伴・乗り物", "count": 13}], "count": 13, "words": 0}, {"L": 7, "sid": "s7", "short": "より・ために", "title": "「より・ために・について・せいで・以外」：後ろに置く語", "parts": [{"p": 1, "title": "「〜より」「〜のために」", "count": 10}, {"p": 2, "title": "「〜について」「〜のせいで」「〜以外」", "count": 7}], "count": 17, "words": 0}, {"L": 8, "sid": "s8", "short": "代名詞", "title": "代名詞：私・君・あなた・その方・私たち", "parts": [{"p": 1, "title": "代名詞：私・あなた・その方・私たち", "count": 15}], "count": 15, "words": 0}, {"L": 9, "sid": "s9", "short": "名詞文・疑問詞", "title": "「AはBです」と疑問詞：「ない」と「ではない」", "parts": [{"p": 1, "title": "「AはBです」・「AはBではない」", "count": 9}, {"p": 2, "title": "疑問詞：何・いくら・どれ・どこ・いつ・どう", "count": 10}], "count": 19, "words": 0}, {"L": 10, "sid": "s10", "short": "好き・できる", "title": "好き・欲しい・分かる・できる・したい", "parts": [{"p": 1, "title": "好き・欲しい・分かる：感じる人は「〜に」", "count": 13}, {"p": 2, "title": "できる・したい", "count": 6}], "count": 19, "words": 0}, {"L": 11, "sid": "s11", "short": "いま", "title": "動詞の形：語幹＋時＋人", "parts": [{"p": 1, "title": "いま・いつも：タミル語の現在、テルグ語の非過去", "count": 12}, {"p": 2, "title": "〜しているところ", "count": 5}], "count": 17, "words": 0}, {"L": 12, "sid": "s12", "short": "過去", "title": "過去：「〜しました」", "parts": [{"p": 1, "title": "過去：〜しました", "count": 17}], "count": 17, "words": 0}, {"L": 13, "sid": "s13", "short": "これから・しよう", "title": "これから・〜しましょう・〜してもいい？", "parts": [{"p": 1, "title": "これから・つもり", "count": 10}, {"p": 2, "title": "〜しましょう・〜してもいい？", "count": 7}], "count": 17, "words": 0}, {"L": 14, "sid": "s14", "short": "否定・命令", "title": "〜しない・〜して・〜しないで・〜してはいけない", "parts": [{"p": 1, "title": "〜しない・〜しなかった", "count": 9}, {"p": 2, "title": "〜して・〜しないで・〜してはいけない", "count": 11}], "count": 20, "words": 0}, {"L": 15, "sid": "s15", "short": "して・しに・ねば", "title": "〜して・〜しに・〜しなければ", "parts": [{"p": 1, "title": "〜して、〜しに", "count": 12}, {"p": 2, "title": "〜しなければ・〜してしまった", "count": 7}], "count": 19, "words": 0}, {"L": 16, "sid": "s16", "short": "修飾・こと", "title": "名詞を飾る文と「〜すること」", "parts": [{"p": 1, "title": "名詞を修飾する文", "count": 12}, {"p": 2, "title": "「〜すること」", "count": 5}], "count": 17, "words": 0}, {"L": 17, "sid": "s17", "short": "なら・と言う", "title": "「〜なら・〜でも・〜ので」と「〜と言う」：一周のまとめ", "parts": [{"p": 1, "title": "「〜なら」「〜でも」「〜ので」「〜の後・前」", "count": 8}, {"p": 2, "title": "「〜と言った・〜と思う」", "count": 8}], "count": 16, "words": 0}], "cfg": {"code": "ta", "label": "タミル語", "short": "タ", "launch": "tt", "storagePrefix": "tate:", "voice": {"codes": ["ta-in"], "prefix": "ta", "nameRe": "tamil|தமிழ்|valluvar|pallavi"}, "dir": null, "latin": null, "alt": null, "migrate": null, "pair": {"label": "テルグ語", "short": "テ", "code": "te", "voice": {"codes": ["te-in"], "prefix": "te", "nameRe": "telugu|తెలుగు", "hint": "端末の設定の「テキスト読み上げ（音声合成）」で、テルグ語の音声データを足すと読めますの。"}}}};</script>
+<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "へ・に", "title": "「〜へ・〜に」：一つの語尾が三役ですの", "parts": [{"p": 1, "title": "行き先「〜へ」：名詞＋-க்கு／-కి", "count": 8}, {"p": 2, "title": "時の「〜に」：明日・今日・〜時", "count": 5}, {"p": 3, "title": "人の「〜に」：受け取る人・感じる人", "count": 9}], "count": 22, "words": 0}, {"L": 1, "sid": "s1", "short": "で・ある", "title": "「〜で・〜にいる」：-la と -lō、そして「ある」ですの", "parts": [{"p": 1, "title": "場所の「〜で・〜に」：-ல／-లో", "count": 12}, {"p": 2, "title": "ある・いる・ない", "count": 10}], "count": 22, "words": 0}, {"L": 2, "sid": "s2", "short": "から・まで", "title": "「〜から・〜まで」：一語か、二語か", "parts": [{"p": 1, "title": "「〜から・〜まで」", "count": 14}], "count": 14, "words": 0}, {"L": 3, "sid": "s3", "short": "人の所・位置", "title": "人のところと位置：「持っている」は「手元にある」", "parts": [{"p": 1, "title": "人のところ「〜の手元に」：கிட்ட／దగ్గర", "count": 7}, {"p": 2, "title": "位置：近く・上", "count": 8}], "count": 15, "words": 0}, {"L": 4, "sid": "s4", "short": "の", "title": "「〜の」：テルグ語は「つなぎの形」がそのまま「の」", "parts": [{"p": 1, "title": "「〜の」：持ち主を前に", "count": 14}], "count": 14, "words": 0}, {"L": 5, "sid": "s5", "short": "を", "title": "「〜を」：人とはっきり指す物にだけ付けますの", "parts": [{"p": 1, "title": "「〜を」：人とはっきり指す物に付ける", "count": 14}], "count": 14, "words": 0}, {"L": 6, "sid": "s6", "short": "で・と・乗り物", "title": "道具・一緒に・乗り物：タミル語は二つ、テルグ語は一つ", "parts": [{"p": 1, "title": "道具・同伴・乗り物", "count": 13}], "count": 13, "words": 0}, {"L": 7, "sid": "s7", "short": "より・ために", "title": "「より・ために・について・せいで・以外」：後ろに置く語", "parts": [{"p": 1, "title": "「〜より」「〜のために」", "count": 10}, {"p": 2, "title": "「〜について」「〜のせいで」「〜以外」", "count": 7}], "count": 17, "words": 0}, {"L": 8, "sid": "s8", "short": "代名詞", "title": "代名詞：私・君・あなた・その方・私たち", "parts": [{"p": 1, "title": "代名詞：私・あなた・その方・私たち", "count": 15}], "count": 15, "words": 0}, {"L": 9, "sid": "s9", "short": "名詞文・疑問詞", "title": "「AはBです」と疑問詞：「ない」と「ではない」", "parts": [{"p": 1, "title": "「AはBです」・「AはBではない」", "count": 9}, {"p": 2, "title": "疑問詞：何・いくら・どれ・どこ・いつ・どう", "count": 10}], "count": 19, "words": 0}, {"L": 10, "sid": "s10", "short": "好き・できる", "title": "好き・欲しい・分かる・できる・したい", "parts": [{"p": 1, "title": "好き・欲しい・分かる：感じる人は「〜に」", "count": 13}, {"p": 2, "title": "できる・したい", "count": 6}], "count": 19, "words": 0}, {"L": 11, "sid": "s11", "short": "いま", "title": "動詞の形：語幹＋時＋人", "parts": [{"p": 1, "title": "いま・いつも：タミル語の現在、テルグ語の非過去", "count": 12}, {"p": 2, "title": "〜しているところ", "count": 5}], "count": 17, "words": 0}, {"L": 12, "sid": "s12", "short": "過去", "title": "過去：「〜しました」", "parts": [{"p": 1, "title": "過去：〜しました", "count": 17}], "count": 17, "words": 0}, {"L": 13, "sid": "s13", "short": "これから・しよう", "title": "これから・〜しましょう・〜してもいい？", "parts": [{"p": 1, "title": "これから・つもり", "count": 10}, {"p": 2, "title": "〜しましょう・〜してもいい？", "count": 7}], "count": 17, "words": 0}, {"L": 14, "sid": "s14", "short": "否定・命令", "title": "〜しない・〜して・〜しないで・〜してはいけない", "parts": [{"p": 1, "title": "〜しない・〜しなかった", "count": 9}, {"p": 2, "title": "〜して・〜しないで・〜してはいけない", "count": 11}], "count": 20, "words": 0}, {"L": 15, "sid": "s15", "short": "して・しに・ねば", "title": "〜して・〜しに・〜しなければ", "parts": [{"p": 1, "title": "〜して、〜しに", "count": 12}, {"p": 2, "title": "〜しなければ・〜してしまった", "count": 7}], "count": 19, "words": 0}, {"L": 16, "sid": "s16", "short": "修飾・こと", "title": "名詞を飾る文と「〜すること」", "parts": [{"p": 1, "title": "名詞を修飾する文", "count": 12}, {"p": 2, "title": "「〜すること」", "count": 5}], "count": 17, "words": 0}, {"L": 17, "sid": "s17", "short": "なら・と言う", "title": "「〜なら・〜でも・〜ので」と「〜と言う」：一周のまとめ", "parts": [{"p": 1, "title": "「〜なら」「〜でも」「〜ので」「〜の後・前」", "count": 8}, {"p": 2, "title": "「〜と言った・〜と思う」", "count": 8}], "count": 16, "words": 0}], "cfg": {"code": "ta", "label": "タミル語", "short": "タ", "launch": "tt", "storagePrefix": "tate:", "voice": {"codes": ["ta-in"], "prefix": "ta", "nameRe": "tamil|தமிழ்|valluvar|pallavi"}, "dir": null, "latin": null, "alt": null, "migrate": null, "pair": {"label": "テルグ語", "short": "テ", "code": "te", "voice": {"codes": ["te-in"], "prefix": "te", "nameRe": "telugu|తెలుగు", "hint": "端末の設定の「テキスト読み上げ（音声合成）」で、テルグ語の音声データを足すと読めますの。"}}, "extra": null}};</script>
 <script>{
 const M = window.META;
 const DATA_VERSION = '20261214-02';
@@ -740,6 +751,9 @@ const PAIR = !!C.pair;
 const A = C.alt || C.pair || null, AV = A ? A.voice : null;
 // The alt line is read only in its own voice unless the learner turns the fallback on (off by default, 2026-12-05).
 let voice2 = null, altFb = store.get('altFb', false);
+// A language shown only in the explanation's bonus boxes (course.json "extra"), read only in its own voice, never a stand-in.
+const XL = C.extra || null;
+let voice3 = null;
 try{ localStorage.setItem('tamil2-launcher-last-v1', C.launch || C.code); }catch(e){}
 
 // A voice belongs to a language by its language code (ms-MY, id-ID ...). The name is used only for a voice that
@@ -774,7 +788,7 @@ function status(){
   if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + (PAIR ? 'の段' : 'の行') + 'は読み上げません）。' + (AV.hint || '') : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
   s.classList.toggle('warn', !voice || !isOwnVoice(voice) || (!!A && (!voice2 || !isAltVoice(voice2))));
 }
-function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); status(); }
+function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); voice3 = XL && 'speechSynthesis' in window ? findVoice(XL.voice) : null; status(); }
 if('speechSynthesis' in window){
   updVoice();
   try{ speechSynthesis.addEventListener('voiceschanged', updVoice); }catch(e){ speechSynthesis.onvoiceschanged = updVoice; }
@@ -793,7 +807,7 @@ function speak(text, which){
   return new Promise(res => {
     if(!synth){ res(false); return; }
     updVoice();  // fresh voice objects: voices can arrive or change after the page opens
-    const use = which === 'alt' ? voice2 : voice;
+    const use = which === 'alt' ? voice2 : which === 'extra' ? voice3 : voice;
     if(!use){ flashWarn(which); res(false); return; }
     const go = () => {
       if(t !== token){ res(false); return; }  // another tap came in meanwhile
@@ -818,7 +832,7 @@ function flashWarn(which){
   t.textContent = 'この端末では' + (which === 'alt' && A ? A.label : C.label) + 'の音声が見つかりませんでしたの（目次ページに詳細）。';
   t.hidden = false; t.classList.add('warn');
 }
-function unmark(){ document.querySelectorAll('.cd2.on').forEach(e => e.classList.remove('on', 'alt-on')); }
+function unmark(){ document.querySelectorAll('.cd2.on, .xte.on').forEach(e => e.classList.remove('on', 'alt-on')); }
 function stop(){
   token++;
   // Interrupt only when something plays: a needless cancel() right before speak() can make PC browsers drop the next utterance.
@@ -1153,6 +1167,26 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
   const hb = $('optHi');
   if(hb){ hb.checked = hiFallback; hb.addEventListener('change', () => { hiFallback = hb.checked; store.set('hiFallback', hiFallback); updVoice(); }); }
 }
+// Bonus boxes: the extra language's line reads itself in that language's voice; without one, the box says so.
+document.querySelectorAll('.xte').forEach(el => {
+  const go = async () => {
+    const box = el.closest('.xb'), msg = box && box.querySelector('.xs');
+    if('speechSynthesis' in window) updVoice();
+    if(!voice3){
+      if(msg){ msg.textContent = 'この端末では' + XL.label + 'の声が見つかりませんでしたの。' + (XL.voice.hint || ''); msg.hidden = false; }
+      return;
+    }
+    if(msg) msg.hidden = true;
+    const ed = el.querySelector('.ed');
+    const p = speak(ed ? ed.textContent : '', 'extra');
+    const t = token;
+    el.classList.add('on');
+    await p;
+    if(t === token) el.classList.remove('on');
+  };
+  el.addEventListener('click', go);
+  el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+});
 $('fq').addEventListener('input', renderFind);
 $('fl').addEventListener('change', renderFind);
 // PC: ← → move between lessons (not while typing).

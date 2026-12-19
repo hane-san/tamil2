@@ -16,6 +16,8 @@
                             例文の "pair"（target・roman・katakana・gloss）を文字・ローマ字・カナの段としてカードに並べ、その言語の声で読む）
                       short（pair を使うコースの主の言語の略号。例 "タ"）
                       launch（選択画面の「前回はこちら」の印。既定は code。選択画面の data-lang と同じにする）
+                      extra（解説のおまけの箱「〜だと」だけに出す別の言語。{"label","short","code","scriptName","scriptRegex","googleFont","boxTitle","state","voice":{...}}。
+                             カードには出さない。箱の中のその言語の行だけを、その言語の声で読む（代わりの声では読まない）。content.py の xbox() で作る）
                       migrate（学習記録の移行表のファイル名。課を組み替えたコースで、前の保存キーの記録を一度だけ写す。
                                {"from": 前の保存キー, "lessons": [新しい課ごとに {旧課: 文の数}], "last": {旧課: 新しい課}}）
   content.py    解説本文 sec(...)、課の割り当て ORDER、ローマ字の補助表 MAN、目次の図 HERO
@@ -45,16 +47,19 @@ MISSING = set()
 PUNCT = punct(CFG)
 STRIP = "".join(PUNCT)
 PAIR = CFG.get("pair")
-# 現地文字（pair のあるコースは二つの言語の文字）
-SCRIPT_RE = "(?:" + CFG["scriptRegex"] + ("|" + PAIR["scriptRegex"] if PAIR else "") + ")"
+EXTRA = CFG.get("extra")
+assert not (PAIR and EXTRA), "a course has either a pair language or an extra one, not both"
+OTHER = PAIR or EXTRA  # 解説に出てくるもう一つの言語（その文字にもローマ字を添える）
+# 現地文字（pair・extra のあるコースは二つの言語の文字）
+SCRIPT_RE = "(?:" + CFG["scriptRegex"] + ("|" + OTHER["scriptRegex"] if OTHER else "") + ")"
 SCRIPT = re.compile(SCRIPT_RE)
-PAIR_SCRIPT = re.compile(PAIR["scriptRegex"]) if PAIR else None
+PAIR_SCRIPT = re.compile(OTHER["scriptRegex"]) if OTHER else None
 # 現地文字の語。強勢記号などの結合記号（U+0300–036F）は現地文字の直後なら語の一部とみなす。
 TOK = re.compile("-?" + SCRIPT_RE + "(?:" + SCRIPT_RE + "|[̀-ͯ])*")
 
 def lang_of(tok):
     """語の言語コード（pair の文字なら pair の言語）。"""
-    return PAIR["code"] if PAIR_SCRIPT and PAIR_SCRIPT.search(tok) else LANG
+    return OTHER["code"] if PAIR_SCRIPT and PAIR_SCRIPT.search(tok) else LANG
 
 def rom(tok):
     core = tok.strip(STRIP)
@@ -106,6 +111,21 @@ def ex(d, r, k, j, note="", alt="", pair=None):
         return f'<div class="ex exp2">{main}{other}<div class="ej">{E(j)}</div>{n}</div>'
     PROT.append(f'<div class="ed" lang="{LANG}"{DIR}>{E(d)}</div>')
     return f'<div class="ex">§P{len(PROT)-1}§{er}<div class="ek">{E(k)}</div><div class="ej">{E(j)}</div>{a}{n}</div>'
+def xbox(rows, note="", link=""):
+    """解説のおまけの箱（course.json の extra）。閉じた状態で置き、開くと主の言語の例文と extra の言語の同じ意味の文が並ぶ。
+    rows は (主の言語の例文の HTML（X() の結果）, extra の文字, ローマ字, カナ)。extra の行だけが、タップでその言語の声で読まれる。
+    読み上げる文は行の中の .ed の文字だけ（属性に現地文字を置くと fix() のローマ字付けが属性の中に入るため）。"""
+    assert EXTRA, "xbox needs course.json extra"
+    xl = EXTRA["code"]
+    body = []
+    for main_html, t, r, k in rows:
+        PROT.append(f'<div class="ed" lang="{xl}">{E(t)}</div>')
+        body.append(f'<div class="xp">{main_html}<div class="xte" role="button" tabindex="0"><span class="bd">{E(EXTRA["short"])}</span>'
+                    f'<div>§P{len(PROT)-1}§<div class="er">{E(r)}</div><div class="ek">{E(k)}</div></div></div></div>')
+    n = f'<div class="xn">{note}</div>' if note else ""
+    st = f'<p class="xst">{E(EXTRA["state"])}{link}</p>' if EXTRA.get("state") or link else ""
+    return f'<details class="xb"><summary>{E(EXTRA["boxTitle"])}</summary>{"".join(body)}{n}{st}<p class="xs" aria-live="polite" hidden></p></details>'
+
 def tbl(head, rows, cls=""):
     h = "".join(f"<th>{c}</th>" for c in head)
     b = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
@@ -297,9 +317,9 @@ NSENT = sum(1 for it in items if not it.get("word"))  # 題名の {N}：単語�
 FONT = CFG["googleFont"].replace("+", " ")
 # pair の言語の文字は、その言語のフォントで描く（カード・解説・単語帳・チップ）
 PAIR_CSS = ""
-if PAIR:
-    pl = PAIR["code"]
-    PAIR_CSS = (f':root{{--sf2:"{PAIR["googleFont"].replace("+", " ")}"}}\n'
+if OTHER:  # pair と extra の言語の文字も、その言語のフォントで
+    pl = OTHER["code"]
+    PAIR_CSS = (f':root{{--sf2:"{OTHER["googleFont"].replace("+", " ")}"}}\n'
                 f'.cd2 .tx[lang="{pl}"],.db0[lang="{pl}"],.ed[lang="{pl}"],.fwt[lang="{pl}"],.fst[lang="{pl}"],.chip [lang="{pl}"]{{font-family:var(--sf2),sans-serif}}\n')
 # 任意の romanFont：ローマ字の層（カードのローマ字・解説のローマ字・分解訳）を、重ねた発音記号を正しく描けるフォントで描く
 ROMAN_CSS = (f'.cd2 .ro,.rt,.cd2 .gl,.chip .tg{{font-family:"{CFG["romanFont"]}","Noto Sans JP",sans-serif}}\n') if CFG.get("romanFont") else ""
@@ -310,7 +330,8 @@ if MIGRATE:
     assert len(MIGRATE["lessons"]) == len(lessons), "the migration table needs one entry per lesson"
     assert MIGRATE["from"] != CFG["storagePrefix"], "migration must come from a different storage prefix"
 meta = {"lessons": lessons, "cfg": {**{k: CFG.get(k) for k in ("code", "label", "short", "launch", "storagePrefix", "voice", "dir", "latin")}, "alt": ALT, "migrate": MIGRATE,
-                                    "pair": {k: PAIR.get(k) for k in ("label", "short", "code", "voice")} if PAIR else None}}
+                                    "pair": {k: PAIR.get(k) for k in ("label", "short", "code", "voice")} if PAIR else None,
+                                    "extra": {k: EXTRA.get(k) for k in ("label", "short", "code", "voice")} if EXTRA else None}}
 page = f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{CFG['title'].replace('{N}', str(NSENT))}｜tamil2</title>
@@ -319,7 +340,7 @@ page = f"""<!DOCTYPE html>
 <link rel="apple-touch-icon" href="../app-icon.png">
 <link rel="manifest" href="../{CFG['manifest']}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family={CFG['googleFont']}:wght@400;500{f"&family={PAIR['googleFont']}:wght@400;500" if PAIR else ""}&family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family={CFG['googleFont']}:wght@400;500{f"&family={OTHER['googleFont']}:wght@400;500" if OTHER else ""}&family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body id="top">
 <header><div class="hw"><p class="kick"><a href="../?v={CFG['launcherVersion']}" style="color:inherit">← 言語を選ぶ</a>　歌と文法で学ぶ語学</p><h1>{CFG['label']}<br>{CFG['subtitle'].replace('{N}', str(NSENT))}</h1><p class="sub">全{len(lessons)}課。1課ずつ、解説を読みながら同じ画面で例文を聴いて口に出す。わたくしが毎日ご一緒いたしますわ。</p></div></header>
 {READ}

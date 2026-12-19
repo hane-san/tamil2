@@ -104,6 +104,17 @@ table.wide td,table.wide th{white-space:nowrap}
 .pdg td.hot{background:var(--redb)}
 .pdg td.hot .end{color:var(--red)}
 .pdg td.na{color:var(--mu);text-align:center}
+/* おまけの箱（course.json の extra）：閉じて置き、開くと主の言語の例文と extra の言語の行が並ぶ */
+.xb{border:1.5px dashed var(--ln);border-radius:14px;padding:6px 14px;margin:18px 0}
+.xb summary{cursor:pointer;font:500 15px "Zen Maru Gothic",sans-serif;color:var(--grn);padding:4px 0}
+.xb[open] summary{margin-bottom:4px}
+.xp{margin:10px 0 14px}.xp .ex{margin:6px 0}
+.xte{display:flex;gap:8px;align-items:flex-start;margin:2px 0 0 15px;padding:4px 8px;border-radius:10px;background:var(--grnb);cursor:pointer}
+.xte .bd{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:6px;padding:1px 6px;background:var(--bg);color:var(--grn);margin-top:7px}
+.xte .ed{font-family:var(--sf2),sans-serif}
+.xte.on{outline:2px solid var(--grn)}
+.xte:focus-visible{outline:2px solid var(--navy)}
+.xn{margin:8px 0}.xst{font-size:13px;color:var(--mu);margin:6px 0}.xs{font-size:13px;color:var(--red);margin:6px 0}
 
 header{padding-bottom:28px}
 nav.lessons{position:relative!important;top:auto;z-index:1;max-width:none;margin:0;padding:8px max(3vw,10px);background:var(--bg);border-bottom:1px solid var(--ln);gap:6px}
@@ -602,7 +613,7 @@ header{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 <div class="done-wrap"><button type="button" class="done" data-l="17">この課を終えましたわ</button></div><nav class="lnav" aria-label="前後の課"><a class="lp" href="#l16"><small>前の課</small>第16課　<span class="dv"><span class="db0" lang="ru">кото́рый</span><span class="rt" lang="ru-Latn">kotóryj</span></span></a><a class="ln" href="#toc"><small>おしまい</small>目次へ</a></nav></div>
 <div class="pane prc" aria-label="例文"><div class="ptitle" hidden></div><div class="list"></div></div>
 </div></section></main>
-<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "発音", "title": "文字・発音・強勢：音を決めるのは強勢ですの", "parts": [{"p": 1, "title": "文字・発音・強勢", "count": 20}, {"p": 2, "title": "強勢と発音のドリル（4級 文法Ⅰ・Ⅱ）", "count": 20}], "count": 40, "words": 0}, {"L": 1, "sid": "s1", "short": "名詞の性", "title": "「これは〜です」と名詞の性", "parts": [{"p": 1, "title": "「これは〜です」と名詞の性（он・она́・оно́）", "count": 20}, {"p": 2, "title": "所有代名詞 мой・моя́・моё", "count": 20}], "count": 40, "words": 0}, {"L": 2, "sid": "s2", "short": "複数", "title": "名詞の複数主格と強勢の移動", "parts": [{"p": 1, "title": "名詞の複数主格と強勢の移動", "count": 20}], "count": 20, "words": 0}, {"L": 3, "sid": "s3", "short": "現在形", "title": "動詞の現在：二つの変化", "parts": [{"p": 1, "title": "動詞の現在：第1変化（-ешь型）", "count": 20}, {"p": 2, "title": "動詞の現在：第2変化（-ишь型）", "count": 20}, {"p": 3, "title": "хоте́ть・мочь と頻出の副詞", "count": 20}], "count": 60, "words": 0}, {"L": 4, "sid": "s4", "short": "前置格", "title": "前置格：「どこで」と「何について」", "parts": [{"p": 1, "title": "前置格：場所（в・на）", "count": 20}, {"p": 2, "title": "前置格：話題（о）と人称代名詞", "count": 20}], "count": 40, "words": 0}, {"L": 5, "sid": "s5", "short": "対格", "title": "対格：目的語の形", "parts": [{"p": 1, "title": "対格：もの（不活動体）", "count": 20}, {"p": 2, "title": "対格：人（活動体）と人称代名詞", "count": 20}], "count": 40, "words": 0}, {"L": 6, "sid": "s6", "short": "過去形", "title": "過去形：性と数で変わる", "parts": [{"p": 1, "title": "過去形：性と数で変わる", "count": 20}, {"p": 2, "title": "быть の過去「〜にいた」", "count": 20}], "count": 40, "words": 0}, {"L": 7, "sid": "s7", "short": "生格", "title": "生格：「ない」「〜の」「たくさんの」", "parts": [{"p": 1, "title": "生格：「ない」と「〜を持っている」", "count": 20}, {"p": 2, "title": "生格：「〜の」と量（мно́го・ма́ло）", "count": 20}, {"p": 3, "title": "生格を取る前置詞と「ни-」の否定", "count": 20}], "count": 60, "words": 0}, {"L": 8, "sid": "s8", "short": "与格", "title": "与格：「〜に」「〜にとって」", "parts": [{"p": 1, "title": "与格：「〜にとって」好き・必要・気分", "count": 20}, {"p": 2, "title": "与格：「〜に」電話する・手伝う・あげる", "count": 20}], "count": 40, "words": 0}, {"L": 9, "sid": "s9", "short": "造格", "title": "造格：「〜と」「〜として」「〜に（時）」", "parts": [{"p": 1, "title": "造格：「〜と一緒に」（с）", "count": 20}, {"p": 2, "title": "造格：職業「〜として」と時の副詞", "count": 20}], "count": 40, "words": 0}, {"L": 10, "sid": "s10", "short": "形容詞・未来", "title": "形容詞の一致と未来（4級の総まとめ）", "parts": [{"p": 1, "title": "形容詞の一致（単数）", "count": 20}, {"p": 2, "title": "未来：бу́ду ＋ 不定形（4級の総まとめ）", "count": 20}], "count": 40, "words": 0}, {"L": 11, "sid": "s11", "short": "体", "title": "体：不完了体と完了体", "parts": [{"p": 1, "title": "体：過去の不完了体と完了体", "count": 20}, {"p": 2, "title": "体：完了体の未来", "count": 20}], "count": 40, "words": 0}, {"L": 12, "sid": "s12", "short": "移動", "title": "移動の動詞：行く・通う", "parts": [{"p": 1, "title": "移動の動詞：идти́・ходи́ть（歩いて行く）", "count": 20}, {"p": 2, "title": "移動の動詞：е́хать・е́здить（乗り物で行く）", "count": 20}, {"p": 3, "title": "移動の動詞：走る・飛ぶ・泳ぐ・運ぶ・連れて行く（3級の8組）", "count": 20}], "count": 60, "words": 0}, {"L": 13, "sid": "s13", "short": "複数の格", "title": "複数の格変化", "parts": [{"p": 1, "title": "複数の格：生格と前置格", "count": 20}, {"p": 2, "title": "複数の格：与格・造格・対格（活動体）と形容詞", "count": 20}, {"p": 3, "title": "весь・свой・э́тот・тот・тако́й", "count": 20}], "count": 60, "words": 0}, {"L": 14, "sid": "s14", "short": "数詞", "title": "数詞：数で名詞の形が変わる", "parts": [{"p": 1, "title": "数詞：1・2〜4・5以上と順序数詞", "count": 20}, {"p": 2, "title": "値段・時間・期間", "count": 20}], "count": 40, "words": 0}, {"L": 15, "sid": "s15", "short": "比較", "title": "比較級と最上級", "parts": [{"p": 1, "title": "比較級と最上級", "count": 20}], "count": 20, "words": 0}, {"L": 16, "sid": "s16", "short": "кото́рый", "title": "関係代名詞 кото́рый", "parts": [{"p": 1, "title": "関係代名詞 кото́рый", "count": 20}], "count": 20, "words": 0}, {"L": 17, "sid": "s17", "short": "命令・まとめ", "title": "命令形の入口と総まとめ（3級）", "parts": [{"p": 1, "title": "命令形の入口と総まとめ", "count": 20}, {"p": 2, "title": "つなぐ言葉とよく使う語（総まとめ）", "count": 20}], "count": 40, "words": 0}], "cfg": {"code": "ru", "label": "ロシア語", "short": null, "launch": null, "storagePrefix": "ru600:", "voice": {"codes": ["ru-ru"], "prefix": "ru", "nameRe": "russian|русский|milena|yuri|katya"}, "dir": null, "latin": null, "alt": null, "migrate": null, "pair": null}};</script>
+<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "発音", "title": "文字・発音・強勢：音を決めるのは強勢ですの", "parts": [{"p": 1, "title": "文字・発音・強勢", "count": 20}, {"p": 2, "title": "強勢と発音のドリル（4級 文法Ⅰ・Ⅱ）", "count": 20}], "count": 40, "words": 0}, {"L": 1, "sid": "s1", "short": "名詞の性", "title": "「これは〜です」と名詞の性", "parts": [{"p": 1, "title": "「これは〜です」と名詞の性（он・она́・оно́）", "count": 20}, {"p": 2, "title": "所有代名詞 мой・моя́・моё", "count": 20}], "count": 40, "words": 0}, {"L": 2, "sid": "s2", "short": "複数", "title": "名詞の複数主格と強勢の移動", "parts": [{"p": 1, "title": "名詞の複数主格と強勢の移動", "count": 20}], "count": 20, "words": 0}, {"L": 3, "sid": "s3", "short": "現在形", "title": "動詞の現在：二つの変化", "parts": [{"p": 1, "title": "動詞の現在：第1変化（-ешь型）", "count": 20}, {"p": 2, "title": "動詞の現在：第2変化（-ишь型）", "count": 20}, {"p": 3, "title": "хоте́ть・мочь と頻出の副詞", "count": 20}], "count": 60, "words": 0}, {"L": 4, "sid": "s4", "short": "前置格", "title": "前置格：「どこで」と「何について」", "parts": [{"p": 1, "title": "前置格：場所（в・на）", "count": 20}, {"p": 2, "title": "前置格：話題（о）と人称代名詞", "count": 20}], "count": 40, "words": 0}, {"L": 5, "sid": "s5", "short": "対格", "title": "対格：目的語の形", "parts": [{"p": 1, "title": "対格：もの（不活動体）", "count": 20}, {"p": 2, "title": "対格：人（活動体）と人称代名詞", "count": 20}], "count": 40, "words": 0}, {"L": 6, "sid": "s6", "short": "過去形", "title": "過去形：性と数で変わる", "parts": [{"p": 1, "title": "過去形：性と数で変わる", "count": 20}, {"p": 2, "title": "быть の過去「〜にいた」", "count": 20}], "count": 40, "words": 0}, {"L": 7, "sid": "s7", "short": "生格", "title": "生格：「ない」「〜の」「たくさんの」", "parts": [{"p": 1, "title": "生格：「ない」と「〜を持っている」", "count": 20}, {"p": 2, "title": "生格：「〜の」と量（мно́го・ма́ло）", "count": 20}, {"p": 3, "title": "生格を取る前置詞と「ни-」の否定", "count": 20}], "count": 60, "words": 0}, {"L": 8, "sid": "s8", "short": "与格", "title": "与格：「〜に」「〜にとって」", "parts": [{"p": 1, "title": "与格：「〜にとって」好き・必要・気分", "count": 20}, {"p": 2, "title": "与格：「〜に」電話する・手伝う・あげる", "count": 20}], "count": 40, "words": 0}, {"L": 9, "sid": "s9", "short": "造格", "title": "造格：「〜と」「〜として」「〜に（時）」", "parts": [{"p": 1, "title": "造格：「〜と一緒に」（с）", "count": 20}, {"p": 2, "title": "造格：職業「〜として」と時の副詞", "count": 20}], "count": 40, "words": 0}, {"L": 10, "sid": "s10", "short": "形容詞・未来", "title": "形容詞の一致と未来（4級の総まとめ）", "parts": [{"p": 1, "title": "形容詞の一致（単数）", "count": 20}, {"p": 2, "title": "未来：бу́ду ＋ 不定形（4級の総まとめ）", "count": 20}], "count": 40, "words": 0}, {"L": 11, "sid": "s11", "short": "体", "title": "体：不完了体と完了体", "parts": [{"p": 1, "title": "体：過去の不完了体と完了体", "count": 20}, {"p": 2, "title": "体：完了体の未来", "count": 20}], "count": 40, "words": 0}, {"L": 12, "sid": "s12", "short": "移動", "title": "移動の動詞：行く・通う", "parts": [{"p": 1, "title": "移動の動詞：идти́・ходи́ть（歩いて行く）", "count": 20}, {"p": 2, "title": "移動の動詞：е́хать・е́здить（乗り物で行く）", "count": 20}, {"p": 3, "title": "移動の動詞：走る・飛ぶ・泳ぐ・運ぶ・連れて行く（3級の8組）", "count": 20}], "count": 60, "words": 0}, {"L": 13, "sid": "s13", "short": "複数の格", "title": "複数の格変化", "parts": [{"p": 1, "title": "複数の格：生格と前置格", "count": 20}, {"p": 2, "title": "複数の格：与格・造格・対格（活動体）と形容詞", "count": 20}, {"p": 3, "title": "весь・свой・э́тот・тот・тако́й", "count": 20}], "count": 60, "words": 0}, {"L": 14, "sid": "s14", "short": "数詞", "title": "数詞：数で名詞の形が変わる", "parts": [{"p": 1, "title": "数詞：1・2〜4・5以上と順序数詞", "count": 20}, {"p": 2, "title": "値段・時間・期間", "count": 20}], "count": 40, "words": 0}, {"L": 15, "sid": "s15", "short": "比較", "title": "比較級と最上級", "parts": [{"p": 1, "title": "比較級と最上級", "count": 20}], "count": 20, "words": 0}, {"L": 16, "sid": "s16", "short": "кото́рый", "title": "関係代名詞 кото́рый", "parts": [{"p": 1, "title": "関係代名詞 кото́рый", "count": 20}], "count": 20, "words": 0}, {"L": 17, "sid": "s17", "short": "命令・まとめ", "title": "命令形の入口と総まとめ（3級）", "parts": [{"p": 1, "title": "命令形の入口と総まとめ", "count": 20}, {"p": 2, "title": "つなぐ言葉とよく使う語（総まとめ）", "count": 20}], "count": 40, "words": 0}], "cfg": {"code": "ru", "label": "ロシア語", "short": null, "launch": null, "storagePrefix": "ru600:", "voice": {"codes": ["ru-ru"], "prefix": "ru", "nameRe": "russian|русский|milena|yuri|katya"}, "dir": null, "latin": null, "alt": null, "migrate": null, "pair": null, "extra": null}};</script>
 <script>{
 const M = window.META;
 const DATA_VERSION = '20261205-01';
@@ -650,6 +661,9 @@ const PAIR = !!C.pair;
 const A = C.alt || C.pair || null, AV = A ? A.voice : null;
 // The alt line is read only in its own voice unless the learner turns the fallback on (off by default, 2026-12-05).
 let voice2 = null, altFb = store.get('altFb', false);
+// A language shown only in the explanation's bonus boxes (course.json "extra"), read only in its own voice, never a stand-in.
+const XL = C.extra || null;
+let voice3 = null;
 try{ localStorage.setItem('tamil2-launcher-last-v1', C.launch || C.code); }catch(e){}
 
 // A voice belongs to a language by its language code (ms-MY, id-ID ...). The name is used only for a voice that
@@ -684,7 +698,7 @@ function status(){
   if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + (PAIR ? 'の段' : 'の行') + 'は読み上げません）。' + (AV.hint || '') : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
   s.classList.toggle('warn', !voice || !isOwnVoice(voice) || (!!A && (!voice2 || !isAltVoice(voice2))));
 }
-function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); status(); }
+function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); voice3 = XL && 'speechSynthesis' in window ? findVoice(XL.voice) : null; status(); }
 if('speechSynthesis' in window){
   updVoice();
   try{ speechSynthesis.addEventListener('voiceschanged', updVoice); }catch(e){ speechSynthesis.onvoiceschanged = updVoice; }
@@ -703,7 +717,7 @@ function speak(text, which){
   return new Promise(res => {
     if(!synth){ res(false); return; }
     updVoice();  // fresh voice objects: voices can arrive or change after the page opens
-    const use = which === 'alt' ? voice2 : voice;
+    const use = which === 'alt' ? voice2 : which === 'extra' ? voice3 : voice;
     if(!use){ flashWarn(which); res(false); return; }
     const go = () => {
       if(t !== token){ res(false); return; }  // another tap came in meanwhile
@@ -728,7 +742,7 @@ function flashWarn(which){
   t.textContent = 'この端末では' + (which === 'alt' && A ? A.label : C.label) + 'の音声が見つかりませんでしたの（目次ページに詳細）。';
   t.hidden = false; t.classList.add('warn');
 }
-function unmark(){ document.querySelectorAll('.cd2.on').forEach(e => e.classList.remove('on', 'alt-on')); }
+function unmark(){ document.querySelectorAll('.cd2.on, .xte.on').forEach(e => e.classList.remove('on', 'alt-on')); }
 function stop(){
   token++;
   // Interrupt only when something plays: a needless cancel() right before speak() can make PC browsers drop the next utterance.
@@ -1063,6 +1077,26 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
   const hb = $('optHi');
   if(hb){ hb.checked = hiFallback; hb.addEventListener('change', () => { hiFallback = hb.checked; store.set('hiFallback', hiFallback); updVoice(); }); }
 }
+// Bonus boxes: the extra language's line reads itself in that language's voice; without one, the box says so.
+document.querySelectorAll('.xte').forEach(el => {
+  const go = async () => {
+    const box = el.closest('.xb'), msg = box && box.querySelector('.xs');
+    if('speechSynthesis' in window) updVoice();
+    if(!voice3){
+      if(msg){ msg.textContent = 'この端末では' + XL.label + 'の声が見つかりませんでしたの。' + (XL.voice.hint || ''); msg.hidden = false; }
+      return;
+    }
+    if(msg) msg.hidden = true;
+    const ed = el.querySelector('.ed');
+    const p = speak(ed ? ed.textContent : '', 'extra');
+    const t = token;
+    el.classList.add('on');
+    await p;
+    if(t === token) el.classList.remove('on');
+  };
+  el.addEventListener('click', go);
+  el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+});
 $('fq').addEventListener('input', renderFind);
 $('fl').addEventListener('change', renderFind);
 // PC: ← → move between lessons (not while typing).

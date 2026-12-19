@@ -45,6 +45,9 @@ const PAIR = !!C.pair;
 const A = C.alt || C.pair || null, AV = A ? A.voice : null;
 // The alt line is read only in its own voice unless the learner turns the fallback on (off by default, 2026-12-05).
 let voice2 = null, altFb = store.get('altFb', false);
+// A language shown only in the explanation's bonus boxes (course.json "extra"), read only in its own voice, never a stand-in.
+const XL = C.extra || null;
+let voice3 = null;
 try{ localStorage.setItem('tamil2-launcher-last-v1', C.launch || C.code); }catch(e){}
 
 // A voice belongs to a language by its language code (ms-MY, id-ID ...). The name is used only for a voice that
@@ -79,7 +82,7 @@ function status(){
   if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + (PAIR ? 'の段' : 'の行') + 'は読み上げません）。' + (AV.hint || '') : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
   s.classList.toggle('warn', !voice || !isOwnVoice(voice) || (!!A && (!voice2 || !isAltVoice(voice2))));
 }
-function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); status(); }
+function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); voice3 = XL && 'speechSynthesis' in window ? findVoice(XL.voice) : null; status(); }
 if('speechSynthesis' in window){
   updVoice();
   try{ speechSynthesis.addEventListener('voiceschanged', updVoice); }catch(e){ speechSynthesis.onvoiceschanged = updVoice; }
@@ -98,7 +101,7 @@ function speak(text, which){
   return new Promise(res => {
     if(!synth){ res(false); return; }
     updVoice();  // fresh voice objects: voices can arrive or change after the page opens
-    const use = which === 'alt' ? voice2 : voice;
+    const use = which === 'alt' ? voice2 : which === 'extra' ? voice3 : voice;
     if(!use){ flashWarn(which); res(false); return; }
     const go = () => {
       if(t !== token){ res(false); return; }  // another tap came in meanwhile
@@ -123,7 +126,7 @@ function flashWarn(which){
   t.textContent = 'この端末では' + (which === 'alt' && A ? A.label : C.label) + 'の音声が見つかりませんでしたの（目次ページに詳細）。';
   t.hidden = false; t.classList.add('warn');
 }
-function unmark(){ document.querySelectorAll('.cd2.on').forEach(e => e.classList.remove('on', 'alt-on')); }
+function unmark(){ document.querySelectorAll('.cd2.on, .xte.on').forEach(e => e.classList.remove('on', 'alt-on')); }
 function stop(){
   token++;
   // Interrupt only when something plays: a needless cancel() right before speak() can make PC browsers drop the next utterance.
@@ -458,6 +461,26 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
   const hb = $('optHi');
   if(hb){ hb.checked = hiFallback; hb.addEventListener('change', () => { hiFallback = hb.checked; store.set('hiFallback', hiFallback); updVoice(); }); }
 }
+// Bonus boxes: the extra language's line reads itself in that language's voice; without one, the box says so.
+document.querySelectorAll('.xte').forEach(el => {
+  const go = async () => {
+    const box = el.closest('.xb'), msg = box && box.querySelector('.xs');
+    if('speechSynthesis' in window) updVoice();
+    if(!voice3){
+      if(msg){ msg.textContent = 'この端末では' + XL.label + 'の声が見つかりませんでしたの。' + (XL.voice.hint || ''); msg.hidden = false; }
+      return;
+    }
+    if(msg) msg.hidden = true;
+    const ed = el.querySelector('.ed');
+    const p = speak(ed ? ed.textContent : '', 'extra');
+    const t = token;
+    el.classList.add('on');
+    await p;
+    if(t === token) el.classList.remove('on');
+  };
+  el.addEventListener('click', go);
+  el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+});
 $('fq').addEventListener('input', renderFind);
 $('fl').addEventListener('change', renderFind);
 // PC: ← → move between lessons (not while typing).

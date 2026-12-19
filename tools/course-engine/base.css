@@ -93,3 +93,14 @@ table.wide td,table.wide th{white-space:nowrap}
 .pdg td.hot{background:var(--redb)}
 .pdg td.hot .end{color:var(--red)}
 .pdg td.na{color:var(--mu);text-align:center}
+/* おまけの箱（course.json の extra）：閉じて置き、開くと主の言語の例文と extra の言語の行が並ぶ */
+.xb{border:1.5px dashed var(--ln);border-radius:14px;padding:6px 14px;margin:18px 0}
+.xb summary{cursor:pointer;font:500 15px "Zen Maru Gothic",sans-serif;color:var(--grn);padding:4px 0}
+.xb[open] summary{margin-bottom:4px}
+.xp{margin:10px 0 14px}.xp .ex{margin:6px 0}
+.xte{display:flex;gap:8px;align-items:flex-start;margin:2px 0 0 15px;padding:4px 8px;border-radius:10px;background:var(--grnb);cursor:pointer}
+.xte .bd{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:6px;padding:1px 6px;background:var(--bg);color:var(--grn);margin-top:7px}
+.xte .ed{font-family:var(--sf2),sans-serif}
+.xte.on{outline:2px solid var(--grn)}
+.xte:focus-visible{outline:2px solid var(--navy)}
+.xn{margin:8px 0}.xst{font-size:13px;color:var(--mu);margin:6px 0}.xs{font-size:13px;color:var(--red);margin:6px 0}

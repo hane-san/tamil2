@@ -105,8 +105,60 @@ for (const [id, chs] of rules) for (const L of chs) {
   assert(doc.querySelector(`#l${L} a[href="../songs/rules.html#r-${id}"]`), `lesson ${L} must link the song rule ${id}`);
 }
 
+// 7. Bonus boxes 「テルグ語だと」 (course.json extra): one closed box in each of lessons 1–15, this lesson's own
+//    sentences only, Telugu lines taken unchanged from the Tamil–Telugu course, and no Telugu anywhere else.
+const TE = /[\u0C00-\u0C7F]/;
+const ttItems = new Map(JSON.parse(read("tools/tamil-telugu/items.json")).map(it => [it.target, it.pair]));
+const ttLesson = new Map(JSON.parse(read("tamil-telugu/cards.json")).map(c => [c.t, c.L]));
+const ttLessons = new Set(ttLesson.values());
+assert(cfg.extra && cfg.extra.code === "te" && cfg.extra.voice && cfg.extra.voice.codes.includes("te-in"), "course.json must declare Telugu as the extra language with its own voice");
+let boxRows = 0;
+for (const sec of doc.querySelectorAll("section.lesson")) {
+  const L = Number(sec.dataset.l);
+  const boxes = sec.querySelectorAll("details.xb");
+  assert(boxes.length === (L === 0 ? 0 : 1), `lesson ${L} must have ${L === 0 ? "no" : "one"} Telugu bonus box; got ${boxes.length}`);
+  if (!boxes.length) continue;
+  const box = boxes[0];
+  assert(!box.open && box.querySelector("summary")?.textContent.trim() === cfg.extra.boxTitle, `lesson ${L}: the box starts closed under its title`);
+  const rows = box.querySelectorAll(".xp");
+  assert(rows.length >= 2 && rows.length <= 3, `lesson ${L}: the box holds two or three pairs; got ${rows.length}`);
+  const tt = new Set();
+  for (const row of rows) {
+    boxRows += 1;
+    const ta = row.querySelector(".ex .ed")?.textContent.trim();
+    const te = row.querySelector(".xte .ed[lang=te]");
+    assert(ta && lessonOf.get(ta) === L, `lesson ${L}: the box may only use this lesson's sentences; got ${ta} (lesson ${lessonOf.get(ta)})`);
+    const pair = ttItems.get(ta);
+    assert(pair && te, `lesson ${L}: ${ta} must have its pair in the Tamil–Telugu course`);
+    if (!pair || !te) continue;
+    tt.add(ttLesson.get(ta));
+    const xte = te.closest(".xte");
+    assert(te.textContent.trim() === pair.target && xte.querySelector(".er")?.textContent.trim() === pair.roman && xte.querySelector(".ek")?.textContent.trim() === pair.katakana,
+      `lesson ${L}: the Telugu line for ${ta} must be the pair course's own (script, roman, kana)`);
+    assert(xte.getAttribute("role") === "button" && xte.getAttribute("tabindex") === "0", `lesson ${L}: the Telugu line is a button`);
+  }
+  const st = box.querySelector(".xst");
+  assert(st && st.textContent.includes("ネイティブ確認待ち") && !/ネイティブ確認済み/.test(box.textContent), `lesson ${L}: the box states its check status`);
+  const link = st && st.querySelector('a[href^="../tamil-telugu/"]');
+  const n = link ? Number((link.getAttribute("href").match(/#l(\d+)$/) || [])[1]) : NaN;
+  assert(link && link.getAttribute("href") === `../tamil-telugu/?v=${cfg.launcherVersion}#l${n}` && ttLessons.has(n) && tt.has(n),
+    `lesson ${L}: the box links a Tamil–Telugu lesson that holds one of its sentences; got ${link && link.getAttribute("href")}`);
+  assert(box.querySelector(".xs[hidden]"), `lesson ${L}: the no-voice message starts hidden`);
+}
+assert(boxRows >= 30, `the bonus boxes must hold the pairs; got ${boxRows}`);
+// Telugu stays inside the boxes: not in the cards, the word list, the lesson titles or any attribute.
+assert(!cards.some(c => TE.test(JSON.stringify(c))) && !items.some(it => TE.test(JSON.stringify(it))), "the Tamil cards and items must hold no Telugu");
+const outside = [...doc.querySelectorAll("section.lesson *")].filter(el => !el.closest("details.xb") && !el.children.length && TE.test(el.textContent));
+assert(outside.length === 0, `Telugu may appear only inside the bonus boxes; found ${outside.slice(0, 3).map(e => e.textContent).join(" | ")}`);
+assert(![...doc.querySelectorAll("*")].some(el => [...el.attributes].some(a => TE.test(a.value))), "no attribute may carry Telugu script (the romaniser would break it)");
+for (const c of ["nepali", "russian", "indonesian", "tamil-telugu"]) {
+  const other = read(`${c}/index.html`);
+  assert(!/class="xb"|class="xte"/.test(other), `${c} must not get bonus boxes`);
+  assert(!JSON.parse(read(`tools/${c}/course.json`)).extra, `${c} has no extra language`);
+}
+
 // 6. Learning record: copied once from tagr: to tagr2:, old keys untouched.
-function boot(storage) {
+function boot(storage, voices = [], spoken = []) {
   const errors = [];
   const vc = new VirtualConsole();
   vc.on("jsdomError", e => errors.push(e.message));
@@ -116,7 +168,7 @@ function boot(storage) {
     w.scrollTo = () => {};
     w.matchMedia = () => ({ matches: false });
     w.fetch = async () => ({ ok: true, json: async () => cards });
-    w.speechSynthesis = { getVoices: () => [], speak() {}, cancel() {}, speaking: false, pending: false, addEventListener() {} };
+    w.speechSynthesis = { getVoices: () => voices, speak(u) { spoken.push(u); setTimeout(() => u.onend && u.onend(), 0); }, cancel() {}, speaking: false, pending: false, addEventListener() {} };
     w.SpeechSynthesisUtterance = function (t) { this.text = t; };
   } });
   return { w: d.window, errors };
@@ -160,6 +212,30 @@ const expectDone = oldDone => {
   a = boot({ "tagr:done": "{broken" });
   await wait(50);
   assert(a.w.localStorage.getItem("tagr:done") === "{broken" && a.errors.length === 0, "an unreadable former record must stay as it is and not break the page");
+  // 7b. Tapping a Telugu line reads it in a Telugu voice only; with no Telugu voice the box says so and stays silent.
+  const taV = { lang: "ta-IN", name: "Tamil" }, teV = { lang: "te-IN", name: "Telugu" };
+  let spoken = [];
+  a = boot({}, [taV, teV], spoken);
+  await wait(50);
+  const xte = a.w.document.querySelector("#l2 .xte");
+  xte.dispatchEvent(new a.w.MouseEvent("click", { bubbles: true }));
+  await wait(250);
+  assert(spoken.length === 1 && spoken[0].text === xte.querySelector(".ed").textContent && spoken[0].voice === teV && spoken[0].lang === "te-IN",
+    `a Telugu line must be read once in the Telugu voice; got ${spoken.map(u => `${u.text}/${u.lang}`).join(", ")}`);
+  assert(a.w.document.querySelector("#l2 .xs").hidden, "with a Telugu voice the box shows no warning");
+  const before = spoken.length;
+  xte.dispatchEvent(new a.w.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  await wait(250);
+  assert(spoken.length === before + 1 && spoken.at(-1).lang === "te-IN", "Enter on a Telugu line reads it as well");
+  assert(a.errors.length === 0, `the page must run the boxes without errors: ${a.errors.join(" | ")}`);
+  spoken = [];
+  a = boot({}, [taV], spoken);
+  await wait(50);
+  a.w.document.querySelector("#l2 .xte").dispatchEvent(new a.w.MouseEvent("click", { bubbles: true }));
+  await wait(250);
+  const xs = a.w.document.querySelector("#l2 .xs");
+  assert(spoken.length === 0, "without a Telugu voice nothing is read (never in the Tamil voice)");
+  assert(!xs.hidden && xs.textContent.includes("テルグ語の声が見つかりませんでした") && xs.textContent.includes(cfg.extra.voice.hint), "without a Telugu voice the box says so, with the hint");
   if (failures.length) { console.error(failures.slice(0, 30).join("\n")); console.error(`Tamil rebuild validation failed: ${failures.length} of ${assertions}`); process.exit(1); }
-  console.log(`Tamil 16-lesson course passed: ${assertions} assertions — placement, quotes, person tables, song links, record migration`);
+  console.log(`Tamil 16-lesson course passed: ${assertions} assertions — placement, quotes, person tables, song links, record migration, Telugu bonus boxes`);
 })();
