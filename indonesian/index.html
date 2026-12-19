@@ -103,6 +103,17 @@ table.wide td,table.wide th{white-space:nowrap}
 .pdg td.hot{background:var(--redb)}
 .pdg td.hot .end{color:var(--red)}
 .pdg td.na{color:var(--mu);text-align:center}
+/* おまけの箱（course.json の extra）：閉じて置き、開くと主の言語の例文と extra の言語の行が並ぶ */
+.xb{border:1.5px dashed var(--ln);border-radius:14px;padding:6px 14px;margin:18px 0}
+.xb summary{cursor:pointer;font:500 15px "Zen Maru Gothic",sans-serif;color:var(--grn);padding:4px 0}
+.xb[open] summary{margin-bottom:4px}
+.xp{margin:10px 0 14px}.xp .ex{margin:6px 0}
+.xte{display:flex;gap:8px;align-items:flex-start;margin:2px 0 0 15px;padding:4px 8px;border-radius:10px;background:var(--grnb);cursor:pointer}
+.xte .bd{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:6px;padding:1px 6px;background:var(--bg);color:var(--grn);margin-top:7px}
+.xte .ed{font-family:var(--sf2),sans-serif}
+.xte.on{outline:2px solid var(--grn)}
+.xte:focus-visible{outline:2px solid var(--navy)}
+.xn{margin:8px 0}.xst{font-size:13px;color:var(--mu);margin:6px 0}.xs{font-size:13px;color:var(--red);margin:6px 0}
 
 header{padding-bottom:28px}
 nav.lessons{position:relative!important;top:auto;z-index:1;max-width:none;margin:0;padding:8px max(3vw,10px);background:var(--bg);border-bottom:1px solid var(--ln);gap:6px}
@@ -611,7 +622,7 @@ header{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 <div class="done-wrap"><button type="button" class="done" data-l="15">この課を終えましたわ</button></div><nav class="lnav" aria-label="前後の課"><a class="lp" href="#l14"><small>前の課</small>第14課　yang・接続詞</a><a class="ln" href="#toc"><small>おしまい</small>目次へ</a></nav></div>
 <div class="pane prc" aria-label="例文"><div class="ptitle" hidden></div><div class="list"></div></div>
 </div></section></main>
-<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "発音", "title": "発音とあいさつ・「これ」「それ」", "parts": [{"p": 1, "title": "発音とあいさつ", "count": 20}, {"p": 2, "title": "これ・それ（ini・itu）", "count": 20}], "count": 40, "words": 0}, {"L": 1, "sid": "s1", "short": "名詞文", "title": "「AはBです」と人を指すことば", "parts": [{"p": 1, "title": "「〜は…です」：adalah・bukan と名詞の修飾", "count": 20}, {"p": 2, "title": "人称代名詞と呼びかけ", "count": 20}], "count": 40, "words": 0}, {"L": 2, "sid": "s2", "short": "動詞文", "title": "持ち主の言い方と動詞の文", "parts": [{"p": 1, "title": "持ち主：名詞＋代名詞・-ku・-mu・-nya", "count": 20}, {"p": 2, "title": "動詞の文（語順は「主語＋動詞＋目的語」）", "count": 20}], "count": 40, "words": 0}, {"L": 3, "sid": "s3", "short": "否定・疑問", "title": "否定（tidak と bukan）と疑問詞 apa・siapa・mana", "parts": [{"p": 1, "title": "否定：tidak（動詞・形容詞）と bukan（名詞）", "count": 20}, {"p": 2, "title": "疑問詞：apa・siapa・mana", "count": 20}], "count": 40, "words": 0}, {"L": 4, "sid": "s4", "short": "疑問詞・場所", "title": "いつ・いくら・どう・なぜ と場所の前置詞", "parts": [{"p": 1, "title": "疑問詞：kapan・berapa・bagaimana・mengapa", "count": 20}, {"p": 2, "title": "場所：di・ke・dari", "count": 20}], "count": 40, "words": 0}, {"L": 5, "sid": "s5", "short": "ada・数", "title": "ada（ある・いる）と数・値段", "parts": [{"p": 1, "title": "ada（ある・いる）と位置の言葉", "count": 20}, {"p": 2, "title": "数と値段", "count": 20}], "count": 40, "words": 0}, {"L": 6, "sid": "s6", "short": "時刻・時", "title": "時刻・曜日と sudah・belum・sedang", "parts": [{"p": 1, "title": "時刻・曜日・月", "count": 20}, {"p": 2, "title": "時を表す語：sudah・belum・sedang", "count": 20}], "count": 40, "words": 0}, {"L": 7, "sid": "s7", "short": "時の語・形容詞", "title": "akan・pernah・masih と形容詞・比べ方", "parts": [{"p": 1, "title": "時を表す語：akan・pernah・masih・baru", "count": 20}, {"p": 2, "title": "形容詞と比べ方", "count": 20}, {"p": 3, "title": "よく使う副詞（いつも・だけ・たぶん・すぐに）", "count": 20}], "count": 60, "words": 0}, {"L": 8, "sid": "s8", "short": "したい・お願い", "title": "〜したい・できる・しなければ と、お願い・誘い・禁止", "parts": [{"p": 1, "title": "〜したい・〜できる・〜しなければ", "count": 20}, {"p": 2, "title": "お願い・誘い・禁止（D級の総まとめ）", "count": 20}], "count": 40, "words": 0}, {"L": 9, "sid": "s9", "short": "ber-", "title": "ber- の動詞：自分でする・〜を持つ", "parts": [{"p": 1, "title": "ber- の動詞", "count": 20}, {"p": 2, "title": "ber-＋名詞・数と ber-…-an（互いに）", "count": 20}], "count": 40, "words": 0}, {"L": 10, "sid": "s10", "short": "meN-", "title": "meN- の動詞と音の変化", "parts": [{"p": 1, "title": "meN- の動詞と音の変化", "count": 20}, {"p": 2, "title": "meN- の動詞（日常）", "count": 20}, {"p": 3, "title": "よく使う meN- の動詞（なる・試す・感じる）", "count": 20}], "count": 60, "words": 0}, {"L": 11, "sid": "s11", "short": "-kan・-i", "title": "-kan と -i：動詞の向きを変える", "parts": [{"p": 1, "title": "-kan（〜させる・〜してあげる）", "count": 20}, {"p": 2, "title": "-i（〜に対して）", "count": 20}], "count": 40, "words": 0}, {"L": 12, "sid": "s12", "short": "受け身", "title": "受け身：di- と「私が〜した」型、状態の ter-", "parts": [{"p": 1, "title": "di- の受け身", "count": 20}, {"p": 2, "title": "「私が〜した」型の受け身と ter-", "count": 20}, {"p": 3, "title": "よく使う -kan・-i・ter- の語", "count": 20}], "count": 60, "words": 0}, {"L": 13, "sid": "s13", "short": "名詞を作る", "title": "名詞を作る：peN-・-an・pe-…-an・ke-…-an と -nya", "parts": [{"p": 1, "title": "人・物・ことを表す peN-・-an・pe-…-an", "count": 20}, {"p": 2, "title": "ke-…-an・ke-（〜番目）・-nya のいろいろ", "count": 20}, {"p": 3, "title": "「みんな・いくつか・ひとつ」と社会の言葉", "count": 20}], "count": 60, "words": 0}, {"L": 14, "sid": "s14", "short": "yang・接続詞", "title": "yang と文をつなぐことば", "parts": [{"p": 1, "title": "yang（後ろから名詞を説明する）", "count": 20}, {"p": 2, "title": "文をつなぐ（接続詞）", "count": 20}, {"p": 3, "title": "文をつなぐ言葉と前置詞（しかし・もし・〜によると）", "count": 20}], "count": 60, "words": 0}, {"L": 15, "sid": "s15", "short": "掲示・まとめ", "title": "掲示を読む・総まとめの会話", "parts": [{"p": 1, "title": "掲示・案内を読む", "count": 20}, {"p": 2, "title": "総まとめの会話（ホテル・病院・電話・道案内）", "count": 20}], "count": 40, "words": 0}], "cfg": {"code": "id", "label": "インドネシア語", "short": null, "launch": null, "storagePrefix": "idms:", "voice": {"codes": ["id-id", "in-id"], "prefix": "id", "nameRe": "indonesia|damayanti", "hint": "iPhone なら「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「インドネシア語」で声を足せますわ。"}, "dir": null, "latin": true, "alt": {"label": "マレー語", "short": "MY", "code": "ms", "voice": {"codes": ["ms-my"], "prefix": "ms", "nameRe": "malay(?!alam)|melayu|amira", "hint": "iPhone なら「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「マレー語」で声を足せますわ。"}}, "migrate": null, "pair": null}};</script>
+<script>window.META={"lessons": [{"L": 0, "sid": "s0", "short": "発音", "title": "発音とあいさつ・「これ」「それ」", "parts": [{"p": 1, "title": "発音とあいさつ", "count": 20}, {"p": 2, "title": "これ・それ（ini・itu）", "count": 20}], "count": 40, "words": 0}, {"L": 1, "sid": "s1", "short": "名詞文", "title": "「AはBです」と人を指すことば", "parts": [{"p": 1, "title": "「〜は…です」：adalah・bukan と名詞の修飾", "count": 20}, {"p": 2, "title": "人称代名詞と呼びかけ", "count": 20}], "count": 40, "words": 0}, {"L": 2, "sid": "s2", "short": "動詞文", "title": "持ち主の言い方と動詞の文", "parts": [{"p": 1, "title": "持ち主：名詞＋代名詞・-ku・-mu・-nya", "count": 20}, {"p": 2, "title": "動詞の文（語順は「主語＋動詞＋目的語」）", "count": 20}], "count": 40, "words": 0}, {"L": 3, "sid": "s3", "short": "否定・疑問", "title": "否定（tidak と bukan）と疑問詞 apa・siapa・mana", "parts": [{"p": 1, "title": "否定：tidak（動詞・形容詞）と bukan（名詞）", "count": 20}, {"p": 2, "title": "疑問詞：apa・siapa・mana", "count": 20}], "count": 40, "words": 0}, {"L": 4, "sid": "s4", "short": "疑問詞・場所", "title": "いつ・いくら・どう・なぜ と場所の前置詞", "parts": [{"p": 1, "title": "疑問詞：kapan・berapa・bagaimana・mengapa", "count": 20}, {"p": 2, "title": "場所：di・ke・dari", "count": 20}], "count": 40, "words": 0}, {"L": 5, "sid": "s5", "short": "ada・数", "title": "ada（ある・いる）と数・値段", "parts": [{"p": 1, "title": "ada（ある・いる）と位置の言葉", "count": 20}, {"p": 2, "title": "数と値段", "count": 20}], "count": 40, "words": 0}, {"L": 6, "sid": "s6", "short": "時刻・時", "title": "時刻・曜日と sudah・belum・sedang", "parts": [{"p": 1, "title": "時刻・曜日・月", "count": 20}, {"p": 2, "title": "時を表す語：sudah・belum・sedang", "count": 20}], "count": 40, "words": 0}, {"L": 7, "sid": "s7", "short": "時の語・形容詞", "title": "akan・pernah・masih と形容詞・比べ方", "parts": [{"p": 1, "title": "時を表す語：akan・pernah・masih・baru", "count": 20}, {"p": 2, "title": "形容詞と比べ方", "count": 20}, {"p": 3, "title": "よく使う副詞（いつも・だけ・たぶん・すぐに）", "count": 20}], "count": 60, "words": 0}, {"L": 8, "sid": "s8", "short": "したい・お願い", "title": "〜したい・できる・しなければ と、お願い・誘い・禁止", "parts": [{"p": 1, "title": "〜したい・〜できる・〜しなければ", "count": 20}, {"p": 2, "title": "お願い・誘い・禁止（D級の総まとめ）", "count": 20}], "count": 40, "words": 0}, {"L": 9, "sid": "s9", "short": "ber-", "title": "ber- の動詞：自分でする・〜を持つ", "parts": [{"p": 1, "title": "ber- の動詞", "count": 20}, {"p": 2, "title": "ber-＋名詞・数と ber-…-an（互いに）", "count": 20}], "count": 40, "words": 0}, {"L": 10, "sid": "s10", "short": "meN-", "title": "meN- の動詞と音の変化", "parts": [{"p": 1, "title": "meN- の動詞と音の変化", "count": 20}, {"p": 2, "title": "meN- の動詞（日常）", "count": 20}, {"p": 3, "title": "よく使う meN- の動詞（なる・試す・感じる）", "count": 20}], "count": 60, "words": 0}, {"L": 11, "sid": "s11", "short": "-kan・-i", "title": "-kan と -i：動詞の向きを変える", "parts": [{"p": 1, "title": "-kan（〜させる・〜してあげる）", "count": 20}, {"p": 2, "title": "-i（〜に対して）", "count": 20}], "count": 40, "words": 0}, {"L": 12, "sid": "s12", "short": "受け身", "title": "受け身：di- と「私が〜した」型、状態の ter-", "parts": [{"p": 1, "title": "di- の受け身", "count": 20}, {"p": 2, "title": "「私が〜した」型の受け身と ter-", "count": 20}, {"p": 3, "title": "よく使う -kan・-i・ter- の語", "count": 20}], "count": 60, "words": 0}, {"L": 13, "sid": "s13", "short": "名詞を作る", "title": "名詞を作る：peN-・-an・pe-…-an・ke-…-an と -nya", "parts": [{"p": 1, "title": "人・物・ことを表す peN-・-an・pe-…-an", "count": 20}, {"p": 2, "title": "ke-…-an・ke-（〜番目）・-nya のいろいろ", "count": 20}, {"p": 3, "title": "「みんな・いくつか・ひとつ」と社会の言葉", "count": 20}], "count": 60, "words": 0}, {"L": 14, "sid": "s14", "short": "yang・接続詞", "title": "yang と文をつなぐことば", "parts": [{"p": 1, "title": "yang（後ろから名詞を説明する）", "count": 20}, {"p": 2, "title": "文をつなぐ（接続詞）", "count": 20}, {"p": 3, "title": "文をつなぐ言葉と前置詞（しかし・もし・〜によると）", "count": 20}], "count": 60, "words": 0}, {"L": 15, "sid": "s15", "short": "掲示・まとめ", "title": "掲示を読む・総まとめの会話", "parts": [{"p": 1, "title": "掲示・案内を読む", "count": 20}, {"p": 2, "title": "総まとめの会話（ホテル・病院・電話・道案内）", "count": 20}], "count": 40, "words": 0}], "cfg": {"code": "id", "label": "インドネシア語", "short": null, "launch": null, "storagePrefix": "idms:", "voice": {"codes": ["id-id", "in-id"], "prefix": "id", "nameRe": "indonesia|damayanti", "hint": "iPhone なら「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「インドネシア語」で声を足せますわ。"}, "dir": null, "latin": true, "alt": {"label": "マレー語", "short": "MY", "code": "ms", "voice": {"codes": ["ms-my"], "prefix": "ms", "nameRe": "malay(?!alam)|melayu|amira", "hint": "iPhone なら「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「マレー語」で声を足せますわ。"}}, "migrate": null, "pair": null, "extra": null}};</script>
 <script>{
 const M = window.META;
 const DATA_VERSION = '20261205-01';
@@ -659,6 +670,9 @@ const PAIR = !!C.pair;
 const A = C.alt || C.pair || null, AV = A ? A.voice : null;
 // The alt line is read only in its own voice unless the learner turns the fallback on (off by default, 2026-12-05).
 let voice2 = null, altFb = store.get('altFb', false);
+// A language shown only in the explanation's bonus boxes (course.json "extra"), read only in its own voice, never a stand-in.
+const XL = C.extra || null;
+let voice3 = null;
 try{ localStorage.setItem('tamil2-launcher-last-v1', C.launch || C.code); }catch(e){}
 
 // A voice belongs to a language by its language code (ms-MY, id-ID ...). The name is used only for a voice that
@@ -693,7 +707,7 @@ function status(){
   if(A) s.textContent += '　' + A.label + '：' + (!voice2 ? '声が見つかりませんでしたの（' + A.label + (PAIR ? 'の段' : 'の行') + 'は読み上げません）。' + (AV.hint || '') : isAltVoice(voice2) ? voice2.name : C.label + 'の声で代わりに読んでいますの（発音は近似）。');
   s.classList.toggle('warn', !voice || !isOwnVoice(voice) || (!!A && (!voice2 || !isAltVoice(voice2))));
 }
-function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); status(); }
+function updVoice(){ voice = pickVoice(); voice2 = pickAlt(); voice3 = XL && 'speechSynthesis' in window ? findVoice(XL.voice) : null; status(); }
 if('speechSynthesis' in window){
   updVoice();
   try{ speechSynthesis.addEventListener('voiceschanged', updVoice); }catch(e){ speechSynthesis.onvoiceschanged = updVoice; }
@@ -712,7 +726,7 @@ function speak(text, which){
   return new Promise(res => {
     if(!synth){ res(false); return; }
     updVoice();  // fresh voice objects: voices can arrive or change after the page opens
-    const use = which === 'alt' ? voice2 : voice;
+    const use = which === 'alt' ? voice2 : which === 'extra' ? voice3 : voice;
     if(!use){ flashWarn(which); res(false); return; }
     const go = () => {
       if(t !== token){ res(false); return; }  // another tap came in meanwhile
@@ -737,7 +751,7 @@ function flashWarn(which){
   t.textContent = 'この端末では' + (which === 'alt' && A ? A.label : C.label) + 'の音声が見つかりませんでしたの（目次ページに詳細）。';
   t.hidden = false; t.classList.add('warn');
 }
-function unmark(){ document.querySelectorAll('.cd2.on').forEach(e => e.classList.remove('on', 'alt-on')); }
+function unmark(){ document.querySelectorAll('.cd2.on, .xte.on').forEach(e => e.classList.remove('on', 'alt-on')); }
 function stop(){
   token++;
   // Interrupt only when something plays: a needless cancel() right before speak() can make PC browsers drop the next utterance.
@@ -1072,6 +1086,26 @@ document.querySelectorAll('.done').forEach(b => b.addEventListener('click', () =
   const hb = $('optHi');
   if(hb){ hb.checked = hiFallback; hb.addEventListener('change', () => { hiFallback = hb.checked; store.set('hiFallback', hiFallback); updVoice(); }); }
 }
+// Bonus boxes: the extra language's line reads itself in that language's voice; without one, the box says so.
+document.querySelectorAll('.xte').forEach(el => {
+  const go = async () => {
+    const box = el.closest('.xb'), msg = box && box.querySelector('.xs');
+    if('speechSynthesis' in window) updVoice();
+    if(!voice3){
+      if(msg){ msg.textContent = 'この端末では' + XL.label + 'の声が見つかりませんでしたの。' + (XL.voice.hint || ''); msg.hidden = false; }
+      return;
+    }
+    if(msg) msg.hidden = true;
+    const ed = el.querySelector('.ed');
+    const p = speak(ed ? ed.textContent : '', 'extra');
+    const t = token;
+    el.classList.add('on');
+    await p;
+    if(t === token) el.classList.remove('on');
+  };
+  el.addEventListener('click', go);
+  el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+});
 $('fq').addEventListener('input', renderFind);
 $('fl').addEventListener('change', renderFind);
 // PC: ← → move between lessons (not while typing).
