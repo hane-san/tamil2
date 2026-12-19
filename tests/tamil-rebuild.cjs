@@ -137,8 +137,9 @@ for (const sec of doc.querySelectorAll("section.lesson")) {
       `lesson ${L}: the Telugu line for ${ta} must be the pair course's own (script, roman, kana)`);
     assert(xte.getAttribute("role") === "button" && xte.getAttribute("tabindex") === "0", `lesson ${L}: the Telugu line is a button`);
   }
+  // The check status is said once in the table of contents (§8), not in every box.
   const st = box.querySelector(".xst");
-  assert(st && st.textContent.includes("ネイティブ確認待ち") && !/ネイティブ確認済み/.test(box.textContent), `lesson ${L}: the box states its check status`);
+  assert(!/確認待ち|確認済み|機械検査/.test(box.textContent), `lesson ${L}: the box carries no status line of its own`);
   const link = st && st.querySelector('a[href^="../tamil-telugu/"]');
   const n = link ? Number((link.getAttribute("href").match(/#l(\d+)$/) || [])[1]) : NaN;
   assert(link && link.getAttribute("href") === `../tamil-telugu/?v=${cfg.launcherVersion}#l${n}` && ttLessons.has(n) && tt.has(n),
@@ -155,6 +156,20 @@ for (const c of ["nepali", "russian", "indonesian", "tamil-telugu"]) {
   const other = read(`${c}/index.html`);
   assert(!/class="xb"|class="xte"/.test(other), `${c} must not get bonus boxes`);
   assert(!JSON.parse(read(`tools/${c}/course.json`)).extra, `${c} has no extra language`);
+}
+
+// 8. Notes about checking (machine-checked, awaiting a native check) appear once, in the table of contents,
+//    never in the lesson explanations. Same for the Tamil–Telugu course, which shares the sentences.
+const META = /確認待ち|要確認|確認済み|機械検査|監査|確かめていない|確かめが済|ネイティブ|427文/;
+for (const [course, page] of [["tamil", doc], ["tamil-telugu", new JSDOM(read("tamil-telugu/index.html")).window.document]]) {
+  const conf = JSON.parse(read(`tools/${course}/course.json`));
+  const about = page.querySelector("#toc .note.about");
+  assert(about && about.textContent.includes("ネイティブ確認待ち") && about.textContent.includes(conf.about), `${course}: the table of contents states the check status once`);
+  assert(!/ネイティブ確認済み/.test(page.body.textContent), `${course}: nothing may claim a native check`);
+  for (const sec of page.querySelectorAll("section.lesson")) {
+    const m = sec.querySelector(".pane.exp").textContent.match(META);
+    assert(!m, `${course} lesson ${sec.dataset.l}: the explanation must not carry notes about checking ("${m && m[0]}")`);
+  }
 }
 
 // 6. Learning record: copied once from tagr: to tagr2:, old keys untouched.
