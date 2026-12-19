@@ -35,5 +35,7 @@ jobs:
         run: npm run test:courses
       - name: Validate the Tamil 16-lesson order, quoted sentences, person tables and record migration (tests/tamil-rebuild.cjs)
         run: npm run test:tamil
+      - name: Validate the Nepali 16-lesson order, quoted sentences, word cards and record migration (tests/nepali-rebuild.cjs)
+        run: npm run test:nepali
       - name: Check example layers and one reading per word form (tools/lang-check)
         run: npm run check:layers

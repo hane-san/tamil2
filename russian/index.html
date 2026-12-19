@@ -994,7 +994,8 @@ function refreshToc(){
     s.textContent = '第' + next.L + '課　' + next.title.replace(/<[^>]+>/g, '');
     a.appendChild(s);
     const n = document.createElement('span'); n.className = 'nm';
-    n.textContent = '例文' + next.count + '文　→';
+    const nw = next.words || 0;
+    n.textContent = (nw && nw === next.count ? '単語' + nw + '語' : '例文' + (next.count - nw) + '文') + '　→';
     a.appendChild(n);
   }else{
     a.href = '#l' + M.lessons[M.lessons.length - 1].L; a.textContent = '全' + M.lessons.length + '課を終えましたわ。おめでとうございます！ 好きな課から復習いたしましょう。';
