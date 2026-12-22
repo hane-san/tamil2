@@ -329,3 +329,93 @@ def tag_sentence(target, sr, ja):
 def unlock_lesson(tags):
     """先取りなしで置ける最初の課（項目の課のうち一番後ろ）。"""
     return max((UNIT_LESSON[TAGS[t][0]] for t in tags), default=1)
+
+
+# ---- 課の中の欄（例文カードの見出し「練習N」）-----------------------------------------------------------------
+# 欄は解説（content.py）の見出しと同じ順に並べる。文は、当てはまる欄のうち一番後ろの欄へ置く。
+# だから、欄の中の文は「その欄までに解説した形」だけでできている。最初の欄は、ほかに当てはまらない文の置き場。
+# 判定は (文法項目の集合 t, 構造ローマ字 s) を取る。課をまたぐ割り当て（unlock_lesson・UNITS）には使わない。
+def _has(*names):
+    return lambda t, s: any(n in t for n in names)
+
+
+def _re(pattern):
+    rx = re.compile(pattern)
+    return lambda t, s: bool(rx.search(s))
+
+
+BLOCKS = {
+    1: [("これは〜です（名詞文）", None),
+        ("「〜ですか」と「何・どこ・いくら」", lambda t, s: "L1-4" in t or bool(re.search(r"\b(eṉṉa|eṅkē|evvaḷavu)\b", s))),
+        ("「〜の」：私の・あなたの・ラヴィの", _has("SUP-pron-case", "L2-2"))],
+    2: [("ある・ない", None),
+        ("〜ではない", lambda t, s: s.startswith("itu ") and "L4-4" in t),
+        ("ありますか・どこにありますか", lambda t, s: "L1-4" in t or "eṅkē" in s),
+        ("持っている（手元にある）", _has("L6-4"))],
+    3: [("〜に・〜で（場所の -la）", None),
+        ("近くに・〜以外", _has("L7-2"))],
+    4: [("欲しい・要る", None),
+        ("好き・分かる・知らない", _has("L17-1", "L14-1", "L7-1")),
+        ("人を替える：君に・あなたに・その方に", _re(r"^(uṉ-akku|uṅkaḷ-ukku|avar-ukku)")),
+        ("いくつ・どれくらい", _re(r"^(ettaṉai|evvaḷavu)"))],
+    5: [("できる・できない", None),
+        ("〜したい", _has("L6-1")),
+        ("〜しなければ（-ṇum）", _has("SUP-oblig")),
+        ("〜しましょう（-lām）", _has("L5-4"))],
+    6: [("行く・来る・いる（私・現在）", None),
+        ("見る・飲む・買う・食べる", _re(r"(pākkaṟ|kuṭikkaṟ|vāṅkaṟ|cāppiṭu-ṟ)-ēṉ")),
+        ("〜しに行く（不定詞＋行き先）", lambda t, s: "L5-3" in t and "PE1s-pres" in t),
+        ("〜しない・していない（-la）", lambda t, s: "L8-4" in t or "L4-2" in t),
+        ("も・だけ・こそ", _has("L6-3", "GAP-only", "L3-4", "L15-4")),
+        ("〜と一緒に・〜から", _has("L6-2", "L9-2")),
+        ("「で」：道具・原因・乗り物", lambda t, s: "L11-3" in t or bool(re.search(r"\b(pas|āṭṭō)-la\b", s))),
+        ("名詞＋名詞（タミル映画・コーヒー店）", _has("L10-3"))],
+    7: [("見た・食べた・尋ねた（tt・ṭṭ の型）", None),
+        ("飲んだ・置いた（cc の型）", _re(r"(kuṭicc|vecc)-ēṉ")),
+        ("来た・行った・買った・話した（nd・n の型）", _re(r"(vant|pōṉ|vāṅkiṉ|pēciṉ)-ēṉ")),
+        ("「〜を」が付く・付かない", lambda t, s: "L3-3" in t or s.startswith("oru paṭam"))],
+    8: [("〜するつもり（私・未来）", None),
+        ("〜しません（意志）", _has("L11-2")),
+        ("私たち", _has("GAP-1pl"))],
+    9: [("あなたは〜", None),
+        ("〜してください", _has("L3-2")),
+        ("〜しないでください", _has("L7-4")),
+        ("〜しましょうか・してもいいですか", _has("L16-3", "L20-2")),
+        ("〜してはいけません", _has("L20-3")),
+        ("誰か・何か・誰も", _has("L18-3", "GAP-wh-um"))],
+    10: [("モノの今・これから", None),
+         ("モノの過去", _re(r"(niṉṉ|tiṟant|eḻunt)-atu")),
+         ("良い・大きい・熱い（形容）", _has("L4-3", "L19-1", "L9-3")),
+         ("比べる：より・くらい・ように", lambda t, s: "L19-2" in t or bool(re.search(r"aḷav-ukku|mātiri", s))),
+         ("この中でいちばん", _has("L15-4"))],
+    11: [("彼・彼女・その方", None),
+         ("その人たち・みんな・誰か", _re(r"-āṅka\?|-āṅka\.")),
+         ("昨日・明日の三人称", _re(r"(pōṉ|pōv|tiṟant)-(ār|āṅka)")),
+         ("〜して、〜する", _has("L10-1"))],
+    12: [("いま〜しているところ", None),
+         ("もう〜してしまった（私）", lambda t, s: "L12-1" in t and "PE1s-past" in t),
+         ("〜しておいた", _has("GAP-vai")),
+         ("〜したことがある・〜してある", _has("L15-1")),
+         ("変わってしまった（モノ）", lambda t, s: "L12-1" in t and "PE4" in t),
+         ("これから〜する", _has("L12-4")),
+         ("自分のために", _has("GAP-kko"))],
+    13: [("〜する〇〇（今・これから）", None),
+         ("〜した〇〇・していない〇〇", _re(r"\b(pātta|pākk-āta|vanta|vāṅkiṉa|coṉṉa|cāppiṭṭa)\b")),
+         ("「〜」と言った・来るように言った", _re(r"coṉṉ-")),
+         ("〜と思う・か尋ねた・と聞いた", lambda t, s: "L12-3" in t and not re.search(r"coṉṉ-", s)),
+         ("〜するとき・した後で・するまで", lambda t, s: "SUP-when" in t or bool(re.search(r"appuṟam| varai ", s)))],
+    14: [("もし〜なら・〜ても", None),
+         ("〜すること・〜したもの", _has("L20-1")),
+         ("人のために", lambda t, s: "L17-3" in t and "L20-1" not in t),
+         ("〜するために・する前に・ので", lambda t, s: "L20-1" in t and bool({"L15-3", "L17-3", "SUP-because"} & t))],
+    15: [("〜させる", None),
+         ("止まる／止める（何かを動かす）", _has("GAP-trans")),
+         ("互いに・〜される", _has("GAP-recip", "GAP-passive"))],
+}
+
+
+def block(lesson, tags, sr):
+    """課の中の欄の番号（0から）と見出し。"""
+    hit = [i for i, (_, test) in enumerate(BLOCKS[lesson]) if test and test(set(tags), sr)]
+    i = max(hit) if hit else 0
+    return i, BLOCKS[lesson][i][0]

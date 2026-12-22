@@ -22,6 +22,7 @@
                       migrate（学習記録の移行表のファイル名。課を組み替えたコースで、前の保存キーの記録を一度だけ写す。
                                {"from": 前の保存キー, "lessons": [新しい課ごとに {旧課: 文の数}], "last": {旧課: 新しい課}}）
   content.py    解説本文 sec(...)、課の割り当て ORDER、ローマ字の補助表 MAN、目次の図 HERO
+                解説の見出しに go(N) を添えると、例文の側をその課の N 番目の欄まで動かす「→練習N」になる
   items.json    例文（set・setTitle・target・roman・katakana・ja・gloss）。"word": 1 の項目は単語カード（例文の数に数えない）
   lex.json      語→ローマ字の対応（解説中の自動ローマ字に使う）
   theme.css     その国らしい配色（CSS 変数の上書きだけ）
@@ -75,16 +76,19 @@ def rom(tok):
 
 def rb(text):
     out = []
+    n = 0  # 現地文字の語の数。二語以上なら一つの句として包む（解説でタップすると句ごと読み上げる）
     for tok in text.split(" "):
         if not tok: continue
         if LATIN:
+            n += 1
             out.append(f'<span class="dv dvl"><span class="db0" lang="{LANG}"{DIR}>{E(tok)}</span></span>')  # ラテン文字の言語はローマ字を添えない
         elif SCRIPT.search(tok) or tok.startswith("-"):
             lg = lang_of(tok)
+            n += 1
             out.append(f'<span class="dv"><span class="db0" lang="{lg}"{DIR}>{E(tok)}</span><span class="rt" lang="{lg}-Latn">{E(rom(tok))}</span></span>')
         else:
             out.append(E(tok))
-    return " ".join(out)
+    return f'<span class="ph">{" ".join(out)}</span>' if n > 1 else " ".join(out)
 
 def fix(s):
     parts = re.split(r"(⟦.+?⟧)", s)
@@ -195,6 +199,11 @@ def keep(points):
     lis = "".join(f"<li>{p}</li>" for p in points)
     return f'<div class="keep"><div class="kl">持ち帰る{len(points)}点</div><ol>{lis}</ol></div>'
 
+def go(first, last=None):
+    """解説の見出しに添える「→練習N」（欄が続くときは「→練習N〜M」）。タップすると、例文の側だけが N の欄まで動く（app.js の .jp）。"""
+    name = f"練習{first}〜{last}" if last else f"練習{first}"
+    return f'<button type="button" class="jp" data-p="{first}" aria-label="{name}の例文へ">→{name}</button>'
+
 S = []
 def sec(id_, short, title, body): S.append((id_, short, title, body))
 
@@ -263,6 +272,8 @@ for les in lessons:
     L = les["L"]
     m = re.search(r'<div class="core">(.*?)</div>', b, re.S)
     core_html = m.group(0) if m else ""
+    jumps = [int(p) for p in re.findall(r'class="jp" data-p="(\d+)"', b)]
+    assert all(1 <= p <= len(les["parts"]) for p in jumps), f"lesson {L}: go() must point at one of its {len(les['parts'])} blocks: {jumps}"
     lesson_html.append(f'''<section class="lesson" id="l{L}" data-l="{L}" hidden>
 <div class="lhead"><div class="lnum">第{L}課</div><h2>{les["title"]}</h2>
 <div class="lmeta">{f'単語 {les["count"]}語' if les["words"] == les["count"] else f'例文 {les["count"]}文'}・目安 {"1日" if les["count"] <= 20 else ("1〜2日" if les["count"] <= 60 else "2日")}・<a href="#find-l{L}">この課の単語</a></div>
@@ -273,7 +284,7 @@ for les in lessons:
 </div></section>''')
 
 toc = "".join(f'<a class="ti" href="#l{les["L"]}" data-l="{les["L"]}"><span class="tn">{les["L"]}</span><span class="tt">{les["title"]}<small>{les["count"]}{"語" if les["words"] == les["count"] else "文"}</small></span><span class="tc" aria-hidden="true"></span></a>' for les in lessons)
-pills = '<a class="home" href="../?v=' + CFG['launcherVersion'] + '"><b>⇄</b>言語</a><a href="#toc" data-l="toc"><b>目</b>目次</a><a href="#find" data-l="find"><b>探</b>単語・例文</a>' + "".join(f'<a href="#l{les["L"]}" data-l="{les["L"]}"><b>{les["L"]}</b>{les["short"]}</a>' for les in lessons)
+pills = '<a class="home" href="../?v=' + CFG['launcherVersion'] + '"><b>⇄</b>言語</a><a href="#toc" data-l="toc"><b>目</b>目次</a><a href="#find" data-l="find"><b>探</b>単語・例文</a><a href="#review" data-l="review"><b>復</b>復習</a>' + "".join(f'<a href="#l{les["L"]}" data-l="{les["L"]}"><b>{les["L"]}</b>{les["short"]}</a>' for les in lessons)
 hero = align(HERO)
 
 fb = CFG['voice'].get('fallback')
@@ -297,9 +308,10 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <section class="toc" id="toc" hidden><div class="tw">
 <div class="hero">{hero}</div>
 <div class="next" id="nextBox"></div>
+<a class="findlink" href="#review"><b>きょうの復習</b><span id="rvc">終えた課の文を、日を空けて出しますの。</span></a>
 <a class="findlink" href="#find"><b>単語・例文を探す</b><span>この講座の全単語の一覧と、例文の検索。単語をタップすると読み上げますの。</span></a>
 <h2>全{len(lessons)}課 <span class="prog" id="prog"></span></h2><div class="tl">{toc}</div>
-<div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{HOWTO}課の最後の「この課を終えましたわ」を押すと、目次に印が付きますわ。</div>{ABOUT_HTML}
+<div class="note"><b>進め方</b>：1課を1〜2日で、解説と例文を並べて読みながら仕上げてくださいませ。{HOWTO}解説の中の例文や語も、タップすると音が出ますわ。課の最後の「この課を終えましたわ」を押すと、目次に印が付いて、その課の文が「きょうの復習」に少しずつ出てきますの。</div>{ABOUT_HTML}
 <div class="note opts"><b>例文の表示</b>：
 <label><input type="checkbox" id="optJa" checked>訳</label><label><input type="checkbox" id="optGl" checked>分解</label><label><input type="checkbox" id="optKa" checked>カナ</label>{'' if LATIN else '<label><input type="checkbox" id="optRo" checked>ローマ字</label>'}{'<label><input type="checkbox" id="optMc" checked>変化</label>' if any("m" in c for c in cards) else ''}{f'<label><input type="checkbox" id="optAlt" checked>{ALT["label"]}</label>' if ALT else ''}{f'<label><input type="checkbox" id="optPb" checked>{PAIR["label"]}</label>' if PAIR else ''}
 <label class="rv"><input type="checkbox" id="optRv">訳から思い出す（カードは訳だけを見せ、タップで{CFG['label'] + ("と" + PAIR["label"] if PAIR else "")}を出して読み上げる）</label>
@@ -314,7 +326,14 @@ READ = fix(f"""<nav class="lessons scroll" aria-label="課">{pills}</nav>
 <h3>例文</h3><div class="flist" id="fsents"></div>
 <p class="fnote">単語は例文に出てくる形のまま、初めて出てくる課の順に並べています。意味は分解訳から取っていますの。{'アクセント記号を付けずに入力しても見つかりますわ。' if LATIN else 'ローマ字は強勢記号や長音符を付けずに入力しても見つかりますわ。'}</p>
 </div></section>
-<main id="main">{''.join(lesson_html)}</main>""")
+<section class="review" id="review" hidden><div class="tw">
+<h2>きょうの復習</h2>
+<p class="fsum" id="rvsum" aria-live="polite"></p>
+<div id="rvbox"></div>
+<p class="fnote">訳を見て、まず口で言ってみてくださいませ。タップすると答えが出て、読み上げますの。「言えた」の文は1日・3日・7日・16日・35日・80日と間を空けて、「まだ」の文はこの回の終わりとあしたに、もう一度出ますわ。終えた課の文だけを、新しい文は1日10枚ずつ足していきます。</p>
+</div></section>
+<main id="main">{''.join(lesson_html)}</main>
+<div id="say" role="status" hidden></div>""")
 
 NSENT = sum(1 for it in items if not it.get("word"))  # 題名の {N}：単語カードを除いた例文の数
 FONT = CFG["googleFont"].replace("+", " ")
@@ -343,7 +362,7 @@ page = f"""<!DOCTYPE html>
 <link rel="apple-touch-icon" href="../app-icon.png">
 <link rel="manifest" href="../{CFG['manifest']}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family={CFG['googleFont']}:wght@400;500{f"&family={OTHER['googleFont']}:wght@400;500" if OTHER else ""}&family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family={CFG['googleFont']}:wght@400;500{f"&family={OTHER['googleFont']}:wght@400;500" if OTHER else ""}{"" if CFG['googleFont'] == "Noto+Sans" else "&family=Noto+Sans:wght@400;500"}&family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body id="top">
 <header><div class="hw"><p class="kick"><a href="../?v={CFG['launcherVersion']}" style="color:inherit">← 言語を選ぶ</a>　歌と文法で学ぶ語学</p><h1>{CFG['label']}<br>{CFG['subtitle'].replace('{N}', str(NSENT))}</h1><p class="sub">全{len(lessons)}課。1課ずつ、解説を読みながら同じ画面で例文を聴いて口に出す。わたくしが毎日ご一緒いたしますわ。</p></div></header>
 {READ}
