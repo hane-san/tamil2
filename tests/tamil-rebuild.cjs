@@ -6,6 +6,7 @@
 // - the learning record moves once from the 19-lesson prefix (tagr:) to tagr2: without touching the old keys.
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
 const { spawnSync } = require("node:child_process");
 const { JSDOM, VirtualConsole } = require("jsdom");
 
@@ -33,7 +34,31 @@ assert([...byL.keys()].sort((a, b) => a - b).join() === [...Array(16).keys()].jo
 for (let L = 1; L <= 15; L++) assert((byL.get(L) || []).length >= 8, `lesson ${L} must hold at least 8 sentences; got ${(byL.get(L) || []).length}`);
 const words = items.filter(it => it.word);
 const sentences = items.filter(it => !it.word);
-assert(sentences.length === 427 && new Set(sentences.map(it => it.target)).size === 427, "all 427 audited sentences must stay, once each");
+// The 427 sentences taken over from the textbook are frozen: script, readings, translation and gloss. Sentences added
+// later (2026-12-22, TAMIL_COURSE_AUDIT.md §15) carry an "ad-" source and are counted apart from them.
+const audited = sentences.filter(it => !it.src.startsWith("ad-")), added = sentences.filter(it => it.src.startsWith("ad-"));
+assert(audited.length === 427 && new Set(sentences.map(it => it.target)).size === sentences.length, "all 427 audited sentences must stay, and no sentence may appear twice");
+// Sorted by code point, not by UTF-16 unit or locale, to match the frozen digest.
+const row = it => ["target", "roman", "structuredRoman", "katakana", "ja", "gloss"].map(k => it[k]).join("\t");
+const digest = crypto.createHash("sha256").update(audited.map(row).sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b))).join("\n")).digest("hex");
+assert(digest === "28f5a9ee462279ef12cff955504be613b6fcd9949b75857487f39e8784212a45", `the 427 audited sentences must not change in any layer; got ${digest}`);
+
+// 1b. Added sentences: every word is a form the 427 sentences use or one registered in add_words.tsv with its evidence,
+//     with the same reading everywhere (also in the Tamil–Telugu course's own register).
+const tsv = rel => read(rel).split("\n").filter(l => l.trim() && !l.startsWith("#")).map(l => l.split("\t"));
+const bare = s => s.replace(/[?!,.？！、。]/g, "").split(/\s+/).filter(Boolean);
+const addWords = new Map(tsv("tools/tamil/add_words.tsv").map(c => [c[0], c])), addRows = tsv("tools/tamil/additions.tsv");
+assert(added.length === addRows.length && added.length > 0 && addRows.every(([id, ta, ja]) => added.some(it => it.src === id && it.target === ta && it.ja === ja)), "every row of additions.tsv must be a card, with its own translation");
+const reading = new Map(audited.flatMap(it => bare(it.target).map((w, i) => [w, [bare(it.roman)[i], bare(it.katakana)[i]]])));
+for (const [w, c] of addWords) {
+  assert(c.length === 6 && /[FSNPR]/.test(c[5]), `add_words.tsv: ${w} must state its evidence`);
+  assert(!reading.has(w), `add_words.tsv: ${w} is already a form of the 427 sentences`);
+}
+for (const [w, , src, pr, kana] of tsv("tools/tamil-telugu/ta_words.tsv")) if (src === "Q" && addWords.has(w)) assert(addWords.get(w)[2] === pr && addWords.get(w)[3] === kana, `${w} must have one reading in both Tamil courses`);
+for (const it of added) bare(it.target).forEach((w, i) => {
+  const [pr, kana] = reading.get(w) || (addWords.has(w) ? addWords.get(w).slice(2, 4) : []);
+  assert(pr && bare(it.roman)[i] === pr && bare(it.katakana)[i] === kana, `${it.src}: ${w} must be a registered form with its registered reading`);
+});
 assert(words.length === (byL.get(0) || []).length && words.every(it => it.set === 11), "lesson 0 must hold exactly the word cards");
 const sentenceWords = new Set(sentences.flatMap(it => it.target.replace(/[?!,.？！、。]/g, "").split(/\s+/)));
 for (const w of words) {
@@ -57,7 +82,7 @@ for it in json.load(open("tools/tamil/items.json", encoding="utf-8")):
     tags = sorted(G.tag_sentence(it["target"], it["structuredRoman"], it["ja"]))
     out.append([it["target"], it["set"] // 10 - 1, G.unlock_lesson(set(tags)), G.UNIT_LESSON[it["unit"]], tags == it["tags"]])
 print(json.dumps(out))`) || [];
-assert(placed.length === 427, `grammar.py must classify all sentences; got ${placed.length}`);
+assert(placed.length === sentences.length, `grammar.py must classify all sentences; got ${placed.length}`);
 for (const [t, L, unlock, unitL, same] of placed) {
   assert(unlock <= L, `${t}: placed in lesson ${L} before its grammar (lesson ${unlock})`);
   assert(unitL === L, `${t}: its unit must belong to lesson ${L}`);
@@ -193,7 +218,7 @@ for (const c of ["nepali", "russian", "indonesian", "tamil-telugu"]) {
 
 // 8. Notes about checking (machine-checked, awaiting a native check) appear once, in the table of contents,
 //    never in the lesson explanations. Same for the Tamil–Telugu course, which shares the sentences.
-const META = /確認待ち|要確認|確認済み|機械検査|監査|確かめていない|確かめが済|ネイティブ|427文/;
+const META = /確認待ち|要確認|確認済み|機械検査|監査|確かめていない|確かめが済|ネイティブ|427文|追加分/;
 for (const [course, page] of [["tamil", doc], ["tamil-telugu", new JSDOM(read("tamil-telugu/index.html")).window.document]]) {
   const conf = JSON.parse(read(`tools/${course}/course.json`));
   const about = page.querySelector("#toc .note.about");
@@ -233,7 +258,8 @@ const expectDone = oldDone => {
 };
 (async () => {
   assert(MG.from === "tagr:" && MG.lessons.length === 16, "migrate.json must map the 19-lesson record onto 16 lessons");
-  assert(MG.lessons.every((src, L) => Object.values(src).reduce((a, b) => a + b, 0) === (byL.get(L) || []).length), "migrate.json must count every card of each new lesson");
+  const addedIn = L => added.filter(it => it.set.toString().slice(0, -1) - 1 === L).length; // added sentences had no former lesson
+  assert(MG.lessons.every((src, L) => Object.values(src).reduce((a, b) => a + b, 0) === (byL.get(L) || []).length - addedIn(L)), "migrate.json must count every card of each new lesson that a former lesson had");
   const oldDone = { 0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 };
   const old = { "tagr:done": JSON.stringify(oldDone), "tagr:last": "7", "tagr:mode": '"read"', "tagr:fs2": '"m"', "tagr:pos": '{"3":5}' };
   let a = boot(old);

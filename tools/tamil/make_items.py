@@ -1,10 +1,10 @@
 """タミル語コースの例文 items.json を、教科書から固めた source.json から作る。
 
-使い方: python3 tools/tamil/make_items.py           # items.json と migrate.json を書く
-        python3 tools/tamil/make_items.py --check   # 書かずに、両方が最新かだけを確かめる
+使い方: python3 tools/tamil/make_items.py           # items.json・migrate.json と、追加分の確認一覧を書く
+        python3 tools/tamil/make_items.py --check   # 書かずに、どれも最新かだけを確かめる
 
 source.json は v5.15 の文法教科書（第0部・第1〜20課・補講A〜H）の監査済みデータ。
-ここでは語形を一つも作らない。行うのは次の五つだけ：
+ここでは語形を一つも作らない。行うのは次の六つだけ：
   1. 課への割り当て：grammar.py が文ごとに使っている文法項目を判定し、先取りのない課のうち
      一番早い課へ置く（PLACE の文だけは、それより後ろの課へ）。課の中の欄は grammar.py の BLOCKS
      （解説の見出しの順）で決め、欄の中は語の少ない文から並べる。
@@ -13,7 +13,9 @@ source.json は v5.15 の文法教科書（第0部・第1〜20課・補講A〜H�
   3. 層の検査：文字・ローマ字・カナの語数が揃うこと。
   4. 一語形一読み：同じ綴りに別のローマ字・カナが付いた文は、後から出た方を外して報告する。
      同じ文が二度出たら、先に出た方だけを残す（文は OLD_LESSONS の順に読む）。
-  5. 学習記録の移行表 migrate.json：新しい課ごとに、その文がどの旧課（v5.17 の全19課）から来たか。
+  5. 追加分（additions.tsv、2026-12-22）：登録済みの語形を並べた文。語の読み・カナ・意味は、上の例文と
+     add_words.tsv（根拠つきの新しい語形）から引く。どちらにもない語があれば止める。src は ad-NN。
+  6. 学習記録の移行表 migrate.json：新しい課ごとに、その文がどの旧課（v5.17 の全19課）から来たか。
 """
 import json, os, re, sys, unicodedata
 
@@ -38,6 +40,10 @@ PLACE = {
     **{i: "U4-2" for i in ("sb-01", "l16-01", "l16-07", "sp16-05", "sd-03", "sd-04", "sd-05", "sd-10", "sd-11")},
     # 「来るように言った」（不定詞＋coṉṉ-）は、「来て」と言った（引用）と並べて読む
     "l19-05": "U5-5",
+    # 人を「知っている」の -ஐ は、「〜を」が付く・付かないの欄で読む
+    "ad-42": "U2-4", "ad-43": "U2-4",
+    # 別れのあいさつ（「またあとで」の -lām）は、あなたに話す課で読む
+    "ad-60": "U3-2", "ad-61": "U3-2",
 }
 # 第0課（文字と発音）の単語カード：（文字, 意味）。読み・カナは例文の中のその語から取り、意味は分解訳の訳の頭と一致させる。
 WORD_CARDS = [
@@ -136,6 +142,79 @@ def place(e, sr):
     return sorted(tags), unit, G.UNIT_LESSON[unit]
 
 
+def read_tsv(name):
+    rows = []
+    for line in open(os.path.join(HERE, name), encoding="utf-8"):
+        line = line.rstrip("\n")
+        if line.strip() and not line.startswith("#"):
+            rows.append(line.split("\t"))
+    return rows
+
+
+ADD_WORDS = {c[0]: dict(zip(("sr", "pr", "kana", "mean", "why"), c[1:])) for c in read_tsv("add_words.tsv")}
+ADDITIONS = read_tsv("additions.tsv")
+KANA_PUNCT = {".": "。", "?": "？", ",": "、"}
+# 追加分の分解訳で使う素の意味。登録の区切りが二語まとめの語（この名前・別の切符）と、その文での役割まで書いている語
+# （部屋・中心名詞、ラヴィが、見る・会うために）だけ。ほかの語は、登録の区切りのうち最も多いものをそのまま使う。
+PLAIN = {
+    "பெயர்": "名前", "வேற": "ほかの", "காரம்": "辛さ・辛いもの", "அப்புறம்": "そのあと", "ரவி": "ラヴィ", "ரூம்": "部屋", "பஸ்": "バス",
+    "அம்மா": "母親", "குழந்தையை": "子どもを", "பாக்க": "見る・不定詞", "படிக்க": "読む・不定詞", "சாப்பிட": "食べる・不定詞",
+    "வாங்க": "来てください", "போகலாமா": "行こう・か／行ってよい・か", "இருக்கேன்": "います・私",
+}
+
+
+def additions(items):
+    """追加分の例文（additions.tsv）を、登録済みの語の読み・カナ・意味を並べて組み立てる。"""
+    reg = {}  # 語 → [(構造, 発音, カナ, 分解訳の区切り)…]
+    for it in items:
+        cols = [words(it[f]) for f in ("target", "structuredRoman", "roman", "katakana")]
+        # 分解訳の区切りを、頭のローマ字で語に対応させる。二語をまとめた区切り（inda paḍam この映画）は使わない
+        seg_of, rom, pos = {}, cols[2], 0
+        for seg in it["gloss"].split("｜"):
+            n = next((k for k in range(len(rom) - pos, 0, -1) if seg.startswith(" ".join(rom[pos:pos + k]) + " ")), 0)
+            assert n, f"{it['src']}: the gloss does not follow the roman line: {seg}"
+            if n == 1:
+                seg_of[pos] = seg
+            pos += n
+        for i, (w, sr, pr, ka) in enumerate(zip(*cols)):
+            reg.setdefault(w, []).append((sr, pr, ka, seg_of.get(i)))
+    out, used, seen = [], set(), {it["target"] for it in items}
+    for n, row in enumerate(ADDITIONS, 1):
+        sid, ta, ja = row[:3]
+        assert sid == f"ad-{n:02d}", f"additions.tsv: ids must run in order: {sid}"
+        assert ta not in seen, f"{sid} is already a card: {ta}"
+        assert unicodedata.normalize("NFC", ta) == ta and unicodedata.normalize("NFC", ja) == ja, f"not NFC: {sid}"
+        seen.add(ta)
+        mean = dict(p.split("=", 1) for p in row[3].split(";")) if len(row) > 3 and row[3] else {}
+        layers = {"sr": [], "pr": [], "kana": []}
+        parts = []
+        for tok in ta.split():
+            w = words(tok)[0]
+            tail = tok[len(w):]
+            if w in reg:
+                assert w not in ADD_WORDS, f"add_words.tsv: {w} is already registered by a sentence"
+                forms = [f[:3] for f in reg[w]]
+                sr, pr, ka = max(forms, key=forms.count)  # 読みは一語形一読み。構造の区切りだけは多い方
+                segs = [f[3] for f in reg[w] if f[3]]
+                own = mean.pop(w, None) or PLAIN.get(w)
+                assert own or segs, f"{sid}: no gloss for {w}"
+                seg = f"{pr} {own}" if own else max(segs, key=segs.count)
+            else:
+                assert w in ADD_WORDS, f"{sid}: {w} is not a registered form — it must not be made up"
+                a = ADD_WORDS[w]
+                used.add(w)
+                sr, pr, ka = a["sr"], a["pr"], a["kana"]
+                seg = f"{pr} {mean.pop(w, a['mean'])}"
+            layers["sr"].append(sr + tail)
+            layers["pr"].append(pr + tail)
+            layers["kana"].append(ka + "".join(KANA_PUNCT[c] for c in tail))
+            parts.append(seg)
+        assert not mean, f"{sid}: gloss given for a word that is not in the sentence: {mean}"
+        out.append({"id": sid, "ta": ta, "ja": ja, "gloss": "｜".join(parts), **{k: " ".join(v) for k, v in layers.items()}})
+    assert used == set(ADD_WORDS), f"add_words.tsv: unused forms: {set(ADD_WORDS) - used}"
+    return out
+
+
 def build():
     order = []  # (旧課, sentences)
     for L, keys in enumerate(OLD_LESSONS):
@@ -194,6 +273,13 @@ def build():
                           "unit": unit, "tags": tags, "old": old_lesson})
     assert fixed == set(CORRECTIONS), f"corrections not applied: {set(CORRECTIONS) - fixed}"
 
+    for e in additions(items):
+        tags, unit, lesson = place(e, e["sr"])
+        part, title = G.block(lesson, tags, e["sr"])
+        items.append({"set": set_id(lesson, part), "setTitle": title, "target": e["ta"],
+                      "roman": e["pr"], "structuredRoman": e["sr"], "pronunciationRoman": e["pr"], "katakana": e["kana"],
+                      "ja": e["ja"], "gloss": e["gloss"], "src": e["id"], "unit": unit, "tags": tags})
+
     # 第0課の単語カード（語形・読み・カナ・意味はすべて例文から）
     words_ = []
     for n, (w, mean) in enumerate(WORD_CARDS, 1):
@@ -221,6 +307,8 @@ def migration(items):
     n = len(G.LESSONS)
     lessons = [{} for _ in range(n)]
     for it in items:
+        if "old" not in it:  # 追加分は旧課を持たない
+            continue
         L = G.UNIT_LESSON[it["unit"]]
         lessons[L][str(it["old"])] = lessons[L].get(str(it["old"]), 0) + 1
     last = {}
@@ -246,11 +334,28 @@ def chapter_lessons(items):
     return out
 
 
+def review(items):
+    """追加分のネイティブ確認用の一覧（docs/languages/review-tamil-additions.md）。"""
+    rows = sorted((it for it in items if it["src"].startswith("ad-")), key=lambda it: it["src"])
+    out = ["# タミル語：足した例文の確認一覧", "",
+           "`tools/tamil/make_items.py` が作る（手で直さない）。状態はすべて「機械検査済み・ネイティブ確認待ち」。",
+           "語形はすべて登録済みか、下の表に根拠を書いたもの。**語の組み合わせは新しい**ので、自然さを確かめてほしい。", "",
+           "## 例文", "", "| 番号 | 課 | タミル語 | ローマ字 | 訳 |", "|---|---|---|---|---|"]
+    out += [f"| {it['src']} | {it['set'] // 10 - 1} | {it['target']} | {it['roman']} | {it['ja']} |" for it in rows]
+    out += ["", "## 新しく登録した語形", "",
+            "根拠の記号：F＝教科書の語形表、S＝このサイトの歌の行、N＝手元の紙の教材の例文、P＝公開の教材や文法書、"
+            "R＝登録済みの語形と課で教える規則の組み合わせ。", "",
+            "| 語形 | ローマ字 | カナ | 意味 | 根拠 |", "|---|---|---|---|---|"]
+    out += [f"| {w} | {a['pr']} | {a['kana']} | {a['mean']} | {a['why']} |" for w, a in ADD_WORDS.items()]
+    return "\n".join(out) + "\n"
+
+
 if __name__ == "__main__":
     items, report = build()
     outputs = {
         "items.json": json.dumps(items, ensure_ascii=False, indent=0) + "\n",
         "migrate.json": json.dumps(migration(items), ensure_ascii=False, indent=0) + "\n",
+        os.path.join("..", "..", "docs", "languages", "review-tamil-additions.md"): review(items),
     }
     if "--chapters" in sys.argv:
         print(json.dumps(chapter_lessons(items)))

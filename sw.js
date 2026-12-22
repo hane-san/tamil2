@@ -1,4 +1,4 @@
-const CACHE_NAME = "tamil2-launcher-20261222-01";
+const CACHE_NAME = "tamil2-launcher-20261222-02";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -7,7 +7,7 @@ const APP_FILES = [
   "./manifest-v50.webmanifest",
   "./tamil/",
   "./tamil/index.html",
-  "./tamil/cards.json?v=20261222-01",
+  "./tamil/cards.json?v=20261222-02",
   "./nepali/",
   "./nepali/index.html",
   "./nepali/cards.json?v=20261219-01",

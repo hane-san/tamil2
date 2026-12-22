@@ -282,6 +282,23 @@
 {
 "set": 21,
 "setTitle": "これは〜です（名詞文）",
+"target": "நான் ரவி.",
+"roman": "nān ravi.",
+"structuredRoman": "nāṉ ravi.",
+"pronunciationRoman": "nān ravi.",
+"katakana": "ナーン ラヴィ。",
+"ja": "私はラヴィです。",
+"gloss": "nān 私｜ravi ラヴィ",
+"src": "ad-04",
+"unit": "U1-1",
+"tags": [
+"L1-1",
+"L1-3"
+]
+},
+{
+"set": 21,
+"setTitle": "これは〜です（名詞文）",
 "target": "இது ஒரு சின்ன கடை.",
 "roman": "idu oru sinna kaḍai.",
 "structuredRoman": "itu oru ciṉṉa kaṭai.",
@@ -442,6 +459,76 @@
 "SUP-deixis-wh"
 ],
 "old": 12
+},
+{
+"set": 22,
+"setTitle": "「〜ですか」と「何・どこ・いくら」",
+"target": "இது என்ன?",
+"roman": "idu enna?",
+"structuredRoman": "itu eṉṉa?",
+"pronunciationRoman": "idu enna?",
+"katakana": "イドゥ エンナ？",
+"ja": "これは何ですか。",
+"gloss": "idu これ｜enna 何",
+"src": "ad-05",
+"unit": "U1-1",
+"tags": [
+"L1-3",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 22,
+"setTitle": "「〜ですか」と「何・どこ・いくら」",
+"target": "இவர் யார்?",
+"roman": "ivar yār?",
+"structuredRoman": "ivar yār?",
+"pronunciationRoman": "ivar yār?",
+"katakana": "イヴァル ヤール？",
+"ja": "この方はどなたですか。",
+"gloss": "ivar この方｜yār 誰",
+"src": "ad-06",
+"unit": "U1-1",
+"tags": [
+"L1-1",
+"L1-3",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 22,
+"setTitle": "「〜ですか」と「何・どこ・いくら」",
+"target": "நீங்க யார்?",
+"roman": "nīnga yār?",
+"structuredRoman": "nīṅka yār?",
+"pronunciationRoman": "nīnga yār?",
+"katakana": "ニーンガ ヤール？",
+"ja": "どなたですか。",
+"gloss": "nīnga あなた／あなたたち｜yār 誰",
+"src": "ad-07",
+"unit": "U1-1",
+"tags": [
+"L1-1",
+"L1-3",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 22,
+"setTitle": "「〜ですか」と「何・どこ・いくら」",
+"target": "ஏன் லேட்?",
+"roman": "ēn lēṭ?",
+"structuredRoman": "ēṉ lēṭ?",
+"pronunciationRoman": "ēn lēṭ?",
+"katakana": "エーン レート？",
+"ja": "どうして遅いのですか。",
+"gloss": "ēn なぜ｜lēṭ 遅い・遅れ",
+"src": "ad-09",
+"unit": "U1-1",
+"tags": [
+"L1-3",
+"SUP-deixis-wh"
+]
 },
 {
 "set": 22,
@@ -634,6 +721,159 @@
 "old": 12
 },
 {
+"set": 23,
+"setTitle": "「〜の」：私の・あなたの・ラヴィの",
+"target": "இது யார் வீடு?",
+"roman": "idu yār vīḍu?",
+"structuredRoman": "itu yār vīṭu?",
+"pronunciationRoman": "idu yār vīḍu?",
+"katakana": "イドゥ ヤール ヴィードゥ？",
+"ja": "これは誰の家ですか。",
+"gloss": "idu これ｜yār 誰の｜vīḍu 家",
+"src": "ad-08",
+"unit": "U1-1",
+"tags": [
+"L1-3",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 23,
+"setTitle": "「〜の」：私の・あなたの・ラヴィの",
+"target": "ஆமாம், இது என் வீடு.",
+"roman": "āmām, idu en vīḍu.",
+"structuredRoman": "āmām, itu eṉ vīṭu.",
+"pronunciationRoman": "āmām, idu en vīḍu.",
+"katakana": "アーマーム、 イドゥ エン ヴィードゥ。",
+"ja": "はい、これは私の家です。",
+"gloss": "āmām はい・そうです｜idu これ｜en 私の｜vīḍu 家",
+"src": "ad-10",
+"unit": "U1-2",
+"tags": [
+"L1-3",
+"SUP-deixis-wh",
+"SUP-pron-case"
+]
+},
+{
+"set": 24,
+"setTitle": "あいさつと自己紹介：名前・出身",
+"target": "வணக்கம்.",
+"roman": "vaṇakkam.",
+"structuredRoman": "vaṇakkam.",
+"pronunciationRoman": "vaṇakkam.",
+"katakana": "ヴァナッカム。",
+"ja": "こんにちは。",
+"gloss": "vaṇakkam こんにちは",
+"src": "ad-01",
+"unit": "U1-1",
+"tags": [
+"L1-3"
+]
+},
+{
+"set": 24,
+"setTitle": "あいさつと自己紹介：名前・出身",
+"target": "பரவாயில்லை.",
+"roman": "paravāyillai.",
+"structuredRoman": "paravāyillai.",
+"pronunciationRoman": "paravāyillai.",
+"katakana": "パラヴァーイッライ。",
+"ja": "大丈夫です／かまいません。",
+"gloss": "paravāyillai 大丈夫・かまわない",
+"src": "ad-03",
+"unit": "U1-1",
+"tags": [
+"L1-3"
+]
+},
+{
+"set": 24,
+"setTitle": "あいさつと自己紹介：名前・出身",
+"target": "ரொம்ப நன்றி.",
+"roman": "romba nandri.",
+"structuredRoman": "rompa naṉṟi.",
+"pronunciationRoman": "romba nandri.",
+"katakana": "ロンバ ナンドリ。",
+"ja": "どうもありがとうございます。",
+"gloss": "romba とても｜nandri ありがとう",
+"src": "ad-02",
+"unit": "U1-1",
+"tags": [
+"L1-3"
+]
+},
+{
+"set": 24,
+"setTitle": "あいさつと自己紹介：名前・出身",
+"target": "உங்க பெயர் என்ன?",
+"roman": "unga peyar enna?",
+"structuredRoman": "uṅka peyar eṉṉa?",
+"pronunciationRoman": "unga peyar enna?",
+"katakana": "ウンガ ペヤル エンナ？",
+"ja": "お名前は何ですか。",
+"gloss": "unga あなたの／あなたたちの〈あなたの・敬意／複数〉｜peyar 名前｜enna 何",
+"src": "ad-11",
+"unit": "U1-2",
+"tags": [
+"L1-3",
+"SUP-deixis-wh",
+"SUP-pron-case"
+]
+},
+{
+"set": 24,
+"setTitle": "あいさつと自己紹介：名前・出身",
+"target": "என் பெயர் ரவி.",
+"roman": "en peyar ravi.",
+"structuredRoman": "eṉ peyar ravi.",
+"pronunciationRoman": "en peyar ravi.",
+"katakana": "エン ペヤル ラヴィ。",
+"ja": "私の名前はラヴィです。",
+"gloss": "en 私の｜peyar 名前｜ravi ラヴィ",
+"src": "ad-12",
+"unit": "U1-2",
+"tags": [
+"L1-3",
+"SUP-pron-case"
+]
+},
+{
+"set": 24,
+"setTitle": "あいさつと自己紹介：名前・出身",
+"target": "நீங்க எந்த ஊர்?",
+"roman": "nīnga enda ūr?",
+"structuredRoman": "nīṅka enta ūr?",
+"pronunciationRoman": "nīnga enda ūr?",
+"katakana": "ニーンガ エンダ ウール？",
+"ja": "ご出身はどちらですか。",
+"gloss": "nīnga あなた／あなたたち｜enda どの・未知の選択｜ūr 町・出身地",
+"src": "ad-13",
+"unit": "U1-1",
+"tags": [
+"L1-1",
+"L1-3",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 24,
+"setTitle": "あいさつと自己紹介：名前・出身",
+"target": "என் ஊர் சென்னை.",
+"roman": "en ūr sennai.",
+"structuredRoman": "eṉ ūr ceṉṉai.",
+"pronunciationRoman": "en ūr sennai.",
+"katakana": "エン ウール センナイ。",
+"ja": "私の出身はチェンナイです。",
+"gloss": "en 私の｜ūr 町・出身地｜sennai チェンナイ",
+"src": "ad-14",
+"unit": "U1-2",
+"tags": [
+"L1-3",
+"SUP-pron-case"
+]
+},
+{
 "set": 31,
 "setTitle": "ある・ない",
 "target": "தண்ணி இருக்கு.",
@@ -782,6 +1022,25 @@
 "old": 6
 },
 {
+"set": 32,
+"setTitle": "〜ではない",
+"target": "இல்லை, இது என் டிக்கெட் இல்லை.",
+"roman": "illai, idu en ṭikkeṭ illai.",
+"structuredRoman": "illai, itu eṉ ṭikkeṭ illai.",
+"pronunciationRoman": "illai, idu en ṭikkeṭ illai.",
+"katakana": "イッライ、 イドゥ エン ティッケトゥ イッライ。",
+"ja": "いいえ、これは私の切符ではありません。",
+"gloss": "illai いいえ｜idu これ｜en 私の｜ṭikkeṭ 切符｜illai ない",
+"src": "ad-19",
+"unit": "U1-3",
+"tags": [
+"L1-3",
+"L4-4",
+"SUP-deixis-wh",
+"SUP-pron-case"
+]
+},
+{
 "set": 33,
 "setTitle": "ありますか・どこにありますか",
 "target": "டிக்கெட் இருக்கா?",
@@ -820,6 +1079,23 @@
 {
 "set": 33,
 "setTitle": "ありますか・どこにありますか",
+"target": "என்ன இருக்கு?",
+"roman": "enna irukku?",
+"structuredRoman": "eṉṉa irukku?",
+"pronunciationRoman": "enna irukku?",
+"katakana": "エンナ イルック？",
+"ja": "何がありますか。",
+"gloss": "enna 何｜irukku ある",
+"src": "ad-15",
+"unit": "U1-3",
+"tags": [
+"L4-3",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 33,
+"setTitle": "ありますか・どこにありますか",
 "target": "கோவில் எங்கே இருக்கு?",
 "roman": "kōvil engē irukku?",
 "structuredRoman": "kōvil eṅkē irukku?",
@@ -834,6 +1110,58 @@
 "SUP-deixis-wh"
 ],
 "old": 12
+},
+{
+"set": 33,
+"setTitle": "ありますか・どこにありますか",
+"target": "வேற என்ன இருக்கு?",
+"roman": "vēra enna irukku?",
+"structuredRoman": "vēṟa eṉṉa irukku?",
+"pronunciationRoman": "vēra enna irukku?",
+"katakana": "ヴェーラ エンナ イルック？",
+"ja": "ほかに何がありますか。",
+"gloss": "vēra ほかの｜enna 何｜irukku ある",
+"src": "ad-16",
+"unit": "U1-3",
+"tags": [
+"L4-3",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 33,
+"setTitle": "ありますか・どこにありますか",
+"target": "இங்கே தண்ணி இருக்கா?",
+"roman": "ingē taṇṇi irukkā?",
+"structuredRoman": "iṅkē taṇṇi irukk-ā?",
+"pronunciationRoman": "ingē taṇṇi irukkā?",
+"katakana": "インゲー タンニ イルッカー？",
+"ja": "ここに水はありますか。",
+"gloss": "ingē ここ｜taṇṇi 水｜irukkā ありますか〈ある・か〉",
+"src": "ad-17",
+"unit": "U1-3",
+"tags": [
+"L1-4",
+"L4-3",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 33,
+"setTitle": "ありますか・どこにありますか",
+"target": "ரெண்டு ரூம் இருக்கா?",
+"roman": "reṇḍu rūm irukkā?",
+"structuredRoman": "reṇṭu rūm irukk-ā?",
+"pronunciationRoman": "reṇḍu rūm irukkā?",
+"katakana": "レンドゥ ルーム イルッカー？",
+"ja": "部屋は二つありますか。",
+"gloss": "reṇḍu 二つ｜rūm 部屋｜irukkā ありますか〈ある・か〉",
+"src": "ad-18",
+"unit": "U1-3",
+"tags": [
+"L1-4",
+"L4-3"
+]
 },
 {
 "set": 34,
@@ -1043,6 +1371,24 @@
 "old": 1
 },
 {
+"set": 41,
+"setTitle": "〜に・〜で（場所の -la）",
+"target": "இது தமிழ்ல என்ன?",
+"roman": "idu tamiḻla enna?",
+"structuredRoman": "itu tamiḻ-la eṉṉa?",
+"pronunciationRoman": "idu tamiḻla enna?",
+"katakana": "イドゥ タミルラ エンナ？",
+"ja": "これはタミル語で何と言いますか。",
+"gloss": "idu これ｜tamiḻla タミル語で｜enna 何",
+"src": "ad-20",
+"unit": "U1-4",
+"tags": [
+"L1-3",
+"L5-2",
+"SUP-deixis-wh"
+]
+},
+{
 "set": 42,
 "setTitle": "近くに・〜以外",
 "target": "மரத்துக்கு பக்கத்துல வீடு இருக்கு.",
@@ -1218,6 +1564,22 @@
 "L5-1"
 ],
 "old": 13
+},
+{
+"set": 51,
+"setTitle": "欲しい・要る",
+"target": "நாலு டிக்கெட் வேணும்.",
+"roman": "nālu ṭikkeṭ vēṇum.",
+"structuredRoman": "nālu ṭikkeṭ vēṇum.",
+"pronunciationRoman": "nālu ṭikkeṭ vēṇum.",
+"katakana": "ナール ティッケトゥ ヴェーヌム。",
+"ja": "切符が4枚必要です。",
+"gloss": "nālu 四｜ṭikkeṭ 切符｜vēṇum 必要だ／欲しい",
+"src": "ad-29",
+"unit": "U2-1",
+"tags": [
+"L5-1"
+]
 },
 {
 "set": 51,
@@ -1413,6 +1775,60 @@
 {
 "set": 52,
 "setTitle": "好き・分かる・知らない",
+"target": "எனக்கு வழி தெரியும்.",
+"roman": "enakku vaḻi teriyum.",
+"structuredRoman": "eṉ-akku vaḻi teriyum.",
+"pronunciationRoman": "enakku vaḻi teriyum.",
+"katakana": "エナック ヴァリ テリユム。",
+"ja": "私は道を知っています。",
+"gloss": "enakku 私に／私には〈私・与格〉｜vaḻi 道｜teriyum 知っています",
+"src": "ad-21",
+"unit": "U2-1",
+"tags": [
+"L4-1",
+"L7-1",
+"SUP-pron-case"
+]
+},
+{
+"set": 52,
+"setTitle": "好き・分かる・知らない",
+"target": "எனக்கு காபி பிடிக்காது.",
+"roman": "enakku kābi piḍikkādu.",
+"structuredRoman": "eṉ-akku kāpi piṭikkātu.",
+"pronunciationRoman": "enakku kābi piḍikkādu.",
+"katakana": "エナック カービ ピディッカードゥ。",
+"ja": "私はコーヒーが好きではありません。",
+"gloss": "enakku 私に／私には〈私・与格〉｜kābi コーヒー｜piḍikkādu 好きではない",
+"src": "ad-23",
+"unit": "U2-1",
+"tags": [
+"L17-1",
+"L4-1",
+"SUP-pron-case"
+]
+},
+{
+"set": 52,
+"setTitle": "好き・分かる・知らない",
+"target": "எனக்கு காரம் பிடிக்காது.",
+"roman": "enakku kāram piḍikkādu.",
+"structuredRoman": "eṉ-akku kāram piṭikkātu.",
+"pronunciationRoman": "enakku kāram piḍikkādu.",
+"katakana": "エナック カーラム ピディッカードゥ。",
+"ja": "私は辛いものが苦手です。",
+"gloss": "enakku 私に／私には〈私・与格〉｜kāram 辛さ・辛いもの｜piḍikkādu 好きではない",
+"src": "ad-24",
+"unit": "U2-1",
+"tags": [
+"L17-1",
+"L4-1",
+"SUP-pron-case"
+]
+},
+{
+"set": 52,
+"setTitle": "好き・分かる・知らない",
 "target": "எனக்கு கொஞ்சம் தமிழ் புரியும்.",
 "roman": "enakku konjam tamiḻ puriyum.",
 "structuredRoman": "eṉ-akku koñcam tamiḻ puriyum.",
@@ -1430,7 +1846,109 @@
 "old": 6
 },
 {
+"set": 52,
+"setTitle": "好き・分かる・知らない",
+"target": "எனக்கு கொஞ்சம் தமிழ் தெரியும்.",
+"roman": "enakku konjam tamiḻ teriyum.",
+"structuredRoman": "eṉ-akku koñcam tamiḻ teriyum.",
+"pronunciationRoman": "enakku konjam tamiḻ teriyum.",
+"katakana": "エナック コンジャム タミル テリユム。",
+"ja": "私はタミル語が少しできます。",
+"gloss": "enakku 私に／私には〈私・与格〉｜konjam 少し｜tamiḻ タミル語｜teriyum 知っています",
+"src": "ad-22",
+"unit": "U2-1",
+"tags": [
+"L4-1",
+"L7-1",
+"SUP-pron-case"
+]
+},
+{
 "set": 53,
+"setTitle": "手に入る・足りる",
+"target": "ஒண்ணு போதும்.",
+"roman": "oṇṇu pōdum.",
+"structuredRoman": "oṇṇu pōtum.",
+"pronunciationRoman": "oṇṇu pōdum.",
+"katakana": "オンヌ ポードゥム。",
+"ja": "一つで十分です。",
+"gloss": "oṇṇu 一つ｜pōdum 十分です",
+"src": "ad-30",
+"unit": "U2-1",
+"tags": [
+"L17-2"
+]
+},
+{
+"set": 53,
+"setTitle": "手に入る・足りる",
+"target": "இங்கே டிக்கெட் கிடைக்குமா?",
+"roman": "ingē ṭikkeṭ kiḍaikkumā?",
+"structuredRoman": "iṅkē ṭikkeṭ kiṭaikk-um-ā?",
+"pronunciationRoman": "ingē ṭikkeṭ kiḍaikkumā?",
+"katakana": "インゲー ティッケトゥ キダイックマー？",
+"ja": "ここで切符は手に入りますか。",
+"gloss": "ingē ここ｜ṭikkeṭ 切符｜kiḍaikkumā 手に入りますか",
+"src": "ad-26",
+"unit": "U2-1",
+"tags": [
+"GAP-avail",
+"L1-4",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 53,
+"setTitle": "手に入る・足りる",
+"target": "இப்போ டிக்கெட் கிடைக்காது.",
+"roman": "ippō ṭikkeṭ kiḍaikkādu.",
+"structuredRoman": "ippō ṭikkeṭ kiṭaikkātu.",
+"pronunciationRoman": "ippō ṭikkeṭ kiḍaikkādu.",
+"katakana": "イッポー ティッケトゥ キダイッカードゥ。",
+"ja": "今は切符が手に入りません。",
+"gloss": "ippō 今｜ṭikkeṭ 切符｜kiḍaikkādu 手に入らない",
+"src": "ad-28",
+"unit": "U2-1",
+"tags": [
+"GAP-avail",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 53,
+"setTitle": "手に入る・足りる",
+"target": "ரெண்டு டிக்கெட் போதும்.",
+"roman": "reṇḍu ṭikkeṭ pōdum.",
+"structuredRoman": "reṇṭu ṭikkeṭ pōtum.",
+"pronunciationRoman": "reṇḍu ṭikkeṭ pōdum.",
+"katakana": "レンドゥ ティッケトゥ ポードゥム。",
+"ja": "切符は2枚で十分です。",
+"gloss": "reṇḍu 二つ｜ṭikkeṭ 切符｜pōdum 十分です",
+"src": "ad-31",
+"unit": "U2-1",
+"tags": [
+"L17-2"
+]
+},
+{
+"set": 53,
+"setTitle": "手に入る・足りる",
+"target": "இங்கே நல்ல காபி கிடைக்கும்.",
+"roman": "ingē nalla kābi kiḍaikkum.",
+"structuredRoman": "iṅkē nalla kāpi kiṭaikkum.",
+"pronunciationRoman": "ingē nalla kābi kiḍaikkum.",
+"katakana": "インゲー ナッラ カービ キダイックム。",
+"ja": "ここではおいしいコーヒーが飲めます。",
+"gloss": "ingē ここ｜nalla 良い｜kābi コーヒー｜kiḍaikkum 手に入る",
+"src": "ad-27",
+"unit": "U2-1",
+"tags": [
+"GAP-avail",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 54,
 "setTitle": "人を替える：君に・あなたに・その方に",
 "target": "உனக்கு தமிழ் தெரியுமா?",
 "roman": "unakku tamiḻ teriyumā?",
@@ -1450,7 +1968,7 @@
 "old": 2
 },
 {
-"set": 53,
+"set": 54,
 "setTitle": "人を替える：君に・あなたに・その方に",
 "target": "உங்களுக்கு தண்ணி வேணுமா?",
 "roman": "ungaḷukku taṇṇi vēṇumā?",
@@ -1470,7 +1988,7 @@
 "old": 2
 },
 {
-"set": 53,
+"set": 54,
 "setTitle": "人を替える：君に・あなたに・その方に",
 "target": "உங்களுக்கு தமிழ் தெரியுமா?",
 "roman": "ungaḷukku tamiḻ teriyumā?",
@@ -1490,7 +2008,7 @@
 "old": 2
 },
 {
-"set": 53,
+"set": 54,
 "setTitle": "人を替える：君に・あなたに・その方に",
 "target": "அவருக்கு தண்ணி வேணும்.",
 "roman": "avarukku taṇṇi vēṇum.",
@@ -1509,6 +2027,25 @@
 },
 {
 "set": 54,
+"setTitle": "人を替える：君に・あなたに・その方に",
+"target": "உங்களுக்கு காபி பிடிக்குமா?",
+"roman": "ungaḷukku kābi piḍikkumā?",
+"structuredRoman": "uṅkaḷ-ukku kāpi piṭikk-um-ā?",
+"pronunciationRoman": "ungaḷukku kābi piḍikkumā?",
+"katakana": "ウンガルック カービ ピディックマー？",
+"ja": "コーヒーはお好きですか。",
+"gloss": "ungaḷukku あなたに／あなたには〈あなた・敬意・与格〉｜kābi コーヒー｜piḍikkumā 好きですか",
+"src": "ad-25",
+"unit": "U2-1",
+"tags": [
+"L1-4",
+"L17-1",
+"L4-1",
+"SUP-pron-case"
+]
+},
+{
+"set": 55,
 "setTitle": "いくつ・どれくらい",
 "target": "எத்தனை டிக்கெட் வேணும்?",
 "roman": "ettane ṭikkeṭ vēṇum?",
@@ -1526,7 +2063,7 @@
 "old": 13
 },
 {
-"set": 54,
+"set": 55,
 "setTitle": "いくつ・どれくらい",
 "target": "எவ்வளவு தண்ணி வேணும்?",
 "roman": "evvaḷavu taṇṇi vēṇum?",
@@ -1741,6 +2278,49 @@
 "old": 10
 },
 {
+"set": 62,
+"setTitle": "〜したい",
+"target": "எனக்கு தமிழ் படிக்க ஆசை இருக்கு.",
+"roman": "enakku tamiḻ paḍikka āsai irukku.",
+"structuredRoman": "eṉ-akku tamiḻ paṭikka ācai irukku.",
+"pronunciationRoman": "enakku tamiḻ paḍikka āsai irukku.",
+"katakana": "エナック タミル パディッカ アーサイ イルック。",
+"ja": "私はタミル語を読みたいです。",
+"gloss": "enakku 私に／私には〈私・与格〉｜tamiḻ タミル語｜paḍikka 読む・不定詞｜āsai 願い｜irukku ある",
+"src": "ad-34",
+"unit": "U2-2",
+"tags": [
+"L10-2",
+"L4-1",
+"L4-3",
+"L5-3",
+"L6-1",
+"SUP-pron-case"
+]
+},
+{
+"set": 62,
+"setTitle": "〜したい",
+"target": "எனக்கு அந்த படம் பாக்க ஆசை இருக்கு.",
+"roman": "enakku anda paḍam pākka āsai irukku.",
+"structuredRoman": "eṉ-akku anta paṭam pākka ācai irukku.",
+"pronunciationRoman": "enakku anda paḍam pākka āsai irukku.",
+"katakana": "エナック アンダ パダム パーッカ アーサイ イルック。",
+"ja": "私はあの映画を見たいです。",
+"gloss": "enakku 私に／私には〈私・与格〉｜anda その｜paḍam 映画｜pākka 見る・不定詞｜āsai 願い｜irukku ある",
+"src": "ad-33",
+"unit": "U2-2",
+"tags": [
+"L10-2",
+"L4-1",
+"L4-3",
+"L5-3",
+"L6-1",
+"SUP-deixis-wh",
+"SUP-pron-case"
+]
+},
+{
 "set": 63,
 "setTitle": "〜しなければ（-ṇum）",
 "target": "எப்படி போகணும்?",
@@ -1854,6 +2434,23 @@
 "L7-3"
 ],
 "old": 12
+},
+{
+"set": 64,
+"setTitle": "〜しましょう（-lām）",
+"target": "சரி, போகலாம்.",
+"roman": "sari, pōgalām.",
+"structuredRoman": "cari, pōka-lām.",
+"pronunciationRoman": "sari, pōgalām.",
+"katakana": "サリ、 ポーガラーム。",
+"ja": "では、行きましょう。",
+"gloss": "sari よし・分かった｜pōgalām 行きましょう",
+"src": "ad-32",
+"unit": "U2-2",
+"tags": [
+"L5-4",
+"L7-3"
+]
 },
 {
 "set": 64,
@@ -2270,6 +2867,27 @@
 {
 "set": 71,
 "setTitle": "行く・来る・いる（私・現在）",
+"target": "ஆறு மணிக்கு வர்றேன்.",
+"roman": "āru maṇikku varrēn.",
+"structuredRoman": "āṟu maṇi-kku varṟ-ēṉ.",
+"pronunciationRoman": "āru maṇikku varrēn.",
+"katakana": "アール マニック ヴァッレーン。",
+"ja": "6時に来ます。",
+"gloss": "āru 六｜maṇikku 時に・時点〈時・時点〉｜varrēn 来ます・私〈来る・現在・私〉",
+"src": "ad-40",
+"unit": "U2-3",
+"tags": [
+"L3-1",
+"L4-1",
+"L8-1",
+"L8-2",
+"L8-3",
+"PE1s-pres"
+]
+},
+{
+"set": 71,
+"setTitle": "行く・来る・いる（私・現在）",
 "target": "நான் இன்னிக்கு சென்னைக்கு போறேன்.",
 "roman": "nān innikku sennaikku pōrēn.",
 "structuredRoman": "nāṉ iṉṉikku ceṉṉai-kku pōṟ-ēṉ.",
@@ -2592,7 +3210,7 @@
 },
 {
 "set": 74,
-"setTitle": "〜しない・していない（-la）",
+"setTitle": "〜しない・していない（-la）、様子の「〜く」",
 "target": "எனக்கு தமிழ் புரியல.",
 "roman": "enakku tamiḻ puriyala.",
 "structuredRoman": "eṉ-akku tamiḻ puriyala.",
@@ -2612,7 +3230,64 @@
 },
 {
 "set": 74,
-"setTitle": "〜しない・していない（-la）",
+"setTitle": "〜しない・していない（-la）、様子の「〜く」",
+"target": "நான் நல்லா இருக்கேன்.",
+"roman": "nān nallā irukkēn.",
+"structuredRoman": "nāṉ nallā irukk-ēṉ.",
+"pronunciationRoman": "nān nallā irukkēn.",
+"katakana": "ナーン ナッラー イルッケーン。",
+"ja": "私は元気です。",
+"gloss": "nān 私｜nallā 良く｜irukkēn います・私",
+"src": "ad-35",
+"unit": "U2-3",
+"tags": [
+"L1-1",
+"L3-1",
+"L4-2",
+"L8-1",
+"L8-2",
+"L8-3",
+"PE1s-pres"
+]
+},
+{
+"set": 74,
+"setTitle": "〜しない・していない（-la）、様子の「〜く」",
+"target": "நான் இன்னும் சாப்பிடல.",
+"roman": "nān innum sāppiḍala.",
+"structuredRoman": "nāṉ iṉṉum cāppiṭa-la.",
+"pronunciationRoman": "nān innum sāppiḍala.",
+"katakana": "ナーン インヌム サーッピダラ。",
+"ja": "私はまだ食べていません。",
+"gloss": "nān 私｜innum まだ｜sāppiḍala 食べていない",
+"src": "ad-36",
+"unit": "U2-3",
+"tags": [
+"L1-1",
+"L8-4"
+]
+},
+{
+"set": 74,
+"setTitle": "〜しない・していない（-la）、様子の「〜く」",
+"target": "நீங்க ஏன் போகல?",
+"roman": "nīnga ēn pōgala?",
+"structuredRoman": "nīṅka ēṉ pōka-la?",
+"pronunciationRoman": "nīnga ēn pōgala?",
+"katakana": "ニーンガ エーン ポーガラ？",
+"ja": "なぜ行かなかったのですか。",
+"gloss": "nīnga あなた／あなたたち｜ēn なぜ｜pōgala 行かなかった",
+"src": "ad-37",
+"unit": "U2-3",
+"tags": [
+"L1-1",
+"L8-4",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 74,
+"setTitle": "〜しない・していない（-la）、様子の「〜く」",
 "target": "எனக்கு இந்த வழி புரியல.",
 "roman": "enakku inda vaḻi puriyala.",
 "structuredRoman": "eṉ-akku inta vaḻi puriyala.",
@@ -2633,7 +3308,7 @@
 },
 {
 "set": 74,
-"setTitle": "〜しない・していない（-la）",
+"setTitle": "〜しない・していない（-la）、様子の「〜く」",
 "target": "நான் நேத்து படம் பாக்கல.",
 "roman": "nān nēttu paḍam pākkala.",
 "structuredRoman": "nāṉ nēttu paṭam pākka-la.",
@@ -2651,7 +3326,7 @@
 },
 {
 "set": 74,
-"setTitle": "〜しない・していない（-la）",
+"setTitle": "〜しない・していない（-la）、様子の「〜く」",
 "target": "நான் இப்போ காபி குடிக்கல.",
 "roman": "nān ippō kābi kuḍikkala.",
 "structuredRoman": "nāṉ ippō kāpi kuṭikka-la.",
@@ -2670,7 +3345,7 @@
 },
 {
 "set": 74,
-"setTitle": "〜しない・していない（-la）",
+"setTitle": "〜しない・していない（-la）、様子の「〜く」",
 "target": "என்னால வேகமா நடக்க முடியாது.",
 "roman": "ennāla vēgamā naḍakka muḍiyādu.",
 "structuredRoman": "eṉṉ-āla vēkamā naṭakka muṭiyātu.",
@@ -2690,7 +3365,7 @@
 },
 {
 "set": 74,
-"setTitle": "〜しない・していない（-la）",
+"setTitle": "〜しない・していない（-la）、様子の「〜く」",
 "target": "நான் நேத்து கடற்கரைக்கு போகல.",
 "roman": "nān nēttu kaḍarkaraikku pōgala.",
 "structuredRoman": "nāṉ nēttu kaṭaṟkarai-kku pōka-la.",
@@ -2709,7 +3384,7 @@
 },
 {
 "set": 74,
-"setTitle": "〜しない・していない（-la）",
+"setTitle": "〜しない・していない（-la）、様子の「〜く」",
 "target": "எனக்கு இந்த விஷயம் புரியல.",
 "roman": "enakku inda viṣayam puriyala.",
 "structuredRoman": "eṉ-akku inta viṣayam puriyala.",
@@ -2730,7 +3405,7 @@
 },
 {
 "set": 74,
-"setTitle": "〜しない・していない（-la）",
+"setTitle": "〜しない・していない（-la）、様子の「〜く」",
 "target": "நான் நேத்து காபி குடிக்கல.",
 "roman": "nān nēttu kābi kuḍikkala.",
 "structuredRoman": "nāṉ nēttu kāpi kuṭikka-la.",
@@ -2748,7 +3423,7 @@
 },
 {
 "set": 74,
-"setTitle": "〜しない・していない（-la）",
+"setTitle": "〜しない・していない（-la）、様子の「〜く」",
 "target": "நான் இன்னும் அந்த படம் பாக்கல.",
 "roman": "nān innum anda paḍam pākkala.",
 "structuredRoman": "nāṉ iṉṉum anta paṭam pākka-la.",
@@ -2874,6 +3549,51 @@
 "L17-2"
 ],
 "old": 15
+},
+{
+"set": 75,
+"setTitle": "も・だけ・こそ",
+"target": "நானும் காபி குடிக்கறேன்.",
+"roman": "nānum kābi kuḍikkarēn.",
+"structuredRoman": "nāṉ-um kāpi kuṭikkaṟ-ēṉ.",
+"pronunciationRoman": "nānum kābi kuḍikkarēn.",
+"katakana": "ナーヌム カービ クディッカレーン。",
+"ja": "私もコーヒーを飲みます。",
+"gloss": "nānum 私も〈私・も〉｜kābi コーヒー｜kuḍikkarēn 飲みます・私〈飲む・現在・私〉",
+"src": "ad-38",
+"unit": "U1-5",
+"tags": [
+"L1-1",
+"L3-1",
+"L6-3",
+"L8-1",
+"L8-2",
+"L8-3",
+"PE1s-pres"
+]
+},
+{
+"set": 75,
+"setTitle": "も・だけ・こそ",
+"target": "நானும் சென்னைக்கு போறேன்.",
+"roman": "nānum sennaikku pōrēn.",
+"structuredRoman": "nāṉ-um ceṉṉai-kku pōṟ-ēṉ.",
+"pronunciationRoman": "nānum sennaikku pōrēn.",
+"katakana": "ナーヌム センナイック ポーレーン。",
+"ja": "私もチェンナイへ行きます。",
+"gloss": "nānum 私も〈私・も〉｜sennaikku チェンナイへ〈チェンナイ・へ〉｜pōrēn 行きます〈行く・私〉",
+"src": "ad-39",
+"unit": "U1-5",
+"tags": [
+"L1-1",
+"L3-1",
+"L4-1",
+"L6-3",
+"L8-1",
+"L8-2",
+"L8-3",
+"PE1s-pres"
+]
 },
 {
 "set": 75,
@@ -3034,6 +3754,28 @@
 "PE1s-pres"
 ],
 "old": 4
+},
+{
+"set": 76,
+"setTitle": "〜と一緒に・〜から",
+"target": "நான் ஜப்பான்லேருந்து வர்றேன்.",
+"roman": "nān jappānlērundu varrēn.",
+"structuredRoman": "nāṉ jappāṉ-lēruntu varṟ-ēṉ.",
+"pronunciationRoman": "nān jappānlērundu varrēn.",
+"katakana": "ナーン ジャッパーンレールンドゥ ヴァッレーン。",
+"ja": "私は日本から来ました。",
+"gloss": "nān 私｜jappānlērundu 日本から｜varrēn 来ます・私〈来る・現在・私〉",
+"src": "ad-41",
+"unit": "U1-5",
+"tags": [
+"L1-1",
+"L3-1",
+"L8-1",
+"L8-2",
+"L8-3",
+"L9-2",
+"PE1s-pres"
+]
 },
 {
 "set": 76,
@@ -3669,6 +4411,45 @@
 "old": 18
 },
 {
+"set": 84,
+"setTitle": "「〜を」が付く・付かない",
+"target": "எனக்கு ரவியை தெரியும்.",
+"roman": "enakku raviye teriyum.",
+"structuredRoman": "eṉ-akku ravi-y-ai teriyum.",
+"pronunciationRoman": "enakku raviye teriyum.",
+"katakana": "エナック ラヴィイェ テリユム。",
+"ja": "私はラヴィを知っています。",
+"gloss": "enakku 私に／私には〈私・与格〉｜raviye ラヴィを〈ラヴィ・対格〉｜teriyum 知っています",
+"src": "ad-42",
+"unit": "U2-4",
+"tags": [
+"L3-3",
+"L4-1",
+"L7-1",
+"SUP-pron-case"
+]
+},
+{
+"set": 84,
+"setTitle": "「〜を」が付く・付かない",
+"target": "உங்களுக்கு ரவியை தெரியுமா?",
+"roman": "ungaḷukku raviye teriyumā?",
+"structuredRoman": "uṅkaḷ-ukku ravi-y-ai teri-y-um-ā?",
+"pronunciationRoman": "ungaḷukku raviye teriyumā?",
+"katakana": "ウンガルック ラヴィイェ テリユマー？",
+"ja": "ラヴィをご存じですか。",
+"gloss": "ungaḷukku あなたに／あなたには〈あなた・敬意・与格〉｜raviye ラヴィを〈ラヴィ・対格〉｜teriyumā 分かる・疑問",
+"src": "ad-43",
+"unit": "U2-4",
+"tags": [
+"L1-4",
+"L3-3",
+"L4-1",
+"L7-1",
+"SUP-pron-case"
+]
+},
+{
 "set": 91,
 "setTitle": "〜するつもり（私・未来）",
 "target": "போவேன்.",
@@ -4184,6 +4965,25 @@
 "old": 11
 },
 {
+"set": 93,
+"setTitle": "私たち",
+"target": "நாங்க நாளைக்கு கோவிலுக்கு போவோம்.",
+"roman": "nānga nāḷaikku kōvilukku pōvōm.",
+"structuredRoman": "nāṅka nāḷai-kku kōvil-ukku pōv-ōm.",
+"pronunciationRoman": "nānga nāḷaikku kōvilukku pōvōm.",
+"katakana": "ナーンガ ナーライック コーヴィルック ポーヴォーム。",
+"ja": "私たちは明日、寺院へ行きます（聞き手を含まない）。",
+"gloss": "nānga 私たち（聞き手を含まない）｜nāḷaikku 明日｜kōvilukku 寺院・到達｜pōvōm 行きます／行きましょう・一人称複数〈行く・未来／意志・一人称複数〉",
+"src": "ad-44",
+"unit": "U2-5",
+"tags": [
+"GAP-1pl",
+"L1-1",
+"L11-1",
+"L4-1"
+]
+},
+{
 "set": 101,
 "setTitle": "あなたは〜",
 "target": "நீ போற.",
@@ -4242,6 +5042,42 @@
 {
 "set": 101,
 "setTitle": "あなたは〜",
+"target": "நீங்க எப்படி இருக்கீங்க?",
+"roman": "nīnga eppadi irukkīnga?",
+"structuredRoman": "nīṅka eppaṭi irukk-īṅka?",
+"pronunciationRoman": "nīnga eppadi irukkīnga?",
+"katakana": "ニーンガ エッパディ イルッキーンガ？",
+"ja": "お元気ですか。",
+"gloss": "nīnga あなた／あなたたち｜eppadi どう・どのように｜irukkīnga います・あなた",
+"src": "ad-45",
+"unit": "U3-1",
+"tags": [
+"L1-1",
+"PE2",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 101,
+"setTitle": "あなたは〜",
+"target": "நீங்க எங்க இருக்கீங்க?",
+"roman": "nīnga enga irukkīnga?",
+"structuredRoman": "nīṅka eṅka irukk-īṅka?",
+"pronunciationRoman": "nīnga enga irukkīnga?",
+"katakana": "ニーンガ エンガ イルッキーンガ？",
+"ja": "どこにいらっしゃいますか。",
+"gloss": "nīnga あなた／あなたたち｜enga どこ｜irukkīnga います・あなた",
+"src": "ad-46",
+"unit": "U3-1",
+"tags": [
+"L1-1",
+"PE2",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 101,
+"setTitle": "あなたは〜",
 "target": "நீங்க நேத்து சென்னைக்கு போனீங்க.",
 "roman": "nīnga nēttu sennaikku pōnīnga.",
 "structuredRoman": "nīṅka nēttu ceṉṉai-kku pōṉ-īṅka.",
@@ -4276,6 +5112,41 @@
 "PE2"
 ],
 "old": 11
+},
+{
+"set": 101,
+"setTitle": "あなたは〜",
+"target": "நீங்க ஏன் சென்னைக்கு போறீங்க?",
+"roman": "nīnga ēn sennaikku pōrīnga?",
+"structuredRoman": "nīṅka ēṉ ceṉṉai-kku pōṟ-īṅka?",
+"pronunciationRoman": "nīnga ēn sennaikku pōrīnga?",
+"katakana": "ニーンガ エーン センナイック ポーリーンガ？",
+"ja": "なぜチェンナイへ行くのですか。",
+"gloss": "nīnga あなた／あなたたち｜ēn なぜ｜sennaikku チェンナイへ〈チェンナイ・へ〉｜pōrīnga 行く・あなた",
+"src": "ad-47",
+"unit": "U3-1",
+"tags": [
+"L1-1",
+"L4-1",
+"PE2",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 102,
+"setTitle": "〜してください",
+"target": "மன்னிச்சிடுங்க.",
+"roman": "mannicciḍunga.",
+"structuredRoman": "maṉṉicciṭu-ṅka.",
+"pronunciationRoman": "mannicciḍunga.",
+"katakana": "マンニッチドゥンガ。",
+"ja": "ごめんなさい。",
+"gloss": "mannicciḍunga 許してください",
+"src": "ad-54",
+"unit": "U3-1",
+"tags": [
+"L3-2"
+]
 },
 {
 "set": 102,
@@ -4406,6 +5277,55 @@
 {
 "set": 102,
 "setTitle": "〜してください",
+"target": "இங்கே பாருங்க.",
+"roman": "ingē pārunga.",
+"structuredRoman": "iṅkē pāru-ṅka.",
+"pronunciationRoman": "ingē pārunga.",
+"katakana": "インゲー パールンガ。",
+"ja": "ここを見てください。",
+"gloss": "ingē ここ｜pārunga 見てください",
+"src": "ad-50",
+"unit": "U3-1",
+"tags": [
+"L3-2",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 102,
+"setTitle": "〜してください",
+"target": "உள்ளே வாங்க.",
+"roman": "uḷḷē vānga.",
+"structuredRoman": "uḷḷē vāṅka.",
+"pronunciationRoman": "uḷḷē vānga.",
+"katakana": "ウッレー ヴァーンガ。",
+"ja": "中へどうぞ。",
+"gloss": "uḷḷē 中へ｜vānga 来てください",
+"src": "ad-51",
+"unit": "U3-1",
+"tags": [
+"L3-2"
+]
+},
+{
+"set": 102,
+"setTitle": "〜してください",
+"target": "மறுபடியும் சொல்லுங்க.",
+"roman": "marubaḍiyum sollunga.",
+"structuredRoman": "maṟupaṭiyum collu-ṅka.",
+"pronunciationRoman": "marubaḍiyum sollunga.",
+"katakana": "マルバディユム ソッルンガ。",
+"ja": "もう一度言ってください。",
+"gloss": "marubaḍiyum もう一度｜sollunga 言ってください／教えてください",
+"src": "ad-52",
+"unit": "U3-1",
+"tags": [
+"L3-2"
+]
+},
+{
+"set": 102,
+"setTitle": "〜してください",
 "target": "அதை இங்க வைங்க.",
 "roman": "ade inga vainga.",
 "structuredRoman": "at-ai iṅka vaiṅka.",
@@ -4440,6 +5360,57 @@
 "SUP-deixis-wh"
 ],
 "old": 18
+},
+{
+"set": 102,
+"setTitle": "〜してください",
+"target": "எனக்கு தண்ணி கொடுங்க.",
+"roman": "enakku taṇṇi koḍunga.",
+"structuredRoman": "eṉ-akku taṇṇi koṭu-ṅka.",
+"pronunciationRoman": "enakku taṇṇi koḍunga.",
+"katakana": "エナック タンニ コドゥンガ。",
+"ja": "私に水をください。",
+"gloss": "enakku 私に／私には〈私・与格〉｜taṇṇi 水｜koḍunga ください",
+"src": "ad-48",
+"unit": "U3-1",
+"tags": [
+"L3-2",
+"L4-1",
+"SUP-pron-case"
+]
+},
+{
+"set": 102,
+"setTitle": "〜してください",
+"target": "ஒரு காபி கொடுங்க.",
+"roman": "oru kābi koḍunga.",
+"structuredRoman": "oru kāpi koṭu-ṅka.",
+"pronunciationRoman": "oru kābi koḍunga.",
+"katakana": "オル カービ コドゥンガ。",
+"ja": "コーヒーを一つください。",
+"gloss": "oru 一つの｜kābi コーヒー｜koḍunga ください",
+"src": "ad-49",
+"unit": "U3-1",
+"tags": [
+"L3-2"
+]
+},
+{
+"set": 102,
+"setTitle": "〜してください",
+"target": "கொஞ்சம் மெதுவா பேசுங்க.",
+"roman": "konjam meduvā pēsunga.",
+"structuredRoman": "koñcam metuv-ā pēcu-ṅka.",
+"pronunciationRoman": "konjam meduvā pēsunga.",
+"katakana": "コンジャム メドゥヴァー ペースンガ。",
+"ja": "少しゆっくり話してください。",
+"gloss": "konjam 少し｜meduvā ゆっくり｜pēsunga 話してください",
+"src": "ad-53",
+"unit": "U3-1",
+"tags": [
+"L3-2",
+"L4-2"
+]
 },
 {
 "set": 102,
@@ -4596,6 +5567,68 @@
 "old": 12
 },
 {
+"set": 104,
+"setTitle": "〜しましょうか・してもいいですか",
+"target": "நாம கோவிலுக்கு போகலாமா?",
+"roman": "nāma kōvilukku pōgalāmā?",
+"structuredRoman": "nāma kōvil-ukku pōka-lām-ā?",
+"pronunciationRoman": "nāma kōvilukku pōgalāmā?",
+"katakana": "ナーマ コーヴィルック ポーガラーマー？",
+"ja": "一緒に寺院へ行きましょうか。",
+"gloss": "nāma 私たち（包括）｜kōvilukku 寺院・到達｜pōgalāmā 行こう・か／行ってよい・か",
+"src": "ad-55",
+"unit": "U3-2",
+"tags": [
+"L1-1",
+"L1-4",
+"L16-3",
+"L4-1",
+"L5-4",
+"L7-3"
+]
+},
+{
+"set": 104,
+"setTitle": "〜しましょうか・してもいいですか",
+"target": "நான் உள்ளே வரலாமா?",
+"roman": "nān uḷḷē varalāmā?",
+"structuredRoman": "nāṉ uḷḷē vara-lām-ā?",
+"pronunciationRoman": "nān uḷḷē varalāmā?",
+"katakana": "ナーン ウッレー ヴァララーマー？",
+"ja": "中へ入ってもよいですか。",
+"gloss": "nān 私｜uḷḷē 中へ｜varalāmā 来てもよいか",
+"src": "ad-56",
+"unit": "U3-2",
+"tags": [
+"L1-1",
+"L1-4",
+"L20-2",
+"L5-4",
+"L7-3"
+]
+},
+{
+"set": 104,
+"setTitle": "〜しましょうか・してもいいですか",
+"target": "நான் இப்போ போகலாமா?",
+"roman": "nān ippō pōgalāmā?",
+"structuredRoman": "nāṉ ippō pōka-lām-ā?",
+"pronunciationRoman": "nān ippō pōgalāmā?",
+"katakana": "ナーン イッポー ポーガラーマー？",
+"ja": "もう行ってもよいですか。",
+"gloss": "nān 私｜ippō 今｜pōgalāmā 行こう・か／行ってよい・か",
+"src": "ad-57",
+"unit": "U3-2",
+"tags": [
+"L1-1",
+"L1-4",
+"L20-2",
+"L5-4",
+"L7-3",
+"SUP-deixis-wh"
+]
+},
+{
 "set": 105,
 "setTitle": "〜してはいけません",
 "target": "இங்கே போன் பயன்படுத்தக் கூடாது.",
@@ -4732,6 +5765,82 @@
 "L5-3"
 ],
 "old": 15
+},
+{
+"set": 107,
+"setTitle": "別れのあいさつ：行ってきます・また明日",
+"target": "போயிட்டு வர்றேன்.",
+"roman": "pōyiṭṭu varrēn.",
+"structuredRoman": "pōyiṭṭu varṟ-ēṉ.",
+"pronunciationRoman": "pōyiṭṭu varrēn.",
+"katakana": "ポーイットゥ ヴァッレーン。",
+"ja": "行ってきます。",
+"gloss": "pōyiṭṭu 行って（から）｜varrēn 来ます・私〈来る・現在・私〉",
+"src": "ad-59",
+"unit": "U3-2",
+"tags": [
+"GAP-leave",
+"L3-1",
+"L8-1",
+"L8-2",
+"L8-3",
+"PE1s-pres"
+]
+},
+{
+"set": 107,
+"setTitle": "別れのあいさつ：行ってきます・また明日",
+"target": "அப்புறம் பாக்கலாம்.",
+"roman": "appuram pākkalām.",
+"structuredRoman": "appuṟam pākka-lām.",
+"pronunciationRoman": "appuram pākkalām.",
+"katakana": "アップラム パーッカラーム。",
+"ja": "またあとで会いましょう。",
+"gloss": "appuram そのあと｜pākkalām 会いましょう",
+"src": "ad-60",
+"unit": "U3-2",
+"tags": [
+"L5-4",
+"L7-2",
+"L7-3"
+]
+},
+{
+"set": 107,
+"setTitle": "別れのあいさつ：行ってきます・また明日",
+"target": "நாளைக்கு பாக்கலாம்.",
+"roman": "nāḷaikku pākkalām.",
+"structuredRoman": "nāḷai-kku pākka-lām.",
+"pronunciationRoman": "nāḷaikku pākkalām.",
+"katakana": "ナーライック パーッカラーム。",
+"ja": "また明日会いましょう。",
+"gloss": "nāḷaikku 明日｜pākkalām 会いましょう",
+"src": "ad-61",
+"unit": "U3-2",
+"tags": [
+"L4-1",
+"L5-4",
+"L7-3"
+]
+},
+{
+"set": 107,
+"setTitle": "別れのあいさつ：行ってきます・また明日",
+"target": "நான் போயிட்டு வரட்டுமா?",
+"roman": "nān pōyiṭṭu varaṭṭumā?",
+"structuredRoman": "nāṉ pōyiṭṭu vara-ṭṭum-ā?",
+"pronunciationRoman": "nān pōyiṭṭu varaṭṭumā?",
+"katakana": "ナーン ポーイットゥ ヴァラットゥマー？",
+"ja": "そろそろ失礼してもよいですか。",
+"gloss": "nān 私｜pōyiṭṭu 行って（から）｜varaṭṭumā 来ましょうか",
+"src": "ad-58",
+"unit": "U3-2",
+"tags": [
+"GAP-leave",
+"GAP-ttum",
+"L1-1",
+"L1-4"
+]
 },
 {
 "set": 111,
@@ -4970,6 +6079,40 @@
 "old": 13
 },
 {
+"set": 111,
+"setTitle": "モノの今・これから",
+"target": "ரயில் ஏழு மணிக்கு வரும்.",
+"roman": "rayil ēḻu maṇikku varum.",
+"structuredRoman": "rayil ēḻu maṇi-kku var-um.",
+"pronunciationRoman": "rayil ēḻu maṇikku varum.",
+"katakana": "ライル エール マニック ヴァルム。",
+"ja": "列車は7時に来ます。",
+"gloss": "rayil 列車｜ēḻu 七｜maṇikku 時に・時点〈時・時点〉｜varum 来ます〈来る・未来／一般〉",
+"src": "ad-63",
+"unit": "U4-1",
+"tags": [
+"L4-1",
+"PE4"
+]
+},
+{
+"set": 111,
+"setTitle": "モノの今・これから",
+"target": "பஸ் எட்டு மணிக்கு போகும்.",
+"roman": "bas eṭṭu maṇikku pōgum.",
+"structuredRoman": "pas eṭṭu maṇi-kku pōk-um.",
+"pronunciationRoman": "bas eṭṭu maṇikku pōgum.",
+"katakana": "バス エットゥ マニック ポーグム。",
+"ja": "バスは8時に出ます。",
+"gloss": "bas バス｜eṭṭu 八｜maṇikku 時に・時点〈時・時点〉｜pōgum 行きます〈行く・未来／一般〉",
+"src": "ad-64",
+"unit": "U4-1",
+"tags": [
+"L4-1",
+"PE4"
+]
+},
+{
 "set": 112,
 "setTitle": "モノの過去",
 "target": "கதவு திறந்தது.",
@@ -5023,6 +6166,72 @@
 },
 {
 "set": 113,
+"setTitle": "もう〜した・〜になった（āccu）",
+"target": "சாப்பிட்டாச்சு.",
+"roman": "sāppiṭṭāccu.",
+"structuredRoman": "cāppiṭṭ-āccu.",
+"pronunciationRoman": "sāppiṭṭāccu.",
+"katakana": "サーッピッターッチュ。",
+"ja": "もう食べました。",
+"gloss": "sāppiṭṭāccu もう食べた",
+"src": "ad-67",
+"unit": "U4-1",
+"tags": [
+"GAP-accu"
+]
+},
+{
+"set": 113,
+"setTitle": "もう〜した・〜になった（āccu）",
+"target": "சாப்பிட்டாச்சா?",
+"roman": "sāppiṭṭāccā?",
+"structuredRoman": "cāppiṭṭ-ācc-ā?",
+"pronunciationRoman": "sāppiṭṭāccā?",
+"katakana": "サーッピッターッチャー？",
+"ja": "もう食べましたか。",
+"gloss": "sāppiṭṭāccā もう食べたか",
+"src": "ad-68",
+"unit": "U4-1",
+"tags": [
+"GAP-accu",
+"L1-4"
+]
+},
+{
+"set": 113,
+"setTitle": "もう〜した・〜になった（āccu）",
+"target": "நேரம் ஆச்சு.",
+"roman": "nēram āccu.",
+"structuredRoman": "nēram āccu.",
+"pronunciationRoman": "nēram āccu.",
+"katakana": "ネーラム アーッチュ。",
+"ja": "もう時間です。",
+"gloss": "nēram 時間｜āccu なった・済んだ",
+"src": "ad-65",
+"unit": "U4-1",
+"tags": [
+"GAP-accu"
+]
+},
+{
+"set": 113,
+"setTitle": "もう〜した・〜になった（āccu）",
+"target": "என்ன ஆச்சு?",
+"roman": "enna āccu?",
+"structuredRoman": "eṉṉa āccu?",
+"pronunciationRoman": "enna āccu?",
+"katakana": "エンナ アーッチュ？",
+"ja": "どうしたのですか。",
+"gloss": "enna 何｜āccu なった・済んだ",
+"src": "ad-66",
+"unit": "U4-1",
+"tags": [
+"GAP-accu",
+"SUP-deixis-wh"
+]
+},
+{
+"set": 114,
 "setTitle": "良い・大きい・熱い（形容）",
 "target": "இந்த வீடு பெரிசு.",
 "roman": "inda vīḍu perisu.",
@@ -5041,7 +6250,7 @@
 "old": 1
 },
 {
-"set": 113,
+"set": 114,
 "setTitle": "良い・大きい・熱い（形容）",
 "target": "இது நல்லா இருக்கு.",
 "roman": "idu nallā irukku.",
@@ -5060,7 +6269,24 @@
 "old": 12
 },
 {
-"set": 113,
+"set": 114,
+"setTitle": "良い・大きい・熱い（形容）",
+"target": "ரெண்டாவது வழி சுலபம்.",
+"roman": "reṇḍāvadu vaḻi sulabam.",
+"structuredRoman": "reṇṭ-āvatu vaḻi culapam.",
+"pronunciationRoman": "reṇḍāvadu vaḻi sulabam.",
+"katakana": "レンダーヴァドゥ ヴァリ スラバム。",
+"ja": "二番目の道が簡単です。",
+"gloss": "reṇḍāvadu 第二の／二本目の｜vaḻi 道｜sulabam 簡単です",
+"src": "ad-62",
+"unit": "U4-2",
+"tags": [
+"GAP-ordinal",
+"L1-3"
+]
+},
+{
+"set": 114,
 "setTitle": "良い・大きい・熱い（形容）",
 "target": "கொஞ்சம் சூடான காபி வேணும்.",
 "roman": "konjam sūḍāna kābi vēṇum.",
@@ -5078,7 +6304,7 @@
 "old": 13
 },
 {
-"set": 113,
+"set": 114,
 "setTitle": "良い・大きい・熱い（形容）",
 "target": "இந்த வழி நல்லா இருக்கு.",
 "roman": "inda vaḻi nallā irukku.",
@@ -5097,7 +6323,7 @@
 "old": 13
 },
 {
-"set": 113,
+"set": 114,
 "setTitle": "良い・大きい・熱い（形容）",
 "target": "முதல் படம் ரொம்ப நல்லா இருக்கு.",
 "roman": "mudal paḍam romba nallā irukku.",
@@ -5115,7 +6341,7 @@
 "old": 13
 },
 {
-"set": 113,
+"set": 114,
 "setTitle": "良い・大きい・熱い（形容）",
 "target": "ரெண்டாவது படம் கொஞ்சம் நீளமா இருக்கு.",
 "roman": "reṇḍāvadu paḍam konjam nīḷamā irukku.",
@@ -5134,7 +6360,7 @@
 "old": 13
 },
 {
-"set": 113,
+"set": 114,
 "setTitle": "良い・大きい・熱い（形容）",
 "target": "எனக்கு ஒரு சூடான காபி வேணும்.",
 "roman": "enakku oru sūḍāna kābi vēṇum.",
@@ -5154,7 +6380,7 @@
 "old": 13
 },
 {
-"set": 113,
+"set": 114,
 "setTitle": "良い・大きい・熱い（形容）",
 "target": "அந்த ரெண்டு புதிய தமிழ் படம் நல்லா இருக்கு.",
 "roman": "anda reṇḍu pudiya tamiḻ paḍam nallā irukku.",
@@ -5174,7 +6400,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "இதைவிட நல்ல ரூம் இருக்கா?",
 "roman": "ideviḍa nalla rūm irukkā?",
@@ -5195,7 +6421,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "இதைவிட மலிவா ரூம் இருக்கா?",
 "roman": "ideviḍa malivā rūm irukkā?",
@@ -5217,7 +6443,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "இந்த வழி அந்த வழியைவிட சுலபம்.",
 "roman": "inda vaḻi anda vaḻiyeviḍa sulabam.",
@@ -5237,7 +6463,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "ஆட்டோ டாக்ஸியைவிட கொஞ்சம் மலிவா இருக்கு.",
 "roman": "āṭṭō ṭāksiyeviḍa konjam malivā irukku.",
@@ -5257,7 +6483,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "நேத்தவிட இன்னைக்கு உடம்பு நல்லா இருக்கு.",
 "roman": "nēttaviḍa innaikku uḍambu nallā irukku.",
@@ -5276,7 +6502,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "இந்த படம் அந்த படத்தைவிட நல்லா இருக்கு.",
 "roman": "inda paḍam anda paḍatteviḍa nallā irukku.",
@@ -5298,7 +6524,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "இந்த ஹோட்டல் அந்த ஹோட்டலைவிட மலிவா இருக்கு.",
 "roman": "inda hōṭṭal anda hōṭṭaleviḍa malivā irukku.",
@@ -5319,7 +6545,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "இந்த பை அந்த பையைவிட மலிவா இருக்கு.",
 "roman": "inda pai anda paiyeviḍa malivā irukku.",
@@ -5340,7 +6566,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "இந்த வழி அந்த வழியைவிட ரொம்ப சுலபம்.",
 "roman": "inda vaḻi anda vaḻiyeviḍa romba sulabam.",
@@ -5360,7 +6586,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "இந்த ரூம் அந்த ரூம் அளவுக்கு பெரிசா இருக்கு.",
 "roman": "inda rūm anda rūm aḷavukku perisā irukku.",
@@ -5380,7 +6606,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "இந்த ஹோட்டல் அந்த ஹோட்டல் அளவுக்கு மலிவா இருக்கு.",
 "roman": "inda hōṭṭal anda hōṭṭal aḷavukku malivā irukku.",
@@ -5400,7 +6626,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "இந்த ரூம் அந்த ரூம் மாதிரி சுத்தமா இருக்கு.",
 "roman": "inda rūm anda rūm mādiri suttamā irukku.",
@@ -5420,7 +6646,7 @@
 "old": 13
 },
 {
-"set": 114,
+"set": 115,
 "setTitle": "比べる：より・くらい・ように",
 "target": "இந்த ரூம் அந்த ரூம் அளவுக்கு சுத்தமா இல்ல.",
 "roman": "inda rūm anda rūm aḷavukku suttamā illa.",
@@ -5441,7 +6667,7 @@
 "old": 13
 },
 {
-"set": 115,
+"set": 116,
 "setTitle": "この中でいちばん",
 "target": "இந்த மெனுவ்லேயே இது தான் காரம் கம்மி.",
 "roman": "inda menuvleyē idu tān kāram kammi.",
@@ -5464,7 +6690,7 @@
 "old": 13
 },
 {
-"set": 115,
+"set": 116,
 "setTitle": "この中でいちばん",
 "target": "இந்த ஊர்லேயே எந்த ஹோட்டல் மலிவா இருக்கு?",
 "roman": "inda ūrleyē enda hōṭṭal malivā irukku?",
@@ -5485,7 +6711,7 @@
 "old": 13
 },
 {
-"set": 115,
+"set": 116,
 "setTitle": "この中でいちばん",
 "target": "இந்த ஊர்லேயே இந்த ஹோட்டல் தான் மலிவா இருக்கு.",
 "roman": "inda ūrleyē inda hōṭṭal tān malivā irukku.",
@@ -5824,6 +7050,24 @@
 {
 "set": 122,
 "setTitle": "その人たち・みんな・誰か",
+"target": "எல்லாரும் கோவிலுக்கு போறாங்க.",
+"roman": "ellārum kōvilukku pōrānga.",
+"structuredRoman": "ellārum kōvil-ukku pōṟ-āṅka.",
+"pronunciationRoman": "ellārum kōvilukku pōrānga.",
+"katakana": "エッラールム コーヴィルック ポーラーンガ。",
+"ja": "みんな寺院へ行きます。",
+"gloss": "ellārum みんな｜kōvilukku 寺院・到達｜pōrānga 行きます・人間複数／会話的敬意〈行く・現在・複数／敬意〉",
+"src": "ad-69",
+"unit": "U5-1",
+"tags": [
+"L12-5",
+"L4-1",
+"PE5"
+]
+},
+{
+"set": 122,
+"setTitle": "その人たち・みんな・誰か",
 "target": "ரவி தவிர எல்லாரும் வர்றாங்க.",
 "roman": "ravi tavira ellārum varrānga.",
 "structuredRoman": "ravi tavira ellārum varṟ-āṅka.",
@@ -5934,6 +7178,24 @@
 "PE5"
 ],
 "old": 11
+},
+{
+"set": 123,
+"setTitle": "昨日・明日の三人称",
+"target": "எல்லாரும் நேத்து சென்னைக்கு போனாங்க.",
+"roman": "ellārum nēttu sennaikku pōnānga.",
+"structuredRoman": "ellārum nēttu ceṉṉai-kku pōṉ-āṅka.",
+"pronunciationRoman": "ellārum nēttu sennaikku pōnānga.",
+"katakana": "エッラールム ネーットゥ センナイック ポーナーンガ。",
+"ja": "みんな昨日チェンナイへ行きました。",
+"gloss": "ellārum みんな｜nēttu 昨日｜sennaikku チェンナイへ〈チェンナイ・へ〉｜pōnānga 行きました・人間複数／会話的敬意〈行く・過去・人間複数／会話的敬意〉",
+"src": "ad-70",
+"unit": "U5-1",
+"tags": [
+"L12-5",
+"L4-1",
+"PE5"
+]
 },
 {
 "set": 124,
@@ -7002,6 +8264,62 @@
 "old": 18
 },
 {
+"set": 138,
+"setTitle": "ためしに〜してみる",
+"target": "சாப்பிட்டு பாருங்க.",
+"roman": "sāppiṭṭu pārunga.",
+"structuredRoman": "cāppiṭṭu pāru-ṅka.",
+"pronunciationRoman": "sāppiṭṭu pārunga.",
+"katakana": "サーッピットゥ パールンガ。",
+"ja": "食べてみてください。",
+"gloss": "sāppiṭṭu 食べて／食べてから｜pārunga 〜してみてください〈見る・依頼〉",
+"src": "ad-71",
+"unit": "U5-3",
+"tags": [
+"GAP-try",
+"L10-1",
+"L3-2"
+]
+},
+{
+"set": 138,
+"setTitle": "ためしに〜してみる",
+"target": "போய் பாருங்க.",
+"roman": "pōy pārunga.",
+"structuredRoman": "pōy pāru-ṅka.",
+"pronunciationRoman": "pōy pārunga.",
+"katakana": "ポーイ パールンガ。",
+"ja": "行ってみてください。",
+"gloss": "pōy 行って｜pārunga 〜してみてください〈見る・依頼〉",
+"src": "ad-73",
+"unit": "U5-3",
+"tags": [
+"GAP-try",
+"L10-1",
+"L3-2"
+]
+},
+{
+"set": 138,
+"setTitle": "ためしに〜してみる",
+"target": "இதை குடிச்சு பாருங்க.",
+"roman": "ide kuḍiccu pārunga.",
+"structuredRoman": "it-ai kuṭiccu pāru-ṅka.",
+"pronunciationRoman": "ide kuḍiccu pārunga.",
+"katakana": "イデ クディッチュ パールンガ。",
+"ja": "これを飲んでみてください。",
+"gloss": "ide これを〈これ・を〉｜kuḍiccu 飲んで｜pārunga 〜してみてください〈見る・依頼〉",
+"src": "ad-72",
+"unit": "U5-3",
+"tags": [
+"GAP-try",
+"L10-1",
+"L3-2",
+"L3-3",
+"SUP-deixis-wh"
+]
+},
+{
 "set": 141,
 "setTitle": "〜する〇〇（今・これから）",
 "target": "சென்னைக்கு போற பஸ் எது?",
@@ -8017,6 +9335,66 @@
 {
 "set": 151,
 "setTitle": "もし〜なら・〜ても",
+"target": "மழை பெய்தாலும் நாம போகலாம்.",
+"roman": "maḻai peidālum nāma pōgalām.",
+"structuredRoman": "maḻai peyt-ālum nāma pōka-lām.",
+"pronunciationRoman": "maḻai peidālum nāma pōgalām.",
+"katakana": "マライ ペイダールム ナーマ ポーガラーム。",
+"ja": "雨が降っても行きましょう。",
+"gloss": "maḻai 雨｜peidālum 降っても・譲歩｜nāma 私たち（包括）｜pōgalām 行きましょう",
+"src": "ad-74",
+"unit": "U5-6",
+"tags": [
+"L1-1",
+"L20-4",
+"L5-4",
+"L7-3",
+"SUP-concess"
+]
+},
+{
+"set": 151,
+"setTitle": "もし〜なら・〜ても",
+"target": "ரயில் வரலனா பஸ்ல போகலாம்.",
+"roman": "rayil varalanā basla pōgalām.",
+"structuredRoman": "rayil vara-la-ṉā pas-la pōka-lām.",
+"pronunciationRoman": "rayil varalanā basla pōgalām.",
+"katakana": "ライル ヴァララナー バスラ ポーガラーム。",
+"ja": "列車が来なければバスで行きましょう。",
+"gloss": "rayil 列車｜varalanā 来なければ｜basla バスで〈バス・手段〉｜pōgalām 行きましょう",
+"src": "ad-75",
+"unit": "U5-4",
+"tags": [
+"L13-3",
+"L5-2",
+"L5-4",
+"L7-3",
+"L8-4"
+]
+},
+{
+"set": 151,
+"setTitle": "もし〜なら・〜ても",
+"target": "ரவி வரலனா நான் போவேன்.",
+"roman": "ravi varalanā nān pōvēn.",
+"structuredRoman": "ravi vara-la-ṉā nāṉ pōv-ēṉ.",
+"pronunciationRoman": "ravi varalanā nān pōvēn.",
+"katakana": "ラヴィ ヴァララナー ナーン ポーヴェーン。",
+"ja": "ラヴィが来なければ私が行きます。",
+"gloss": "ravi ラヴィ｜varalanā 来なければ｜nān 私｜pōvēn 行くつもりです・私〈行く・未来・私〉",
+"src": "ad-76",
+"unit": "U5-4",
+"tags": [
+"L1-1",
+"L11-1",
+"L13-3",
+"L8-4",
+"PE1s-fut"
+]
+},
+{
+"set": 151,
+"setTitle": "もし〜なら・〜ても",
 "target": "மழை பெய்தா நாம உள்ளே இருக்கலாம்.",
 "roman": "maḻai peidā nāma uḷḷē irukkalām.",
 "structuredRoman": "maḻai peyt-ā nāma uḷḷē irukka-lām.",
@@ -8629,6 +10007,44 @@
 "PE5"
 ],
 "old": 18
+},
+{
+"set": 161,
+"setTitle": "〜させる",
+"target": "அம்மா குழந்தையை சாப்பிட வைக்கறாங்க.",
+"roman": "ammā kuḻandaiye sāppiḍa vekkarānga.",
+"structuredRoman": "ammā kuḻantai-y-ai cāppiṭa vai-kkaṟ-āṅka.",
+"pronunciationRoman": "ammā kuḻandaiye sāppiḍa vekkarānga.",
+"katakana": "アンマー クランダイェ サーッピダ ヴェッカラーンガ。",
+"ja": "母親は子どもに食べさせています。",
+"gloss": "ammā 母親｜kuḻandaiye 子どもを｜sāppiḍa 食べる・不定詞｜vekkarānga させています・敬意／複数〈させる・現在・敬意〉",
+"src": "ad-77",
+"unit": "X",
+"tags": [
+"GAP-caus",
+"L3-3",
+"L5-3",
+"PE5"
+]
+},
+{
+"set": 161,
+"setTitle": "〜させる",
+"target": "அம்மா குழந்தையை நடக்க வைக்கறாங்க.",
+"roman": "ammā kuḻandaiye naḍakka vekkarānga.",
+"structuredRoman": "ammā kuḻantai-y-ai naṭakka vai-kkaṟ-āṅka.",
+"pronunciationRoman": "ammā kuḻandaiye naḍakka vekkarānga.",
+"katakana": "アンマー クランダイェ ナダッカ ヴェッカラーンガ。",
+"ja": "母親は子どもを歩かせています。",
+"gloss": "ammā 母親｜kuḻandaiye 子どもを｜naḍakka 歩く・後続へ渡す形｜vekkarānga させています・敬意／複数〈させる・現在・敬意〉",
+"src": "ad-78",
+"unit": "X",
+"tags": [
+"GAP-caus",
+"L3-3",
+"L5-3",
+"PE5"
+]
 },
 {
 "set": 161,
