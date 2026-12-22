@@ -6,7 +6,8 @@
 source.json は v5.15 の文法教科書（第0部・第1〜20課・補講A〜H）の監査済みデータ。
 ここでは語形を一つも作らない。行うのは次の五つだけ：
   1. 課への割り当て：grammar.py が文ごとに使っている文法項目を判定し、先取りのない課のうち
-     一番早い課（その課の中では一番後ろの欄）へ置く。PLACE の文だけは、それより後ろの欄へ置く。
+     一番早い課へ置く（PLACE の文だけは、それより後ろの課へ）。課の中の欄は grammar.py の BLOCKS
+     （解説の見出しの順）で決め、欄の中は語の少ない文から並べる。
   2. 分解訳（gloss）の組み立て：語ごとに「発音ローマ字 意味〈直訳〉」。
      意味はその文の形態素の訳 → なければ他の文の同じ語の訳 → なければ直訳の該当部分。
   3. 層の検査：文字・ローマ字・カナの語数が揃うこと。
@@ -35,6 +36,8 @@ OLD_LESSONS = [
 PLACE = {
     # 「〜は良い・大きい」と比べる文（nallā irukku・aḷavukku・mātiri）は、形容・比較の欄で読む
     **{i: "U4-2" for i in ("sb-01", "l16-01", "l16-07", "sp16-05", "sd-03", "sd-04", "sd-05", "sd-10", "sd-11")},
+    # 「来るように言った」（不定詞＋coṉṉ-）は、「来て」と言った（引用）と並べて読む
+    "l19-05": "U5-5",
 }
 # 第0課（文字と発音）の単語カード：（文字, 意味）。読み・カナは例文の中のその語から取り、意味は分解訳の訳の頭と一致させる。
 WORD_CARDS = [
@@ -183,9 +186,9 @@ def build():
             for w, a, b in zip(t, r, k):
                 roman[w], kana[w] = a, b
             tags, unit, lesson = place(e, e["sr"])
-            units = G.LESSONS[lesson][2]
+            part, title = G.block(lesson, tags, e["sr"])
             # roman（カードに出す層）は発音ローマ字。structuredRoman は層の検査用（ハイフンを除くと文字の厳密転写）。
-            items.append({"set": set_id(lesson, units.index(unit)), "setTitle": G.UNIT_TITLE[unit], "target": e["ta"],
+            items.append({"set": set_id(lesson, part), "setTitle": title, "target": e["ta"],
                           "roman": e["pr"], "structuredRoman": e["sr"], "pronunciationRoman": e["pr"], "katakana": e["kana"],
                           "ja": end_ja(e["ja"]), "gloss": "｜".join(parts), "src": e["id"],
                           "unit": unit, "tags": tags, "old": old_lesson})
@@ -203,8 +206,11 @@ def build():
         words_.append({"set": set_id(0, 0), "setTitle": WORD_TITLE, "target": w, "roman": pr, "structuredRoman": sr,
                        "pronunciationRoman": pr, "katakana": ka, "ja": mean, "gloss": f"{pr} {mean}", "src": f"w0-{n:02d}",
                        "unit": "S0", "tags": [], "old": 0, "word": 1})
-    # 課・欄の順、その中は文を読んだ順
-    items = words_ + sorted(items, key=lambda x: x["set"])
+    # 課・欄の順、その中は語の少ない文から（同じ語数なら文を読んだ順）
+    items = words_ + sorted(items, key=lambda x: (x["set"], len(words(x["target"]))))
+    for L, bs in G.BLOCKS.items():
+        got = {it["set"] for it in items}
+        assert all(set_id(L, i) in got for i in range(len(bs))), f"lesson {L} has an empty block"
     return items, report
 
 

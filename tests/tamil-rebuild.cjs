@@ -64,6 +64,26 @@ for (const [t, L, unlock, unitL, same] of placed) {
   assert(same, `${t}: items.json tags must equal grammar.py`);
 }
 
+// 2b. Inside a lesson the cards follow the explanation: every sentence sits in the last block whose form it uses
+// (grammar.py BLOCKS), so no block uses a form of a later block, and a block runs from short to long.
+const blocks = py(`
+import json, sys
+sys.path.insert(0, "tools/tamil")
+import grammar as G
+out = []
+for it in json.load(open("tools/tamil/items.json", encoding="utf-8")):
+    if it.get("word"): continue
+    L = it["set"] // 10 - 1
+    out.append([it["target"], L, it["set"] % 10, it["setTitle"], list(G.block(L, it["tags"], it["structuredRoman"]))])
+print(json.dumps({"placed": out, "titles": {L: [t for t, _ in b] for L, b in G.BLOCKS.items()}}))`) || { placed: [], titles: {} };
+for (const [t, L, part, title, [i, name]] of blocks.placed) assert(part === i + 1 && title === name, `${t}: lesson ${L} block ${part}「${title}」 must be ${i + 1}「${name}」`);
+for (let L = 1; L <= 15; L++) {
+  const inL = cards.filter(c => c.L === L), titles = blocks.titles[L] || [];
+  assert(titles.length >= 2 && titles.length <= 9, `lesson ${L} must be divided into 2 to 9 blocks`);
+  assert(JSON.stringify([...new Set(inL.map(c => c.p))]) === JSON.stringify(titles.map((_, i) => i + 1)), `lesson ${L}: the cards must run through its ${titles.length} blocks in order`);
+  inL.forEach((c, i) => { if (i && inL[i - 1].p === c.p) assert(inL[i - 1].t.split(" ").length <= c.t.split(" ").length, `lesson ${L}: ${c.t} is shorter than the card before it`); });
+}
+
 // 3. The explanations quote only sentences of the same or an earlier lesson.
 const dom = new JSDOM(html);
 const doc = dom.window.document;
@@ -80,6 +100,19 @@ for (const sec of doc.querySelectorAll("section.lesson")) {
   assert(sec.querySelector(".core") && sec.querySelectorAll(".keep li").length === 3, `lesson ${L} must open with its core and three take-away points`);
 }
 assert(quoted >= 200, `the explanations must quote the sentences; got ${quoted}`);
+
+// 3b. The headings of a lesson lead to its blocks in order, and every block is reached from a heading.
+for (const sec of doc.querySelectorAll("section.lesson")) {
+  const L = Number(sec.dataset.l), n = (blocks.titles[L] || []).length, reached = new Set();
+  let last = 0;
+  for (const b of sec.querySelectorAll(".exp .jp")) {
+    const [, from, to] = b.textContent.match(/練習(\d+)(?:〜(\d+))?/) || [];
+    assert(Number(from) === Number(b.dataset.p) && Number(from) >= last, `lesson ${L}: ${b.textContent} must follow the order of the cards`);
+    last = Number(from);
+    for (let i = Number(from); i <= Number(to || from); i++) reached.add(i);
+  }
+  assert(reached.size === n, `lesson ${L}: the headings must reach all ${n} blocks; got ${[...reached]}`);
+}
 
 // 4. Person-ending tables: only the columns and rows opened so far (pō 'go').
 const expectCols = { 6: ["現在"], 7: ["現在", "過去"], 8: ["現在", "過去", "未来"], 9: ["現在", "過去", "未来"], 10: ["現在", "過去", "未来"], 11: ["現在", "過去", "未来"], 15: ["現在", "過去", "未来"] };

@@ -119,14 +119,19 @@ function speak(text, which){
     if(wait > 0) setTimeout(go, wait); else go();
   });
 }
+let sayTimer = 0;
 function flashWarn(which){
+  const label = which === 'alt' && A ? A.label : which === 'extra' && XL ? XL.label : C.label;
+  const msg = 'この端末では' + label + 'の音声が見つかりませんでしたの（目次ページに詳細）。';
+  // A short message at the bottom of the screen: the tap may have come from the explanation, the review or the word list.
+  const say = $('say'); say.textContent = msg; say.hidden = false;
+  clearTimeout(sayTimer); sayTimer = setTimeout(() => { say.hidden = true; }, 5000);
   const sec = cur === null ? null : $('l' + cur);
   if(!sec) return;
   const t = sec.querySelector('.ptitle');
-  t.textContent = 'この端末では' + (which === 'alt' && A ? A.label : C.label) + 'の音声が見つかりませんでしたの（目次ページに詳細）。';
-  t.hidden = false; t.classList.add('warn');
+  t.textContent = msg; t.hidden = false; t.classList.add('warn');
 }
-function unmark(){ document.querySelectorAll('.cd2.on, .xte.on').forEach(e => e.classList.remove('on', 'alt-on')); }
+function unmark(){ document.querySelectorAll('.cd2.on, .xte.on, .ex.on, .say1').forEach(e => e.classList.remove('on', 'alt-on', 'say1')); }
 function stop(){
   token++;
   // Interrupt only when something plays: a needless cancel() right before speak() can make PC browsers drop the next utterance.
@@ -136,7 +141,7 @@ function stop(){
 // which: 'main', 'alt', or 'both' (a pair course: the course sentence, then the paired one when the first has ended).
 async function one(el, which){
   // Recall mode: the first tap reveals the sentence (and reads it), like turning a flashcard.
-  if(document.body.classList.contains('recall') && !el.classList.contains('open')){ el.classList.add('open'); which = PAIR ? 'both' : 'main'; }
+  if((document.body.classList.contains('recall') || el.closest('.review')) && !el.classList.contains('open')){ el.classList.add('open'); which = PAIR ? 'both' : 'main'; }
   if(which !== 'main' && !el.dataset.a) which = 'main';
   if(which === 'both' && document.body.classList.contains('hpb')) which = 'main';  // the paired language is hidden
   const first = which === 'alt' ? 'alt' : 'main';
@@ -220,6 +225,36 @@ function glossLine(short, g){
   div.append(bd, g);
   return div;
 }
+// One example card, used in the lessons and on the review page.
+function cardEl(d){
+  const el = document.createElement('article');
+  el.className = PAIR && d.pt ? 'cd2 cp' : 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
+  el.dataset.t = d.t; el.dataset.id = d.id; el.setAttribute('aria-label', d.id + 'を読み上げる');
+  add(el, 'no', d.id);
+  if(PAIR && d.pt){
+    el.dataset.a = d.pt;
+    el.appendChild(block('pa', C.short, C.label, d.t, d.r, d.k, C.code));
+    el.appendChild(block('pb', A.short, A.label, d.pt, d.pr, d.pk, A.code));
+  }else{
+    add(el, 'tx', d.t, C.code, C.dir);
+    if(d.r) add(el, 'ro', d.r, C.code + '-Latn');
+    add(el, 'ka', d.k);
+    if(d.a && A){ el.dataset.a = d.a; el.appendChild(altLine(d.t, d.a)); }
+  }
+  add(el, 'ja', d.j);
+  if(d.m) el.appendChild(chips(d.m));
+  if(PAIR && d.pt){ el.appendChild(glossLine(C.short, d.g)); const g2 = glossLine(A.short, d.pg); g2.classList.add('gl2'); el.appendChild(g2); }
+  else add(el, 'gl', d.g);
+  el.addEventListener('click', e => {
+    // Selecting text with the mouse (PC) is not a request to read aloud.
+    const sel = window.getSelection ? window.getSelection() : null;
+    if(sel && !sel.isCollapsed && String(sel).trim() && el.contains(sel.anchorNode)) return;
+    one(el, partOf(e.target));
+  });
+  // Keyboard: Enter / Space on the card reads the course sentence (a pair course: both); on the alt line or a language block (Tab to it) reads that one.
+  el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el, partOf(e.target)); } });
+  return el;
+}
 function renderCards(L){
   const sec = $('l' + L); if(!sec || !DATA.length) return;
   const les = M.lessons[L];
@@ -229,7 +264,7 @@ function renderCards(L){
   for(const d of DATA.filter(x => x.L === L)){
     if(d.p !== lastP){
       lastP = d.p;
-      const h = document.createElement('div'); h.className = 'phd';
+      const h = document.createElement('div'); h.className = 'phd'; h.dataset.p = d.p;
       h.textContent = '練習' + d.p + '｜' + les.parts[d.p - 1].title;
       list.appendChild(h);
       lastS = '';
@@ -240,32 +275,7 @@ function renderCards(L){
       list.appendChild(h);
     }
     lastS = d.s || '';
-    const el = document.createElement('article');
-    el.className = PAIR && d.pt ? 'cd2 cp' : 'cd2'; el.tabIndex = 0; el.setAttribute('role', 'button');
-    el.dataset.t = d.t; el.dataset.id = d.id; el.setAttribute('aria-label', d.id + 'を読み上げる');
-    add(el, 'no', d.id);
-    if(PAIR && d.pt){
-      el.dataset.a = d.pt;
-      el.appendChild(block('pa', C.short, C.label, d.t, d.r, d.k, C.code));
-      el.appendChild(block('pb', A.short, A.label, d.pt, d.pr, d.pk, A.code));
-    }else{
-      add(el, 'tx', d.t, C.code, C.dir);
-      if(d.r) add(el, 'ro', d.r, C.code + '-Latn');
-      add(el, 'ka', d.k);
-      if(d.a && A){ el.dataset.a = d.a; el.appendChild(altLine(d.t, d.a)); }
-    }
-    add(el, 'ja', d.j);
-    if(d.m) el.appendChild(chips(d.m));
-    if(PAIR && d.pt){ el.appendChild(glossLine(C.short, d.g)); const g2 = glossLine(A.short, d.pg); g2.classList.add('gl2'); el.appendChild(g2); }
-    else add(el, 'gl', d.g);
-    el.addEventListener('click', e => {
-      // Selecting text with the mouse (PC) is not a request to read aloud.
-      const sel = window.getSelection ? window.getSelection() : null;
-      if(sel && !sel.isCollapsed && String(sel).trim() && el.contains(sel.anchorNode)) return;
-      one(el, partOf(e.target));
-    });
-    // Keyboard: Enter / Space on the card reads the course sentence (a pair course: both); on the alt line or a language block (Tab to it) reads that one.
-    el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); one(el, partOf(e.target)); } });
+    const el = cardEl(d);
     list.appendChild(el);
   }
   // The end of the cards: go on to the next lesson without scrolling back to the top.
@@ -353,6 +363,140 @@ function renderFind(){
     sl.appendChild(a);
   }
 }
+// ---- Review (#review): sentences of the finished lessons, translation first, spaced over days ----
+// Storage: 'rv' = { key of the sentence: [box, day it is due] }, 'rvn' = [day, new sentences allowed so far that day].
+// The key is a hash of the sentence itself, so renumbering or reordering the cards never loses a record.
+const GAPS = [1, 3, 7, 16, 35, 80];   // days until the next time, by box
+const NEW_A_DAY = 10, ROUND = 20;
+const today = () => { const n = new Date(); return Math.floor((n.getTime() - n.getTimezoneOffset() * 60000) / 86400000); };
+function sentKey(t){
+  let h = 2166136261;
+  for(const ch of t){ h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return h.toString(36);
+}
+let RV = null;  // the round being done: { queue, said, seen }
+function reviewPlan(){
+  const rec = store.get('rv', {}), day = today();
+  const pool = DATA.filter(d => done[d.L]);
+  const due = pool.filter(d => { const r = rec[sentKey(d.t)]; return r && r[1] <= day; })
+    .sort((x, y) => rec[sentKey(x.t)][1] - rec[sentKey(y.t)][1]);
+  const fresh = pool.filter(d => !rec[sentKey(d.t)]);
+  const q = store.get('rvn', [day, NEW_A_DAY]);
+  const left = q[0] === day ? q[1] : NEW_A_DAY;
+  return { pool, due, fresh, left, queue: due.concat(fresh.slice(0, left)) };
+}
+function reviewCount(){
+  const el = $('rvc'); if(!el || !DATA.length) return;
+  const p = reviewPlan();
+  el.textContent = !p.pool.length ? '課を終えると、その課の文がここに出ますわ。訳を見て、口で言ってから答え合わせですの。'
+    : p.queue.length ? 'きょうは ' + p.queue.length + '枚。訳を見て、口で言ってから答え合わせですの。'
+    : 'きょうの分は済みましたわ。';
+}
+function grade(d, ok){
+  const rec = store.get('rv', {}), k = sentKey(d.t), day = today(), old = rec[k];
+  if(!old){ const q = store.get('rvn', [day, NEW_A_DAY]); store.set('rvn', [day, Math.max(0, (q[0] === day ? q[1] : NEW_A_DAY) - 1)]); }
+  // A sentence missed in this round comes back in the round, and tomorrow, whatever its box was.
+  const missed = RV.miss.has(k);
+  const box = !ok || missed ? 0 : old ? Math.min(old[0] + 1, GAPS.length - 1) : 0;
+  rec[k] = [box, day + GAPS[box]];
+  store.set('rv', rec);
+  if(ok){ RV.said += 1; } else { RV.miss.add(k); RV.queue.push(d); }
+  RV.queue.shift();
+  renderReview(true);
+}
+function renderReview(focus){
+  const box = $('rvbox'), sum = $('rvsum');
+  box.replaceChildren();
+  if(!DATA.length){ sum.textContent = '読み込み中ですの…'; return; }
+  if(!RV){ const p = reviewPlan(); RV = { queue: p.queue.slice(0, ROUND), said: 0, miss: new Set() }; }
+  if(!RV.queue.length){ endReview(box, sum); return; }
+  const d = RV.queue[0];
+  sum.textContent = '残り ' + RV.queue.length + '枚';
+  const card = cardEl(d);
+  const ask = document.createElement('div'); ask.className = 'rvb'; ask.hidden = true;
+  [['まだ', 'no', false], ['言えた', 'yes', true]].forEach(([label, cls, ok]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label;
+    b.addEventListener('click', () => { stop(); grade(d, ok); });
+    ask.appendChild(b);
+  });
+  const shown = () => { if(card.classList.contains('open')) ask.hidden = false; };
+  card.addEventListener('click', shown);
+  card.addEventListener('keydown', shown);
+  const from = document.createElement('a'); from.className = 'rvf'; from.href = '#l' + d.L;
+  from.textContent = '第' + d.L + '課で読む';
+  from.addEventListener('click', () => { pendingFocus = d.id; });
+  box.append(card, ask, from);
+  if(focus) card.focus({ preventScroll: true });
+}
+function endReview(box, sum){
+  const p = reviewPlan(), said = RV.said;
+  sum.textContent = '';
+  const m = document.createElement('p'); m.className = 'rvm';
+  const next = M.lessons.find(l => !done[l.L]);
+  m.textContent = !p.pool.length ? 'まだ終えた課がありませんの。課の最後の「この課を終えましたわ」を押すと、その課の文がここに出ますわ。'
+    : (said ? said + '枚、おつかれさまでしたの。' : '') + (p.queue.length ? 'まだ続きがありますわ。' : 'きょうの復習はおしまいですの。');
+  box.appendChild(m);
+  const go = (label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'rvmore'; b.textContent = label; b.addEventListener('click', fn); box.appendChild(b); };
+  if(p.queue.length) go('次の' + Math.min(ROUND, p.queue.length) + '枚へ', () => { RV = null; renderReview(true); });
+  else if(p.fresh.length) go('新しい文をあと' + Math.min(NEW_A_DAY, p.fresh.length) + '枚足す', () => { store.set('rvn', [today(), NEW_A_DAY]); RV = null; renderReview(true); });
+  if(next){ const a = document.createElement('a'); a.className = 'rvf'; a.href = '#l' + next.L; a.textContent = '第' + next.L + '課へ進む'; box.appendChild(a); }
+}
+// ---- Explanations read aloud: an example box reads its sentence, a word or phrase in the text reads itself ----
+// No buttons are added. A bare ending ("-க்கு"), a stem shown with a hyphen and a lone vowel sign are not words: they stay silent.
+const voiceFor = lang => lang === C.code ? 'main' : A && lang === A.code ? 'alt' : XL && lang === XL.code ? 'extra' : null;
+async function say(el, parts){
+  for(let i = 0; i < parts.length; i++){
+    const p = speak(parts[i][0], parts[i][1]);
+    const t = token;
+    el.classList.add(el.classList.contains('ex') ? 'on' : 'say1');
+    const ok = await p;
+    if(t !== token) return;
+    if(!ok) break;
+  }
+  el.classList.remove('on', 'say1');
+}
+function sayExample(ex, node){
+  const at = s => node && node.closest && node.closest(s);
+  const main = ex.querySelector('.ed[lang="' + C.code + '"]'), other = ex.querySelector('.ep2 .ed'), line = ex.querySelector('.ea [lang]');
+  if(at('.ea') && line) return say(ex, [[line.textContent, 'alt']]);
+  if(at('.ep2') && other) return say(ex, [[other.textContent, 'alt']]);
+  if(!main) return;
+  say(ex, !other || at('.ep') || document.body.classList.contains('hpb') ? [[main.textContent, 'main']] : [[main.textContent, 'main'], [other.textContent, 'alt']]);
+}
+// The word or phrase under a tap, as { el, text, which }, or null when there is nothing to read.
+function wordAt(node){
+  const dv = node.closest('.dv'), it = node.closest('i[lang]');
+  if(!dv) return it && voiceFor(it.lang) ? { el: it, text: it.textContent, which: voiceFor(it.lang) } : null;
+  const el = dv.closest('.ph') || dv;
+  const bits = [...(el === dv ? [dv] : el.querySelectorAll('.dv'))].map(x => x.querySelector('.db0'));
+  const next = el.nextSibling;
+  if(bits.some(b => /^(-|\p{M}+$)/u.test(b.textContent)) || (next && next.nodeType === 3 && /^[-‐]/.test(next.data))) return null;
+  const which = voiceFor(bits[0].lang);
+  return which ? { el, text: bits.map(b => b.textContent).join(' '), which } : null;
+}
+const selecting = () => { const sel = window.getSelection ? window.getSelection() : null; return !!(sel && !sel.isCollapsed && String(sel).trim()); };
+document.querySelectorAll('.exp, .hero').forEach(root => {
+  root.querySelectorAll('.ex').forEach(ex => { ex.tabIndex = 0; ex.setAttribute('role', 'button'); });
+  root.addEventListener('click', e => {
+    const n = e.target;
+    if(!n.closest || n.closest('a, button, summary, .xte') || selecting()) return;
+    const ex = n.closest('.ex');
+    // In an example box only the note below the sentence holds separate words; everything else reads the sentence.
+    const w = ex && !n.closest('.en') ? null : wordAt(n);
+    if(w) say(w.el, [[w.text, w.which]]);
+    else if(ex) sayExample(ex, n);
+  });
+  root.addEventListener('keydown', e => {
+    if((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('ex')){ e.preventDefault(); sayExample(e.target, e.target); }
+  });
+});
+// A heading of the explanation can lead to its block of cards (content.py go()): only the card side moves.
+document.querySelectorAll('.exp .jp').forEach(b => b.addEventListener('click', () => {
+  if(cur === null) return;
+  if(mode === 'read'){ mode = 'split'; applyMode(); }
+  const pane = $('l' + cur).querySelector('.prc'), h = pane.querySelector('.phd[data-p="' + b.dataset.p + '"]');
+  if(h) pane.scrollTop += h.getBoundingClientRect().top - pane.getBoundingClientRect().top - 8;
+}));
 function applyMode(){
   document.body.dataset.mode = mode;
   document.body.dataset.fs = fs;
@@ -385,6 +529,7 @@ function refreshToc(){
     a.href = '#l' + M.lessons[M.lessons.length - 1].L; a.textContent = '全' + M.lessons.length + '課を終えましたわ。おめでとうございます！ 好きな課から復習いたしましょう。';
   }
   box.appendChild(a);
+  reviewCount();
 }
 function route(){
   writePos();
@@ -395,16 +540,20 @@ function route(){
   if(m && $('l' + m[1])) target = Number(m[1]);
   const f = /^find(?:-l(\d+))?$/.exec(h);
   if(f){ target = 'find'; if(f[1] !== undefined){ $('fl').value = f[1]; $('fq').value = ''; } }
+  if(h === 'review') target = 'review';
   cur = typeof target === 'number' ? target : null;
   $('toc').hidden = target !== 'toc';
   $('find').hidden = target !== 'find';
+  $('review').hidden = target !== 'review';
   if(target === 'find') renderFind();
+  if(target === 'review'){ RV = null; renderReview(); }
+  if(target === 'toc') reviewCount();
   document.querySelectorAll('.lesson').forEach(s => s.hidden = String(s.dataset.l) !== String(target));
   document.querySelectorAll('nav.lessons a').forEach(a => a.classList.toggle('cur', a.dataset.l === String(target)));
   const pill = document.querySelector('nav.lessons a.cur');
   const nav = document.querySelector('nav.lessons');
   if(pill && nav) nav.scrollLeft = pill.offsetLeft - nav.clientWidth / 2 + pill.offsetWidth / 2;
-  document.body.classList.toggle('inlesson', typeof target === 'number');
+  document.body.classList.toggle('inlesson', target !== 'toc');  // the large title is shown on the contents page only
   if(cur !== null){ renderCards(cur); store.set('last', cur); }
   restorePos();
 }
@@ -498,6 +647,6 @@ window.addEventListener('hashchange', route);
 }
 applyMode(); refreshToc(); route();
 fetch('cards.json?v=' + DATA_VERSION).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { DATA = d; INDEX = null; if(cur !== null){ renderCards(cur); restorePos(); } if(!$('find').hidden) renderFind(); })
+  .then(d => { DATA = d; INDEX = null; if(cur !== null){ renderCards(cur); restorePos(); } if(!$('find').hidden) renderFind(); if(!$('review').hidden){ RV = null; renderReview(); } reviewCount(); })
   .catch(() => { document.querySelectorAll('.list').forEach(l => { l.textContent = '例文を読み込めませんでしたの。ページを開き直してくださいませ。'; }); });
 }
