@@ -62,7 +62,9 @@ def gloss_roman(seg):
 
 
 # ---- タミル語の登録（監査済みの語形と読み） ----
-TA_ITEMS = json.load(open(os.path.join(ROOT, "tools", "tamil", "items.json"), encoding="utf-8"))
+# タミル語コースの追加分（src が ad-。TAMIL_COURSE_AUDIT.md §15）は427文の外なので、土台に入れない
+TA_ITEMS = [it for it in json.load(open(os.path.join(ROOT, "tools", "tamil", "items.json"), encoding="utf-8"))
+            if not it.get("src", "").startswith("ad-")]
 TA = {}
 for it in TA_ITEMS:
     t, r, s, k = words(it["target"]), words(it["roman"]), words(it["structuredRoman"]), words(it["katakana"])

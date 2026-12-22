@@ -63,6 +63,7 @@ TAGS = {
     # 第2段
     "L5-1": ("U2-1", "欲しい・要る வேணும்"), "L7-1": ("U2-1", "知っている தெரியும்"), "L14-1": ("U2-1", "分かる புரியும்"),
     "L17-1": ("U2-1", "好き பிடிக்கும்"), "L17-2": ("U2-1", "足りる போதும்"), "L10-2": ("U2-1", "気持ちの名詞"),
+    "GAP-avail": ("U2-1", "手に入る கிடைக்கும்"),
     "L5-3": ("U2-2", "不定詞"), "L7-3": ("U2-2", "不定詞のつなぎ"), "L6-1": ("U2-2", "したい（不定詞＋ஆசை）"),
     "L5-4": ("U2-2", "-lām（しよう・してもよい）"), "L13-1": ("U2-2", "できる முடியும்"), "SUP-oblig": ("U2-2", "-ṇum（ねば・したい）"),
     "L3-1": ("U2-3", "動詞の基本"), "L8-1": ("U2-3", "動詞の組み立て"), "L8-2": ("U2-3", "人称語尾"),
@@ -75,8 +76,9 @@ TAGS = {
     "L3-2": ("U3-1", "命令・依頼"), "L7-4": ("U3-1", "否定の命令"), "PE2": ("U3-1", "あなた・君"),
     "L16-3": ("U3-2", "誘い -lāmā"), "L18-3": ("U3-2", "誰か・何か -ō・-āvatu"), "L20-2": ("U3-2", "許可 -lāmā"),
     "L20-3": ("U3-2", "禁止 கூடாது"), "GAP-wh-um": ("U3-2", "誰も・何も＋否定"),
+    "GAP-ttum": ("U3-2", "〜しましょうか -ṭṭumā"), "GAP-leave": ("U3-2", "行ってきます pōyiṭṭu varṟēṉ"),
     # 第4段
-    "PE4": ("U4-1", "モノ（中性）"),
+    "PE4": ("U4-1", "モノ（中性）"), "GAP-accu": ("U4-1", "もう〜した・なった -āccu"),
     "L9-3": ("U4-2", "名詞の前の形 -āṉa"), "L19-1": ("U4-2", "「〜もの」-tu"), "L19-2": ("U4-2", "比較 -viṭa"),
     "L19-3": ("U4-2", "最上"), "GAP-ordinal": ("U4-2", "〜番目 -āvatu"),
     # 第5段
@@ -84,7 +86,7 @@ TAGS = {
     "L10-1": ("U5-2", "「〜して」連結形"),
     "L12-1": ("U5-3", "完了 -iṭu"), "L15-1": ("U5-3", "状態・経験 -irukku"), "L16-2": ("U5-3", "進行 -kiṭṭu iru"),
     "L12-4": ("U5-3", "するつもり（不定詞＋போறேன்）"), "GAP-kko": ("U5-3", "自分のために -kkō"),
-    "GAP-vai": ("U5-3", "しておく -i vai"),
+    "GAP-vai": ("U5-3", "しておく -i vai"), "GAP-try": ("U5-3", "〜してみる pāru"),
     "L13-2": ("U5-4", "条件 -ā"), "L13-3": ("U5-4", "否定の条件"), "SUP-concess": ("U5-4", "譲歩 -ālum"),
     "L12-3": ("U5-5", "引用 -ṉṉu"), "L18-1": ("U5-5", "連体形"), "L18-2": ("U5-5", "否定の連体形"),
     "SUP-when": ("U5-5", "とき -ppō"),
@@ -98,11 +100,11 @@ assert all(u in UNIT_TITLE for u, _ in TAGS.values())
 
 # ---- 語の判定 ---------------------------------------------------------------------------------------------
 PUNCT = ".,?!;:。、？！"
-NOM_PRON = {"nāṉ", "nī", "nīṅka", "avar", "avaṉ", "avaḷ", "avaṅka", "nāṅka", "nāma"}
+NOM_PRON = {"nāṉ", "nī", "nīṅka", "avar", "ivar", "avaṉ", "avaḷ", "avaṅka", "nāṅka", "nāma"}
 OBL_PRON = re.compile(r"^(eṉ|eṉṉ|uṉ|uṉṉ|uṅkaḷ|uṅka|eṅkaḷ|nam|namm)(-|$)")
 DEIXIS = {"itu", "atu", "inta", "anta", "iṅka", "iṅkē", "eṅka", "eṅkē", "eṉṉa", "evvaḷavu", "etu", "enta", "eppō",
-          "eppaṭi", "ettaṉai", "ippō", "appō", "aṅka", "aṅkē", "yār", "it-ai", "at-ai", "it-ai-viṭa"}
-ADV_A = {"vēkamā", "nall-ā", "nallā", "nīḷam-ā", "maliv-ā", "peric-ā", "cuttam-ā", "vēkam-ā"}
+          "eppaṭi", "ettaṉai", "ippō", "appō", "aṅka", "aṅkē", "yār", "ēṉ", "it-ai", "at-ai", "it-ai-viṭa"}
+ADV_A = {"vēkamā", "nall-ā", "nallā", "nīḷam-ā", "maliv-ā", "peric-ā", "cuttam-ā", "vēkam-ā", "metuv-ā"}
 COND_A = {"irunt-ā", "peyt-ā"}
 INF = {"vāṅka", "pōka", "vara", "kuṭikka", "naṭakka", "paṭikka", "pēca", "cāppiṭa", "pākka", "ceyya", "eṭukka", "payaṉpaṭutta",
        "tiṟakka", "cirikka", "payaṉpaṭutta-k", "eṭukka-k", "vāṅka-p", "uṭkāra"}
@@ -110,14 +112,19 @@ CP = {"pōy", "cāppiṭṭu", "pāttu", "vāṅki", "kuṭiccu", "vantu", "ē�
 RP = {"pātta", "vanta", "vāṅkiṉa", "taṅkaṟa", "coṉṉa", "nikkaṟa", "varṟa", "tēṭaṟa", "cāppiṭṭa", "muṭiñca", "niṉṉa",
       "pōṟa"}
 # vāṅka は「買う」の不定詞と「来てください」の二つ。文末なら命令（tag_sentence で判定）
-IMPER = {"kūppiṭ-uṅka", "vaiṅka", "pōṅka", "collu-ṅka", "kāttiru-ṅka", "eḻutu-ṅka", "vā"}
+IMPER = {"kūppiṭ-uṅka", "vaiṅka", "pōṅka", "collu-ṅka", "kāttiru-ṅka", "eḻutu-ṅka", "vā",
+         "koṭu-ṅka", "pāru-ṅka", "pēcu-ṅka", "maṉṉicciṭu-ṅka"}
 POSTP = {"pakkatt-ula", "paṟṟi", "tavira", "varai", "muṉṉāṭi", "mātiri", "appuṟam", "aḷav-ukku"}
-NEG_LA = {"pākka-la", "kuṭikka-la", "pōka-la", "puriyala"}
+NEG_LA = {"pākka-la", "kuṭikka-la", "pōka-la", "puriyala", "cāppiṭa-la"}
 WORD_TAGS = {
     "vēṇum": ["L5-1"], "vēṇum-ā": ["L5-1", "L1-4"], "vēṇām": ["L5-1"],
     "teriyum": ["L7-1"], "teri-y-um-ā": ["L7-1", "L1-4"], "teriyātu": ["L7-1"],
     "puriyum": ["L14-1"], "puriyala": ["L14-1", "L8-4"],
-    "piṭikkum": ["L17-1"], "pōtum": ["L17-2"],
+    "piṭikkum": ["L17-1"], "piṭikkātu": ["L17-1"], "piṭikk-um-ā": ["L17-1", "L1-4"],
+    "kiṭaikkum": ["GAP-avail"], "kiṭaikkātu": ["GAP-avail"], "kiṭaikk-um-ā": ["GAP-avail", "L1-4"],
+    "pōyiṭṭu": ["GAP-leave"], "vara-ṭṭum-ā": ["GAP-ttum", "L1-4"],
+    "āccu": ["GAP-accu"], "cāppiṭṭ-āccu": ["GAP-accu"], "cāppiṭṭ-ācc-ā": ["GAP-accu", "L1-4"],
+    "pōtum": ["L17-2"],
     "kavalai": ["L10-2"], "cuvārasyam": ["L10-2"], "ācai": ["L6-1", "L10-2"],
     "muṭiyum": ["L13-1"], "muṭiyātu": ["L13-1"], "muṭiy-um-ā": ["L13-1", "L1-4"],
     "kūṭātu": ["L20-3"], "kūṭātu-ṉṉu": ["L20-3", "L12-3"],
@@ -139,6 +146,7 @@ puttakam rayil kaṭai vaḻi iṉṉum nēram maḻai vīṭu kārṭu katavu p
 kaṭaṟkarai maṇi viṣayam uḷḷē nalla mutal rompa mūṇu pēr maṟupaṭiyum piraccaṉai ammā kuḻantai maram paṟavai tayār
 kār vēṟa vaḻikāṭṭi aintu peyar patil putiya periya kaṭṭiṭam añcu cumār pattu nimiṣam nāḷ kāram kammi iṉṉaikku
 uṭampu paḻaiya muṉpē cuttam pukkiṅ kēṉcal pēk puk utavi kaṭitam nāḷai-kku
+vaṇakkam naṉṟi paravāyillai āmām cari ūr ceṉṉai nālu āṟu ēḻu eṭṭu oṇṇu
 """.split())
 
 
@@ -243,7 +251,7 @@ def tag_word(w):
     core = re.sub(r"-(ṉṉu|ṉu)$", "", w)
     if core.endswith("-ā") and (w.endswith("-ā-ṉṉu")):
         core = core[:-2]
-    if core.endswith("ēṉ") and "PE1s-past" not in tags:
+    if core.endswith("ēṉ") and core != "ēṉ" and "PE1s-past" not in tags:  # ēṉ だけなら「なぜ」
         if core.startswith("māṭṭ"):
             tags.update({"PE1s-neg", "L11-2"})
         elif re.search(r"(ṟ-ēṉ|irukk-ēṉ)$", core):
@@ -281,7 +289,8 @@ def tag_word(w):
 
 VERBISH = {"L4-3", "L4-4", "L5-1", "L7-1", "L14-1", "L17-1", "L17-2", "L10-2", "L6-1", "L13-1", "L20-3", "L5-3",
            "L5-4", "SUP-oblig", "L3-2", "L7-4", "L8-4", "L10-1", "L18-1", "L20-1", "PE1s-pres", "PE1s-past",
-           "PE1s-fut", "PE1s-neg", "GAP-1pl", "PE2", "PE4", "PE5", "L12-1", "L15-1", "L16-2", "pōṟ-a"}
+           "PE1s-fut", "PE1s-neg", "GAP-1pl", "PE2", "PE4", "PE5", "L12-1", "L15-1", "L16-2", "pōṟ-a",
+           "GAP-avail", "GAP-leave", "GAP-ttum", "GAP-accu"}
 
 
 def tag_sentence(target, sr, ja):
@@ -313,6 +322,8 @@ def tag_sentence(target, sr, ja):
             tags.add("L12-4")
         if a in CP and b.startswith("vecc"):
             tags.add("GAP-vai")
+        if a in CP and b.startswith("pāru-"):
+            tags.add("GAP-try")
     if any(w.endswith("lē-yē") for w in ws) and "tāṉ" in ws:
         tags.add("L19-3")
     if re.search(r"kāpi kaṭai|tamiḻ paṭam|rayil nēram|kāram kammi", sr):
@@ -346,16 +357,18 @@ def _re(pattern):
 
 BLOCKS = {
     1: [("これは〜です（名詞文）", None),
-        ("「〜ですか」と「何・どこ・いくら」", lambda t, s: "L1-4" in t or bool(re.search(r"\b(eṉṉa|eṅkē|evvaḷavu)\b", s))),
-        ("「〜の」：私の・あなたの・ラヴィの", _has("SUP-pron-case", "L2-2"))],
+        ("「〜ですか」と「何・どこ・いくら」", lambda t, s: "L1-4" in t or bool(re.search(r"\b(eṉṉa|eṅkē|evvaḷavu|yār|ēṉ)(?!\w)", s))),
+        ("「〜の」：私の・あなたの・ラヴィの", lambda t, s: bool({"SUP-pron-case", "L2-2"} & set(t)) or "yār vīṭu" in s),
+        ("あいさつと自己紹介：名前・出身", _re(r"^(vaṇakkam|rompa naṉṟi|paravāyillai)|\bpeyar\b|\būr\b"))],
     2: [("ある・ない", None),
-        ("〜ではない", lambda t, s: s.startswith("itu ") and "L4-4" in t),
-        ("ありますか・どこにありますか", lambda t, s: "L1-4" in t or "eṅkē" in s),
+        ("〜ではない", lambda t, s: "itu " in s and "L4-4" in t),
+        ("ありますか・どこにありますか", lambda t, s: "L1-4" in t or "eṅkē" in s or "eṉṉa" in s),
         ("持っている（手元にある）", _has("L6-4"))],
     3: [("〜に・〜で（場所の -la）", None),
         ("近くに・〜以外", _has("L7-2"))],
     4: [("欲しい・要る", None),
         ("好き・分かる・知らない", _has("L17-1", "L14-1", "L7-1")),
+        ("手に入る・足りる", _has("GAP-avail", "L17-2")),
         ("人を替える：君に・あなたに・その方に", _re(r"^(uṉ-akku|uṅkaḷ-ukku|avar-ukku)")),
         ("いくつ・どれくらい", _re(r"^(ettaṉai|evvaḷavu)"))],
     5: [("できる・できない", None),
@@ -365,7 +378,7 @@ BLOCKS = {
     6: [("行く・来る・いる（私・現在）", None),
         ("見る・飲む・買う・食べる", _re(r"(pākkaṟ|kuṭikkaṟ|vāṅkaṟ|cāppiṭu-ṟ)-ēṉ")),
         ("〜しに行く（不定詞＋行き先）", lambda t, s: "L5-3" in t and "PE1s-pres" in t),
-        ("〜しない・していない（-la）", lambda t, s: "L8-4" in t or "L4-2" in t),
+        ("〜しない・していない（-la）、様子の「〜く」", lambda t, s: "L8-4" in t or "L4-2" in t),
         ("も・だけ・こそ", _has("L6-3", "GAP-only", "L3-4", "L15-4")),
         ("〜と一緒に・〜から", _has("L6-2", "L9-2")),
         ("「で」：道具・原因・乗り物", lambda t, s: "L11-3" in t or bool(re.search(r"\b(pas|āṭṭō)-la\b", s))),
@@ -382,10 +395,12 @@ BLOCKS = {
         ("〜しないでください", _has("L7-4")),
         ("〜しましょうか・してもいいですか", _has("L16-3", "L20-2")),
         ("〜してはいけません", _has("L20-3")),
-        ("誰か・何か・誰も", _has("L18-3", "GAP-wh-um"))],
+        ("誰か・何か・誰も", _has("L18-3", "GAP-wh-um")),
+        ("別れのあいさつ：行ってきます・また明日", lambda t, s: bool({"GAP-leave", "GAP-ttum"} & set(t)) or "pākka-lām" in s)],
     10: [("モノの今・これから", None),
          ("モノの過去", _re(r"(niṉṉ|tiṟant|eḻunt)-atu")),
-         ("良い・大きい・熱い（形容）", _has("L4-3", "L19-1", "L9-3")),
+         ("もう〜した・〜になった（āccu）", _has("GAP-accu")),
+         ("良い・大きい・熱い（形容）", _has("L4-3", "L19-1", "L9-3", "GAP-ordinal")),
          ("比べる：より・くらい・ように", lambda t, s: "L19-2" in t or bool(re.search(r"aḷav-ukku|mātiri", s))),
          ("この中でいちばん", _has("L15-4"))],
     11: [("彼・彼女・その方", None),
@@ -398,7 +413,8 @@ BLOCKS = {
          ("〜したことがある・〜してある", _has("L15-1")),
          ("変わってしまった（モノ）", lambda t, s: "L12-1" in t and "PE4" in t),
          ("これから〜する", _has("L12-4")),
-         ("自分のために", _has("GAP-kko"))],
+         ("自分のために", _has("GAP-kko")),
+         ("ためしに〜してみる", _has("GAP-try"))],
     13: [("〜する〇〇（今・これから）", None),
          ("〜した〇〇・していない〇〇", _re(r"\b(pātta|pākk-āta|vanta|vāṅkiṉa|coṉṉa|cāppiṭṭa)\b")),
          ("「〜」と言った・来るように言った", _re(r"coṉṉ-")),
