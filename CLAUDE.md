@@ -91,7 +91,7 @@ npm run test:courses     # 文法コースだけ
 npm run check:layers     # 例文データの層の検査（Python）
 ```
 
-UI を触ったら 390px 幅の Chromium で、対象画面・カードのタップ再生・リロード後の保存を確かめる（コンソールエラー0・横スクロール0）。
+UI を触ったら 390px 幅の Chromium で、対象画面・カードのタップ再生・リロード後の保存を確かめる（コンソールエラー0・横スクロール0）。手順と道具は `/verify`（`.claude/skills/verify/`）。
 
 ## ブランチと公開
 
